@@ -1,0 +1,31 @@
+{
+  "providerId": "deliverit.io",
+  "providerName": "DeliverIT",
+  "serviceId": "website-www",
+  "serviceName": "Published website with apex redirect",
+  "version": 1,
+  "hostRequired": false,
+  "description": "Connect the www subdomain to your published DeliverIT website with HTTPS certificate validation. The bare domain (example.com) is automatically redirected to www via HTTP 301. Existing website records at www may be replaced.",
+  "syncPubKeyDomain": "keys.domainconnect.deliverit.io",
+  "syncRedirectDomain": "deliverit.io",
+  "variableDescription": "acmToken: the 32-character AWS certificate validation token without its leading underscore. acmTarget: the AWS-provided validation target before .acm-validations.aws, including its leading underscore.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "connect.apps.deliverit.io",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "_%acmToken%.www",
+      "pointsTo": "%acmTarget%.acm-validations.aws",
+      "ttl": 600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}
