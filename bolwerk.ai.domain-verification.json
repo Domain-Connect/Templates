@@ -1,0 +1,24 @@
+{
+  "providerId": "bolwerk.ai",
+  "providerName": "Bolwerk",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain ownership verification",
+  "version": 1,
+  "logoUrl": "https://bolwerk.ai/brand/bolwerk-mark.svg",
+  "description": "Proves to Bolwerk that you control this domain, so Bolwerk can monitor its certificates and scan it for security issues. Adds one TXT record and changes nothing else.",
+  "variableDescription": "%verifytoken%: the verification token Bolwerk issued to your account for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "bolwerk.ai",
+  "syncRedirectDomain": "bolwerk.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "bolwerk-verify=%verifytoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "bolwerk-verify="
+    }
+  ]
+}
