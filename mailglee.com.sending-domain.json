@@ -1,0 +1,20 @@
+{
+  "providerId": "mailglee.com",
+  "providerName": "Mailglee",
+  "serviceId": "sending-domain",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://mailglee.com/email/mailglee-mark@2x.png",
+  "description": "Lets Mailglee send email from the domain: one CNAME record at mailglee._domainkey that points to Mailglee's DKIM key, so Mailglee can sign the domain's emails, and that proves the Mailglee account controls the domain. Other records, DMARC and SPF included, are left as they are.",
+  "variableDescription": "%token%: the Mailglee workspace's token for the domain; %dkimzone%: where Mailglee's DKIM key is published under mailglee.com, dkim (dkim.mailglee.com) or dkim.staging (Mailglee's staging environment)",
+  "syncPubKeyDomain": "mailglee.com",
+  "syncRedirectDomain": "app.mailglee.com,app.staging.mailglee.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "mailglee._domainkey",
+      "pointsTo": "%token%.%dkimzone%.mailglee.com",
+      "ttl": 3600
+    }
+  ]
+}
