@@ -1,0 +1,24 @@
+{
+  "providerId": "whattheweb.org",
+  "providerName": "What The Web",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "description": "Shows your What The Web site at www and forwards your bare domain to it",
+  "syncPubKeyDomain": "whattheweb.org",
+  "syncRedirectDomain": "domains.whattheweb.org",
+  "version": 1,
+  "logoUrl": "https://mcp.whattheweb.org/claude-connector-icon-256.png",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "connect.whattheweb.org",
+      "ttl": "3600"
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}
