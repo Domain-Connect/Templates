@@ -36,6 +36,14 @@
       "ttl": 3600
     },
     {
+      "groupId": "cutover",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx3.postrail.cloud",
+      "priority": 30,
+      "ttl": 300
+    },
+    {
       "groupId": "dkim",
       "type": "CNAME",
       "host": "pr1._domainkey",
