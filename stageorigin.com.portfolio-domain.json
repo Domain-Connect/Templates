@@ -1,0 +1,51 @@
+{
+  "providerId": "stageorigin.com",
+  "providerName": "StageOrigin",
+  "serviceId": "portfolio-domain",
+  "serviceName": "StageOrigin portfolio domain",
+  "version": 1,
+  "logoUrl": "https://stageorigin.com/icon-192.png",
+  "description": "Connects a domain or subdomain to a performer's StageOrigin portfolio: an ownership TXT record, a CNAME routing record, and the ownership and certificate TXT records issued for the hostname.",
+  "variableDescription": "claim is the portfolio's unique ownership token. v1host/v1 through v3host/v3 are the names (relative to the connected host) and values of verification TXT records issued for the hostname; unused slots carry placeholders and their groups are not applied.",
+  "syncPubKeyDomain": "stageorigin.com",
+  "syncRedirectDomain": "stageorigin.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "route",
+      "type": "TXT",
+      "host": "_stageorigin",
+      "data": "%claim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "route",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "proxy-fallback.stageorigin.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify1",
+      "type": "TXT",
+      "host": "%v1host%",
+      "data": "%v1%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify2",
+      "type": "TXT",
+      "host": "%v2host%",
+      "data": "%v2%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify3",
+      "type": "TXT",
+      "host": "%v3host%",
+      "data": "%v3%",
+      "ttl": 3600
+    }
+  ]
+}
