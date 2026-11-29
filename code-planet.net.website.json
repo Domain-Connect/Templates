@@ -1,0 +1,17 @@
+{
+  "providerId": "code-planet.net",
+  "providerName": "Code Planet",
+  "serviceId": "website",
+  "serviceName": "Site Code Planet",
+  "version": 2,
+  "description": "Connects a website hosted by Code Planet on DNS providers that support CNAME flattening.",
+  "variableDescription": "%server%: configured Code Planet web origin hostname",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "domainconnect.code-planet.net",
+  "syncRedirectDomain": "code-planet.net",
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%server%", "ttl": 300 },
+    { "type": "CNAME", "host": "www", "pointsTo": "%server%", "ttl": 300 }
+  ]
+}
