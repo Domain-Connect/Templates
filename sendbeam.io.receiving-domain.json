@@ -1,0 +1,17 @@
+{
+  "providerId": "sendbeam.io",
+  "providerName": "SendBeam",
+  "serviceId": "receiving-domain",
+  "serviceName": "SendBeam receiving domain",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "sendbeam.io",
+  "syncRedirectDomain": "sendbeam.io",
+  "logoUrl": "https://sendbeam.io/brand/sendbeam-wordmark.svg",
+  "description": "Sets up a subdomain (for example reply.example.com) to receive email in SendBeam's inbox. Groups: mx (routes the subdomain's mail to SendBeam; omitted when the customer forwards mail instead) and verify (a TXT record proving the workspace owns the subdomain). SendBeam applies it to a subdomain only (its signed apply request always carries a host), so the domain's own mailbox at the apex is never touched.",
+  "variableDescription": "%verifyToken% — the 32-hex-character ownership token SendBeam assigns to the receiving domain.",
+  "records": [
+    { "groupId": "mx", "type": "MX", "host": "@", "pointsTo": "mx.sendbeam.io", "priority": 10, "ttl": 3600 },
+    { "groupId": "verify", "type": "TXT", "host": "_sendbeam-verify", "data": "sb-verify=%verifyToken%", "ttl": 3600 }
+  ]
+}

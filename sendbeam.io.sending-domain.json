@@ -8,10 +8,14 @@
   "syncPubKeyDomain": "sendbeam.io",
   "syncRedirectDomain": "sendbeam.io",
   "logoUrl": "https://sendbeam.io/brand/sendbeam-wordmark.svg",
-  "description": "Authenticates a domain for sending email with SendBeam. Adds two CNAME records: the DKIM signing key (selector sendbeam) and the return-path (bounce) host, both delegating to records SendBeam manages under dom.sendbeam.io, so later key rotations never need another DNS change. Nothing is added at the apex; no existing record is changed.",
-  "variableDescription": "%token% — the hosted-record token SendBeam assigns to the domain (8–32 hex characters); both CNAME targets are fixed names around it under dom.sendbeam.io.",
+  "description": "Authenticates a domain for sending email with SendBeam. Every record is a CNAME to a name SendBeam manages under dom.sendbeam.io (or, for DMARC, a starting policy), so later key rotations or delivery changes never need another DNS change. Groups: dkim (two DKIM selectors: the key in use and a spare for rotation), return-path (the bounce host and a second one for a second delivery route), dmarc (optional, applied only when the domain has no DMARC record), links (optional branded link host). Nothing is added at the apex; no existing record is changed except a DMARC record when the dmarc group is applied.",
+  "variableDescription": "%token% — the hosted-record token SendBeam assigns to the domain (8–32 hex characters); every CNAME target is a fixed name around it under dom.sendbeam.io.",
   "records": [
     { "groupId": "dkim", "type": "CNAME", "host": "sendbeam._domainkey", "pointsTo": "sendbeam._domainkey.%token%.dom.sendbeam.io", "ttl": 3600 },
-    { "groupId": "return-path", "type": "CNAME", "host": "sendbeam", "pointsTo": "sendbeam.%token%.dom.sendbeam.io", "ttl": 3600 }
+    { "groupId": "dkim", "type": "CNAME", "host": "sendbeam2._domainkey", "pointsTo": "sendbeam2._domainkey.%token%.dom.sendbeam.io", "ttl": 3600 },
+    { "groupId": "return-path", "type": "CNAME", "host": "sendbeam", "pointsTo": "sendbeam.%token%.dom.sendbeam.io", "ttl": 3600 },
+    { "groupId": "return-path", "type": "CNAME", "host": "sendbeam2", "pointsTo": "sendbeam2.%token%.dom.sendbeam.io", "ttl": 3600 },
+    { "groupId": "dmarc", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none;", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" },
+    { "groupId": "links", "type": "CNAME", "host": "links", "pointsTo": "links.%token%.dom.sendbeam.io", "ttl": 3600, "essential": "OnApply" }
   ]
 }
