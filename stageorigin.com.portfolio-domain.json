@@ -3,10 +3,10 @@
   "providerName": "StageOrigin",
   "serviceId": "portfolio-domain",
   "serviceName": "StageOrigin portfolio domain",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://stageorigin.com/icon-192.png",
-  "description": "Connects a domain or subdomain to a performer's StageOrigin portfolio: an ownership TXT record, a CNAME routing record, and the ownership and certificate TXT records issued for the hostname.",
-  "variableDescription": "claim is the portfolio's unique ownership token. v1host/v1 through v3host/v3 are the names (relative to the connected host) and values of verification TXT records issued for the hostname; unused slots carry placeholders and their groups are not applied.",
+  "description": "Connects a domain and its www name to a performer's StageOrigin portfolio: StageOrigin ownership TXT records, a www CNAME to StageOrigin, and the hostname-ownership and certificate TXT records issued for the bare domain and www.",
+  "variableDescription": "claim is the portfolio's unique StageOrigin ownership token. own and ownwww are the hostname-ownership values issued for the bare domain and www; cert1, cert2, certwww1 and certwww2 are certificate validation values. Groups whose values were not issued are not applied, and their variables carry a placeholder.",
   "syncPubKeyDomain": "stageorigin.com",
   "syncRedirectDomain": "stageorigin.com",
   "hostRequired": false,
@@ -21,30 +21,61 @@
     },
     {
       "groupId": "route",
+      "type": "TXT",
+      "host": "_stageorigin.www",
+      "data": "%claim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "route",
       "type": "CNAME",
-      "host": "@",
+      "host": "www",
       "pointsTo": "proxy-fallback.stageorigin.com",
       "ttl": 3600
     },
     {
-      "groupId": "verify1",
+      "groupId": "own",
       "type": "TXT",
-      "host": "%v1host%",
-      "data": "%v1%",
+      "host": "_cf-custom-hostname",
+      "data": "%own%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "ownwww",
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www",
+      "data": "%ownwww%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "cert1",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%cert1%",
       "ttl": 3600
     },
     {
-      "groupId": "verify2",
+      "groupId": "cert2",
       "type": "TXT",
-      "host": "%v2host%",
-      "data": "%v2%",
+      "host": "_acme-challenge",
+      "data": "%cert2%",
       "ttl": 3600
     },
     {
-      "groupId": "verify3",
+      "groupId": "certwww1",
       "type": "TXT",
-      "host": "%v3host%",
-      "data": "%v3%",
+      "host": "_acme-challenge.www",
+      "data": "%certwww1%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "certwww2",
+      "type": "TXT",
+      "host": "_acme-challenge.www",
+      "data": "%certwww2%",
       "ttl": 3600
     }
   ]
