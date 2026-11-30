@@ -1,0 +1,32 @@
+{
+  "providerId": "mailzito.com",
+  "providerName": "MailZito",
+  "serviceId": "bimi",
+  "serviceName": "Logo in inbox (DMARC + BIMI)",
+  "version": 1,
+  "logoUrl": "https://mailzito.com/icon.svg",
+  "description": "Shows your logo next to your emails in supporting inboxes: a DMARC policy that blocks fake emails from your domain, and a BIMI record that points to your logo. Your website and existing email are not changed.",
+  "variableDescription": "policy: quarantine or reject; pct: share of failing mail the policy applies to (10-100); rua: where DMARC reports go (mailto: list); cert: optional VMC/CMC certificate URL",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.mailzito.com",
+  "syncRedirectDomain": "app.mailzito.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%policy%; pct=%pct%; rua=%rua%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "type": "TXT",
+      "host": "default._bimi",
+      "data": "v=BIMI1; l=https://mailzito.com/bimi/%domain%.svg; a=%cert%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=BIMI1"
+    }
+  ]
+}
