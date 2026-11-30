@@ -1,0 +1,28 @@
+{
+    "providerId": "authstack.darkedges.com",
+    "providerName": "Authr",
+    "logoUrl": "https://console.authstack.darkedges.com/brand/authr/logo-on-light.svg",
+    "version": 1,
+    "syncPubKeyDomain": "authstack.darkedges.com",
+    "syncRedirectDomain": "console.authstack.darkedges.com",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom domain",
+    "description": "Proves that you control the domain and sends its traffic to the platform.",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_authstack-challenge",
+            "data": "authstack-verification=%challenge%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "authstack-verification="
+        },
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.%purpose%.zkp.au",
+            "ttl": 3600
+        }
+    ]
+}
