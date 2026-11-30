@@ -1,0 +1,81 @@
+{
+  "providerId": "hevolue.com",
+  "providerName": "Hevolue",
+  "serviceId": "hevomail",
+  "serviceName": "HevoMail",
+  "version": 1,
+  "logoUrl": "https://hevomail.hevolue.com/icon.svg",
+  "description": "Connects a domain to HevoMail, professional email addresses for small businesses: domain ownership proof, receiving (MX records and verification for Forward Email), sending signature (DKIM and return-path CNAME records for SMTP2GO), SPF and an optional DMARC monitoring policy.",
+  "variableDescription": "%hevoVerification%: HevoMail ownership token shown on the domain page; %feVerification%: Forward Email site verification token; %dkimSelector%: DKIM selector given by SMTP2GO (record %dkimSelector%._domainkey); %rpathId%: numeric part of the SMTP2GO return-path host (record em%rpathId%)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hevolue.com",
+  "syncRedirectDomain": "hevomail.hevolue.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "@",
+      "data": "hevomail-verification=%hevoVerification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hevomail-verification="
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx1.forwardemail.net",
+      "priority": 0,
+      "ttl": 3600
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx2.forwardemail.net",
+      "priority": 0,
+      "ttl": 3600
+    },
+    {
+      "groupId": "inboundverification",
+      "type": "TXT",
+      "host": "@",
+      "data": "forward-email-site-verification=%feVerification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "forward-email-site-verification="
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkimSelector%._domainkey",
+      "pointsTo": "dkim.smtp2go.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "em%rpathId%",
+      "pointsTo": "return.smtp2go.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.smtp2go.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
