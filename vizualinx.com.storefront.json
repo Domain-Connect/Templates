@@ -1,0 +1,16 @@
+{
+  "providerId": "vizualinx.com",
+  "providerName": "Vizualinx",
+  "serviceId": "storefront",
+  "serviceName": "Online ordering",
+  "version": 1,
+  "description": "Points a restaurant's own ordering address (for example order.restaurant.be) to its online ordering page on Vizualinx.",
+  "variableDescription": "%storeId%: the restaurant's store target on Vizualinx ('s-' followed by 10 letters and digits). The host (for example 'order') is chosen by the restaurant.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "shop.vizualinx.com",
+  "syncRedirectDomain": "admin.shop.vizualinx.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%storeId%.shop.vizualinx.com", "ttl": 3600 }
+  ]
+}
