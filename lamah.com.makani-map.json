@@ -3,11 +3,12 @@
   "providerName": "Makani Global",
   "serviceId": "makani-map",
   "serviceName": "Custom map domain",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://makani.lamah.com/icon.svg",
   "description": "Serves a Makani Global console or public address map on the customer's own domain: proves ownership with a TXT record and points the name at the Makani edge, which issues the certificate.",
   "variableDescription": "token: the domain's ownership token shown in the Makani console",
   "syncPubKeyDomain": "domainconnect.lamah.com",
+  "syncRedirectDomain": "makani.lamah.com",
   "hostRequired": true,
   "records": [
     {
