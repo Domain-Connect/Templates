@@ -1,0 +1,28 @@
+{
+  "providerId": "fotografo.app",
+  "providerName": "Fotografo",
+  "serviceId": "customdomain",
+  "serviceName": "Fotografo custom domain",
+  "version": 1,
+  "logoUrl": "https://fotografo.app/static/favicon.c4f99796a3ee.svg",
+  "description": "Points a subdomain to the portfolio and albums of a photographer on Fotografo, and lets Cloudflare renew its certificate.",
+  "variableDescription": "id: the ID of the domain on Fotografo",
+  "syncBlock": false,
+  "syncPubKeyDomain": "fotografo.app",
+  "syncRedirectDomain": "fotografo.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%id%.edge.fotografo.app",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%fqdn%.c953a009e6409773.dcv.cloudflare.com",
+      "ttl": 3600
+    }
+  ]
+}
