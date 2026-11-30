@@ -1,0 +1,21 @@
+{
+  "providerId": "safedomain.co.uk",
+  "providerName": "SafeDomain",
+  "serviceId": "googledkim",
+  "serviceName": "SafeDomain Google Workspace DKIM",
+  "version": 1,
+  "logoUrl": "https://safedomain.co.uk/brand/logo.png",
+  "description": "Publishes the Google Workspace DKIM key so your emails are digitally signed.",
+  "variableDescription": "gsel: the DKIM selector generated in the Google Admin console (usually google); gkey: the public key value after p=",
+  "syncPubKeyDomain": "safedomain.co.uk",
+  "syncRedirectDomain": "safedomain.co.uk",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "%gsel%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%gkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
