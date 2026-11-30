@@ -3,9 +3,9 @@
   "providerName": "MozMail",
   "serviceId": "email",
   "serviceName": "MozMail email for your domain",
-  "version": 2,
+  "version": 3,
   "logoUrl": "https://mail.mozmail.org/m/icons/icon-512.png",
-  "description": "Receive and send email on your own domain with MozMail (inbound MX on MozMail's own mail exchanger, sending authentication on Amazon SES).",
+  "description": "Receive and send email on your own domain with MozMail (inbound MX, sending authentication for MozMail's own sending servers, and Amazon SES).",
   "variableDescription": "verifyToken: MozMail domain ownership token; dkim1..dkim3: SES Easy DKIM tokens; dmarcPolicy: none, quarantine or reject",
   "syncPubKeyDomain": "mozmail.org",
   "syncRedirectDomain": "mail.mozmail.org",
@@ -23,6 +23,14 @@
       "groupId": "inbound",
       "type": "MX",
       "host": "@",
+      "pointsTo": "smtp-in.mozmail.org",
+      "priority": 5,
+      "ttl": 3600
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
       "pointsTo": "mx.mozmail.org",
       "priority": 10,
       "ttl": 3600
@@ -31,7 +39,7 @@
       "groupId": "spf",
       "type": "SPFM",
       "host": "@",
-      "spfRules": "include:amazonses.com"
+      "spfRules": "include:amazonses.com include:spf.mozmail.org"
     },
     {
       "groupId": "dkim",
@@ -52,6 +60,13 @@
       "type": "CNAME",
       "host": "%dkim3%._domainkey",
       "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "pool-dkim",
+      "type": "CNAME",
+      "host": "mz1._domainkey",
+      "pointsTo": "mz1._domainkey.mozmail.org",
       "ttl": 3600
     },
     {
