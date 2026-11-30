@@ -1,0 +1,21 @@
+{
+  "providerId": "upbot.app",
+  "providerName": "Upbot",
+  "serviceId": "status-page",
+  "serviceName": "Upbot status page",
+  "version": 1,
+  "logoUrl": "https://upbot.app/images/logo-square.png",
+  "description": "Points your domain or subdomain to your Upbot status page",
+  "syncBlock": false,
+  "syncPubKeyDomain": "upbot.app",
+  "syncRedirectDomain": "dash.upbot.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.upbot.app",
+      "ttl": 3600
+    }
+  ]
+}
