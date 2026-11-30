@@ -18,15 +18,17 @@
       "data": "v=DMARC1; p=%policy%; pct=%pct%; rua=%rua%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
-      "txtConflictMatchingPrefix": "v=DMARC1"
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
     },
     {
       "type": "TXT",
       "host": "default._bimi",
-      "data": "v=BIMI1; l=https://mailzito.com/bimi/%domain%.svg; a=%cert%",
+      "data": "v=BIMI1; l=https://mailzito.com/bimi/%fqdn%.svg; a=%cert%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
-      "txtConflictMatchingPrefix": "v=BIMI1"
+      "txtConflictMatchingPrefix": "v=BIMI1",
+      "essential": "OnApply"
     }
   ]
 }
