@@ -1,0 +1,32 @@
+{
+    "providerId": "sportpaws.com",
+    "providerName": "SportPaws",
+    "serviceId": "website-apex",
+    "serviceName": "SportPaws website on the bare domain",
+    "version": 1,
+    "logoUrl": "https://media.sportpaws.com/sportpaws/logos/sportpaws-logo-emerald.svg",
+    "description": "Points the bare domain at a SportPaws site, lets its SSL certificate be issued and renewed, and optionally redirects www to the bare domain.",
+    "syncPubKeyDomain": "domainconnect.sportpaws.com",
+    "syncRedirectDomain": "sportpaws.com",
+    "records": [
+        {
+            "groupId": "site",
+            "type": "APEXCNAME",
+            "pointsTo": "sites.sportpaws.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "site",
+            "type": "CNAME",
+            "host": "_acme-challenge",
+            "pointsTo": "%fqdn%.5e94bcaa54b843c1.dcv.cloudflare.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "redirect",
+            "type": "REDIR301",
+            "host": "www",
+            "target": "https://%fqdn%"
+        }
+    ]
+}
