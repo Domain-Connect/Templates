@@ -1,0 +1,25 @@
+{
+  "providerId": "xtarwall.com",
+  "providerName": "Xtarwall",
+  "serviceId": "verify",
+  "serviceName": "Domain ownership verification",
+  "version": 1,
+  "logoUrl": "https://xtarwall.com/favicon.svg",
+  "description": "Adds one TXT record that proves to Xtarwall that the requesting Xtarwall organization (named in the serviceName parameter) controls this domain. Each request carries its own single-use token; no existing record is removed, and no mail, web or nameserver record is touched.",
+  "variableDescription": "token: a 32-character hex token issued by the Xtarwall console for one verification attempt by one organization",
+  "syncBlock": false,
+  "sharedServiceName": true,
+  "syncPubKeyDomain": "xtarwall.com",
+  "syncRedirectDomain": "console.xtarwall.com",
+  "multiInstance": true,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_xtarwall",
+      "data": "xtarwall-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
