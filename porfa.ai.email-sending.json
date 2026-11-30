@@ -1,0 +1,46 @@
+{
+  "providerId": "porfa.ai",
+  "providerName": "Porfa",
+  "serviceId": "email-sending",
+  "serviceName": "Email sending domain",
+  "version": 1,
+  "logoUrl": "https://app.porfa.ai/icon.svg",
+  "description": "Lets your brand send email from its own domain: the DKIM key and a sending subdomain (send) with its SPF and bounce MX, plus a DMARC policy when the domain has none. Add-only: it never removes records.",
+  "variableDescription": "dkimkey: the DKIM public key issued for this domain (the part after p=); region: the sending region in the bounce host feedback-smtp.{region}.amazonses.com (e.g. us-east-1)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "porfa.ai",
+  "syncRedirectDomain": "app.porfa.ai",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    }
+  ]
+}
