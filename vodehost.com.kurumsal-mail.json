@@ -28,8 +28,8 @@
     {
       "groupId": "dkim",
       "type": "TXT",
-      "host": "%dkimRsaHost%",
-      "data": "%dkimRsaValue%",
+      "host": "%dkimRsaKey%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimRsaPub%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DKIM1"
@@ -37,8 +37,8 @@
     {
       "groupId": "dkim",
       "type": "TXT",
-      "host": "%dkimEdHost%",
-      "data": "%dkimEdValue%",
+      "host": "%dkimEdKey%._domainkey",
+      "data": "v=DKIM1; k=ed25519; h=sha256; p=%dkimEdPub%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DKIM1"
@@ -49,6 +49,7 @@
       "host": "_dmarc",
       "data": "v=DMARC1; p=reject; rua=mailto:postmaster@%domain%",
       "ttl": 3600,
+      "essential": "OnApply",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1"
     },
