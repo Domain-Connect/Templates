@@ -7,29 +7,37 @@
 	"syncPubKeyDomain": "plumahq.com",
 	"syncRedirectDomain": "plumahq.com,app.plumahq.com",
 	"description": "Verifies a domain to send email with Pluma (DKIM, SPF and DMARC) and, optionally, to receive email at it.",
-	"variableDescription": "dkim1, dkim2, dkim3: the domain's Amazon SES Easy DKIM tokens. region: the AWS region that sends and receives for the account, such as us-east-1.",
+	"variableDescription": "dkim1, dkim2, dkim3: the domain's Amazon SES Easy DKIM tokens (group sesdkim). dkimselector, dkimkey: the selector and base64 public key of a DKIM key Pluma made for the domain (group ownkey). region: the AWS region that sends and receives for the account, such as us-east-1.",
 	"logoUrl": "https://plumahq.com/icon.svg",
 	"records": [
 		{
-			"groupId": "sending",
+			"groupId": "sesdkim",
 			"type": "CNAME",
 			"host": "%dkim1%._domainkey",
 			"pointsTo": "%dkim1%.dkim.amazonses.com",
 			"ttl": 3600
 		},
 		{
-			"groupId": "sending",
+			"groupId": "sesdkim",
 			"type": "CNAME",
 			"host": "%dkim2%._domainkey",
 			"pointsTo": "%dkim2%.dkim.amazonses.com",
 			"ttl": 3600
 		},
 		{
-			"groupId": "sending",
+			"groupId": "sesdkim",
 			"type": "CNAME",
 			"host": "%dkim3%._domainkey",
 			"pointsTo": "%dkim3%.dkim.amazonses.com",
 			"ttl": 3600
+		},
+		{
+			"groupId": "ownkey",
+			"type": "TXT",
+			"host": "%dkimselector%._domainkey",
+			"data": "v=DKIM1; k=rsa; p=%dkimkey%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "None"
 		},
 		{
 			"groupId": "sending",
