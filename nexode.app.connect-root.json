@@ -1,0 +1,22 @@
+{
+    "providerId": "nexode.app",
+    "providerName": "Nexode",
+    "serviceId": "connect-root",
+    "serviceName": "Nexode",
+    "version": 1,
+    "logoUrl": "https://nexode.app/logo/nexode-mark.png",
+    "description": "Points a root domain at a service hosted on Nexode.",
+    "variableDescription": "ip: address of the Nexode router (nodes.nexode.app). Requests are signed.",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncRedirectDomain": "cloud.nexode.app",
+    "syncPubKeyDomain": "nexode.app",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        }
+    ]
+}
