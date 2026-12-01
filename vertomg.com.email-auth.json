@@ -4,28 +4,25 @@
   "serviceId": "email-auth",
   "serviceName": "Email Deliverability (SPF & DMARC)",
   "version": 1,
-  "description": "Configures or updates SPF and DMARC TXT records to improve email deliverability and protect against spoofing.",
+  "description": "Configures or updates SPF and DMARC records to improve email deliverability and protect against spoofing.",
   "syncPubKeyDomain": "dc-key.vertomg.com",
   "syncRedirectDomain": "vertomg.com",
   "syncBlock": false,
-  "warnPhishing": false,
   "hostRequired": false,
   "records": [
     {
       "groupId": "spf",
-      "type": "TXT",
+      "type": "SPFM",
       "host": "@",
-      "data": "%spf%",
-      "ttl": 3600,
-      "txtConflictMatchingMode": "Prefix",
-      "txtConflictMatchingPrefix": "v=spf1"
+      "spfRules": "%spfRules%"
     },
     {
       "groupId": "dmarc",
       "type": "TXT",
       "host": "_dmarc",
-      "data": "%dmarc%",
+      "data": "v=DMARC1; %dmarc%",
       "ttl": 3600,
+      "essential": "OnApply",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1"
     }
