@@ -6,17 +6,17 @@
   "version": 2,
   "logoUrl": "https://gigabytecentral.com/gbc-mark.png",
   "description": "Configures MX, SPF, DKIM and DMARC so this domain sends and receives email with Gigabyte Mail",
-  "variableDescription": "dkim: this domain's own DKIM public key record, generated per domain by Gigabyte",
+  "variableDescription": "dkim: this domain's own DKIM public key record, generated per domain by Gigabyte; dkimselector: this domain's DKIM selector (currently 'dkim' for every domain; a variable so a future selector rotation never stacks two keys on one name)",
   "syncBlock": false,
   "syncPubKeyDomain": "gigabytecentral.com",
   "syncRedirectDomain": "gigabytecentral.com",
   "hostRequired": false,
   "records": [
-    { "type": "MX",    "host": "@",               "pointsTo": "mail.gigabytecentral.com", "priority": 10, "ttl": 3600 },
-    { "type": "TXT",   "host": "@",               "data": "v=spf1 a:mail.gigabytecentral.com -all", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=spf1", "essential": "OnApply" },
-    { "type": "TXT",   "host": "dkim._domainkey", "data": "%dkim%", "ttl": 3600 },
-    { "type": "TXT",   "host": "_dmarc",          "data": "v=DMARC1; p=none", "ttl": 3600, "txtConflictMatchingMode": "All", "essential": "OnApply" },
-    { "type": "CNAME", "host": "autodiscover",    "pointsTo": "mail.gigabytecentral.com", "ttl": 3600 },
-    { "type": "CNAME", "host": "autoconfig",      "pointsTo": "mail.gigabytecentral.com", "ttl": 3600 }
+    { "type": "MX",    "groupId": "mail",  "host": "@",                      "pointsTo": "mail.gigabytecentral.com", "priority": 10, "ttl": 3600 },
+    { "type": "TXT",   "groupId": "mail",  "host": "@",                      "data": "v=spf1 a:mail.gigabytecentral.com -all", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=spf1", "essential": "OnApply" },
+    { "type": "TXT",   "groupId": "mail",  "host": "%dkimselector%._domainkey", "data": "%dkim%", "ttl": 3600 },
+    { "type": "TXT",   "groupId": "dmarc", "host": "_dmarc",                 "data": "v=DMARC1; p=none", "ttl": 3600, "txtConflictMatchingMode": "All", "essential": "OnApply" },
+    { "type": "CNAME", "groupId": "mail",  "host": "autodiscover",           "pointsTo": "mail.gigabytecentral.com", "ttl": 3600 },
+    { "type": "CNAME", "groupId": "mail",  "host": "autoconfig",             "pointsTo": "mail.gigabytecentral.com", "ttl": 3600 }
   ]
 }
