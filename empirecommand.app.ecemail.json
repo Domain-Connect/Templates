@@ -1,0 +1,65 @@
+{
+  "providerId": "empirecommand.app",
+  "providerName": "ECEmail",
+  "serviceId": "ecemail",
+  "serviceName": "ECEmail custom domain email",
+  "description": "Configure ECEmail receiving, sending and domain verification.",
+  "version": 1,
+  "syncPubKeyDomain": "empirecommand.app",
+  "records": [
+    {
+      "host": "@",
+      "type": "MX",
+      "groupId": "inboundSes",
+      "ttl": 300,
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+      "priority": 10
+    },
+    {
+      "host": "send",
+      "type": "MX",
+      "groupId": "bounce",
+      "ttl": 300,
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10
+    },
+    {
+      "host": "send",
+      "type": "SPFM",
+      "groupId": "spf",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "host": "resend._domainkey",
+      "type": "TXT",
+      "groupId": "dkim",
+      "ttl": 300,
+      "data": "p=%dkimKey%",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "host": "_ecemail-owner",
+      "type": "TXT",
+      "groupId": "ownership",
+      "ttl": 300,
+      "data": "ecemail=%owner%",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "host": "mail",
+      "type": "CNAME",
+      "groupId": "forge",
+      "ttl": 300,
+      "pointsTo": "send.forge.rmta.net"
+    },
+    {
+      "host": "@",
+      "type": "MX",
+      "groupId": "inboundForge",
+      "pointsTo": "%forgeHost%.forge.rmta.net",
+      "priority": 10,
+      "ttl": 300
+    }
+  ],
+  "variableDescription": "region is the Amazon SES region, dkimKey is the public DKIM key, owner is the ECEmail domain verification code, and forgeHost is the Resend receiving host label."
+}
