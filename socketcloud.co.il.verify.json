@@ -1,0 +1,23 @@
+{
+  "providerId": "socketcloud.co.il",
+  "providerName": "Socket Cloud",
+  "serviceId": "verify",
+  "serviceName": "Socket Cloud web hosting (domain verification)",
+  "version": 1,
+  "logoUrl": "https://socketcloud.co.il/logo.png",
+  "description": "Proves a domain is yours so you can use it with Socket Cloud web hosting.",
+  "variableDescription": "token: the ownership token Socket Cloud shows for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "socketcloud.co.il",
+  "syncRedirectDomain": "socketcloud.co.il",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_socketcloud",
+      "data": "socketcloud-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
