@@ -1,0 +1,20 @@
+{
+  "providerId": "netsends.com",
+  "providerName": "netsends",
+  "serviceId": "mail-verification",
+  "serviceName": "Email domain verification",
+  "version": 1,
+  "syncPubKeyDomain": "netsends.com",
+  "syncRedirectDomain": "netsends.com",
+  "description": "Verify ownership of a domain used for netsends email.",
+  "variableDescription": "verificationToken is the value of the TXT record issued for this domain.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "craneverify",
+      "data": "%verificationToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
