@@ -1,0 +1,22 @@
+{
+    "providerId": "delicity.com",
+    "providerName": "Delicity",
+    "serviceId": "website-sub",
+    "serviceName": "Commande en ligne Delicity sur un sous-domaine",
+    "version": 1,
+    "logoUrl": "https://delicity.com/marketplace_assets/images/logo.png",
+    "description": "Fait pointer un sous-domaine (ex. commande) vers le site Delicity du restaurant ; le site principal ne change pas.",
+    "variableDescription": "ip : adresse IPv4 du serveur des sites Delicity",
+    "syncBlock": false,
+    "syncPubKeyDomain": "delicity.com",
+    "syncRedirectDomain": "gateway.delicity.io",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        }
+    ]
+}
