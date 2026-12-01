@@ -1,0 +1,142 @@
+{
+  "providerId": "vodehost.com",
+  "providerName": "VodeHost",
+  "serviceId": "kurumsal-mail",
+  "serviceName": "VodeHost Kurumsal E-Posta",
+  "version": 1,
+  "logoUrl": "https://vodehost.com/Vodehost.png",
+  "description": "VodeHost Kurumsal E-Posta icin MX, SPF, DKIM, DMARC, SRV ve Autodiscover DNS kayitlarini otomatik tanimlar.",
+  "syncPubKeyDomain": "connect.vodehost.com",
+  "syncRedirectDomain": "vodehost.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "groupId": "email",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.vodehost.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "email",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimRsaHost%",
+      "data": "%dkimRsaValue%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1"
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimEdHost%",
+      "data": "%dkimEdValue%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=reject; rua=mailto:postmaster@%domain%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "SRV",
+      "name": "@",
+      "service": "_jmap",
+      "protocol": "_tcp",
+      "port": 443,
+      "weight": 1,
+      "priority": 0,
+      "target": "mail.vodehost.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "SRV",
+      "name": "@",
+      "service": "_imaps",
+      "protocol": "_tcp",
+      "port": 993,
+      "weight": 1,
+      "priority": 0,
+      "target": "mail.vodehost.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "SRV",
+      "name": "@",
+      "service": "_submissions",
+      "protocol": "_tcp",
+      "port": 465,
+      "weight": 1,
+      "priority": 0,
+      "target": "mail.vodehost.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "SRV",
+      "name": "@",
+      "service": "_pop3s",
+      "protocol": "_tcp",
+      "port": 995,
+      "weight": 1,
+      "priority": 0,
+      "target": "mail.vodehost.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "SRV",
+      "name": "@",
+      "service": "_caldavs",
+      "protocol": "_tcp",
+      "port": 443,
+      "weight": 1,
+      "priority": 0,
+      "target": "mail.vodehost.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "SRV",
+      "name": "@",
+      "service": "_carddavs",
+      "protocol": "_tcp",
+      "port": 443,
+      "weight": 1,
+      "priority": 0,
+      "target": "mail.vodehost.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.vodehost.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mail.vodehost.com",
+      "ttl": 3600
+    }
+  ]
+}
