@@ -1,0 +1,68 @@
+{
+	"providerId": "plumahq.com",
+	"providerName": "Pluma",
+	"serviceId": "email",
+	"serviceName": "Email (sending and receiving)",
+	"version": 1,
+	"syncPubKeyDomain": "plumahq.com",
+	"syncRedirectDomain": "plumahq.com,app.plumahq.com",
+	"description": "Verifies a domain to send email with Pluma (DKIM, SPF and DMARC) and, optionally, to receive email at it.",
+	"variableDescription": "dkim1, dkim2, dkim3: the domain's Amazon SES Easy DKIM tokens. region: the AWS region that sends and receives for the account, such as us-east-1.",
+	"logoUrl": "https://plumahq.com/icon.svg",
+	"records": [
+		{
+			"groupId": "sending",
+			"type": "CNAME",
+			"host": "%dkim1%._domainkey",
+			"pointsTo": "%dkim1%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "sending",
+			"type": "CNAME",
+			"host": "%dkim2%._domainkey",
+			"pointsTo": "%dkim2%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "sending",
+			"type": "CNAME",
+			"host": "%dkim3%._domainkey",
+			"pointsTo": "%dkim3%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "sending",
+			"type": "MX",
+			"host": "send",
+			"pointsTo": "feedback-smtp.%region%.amazonses.com",
+			"priority": 10,
+			"ttl": 3600
+		},
+		{
+			"groupId": "sending",
+			"type": "SPFM",
+			"host": "send",
+			"spfRules": "include:amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "sending",
+			"type": "TXT",
+			"host": "_dmarc",
+			"data": "v=DMARC1; p=none;",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "v=DMARC1",
+			"essential": "OnApply"
+		},
+		{
+			"groupId": "receiving",
+			"type": "MX",
+			"host": "@",
+			"pointsTo": "inbound-smtp.%region%.amazonaws.com",
+			"priority": 10,
+			"ttl": 3600
+		}
+	]
+}
