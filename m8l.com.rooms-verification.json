@@ -1,0 +1,21 @@
+{
+  "providerId": "m8l.com",
+  "providerName": "Meaningful",
+  "serviceId": "rooms-verification",
+  "serviceName": "Rooms domain verification",
+  "version": 1,
+  "logoUrl": "https://rooms.m8l.com/static/brand/favicon.svg",
+  "description": "Proves control of a domain or subdomain for Meaningful Rooms, so a workspace can serve its short links and room links on a path of its own website.",
+  "variableDescription": "token: the verification token Rooms shows the workspace for this hostname.",
+  "syncPubKeyDomain": "m8l.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_deck-rooms",
+      "data": "deck-rooms-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "deck-rooms-verification="
+    }
+  ]
+}
