@@ -13,7 +13,8 @@
   "hostRequired": false,
   "records": [
     { "type": "MX",    "groupId": "mail",  "host": "@",                      "pointsTo": "mail.gigabytecentral.com", "priority": 10, "ttl": 3600 },
-    { "type": "TXT",   "groupId": "mail",  "host": "@",                      "data": "v=spf1 a:mail.gigabytecentral.com -all", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=spf1", "essential": "OnApply" },
+    { "type": "SPFM",  "groupId": "spfm",  "host": "@",                      "spfRules": "a:mail.gigabytecentral.com" },
+    { "type": "TXT",   "groupId": "spftxt", "host": "@",                     "data": "v=spf1 a:mail.gigabytecentral.com -all", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=spf1", "essential": "OnApply" },
     { "type": "TXT",   "groupId": "mail",  "host": "%dkimselector%._domainkey", "data": "%dkim%", "ttl": 3600 },
     { "type": "TXT",   "groupId": "dmarc", "host": "_dmarc",                 "data": "v=DMARC1; p=none", "ttl": 3600, "txtConflictMatchingMode": "All", "essential": "OnApply" },
     { "type": "CNAME", "groupId": "mail",  "host": "autodiscover",           "pointsTo": "mail.gigabytecentral.com", "ttl": 3600 },
