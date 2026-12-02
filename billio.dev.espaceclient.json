@@ -1,0 +1,23 @@
+{
+  "providerId": "billio.dev",
+  "providerName": "Billio",
+  "serviceId": "espaceclient",
+  "serviceName": "Billio customer area",
+  "version": 1,
+  "logoUrl": "https://billio.dev/logo/icon.png",
+  "description": "Points a subdomain of the customer to their Billio-hosted customer area (CNAME to the site address on billio.dev).",
+  "variableDescription": "%target%: first label of the Billio address of the site, e.g. billio-0a1b2c3d for billio-0a1b2c3d.billio.dev",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "billio.dev",
+  "syncRedirectDomain": "billio.dev",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.billio.dev",
+      "ttl": 3600
+    }
+  ]
+}
