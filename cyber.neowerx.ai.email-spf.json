@@ -1,0 +1,20 @@
+{
+  "providerId": "cyber.neowerx.ai",
+  "providerName": "Cyber Sniffer",
+  "serviceId": "email-spf",
+  "serviceName": "Email sender list (SPF)",
+  "version": 1,
+  "logoUrl": "https://cyber.neowerx.ai/icon.svg",
+  "description": "Adds your email provider to the list of servers allowed to send email for your domain, merged into your existing SPF record.",
+  "variableDescription": "spfinclude: the domain your email provider publishes for SPF, for example _spf.google.com",
+  "syncPubKeyDomain": "cyber.neowerx.ai",
+  "syncRedirectDomain": "cyber.neowerx.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:%spfinclude%"
+    }
+  ]
+}
