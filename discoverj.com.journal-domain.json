@@ -1,0 +1,44 @@
+{
+    "providerId": "discoverj.com",
+    "providerName": "DiscoverJ",
+    "serviceId": "journal-domain",
+    "serviceName": "Journal website",
+    "version": 1,
+    "logoUrl": "https://discoverj.com/favicon.svg",
+    "description": "Points your own address at your journal on DiscoverJ and proves that you own it, so the journal is served on it with its own secure certificate.",
+    "variableDescription": "target: the DiscoverJ host the address points at; verification: the DiscoverJ ownership token; edgeownership: the custom hostname ownership token; certificate: the certificate validation token",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "discoverj.com",
+    "syncRedirectDomain": "discoverj.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_discoverj-verification",
+            "data": "%verification%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%edgeownership%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "TXT",
+            "host": "_acme-challenge",
+            "data": "%certificate%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}
