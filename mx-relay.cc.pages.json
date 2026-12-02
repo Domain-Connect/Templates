@@ -1,0 +1,19 @@
+{
+    "providerId": "mx-relay.cc",
+    "providerName": "MX Relay",
+    "serviceId": "pages",
+    "serviceName": "Landing page address",
+    "version": 1,
+    "logoUrl": "https://mx-relay.cc/logo.svg",
+    "description": "Points the hostname a sender chose for the landing pages their emails lead to at the MX Relay page service. Apply with domain=<zone> and host=<page hostname label>; the template has no variables.",
+    "syncPubKeyDomain": "mx-relay.cc",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "connect.mx-relay.cc",
+            "ttl": 3600
+        }
+    ]
+}
