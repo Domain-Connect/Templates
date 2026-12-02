@@ -1,0 +1,18 @@
+{
+  "providerId": "scalenodes.com",
+  "providerName": "ScaleNodes",
+  "serviceId": "email-sending",
+  "serviceName": "ScaleNodes Email Sending",
+  "version": 1,
+  "logoUrl": "https://cloud.scalenodes.com/logo.svg",
+  "description": "Verify a customer domain for sending email through ScaleNodes: its DKIM key, and the bounce subdomain's MX and SPF.",
+  "variableDescription": "dkimkey is the label of the domain's DKIM public key, published by ScaleNodes under dkim.scalenodes.com.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.scalenodes.com",
+  "syncRedirectDomain": "scalenodes.com",
+  "records": [
+    { "type": "CNAME", "host": "scalenodes._domainkey", "pointsTo": "%dkimkey%.dkim.scalenodes.com", "ttl": 3600 },
+    { "type": "MX", "host": "bounce", "pointsTo": "feedback-smtp.eu-north-1.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "type": "SPFM", "host": "bounce", "spfRules": "include:spf.scalenodes.com" }
+  ]
+}
