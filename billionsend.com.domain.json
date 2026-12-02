@@ -1,0 +1,57 @@
+{
+    "providerId": "billionsend.com",
+    "providerName": "BillionSend",
+    "serviceId": "domain",
+    "serviceName": "BillionSend sending domain",
+    "version": 1,
+    "description": "Publishes the DNS records a BillionSend sending domain needs: the two DKIM selectors, the MAIL FROM MX and SPF records of its sending region, and, when the domain receives mail, the two receiving MX records.",
+    "variableDescription": "dkimToken is the 32-character label of the domain's DKIM delegation; mailFrom is the MAIL FROM host label (a return-path label, a hyphen and the region, such as send-us-east-2); region is the AWS region of the sending identity.",
+    "syncPubKeyDomain": "billionsend-dns.com",
+    "syncRedirectDomain": "billionsend.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "groupId": "verification",
+            "host": "bs1._domainkey",
+            "pointsTo": "bs1.%dkimToken%.dkim.billionsend-dns.com",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "verification",
+            "host": "bs2._domainkey",
+            "pointsTo": "bs2.%dkimToken%.dkim.billionsend-dns.com",
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "groupId": "sending",
+            "host": "%mailFrom%",
+            "pointsTo": "feedback-smtp.%region%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "groupId": "sending",
+            "host": "%mailFrom%",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "type": "MX",
+            "groupId": "receiving",
+            "host": "@",
+            "pointsTo": "mx1.billionsend-dns.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "groupId": "receiving",
+            "host": "@",
+            "pointsTo": "mx2.billionsend-dns.com",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}

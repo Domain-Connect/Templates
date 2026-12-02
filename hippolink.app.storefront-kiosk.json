@@ -3,10 +3,10 @@
   "providerName": "HippoLink",
   "serviceId": "storefront-kiosk",
   "serviceName": "HippoLink kiosk storefront",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://www.hippolink.app/assets/images/logos/logo-bimi.svg",
   "description": "Points your domain at your HippoLink kiosk storefront and proves ownership so a certificate can be issued.",
-  "variableDescription": "ownership: hostname ownership token; dcv: certificate validation token",
+  "variableDescription": "ownership: hostname ownership token",
   "syncBlock": false,
   "sharedProviderName": false,
   "syncPubKeyDomain": "hippolink.app",
@@ -14,7 +14,6 @@
   "hostRequired": true,
   "records": [
     {"type": "CNAME", "host": "@", "pointsTo": "cname.kiosk.onhippolink.com", "ttl": 3600},
-    {"type": "TXT", "host": "_cf-custom-hostname", "data": "%ownership%", "ttl": 3600, "txtConflictMatchingMode": "None"},
-    {"type": "TXT", "host": "_acme-challenge", "data": "%dcv%", "ttl": 300, "txtConflictMatchingMode": "None"}
+    {"type": "TXT", "host": "_cf-custom-hostname", "data": "%ownership%", "ttl": 3600, "txtConflictMatchingMode": "None"}
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "providerId": "anthora.in",
+  "providerName": "Anthora",
+  "serviceId": "website",
+  "serviceName": "Anthora website",
+  "version": 1,
+  "logoUrl": "https://anthora.in/Branding/fav-icon.svg",
+  "description": "Points your domain at your Anthora website by setting the root (@) A record and the www CNAME record.",
+  "variableDescription": "This template has no variables. It sets A @ to 76.76.21.21 and CNAME www to cname.vercel-dns.com.",
+  "syncPubKeyDomain": "anthora.in",
+  "syncRedirectDomain": "anthora.in,www.anthora.in",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}
