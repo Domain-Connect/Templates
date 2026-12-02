@@ -1,0 +1,30 @@
+{
+  "providerId": "perceny.com",
+  "providerName": "Perceny",
+  "serviceId": "website",
+  "serviceName": "Perceny website and booking page",
+  "version": 1,
+  "logoUrl": "https://www.perceny.com/assets/image/brands/perceny-app-icon.png",
+  "description": "Points a subdomain (usually www) at the business's Perceny website and booking page, and proves which Perceny business owns it.",
+  "variableDescription": "target: the Perceny hostname the subdomain points to (customers.perceny.com). token: the business's ownership token.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "perceny.com",
+  "syncRedirectDomain": "perceny.com,app.perceny.com,qa.perceny.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_perceny-verification",
+      "data": "perceny-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

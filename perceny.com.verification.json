@@ -1,0 +1,24 @@
+{
+  "providerId": "perceny.com",
+  "providerName": "Perceny",
+  "serviceId": "verification",
+  "serviceName": "Perceny domain verification",
+  "version": 1,
+  "logoUrl": "https://www.perceny.com/assets/image/brands/perceny-app-icon.png",
+  "description": "Proves a business owns its email domain so its company sign-in (single sign-on) can sign in people with addresses there. Adds one TXT record and changes nothing else.",
+  "variableDescription": "token: the business's ownership token.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "perceny.com",
+  "syncRedirectDomain": "perceny.com,app.perceny.com,qa.perceny.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_perceny-verification",
+      "data": "perceny-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
