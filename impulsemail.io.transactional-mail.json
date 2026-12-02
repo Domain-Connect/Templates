@@ -3,9 +3,9 @@
     "providerName": "ImpulseMail",
     "serviceId": "transactional-mail",
     "serviceName": "Transactional Email Authentication",
-    "version": 1,
-    "description": "Configures DKIM, Return-Path (SPF alignment), and optional DMARC records for sending email through ImpulseMail.",
-    "variableDescription": "dkim_target: per-domain DKIM CNAME target; rp_target: Return-Path CNAME target; dmarc_value: optional DMARC TXT policy.",
+    "version": 2,
+    "description": "Configures DKIM, Return-Path, DMARC, and optional BIMI, Tracking, and Inbound MX records for sending email through ImpulseMail.",
+    "variableDescription": "dkim_target, rp_target: required auth CNAMEs; dmarc_value: optional DMARC TXT; bimi_selector, bimi_value: optional BIMI TXT; tracking_target: optional tracking CNAME target; inbound_target: optional inbound MX target.",
     "syncBlock": false,
     "syncPubKeyDomain": "impulsemail.io",
     "syncRedirectDomain": "impulsehosting.com,dev.impulsehosting.com",
@@ -29,6 +29,32 @@
             "type": "TXT",
             "host": "_dmarc",
             "data": "%dmarc_value%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1;"
+        },
+        {
+            "groupId": "bimi",
+            "type": "TXT",
+            "host": "%bimi_selector%._bimi",
+            "data": "%bimi_value%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=BIMI1;"
+        },
+        {
+            "groupId": "tracking",
+            "type": "CNAME",
+            "host": "track",
+            "pointsTo": "%tracking_target%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "inbound",
+            "type": "MX",
+            "host": "inbound",
+            "pointsTo": "%inbound_target%",
+            "priority": 10,
             "ttl": 3600
         }
     ]
