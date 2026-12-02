@@ -3,13 +3,14 @@
   "providerName": "JFWSTUDIOS",
   "serviceId": "website",
   "serviceName": "JFWSTUDIOS Website",
-  "version": 1,
+  "version": 2,
   "description": "Points this domain and www to a website hosted by JFWSTUDIOS. Email records are not changed.",
+  "variableDescription": "%ip%: IPv4 address of the JFWSTUDIOS server that hosts this website",
   "syncBlock": false,
   "syncPubKeyDomain": "jfwstudios.com",
   "syncRedirectDomain": "jfwstudios.com",
   "records": [
-    { "type": "A", "host": "@", "pointsTo": "157.230.74.201", "ttl": 3600 },
-    { "type": "A", "host": "www", "pointsTo": "157.230.74.201", "ttl": 3600 }
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "@", "ttl": 3600 }
   ]
 }
