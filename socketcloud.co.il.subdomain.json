@@ -1,0 +1,21 @@
+{
+  "providerId": "socketcloud.co.il",
+  "providerName": "Socket Cloud",
+  "serviceId": "subdomain",
+  "serviceName": "Socket Cloud web hosting (subdomain)",
+  "version": 2,
+  "logoUrl": "https://socketcloud.co.il/logo.png",
+  "description": "Points a subdomain at a Socket Cloud hosted website.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "socketcloud.co.il",
+  "syncRedirectDomain": "socketcloud.co.il",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "edge.socketcloud.co.il",
+      "ttl": 3600
+    }
+  ]
+}

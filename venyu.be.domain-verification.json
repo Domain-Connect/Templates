@@ -1,0 +1,23 @@
+{
+    "providerId": "venyu.be",
+    "providerName": "Venyu",
+    "serviceId": "domain-verification",
+    "serviceName": "Domain verification",
+    "version": 1,
+    "description": "Adds the TXT record that proves to Venyu that a member's company owns the domain. Venyu reads the record over DNS and then unlocks the company's information for the member's network.",
+    "variableDescription": "token: the verification code Venyu shows the member for this domain",
+    "syncBlock": false,
+    "syncPubKeyDomain": "venyu.be",
+    "syncRedirectDomain": "venyu.be",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "@",
+            "data": "venyu-verification=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "venyu-verification=",
+            "essential": "OnApply"
+        }
+    ]
+}

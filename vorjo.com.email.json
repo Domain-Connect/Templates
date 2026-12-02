@@ -1,0 +1,20 @@
+{
+  "providerId": "vorjo.com",
+  "providerName": "Vorjo",
+  "serviceId": "email",
+  "serviceName": "Vorjo email sending",
+  "version": 1,
+  "logoUrl": "https://vorjo.com/brand/logo.svg",
+  "description": "Lets a website hosted on Vorjo send its emails (order confirmations, receipts) from the domain through Amazon SES: three DKIM CNAME records, and a bounce MX plus SPF on the send subdomain (custom MAIL FROM). The domain's own MX records are not changed. Applied with the host parameter set to the subdomain when the sending domain is not the zone root.",
+  "variableDescription": "dkim1, dkim2, dkim3: the Amazon SES Easy DKIM tokens. mx: the SES bounce mail server for the send subdomain (feedback-smtp.<region>.amazonses.com).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "vorjo.com",
+  "syncRedirectDomain": "vorjo.com,portal.vorjo.com",
+  "records": [
+    { "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "MX", "host": "send", "pointsTo": "%mx%", "priority": 10, "ttl": 3600 },
+    { "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com" }
+  ]
+}

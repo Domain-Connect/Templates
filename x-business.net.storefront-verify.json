@@ -1,0 +1,25 @@
+{
+  "providerId": "x-business.net",
+  "providerName": "X Business",
+  "serviceId": "storefront-verify",
+  "serviceName": "X Business storefront domain (verify)",
+  "version": 1,
+  "logoUrl": "https://x-business.net/logo.png",
+  "description": "Proves this host name belongs to the X Business workspace that is connecting it as its storefront address.",
+  "variableDescription": "token: the workspace verification token for this host name.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "x-business.net",
+  "syncRedirectDomain": "x-business.net",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_xbusiness-verify",
+      "data": "xb-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "xb-verify="
+    }
+  ]
+}

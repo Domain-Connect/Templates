@@ -1,0 +1,25 @@
+{
+    "providerId": "prowna.com",
+    "providerName": "Prowna",
+    "serviceId": "website",
+    "serviceName": "Prowna Website",
+    "version": 1,
+    "logoUrl": "https://prowna.com/marke/prowna-logo.svg",
+    "description": "Connects the domain to the website Prowna built and hosts for the domain owner",
+    "syncPubKeyDomain": "domainconnect.prowna.com",
+    "syncRedirectDomain": "prowna.com",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "157.173.203.62",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "prowna.com",
+            "ttl": 3600
+        }
+    ]
+}

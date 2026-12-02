@@ -1,0 +1,35 @@
+{
+    "providerId": "impulsemail.io",
+    "providerName": "ImpulseMail",
+    "serviceId": "transactional-mail",
+    "serviceName": "Transactional Email Authentication",
+    "version": 1,
+    "description": "Configures DKIM, Return-Path (SPF alignment), and optional DMARC records for sending email through ImpulseMail.",
+    "variableDescription": "dkim_target: per-domain DKIM CNAME target; rp_target: Return-Path CNAME target; dmarc_value: optional DMARC TXT policy.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "impulsemail.io",
+    "syncRedirectDomain": "impulsehosting.com,dev.impulsehosting.com",
+    "records": [
+        {
+            "groupId": "core",
+            "type": "CNAME",
+            "host": "im._domainkey",
+            "pointsTo": "%dkim_target%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "core",
+            "type": "CNAME",
+            "host": "imbounces",
+            "pointsTo": "%rp_target%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "%dmarc_value%",
+            "ttl": 3600
+        }
+    ]
+}

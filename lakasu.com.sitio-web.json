@@ -1,0 +1,31 @@
+{
+  "providerId": "lakasu.com",
+  "providerName": "LaKasu",
+  "serviceId": "sitio-web",
+  "serviceName": "Real estate agency website",
+  "version": 1,
+  "logoUrl": "https://app.lakasu.com/lakasu/marca/lakasu-simbolo.svg",
+  "description": "Points a subdomain (usually www) of the customer's domain to the customer's LaKasu real estate website, and optionally publishes a one-time ownership verification TXT record.",
+  "variableDescription": "verificacion: random one-time ownership token (hexadecimal) issued by LaKasu for the host being connected; only used by the 'verificacion' group.",
+  "syncPubKeyDomain": "lakasu.com",
+  "syncRedirectDomain": "lakasu.com,app.lakasu.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "sitio",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sitios.lakasu.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verificacion",
+      "type": "TXT",
+      "host": "_lakasu-verificacion",
+      "data": "lakasu-verificacion=%verificacion%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}

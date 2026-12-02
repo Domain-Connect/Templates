@@ -1,0 +1,36 @@
+{
+  "providerId": "ugcdesk.app",
+  "providerName": "UGC Desk",
+  "serviceId": "portfolio",
+  "serviceName": "UGC Desk portfolio",
+  "version": 1,
+  "logoUrl": "https://ugcdesk.app/icon-512.png",
+  "description": "Shows a creator's UGC Desk portfolio on their own domain, for example www.janedoe.com.",
+  "variableDescription": "asuid: the UGC Desk web app's Azure domain verification ID (the same for every creator). code: a one-time code that ties the domain to one UGC Desk account.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "ugcdesk.app",
+  "syncRedirectDomain": "ugcdesk.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "underhill-ugcdesk-api.azurewebsites.net",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "asuid",
+      "data": "%asuid%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
+      "host": "_ugcdesk",
+      "data": "%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
