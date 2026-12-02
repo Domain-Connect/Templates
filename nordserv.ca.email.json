@@ -1,0 +1,26 @@
+{
+  "providerId": "nordserv.ca",
+  "providerName": "NordServ",
+  "version": 1,
+  "logoUrl": "https://nordserv.ca/favicon.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc.nordserv.ca",
+  "syncRedirectDomain": "nordserv.ca",
+  "serviceId": "email",
+  "serviceName": "NordServ Email hosting",
+  "description": "Points the domain's email to NordServ Email hosting: MX, SPF (merged), DKIM and the mail, imap, smtp and webmail hosts.",
+  "variableDescription": "dkimkey: the domain's DKIM public key (base64, the p= value)",
+  "records": [
+    {"type": "A", "host": "mail", "pointsTo": "67.215.13.162", "ttl": 3600},
+    {"type": "AAAA", "host": "mail", "pointsTo": "2001:19c0:1::330", "ttl": 3600},
+    {"type": "A", "host": "imap", "pointsTo": "67.215.13.162", "ttl": 3600},
+    {"type": "AAAA", "host": "imap", "pointsTo": "2001:19c0:1::330", "ttl": 3600},
+    {"type": "A", "host": "smtp", "pointsTo": "67.215.13.162", "ttl": 3600},
+    {"type": "AAAA", "host": "smtp", "pointsTo": "2001:19c0:1::330", "ttl": 3600},
+    {"type": "A", "host": "webmail", "pointsTo": "67.215.13.162", "ttl": 3600},
+    {"type": "AAAA", "host": "webmail", "pointsTo": "2001:19c0:1::330", "ttl": 3600},
+    {"type": "MX", "host": "@", "pointsTo": "mail.%fqdn%", "priority": 10, "ttl": 3600},
+    {"type": "SPFM", "host": "@", "spfRules": "ip4:67.215.13.173 ip4:67.215.13.174 ip6:2001:19c0:1::310 ip6:2001:19c0:1::320"},
+    {"type": "TXT", "host": "mail._domainkey", "data": "v=DKIM1; k=rsa; p=%dkimkey%", "ttl": 3600, "txtConflictMatchingMode": "All"}
+  ]
+}
