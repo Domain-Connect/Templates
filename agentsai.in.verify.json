@@ -1,0 +1,21 @@
+{
+  "providerId": "agentsai.in",
+  "providerName": "Kanvi",
+  "serviceId": "verify",
+  "serviceName": "Kanvi business ownership check",
+  "version": 1,
+  "logoUrl": "https://kanvi.agentsai.in/icon.svg",
+  "description": "Adds the TXT record Kanvi uses to confirm a business owns this domain before it can claim its listing.",
+  "variableDescription": "verifytoken: the proof value shown on the owner's Kanvi claim page",
+  "syncPubKeyDomain": "agentsai.in",
+  "syncRedirectDomain": "kanvi.agentsai.in",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_kanvi-verify",
+      "data": "kanvi-verify=%verifytoken%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
