@@ -1,0 +1,24 @@
+{
+  "providerId": "aleid-os-ai.site",
+  "providerName": "AL EID",
+  "serviceId": "client-domain-cloudflare",
+  "serviceName": "AL EID project domain",
+  "version": 1,
+  "syncPubKeyDomain": "aleid-os-ai.site",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_aleid-verify",
+      "data": "%verification%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 600
+    }
+  ]
+}
