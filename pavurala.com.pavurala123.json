@@ -1,0 +1,22 @@
+{
+    "providerId": "pavurala.com",
+    "providerName": "Pavurala",
+    "records": [
+        {
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600,
+            "type": "A"
+        },
+        {
+            "host": "www",
+            "pointsTo": "sites.pavurala.com",
+            "ttl": 3600,
+            "type": "CNAME"
+        }
+    ],
+    "serviceId": "pavurala123",
+    "serviceName": "Pavurala Service",
+    "syncPubKeyDomain": "pavurala.com",
+    "version": 1
+}
