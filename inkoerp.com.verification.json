@@ -1,0 +1,25 @@
+{
+  "providerId": "inkoerp.com",
+  "providerName": "InkoERP",
+  "serviceId": "verification",
+  "serviceName": "InkoERP domain verification",
+  "version": 1,
+  "logoUrl": "https://inkoerp.com/logo-domain-connect.png",
+  "description": "Proves that the organization owns the domain (one TXT record). Required once, before any InkoERP product uses the domain.",
+  "variableDescription": "token: the verification code of the organization (16 to 64 characters)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "inkoerp.com",
+  "syncRedirectDomain": "app.inkoerp.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "@",
+      "data": "inkoerp-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "inkoerp-verification="
+    }
+  ]
+}
