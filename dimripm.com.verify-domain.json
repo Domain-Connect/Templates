@@ -1,0 +1,20 @@
+{
+  "providerId": "dimripm.com",
+  "providerName": "DIMRIPM",
+  "serviceId": "verify-domain",
+  "serviceName": "DIMRIPM domain ownership",
+  "version": 2,
+  "description": "Verify ownership of the selected hostname in DIMRIPM.",
+  "variableDescription": "challenge is the hexadecimal value issued for the selected hostname by DIMRIPM.",
+  "logoUrl": "https://dimripm.com/platform/dimri-icon-192.png",
+  "syncRedirectDomain": "dimripm.com",
+  "syncPubKeyDomain": "verify.domainconnect.dimripm.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dimripm-verify",
+      "data": "dimripm-domain-verification=%challenge%",
+      "ttl": 600
+    }
+  ]
+}
