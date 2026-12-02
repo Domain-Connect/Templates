@@ -5,8 +5,8 @@
   "serviceName": "ClickGrow Email",
   "version": 4,
   "logoUrl": "https://clickgrow-v2-prod-public.s3.clickgrow.ai/domain-connect/icon.svg",
-  "description": "Adds SendGrid domain authentication CNAMEs, a starter DMARC TXT, link branding CNAMEs, and a reply subdomain MX so ClickGrow can send and receive email on the shop's own domain (Inbox and Campaigns).",
-  "variableDescription": "%mailCnameHost%: SendGrid mail_cname host label (Q342 fixed em, or SendGrid's emNNNN when no custom return-path subdomain). %mailCnameTarget%: mail_cname / return-path CNAME target from createWhitelabelDomain (automatic_security). %dkim1Target% / %dkim2Target%: SendGrid dkim1 / dkim2 CNAME targets (hosts fixed as s1._domainkey / s2._domainkey). %linkDomainTarget%: SendGrid link domain_cname target (host fixed as url). %linkOwnerHost%: SendGrid owner_cname verification host label (no fixed suffix — bare host variable required); pointsTo is fixed sendgrid.net (DCTL1040 / merge-or-fail forbids bare host+pointsTo together on that record). Reply MX host is fixed as reply → mx.sendgrid.net priority 10 (never apex MX). All variable values come from stored SendGrid WhitelabelDnsRecord blobs; never invent targets. domain-auth also writes fixed TXT _dmarc = v=DMARC1; p=none; (txtConflictMatchingPrefix v=DMARC1 — merge/replace existing DMARC).",
+  "description": "Adds SendGrid domain authentication CNAMEs, optional starter DMARC TXT (separate group), link branding CNAMEs, and a reply subdomain MX so ClickGrow can send and receive email on the shop's own domain (Inbox and Campaigns).",
+  "variableDescription": "%mailCnameHost%: SendGrid mail_cname host label (Q342 fixed em, or SendGrid's emNNNN when no custom return-path subdomain). %mailCnameTarget%: mail_cname / return-path CNAME target from createWhitelabelDomain (automatic_security). %dkim1Target% / %dkim2Target%: SendGrid dkim1 / dkim2 CNAME targets (hosts fixed as s1._domainkey / s2._domainkey). %linkDomainTarget%: SendGrid link domain_cname target (host fixed as url). %linkOwnerHost%: SendGrid owner_cname verification host label (no fixed suffix — bare host variable required); pointsTo is fixed sendgrid.net (DCTL1040 / merge-or-fail forbids bare host+pointsTo together on that record). Reply MX host is fixed as reply → mx.sendgrid.net priority 10 (never apex MX). All variable values come from stored SendGrid WhitelabelDnsRecord blobs; never invent targets. groupId dmarc writes fixed TXT _dmarc = v=DMARC1; p=none; (txtConflictMatchingMode Prefix, prefix v=DMARC1, essential OnApply) — apply only when the zone has no DMARC so an existing p=quarantine/reject is not replaced.",
   "syncBlock": false,
   "syncPubKeyDomain": "keys.clickgrow.ai",
   "syncRedirectDomain": "clickgrow.ai,sandbox.clickgrow.ai,app.clickgrow.ai,sandbox.app.clickgrow.ai,clickgrow-dev.pages.dev,clickgrow-sandbox.pages.dev",
@@ -35,11 +35,13 @@
       "ttl": 3600
     },
     {
-      "groupId": "domain-auth",
+      "groupId": "dmarc",
       "type": "TXT",
       "host": "_dmarc",
       "data": "v=DMARC1; p=none;",
       "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1"
     },
     {
