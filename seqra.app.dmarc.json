@@ -1,0 +1,23 @@
+{
+    "providerId": "seqra.app",
+    "providerName": "Seqra",
+    "serviceId": "dmarc",
+    "serviceName": "DMARC record",
+    "version": 1,
+    "logoUrl": "https://seqra.app/favicon.svg",
+    "description": "Publishes a DMARC record for a domain that sends mail and has none yet: policy none (monitoring only, nothing is rejected) with aggregate reports to the dmarc mailbox at the domain itself. Seqra offers it only when the scan and a fresh lookup right before the redirect find no DMARC record.",
+    "variableDescription": "No variables. %domain% is the domain the template is applied to; the report address is always dmarc@<domain>.",
+    "syncPubKeyDomain": "seqra.app",
+    "syncRedirectDomain": "dash.seqra.app,dev-dash.seqra.app",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; rua=mailto:dmarc@%domain%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}
