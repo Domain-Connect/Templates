@@ -1,0 +1,40 @@
+{
+	"providerId": "migma.ai",
+	"providerName": "Migma",
+	"serviceId": "email-root",
+	"serviceName": "Email Sending",
+	"version": 1,
+	"syncPubKeyDomain": "migma.ai",
+	"syncRedirectDomain": "migma.ai",
+	"description": "Authenticate your domain to send email through Migma: DKIM, a bounce (Return-Path) subdomain and ownership for the main domain and its notify. subdomain.",
+	"variableDescription": "mainDkim1-3, notifyDkim1-3, sendDkim1-3: Amazon SES DKIM tokens for the main domain, notify.<host> and send.<host>. mainOwnership, notifyOwnership, sendOwnership: Migma ownership tokens. region: Amazon SES region (e.g. us-east-1). Each group is applied only for an identity the account has; dmarc groups only when the host has no DMARC record.",
+	"logoUrl": "https://migma.ai/brandkit/horizontal/SVG/light.svg",
+	"records": [
+		{ "groupId": "main", "type": "CNAME", "host": "%mainDkim1%._domainkey", "pointsTo": "%mainDkim1%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "main", "type": "CNAME", "host": "%mainDkim2%._domainkey", "pointsTo": "%mainDkim2%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "main", "type": "CNAME", "host": "%mainDkim3%._domainkey", "pointsTo": "%mainDkim3%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "main", "type": "MX", "host": "bounce", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+		{ "groupId": "main", "type": "TXT", "host": "bounce", "data": "v=spf1 include:spf.migma.ai -all", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=spf1" },
+		{ "groupId": "main", "type": "TXT", "host": "_migma", "data": "migma-verify=%mainOwnership%", "ttl": 3600 },
+
+		{ "groupId": "notify", "type": "CNAME", "host": "%notifyDkim1%._domainkey.notify", "pointsTo": "%notifyDkim1%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "notify", "type": "CNAME", "host": "%notifyDkim2%._domainkey.notify", "pointsTo": "%notifyDkim2%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "notify", "type": "CNAME", "host": "%notifyDkim3%._domainkey.notify", "pointsTo": "%notifyDkim3%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "notify", "type": "MX", "host": "bounce.notify", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+		{ "groupId": "notify", "type": "TXT", "host": "bounce.notify", "data": "v=spf1 include:spf.migma.ai -all", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=spf1" },
+		{ "groupId": "notify", "type": "TXT", "host": "_migma.notify", "data": "migma-verify=%notifyOwnership%", "ttl": 3600 },
+		{ "groupId": "notify-dmarc", "type": "TXT", "host": "_dmarc.notify", "data": "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@migma.email", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" },
+
+		{ "groupId": "send", "type": "CNAME", "host": "%sendDkim1%._domainkey.send", "pointsTo": "%sendDkim1%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "send", "type": "CNAME", "host": "%sendDkim2%._domainkey.send", "pointsTo": "%sendDkim2%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "send", "type": "CNAME", "host": "%sendDkim3%._domainkey.send", "pointsTo": "%sendDkim3%.dkim.amazonses.com", "ttl": 3600 },
+		{ "groupId": "send", "type": "MX", "host": "bounce.send", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+		{ "groupId": "send", "type": "TXT", "host": "bounce.send", "data": "v=spf1 include:spf.migma.ai -all", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=spf1" },
+		{ "groupId": "send", "type": "TXT", "host": "_migma.send", "data": "migma-verify=%sendOwnership%", "ttl": 3600 },
+		{ "groupId": "send-dmarc", "type": "TXT", "host": "_dmarc.send", "data": "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@migma.email", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" },
+
+		{ "groupId": "dmarc", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none; rua=mailto:dmarc-reports@migma.email", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" },
+
+		{ "groupId": "tracking", "type": "CNAME", "host": "track", "pointsTo": "tracking.migma.email", "ttl": 3600 }
+	]
+}
