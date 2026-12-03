@@ -1,0 +1,18 @@
+{
+  "providerId": "flagshipserver.com",
+  "providerName": "Flagship",
+  "serviceId": "app-domain",
+  "serviceName": "Flagship app",
+  "version": 1,
+  "logoUrl": "https://flagshipserver.com/logo.svg",
+  "description": "Points a domain at an app the owner runs on their own Flagship server: www goes to the app's Flagship name, and the bare domain optionally to Flagship's relay, which sends visitors on to www.",
+  "variableDescription": "target: the app's own Flagship name (<app>.<user>.flagship.services), different for every app; ip4, ip6: the addresses of Flagship's relay (group apex only).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.flagshipserver.com",
+  "hostRequired": false,
+  "records": [
+    { "groupId": "www", "type": "CNAME", "host": "www", "pointsTo": "%target%", "ttl": 3600 },
+    { "groupId": "apex", "type": "A", "host": "@", "pointsTo": "%ip4%", "ttl": 3600 },
+    { "groupId": "apex", "type": "AAAA", "host": "@", "pointsTo": "%ip6%", "ttl": 3600 }
+  ]
+}

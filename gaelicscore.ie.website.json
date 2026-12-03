@@ -1,0 +1,20 @@
+{
+  "providerId": "gaelicscore.ie",
+  "providerName": "GaelicScore.ie",
+  "serviceId": "website",
+  "serviceName": "Club website",
+  "version": 1,
+  "logoUrl": "https://gaelicscore.ie/icons/wordmark-light.svg",
+  "description": "Points a name of your domain, such as www, at the website your club or county board built on GaelicScore.ie.",
+  "syncPubKeyDomain": "gaelicscore.ie",
+  "syncRedirectDomain": "gaelicscore.ie",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.gaelicscore.ie",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "providerId": "inkoerp.com",
+  "providerName": "InkoERP",
+  "serviceId": "email",
+  "serviceName": "InkoERP Mail",
+  "version": 1,
+  "logoUrl": "https://inkoerp.com/logo-domain-connect.png",
+  "description": "Email hosted by InkoERP: SPF (merged into the existing record), DKIM (two CNAMEs to inkoerp.com), DMARC (p=none) and MX. Applied in groups: spf, dkim and dmarc first; mx last.",
+  "variableDescription": "dkimid: random id of the domain in the DKIM targets (20 lowercase letters and digits)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "inkoerp.com",
+  "syncRedirectDomain": "app.inkoerp.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.inkoerp.com"
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "inko1._domainkey",
+      "pointsTo": "inko1.%dkimid%.dkim.inkoerp.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "inko2._domainkey",
+      "pointsTo": "inko2.%dkimid%.dkim.inkoerp.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "mx",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.inkoerp.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

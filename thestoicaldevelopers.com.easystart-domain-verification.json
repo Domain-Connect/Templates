@@ -1,0 +1,21 @@
+{
+  "providerId": "thestoicaldevelopers.com",
+  "providerName": "EasyStart",
+  "serviceId": "easystart-domain-verification",
+  "serviceName": "EasyStart domain verification",
+  "version": 1,
+  "description": "Proves that an EasyStart customer controls the domain: one TXT record that EasyStart reads back.",
+  "variableDescription": "token: opaque value bound to the customer's EasyStart organization (32 hexadecimal characters).",
+  "syncPubKeyDomain": "thestoicaldevelopers.com",
+  "syncRedirectDomain": "easystart.thestoicaldevelopers.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_easystart",
+      "ttl": 3600,
+      "data": "easystart-verify=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "easystart-verify="
+    }
+  ]
+}

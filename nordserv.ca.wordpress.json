@@ -1,0 +1,17 @@
+{
+  "providerId": "nordserv.ca",
+  "providerName": "NordServ",
+  "version": 1,
+  "logoUrl": "https://nordserv.ca/favicon.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc.nordserv.ca",
+  "syncRedirectDomain": "nordserv.ca",
+  "serviceId": "wordpress",
+  "serviceName": "NordServ WordPress hosting",
+  "description": "Points the domain and www to the NordServ WordPress site.",
+  "records": [
+    {"type": "A", "host": "@", "pointsTo": "67.215.13.166", "ttl": 3600},
+    {"type": "AAAA", "host": "@", "pointsTo": "2001:470:b0da::", "ttl": 3600},
+    {"type": "CNAME", "host": "www", "pointsTo": "@", "ttl": 3600}
+  ]
+}

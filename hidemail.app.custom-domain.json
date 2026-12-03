@@ -1,0 +1,33 @@
+{
+    "providerId": "hidemail.app",
+    "providerName": "HideMail",
+    "serviceId": "custom-domain",
+    "serviceName": "HideMail Custom Domain",
+    "version": 1,
+    "logoUrl": "https://hidemail.app/favicon.svg",
+    "description": "Receive email aliases on your own domain with HideMail: an ownership TXT record and an MX record that delivers the domain's mail to HideMail.",
+    "variableDescription": "verifyToken: the domain ownership token shown on the HideMail custom domain page",
+    "syncBlock": false,
+    "hostRequired": false,
+    "syncPubKeyDomain": "domainconnect.hidemail.app",
+    "syncRedirectDomain": "hidemail.app",
+    "records": [
+        {
+            "groupId": "verification",
+            "type": "TXT",
+            "host": "@",
+            "data": "hidemail-verify=%verifyToken%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "hidemail-verify="
+        },
+        {
+            "groupId": "mx",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx.postal.hidemail.app",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}
