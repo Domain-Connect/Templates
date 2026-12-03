@@ -1,0 +1,42 @@
+{
+    "providerId": "prowna.com",
+    "providerName": "Prowna",
+    "serviceId": "email",
+    "serviceName": "Prowna Email",
+    "version": 1,
+    "logoUrl": "https://prowna.com/marke/prowna-logo.svg",
+    "description": "Sets up email on the domain with the mailboxes Prowna hosts for the domain owner",
+    "variableDescription": "dkimkey is the public DKIM key (base64) for the selector prowna1",
+    "syncPubKeyDomain": "domainconnect.prowna.com",
+    "syncRedirectDomain": "prowna.com",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mail.prowna.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "a:mail.prowna.com"
+        },
+        {
+            "type": "TXT",
+            "host": "prowna1._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

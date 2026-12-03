@@ -1,0 +1,26 @@
+{
+  "providerId": "vaybestudio.com",
+  "providerName": "VayBe! Studio",
+  "serviceId": "site",
+  "serviceName": "VayBe! website",
+  "version": 1,
+  "logoUrl": "https://vaybestudio.com/vaybe-icon.svg",
+  "description": "Shows your VayBe! website at www and forwards your bare domain to it. Mail records are not changed.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "vaybestudio.com",
+  "syncRedirectDomain": "vaybestudio.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.vaybestudio.com",
+      "ttl": 3600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

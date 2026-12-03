@@ -1,0 +1,23 @@
+{
+    "providerId": "signalyardhq.com",
+    "providerName": "Signalyard",
+    "serviceId": "landing",
+    "serviceName": "Signalyard landing pages",
+    "version": 1,
+    "logoUrl": "https://signalyardhq.com/apple-touch-icon.png",
+    "description": "Points a subdomain (for example go.yourclinic.com) at your Signalyard landing pages.",
+    "variableDescription": "No variables.",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "hostRequired": true,
+    "syncRedirectDomain": "signalyardhq.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "signalyardhq.com",
+            "ttl": 3600
+        }
+    ],
+    "syncPubKeyDomain": "signalyardhq.com"
+}

@@ -1,0 +1,22 @@
+{
+  "providerId": "scribblemail.app",
+  "providerName": "ScribbleMail",
+  "serviceId": "mail",
+  "serviceName": "ScribbleMail email on your domain",
+  "version": 1,
+  "logoUrl": "https://scribblemail.app/images/scribblemail_owl.png",
+  "description": "Receive and send email at your own domain with ScribbleMail: MX records for incoming mail, SPF and DKIM so your messages are trusted, and a tracking CNAME.",
+  "variableDescription": "dkimselector: the DKIM selector (e.g. pic); dkimpubkey: the base64 DKIM public key",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "scribblemail.app",
+  "syncRedirectDomain": "scribblemail.app,scribbleworkspace.com",
+  "hostRequired": false,
+  "records": [
+    { "type": "MX", "host": "@", "pointsTo": "mxa.mailgun.org", "priority": 10, "ttl": 3600 },
+    { "type": "MX", "host": "@", "pointsTo": "mxb.mailgun.org", "priority": 10, "ttl": 3600 },
+    { "type": "SPFM", "host": "@", "spfRules": "include:mailgun.org" },
+    { "type": "TXT", "host": "%dkimselector%._domainkey", "data": "k=rsa; p=%dkimpubkey%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "type": "CNAME", "host": "email", "pointsTo": "mailgun.org", "ttl": 3600 }
+  ]
+}

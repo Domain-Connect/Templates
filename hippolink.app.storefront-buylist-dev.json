@@ -1,0 +1,19 @@
+{
+  "providerId": "hippolink.app",
+  "providerName": "HippoLink",
+  "serviceId": "storefront-buylist-dev",
+  "serviceName": "HippoLink buylist storefront (development)",
+  "version": 2,
+  "logoUrl": "https://www.hippolink.app/assets/images/logos/logo-bimi.svg",
+  "description": "Points your domain at a HippoLink development buylist storefront and proves ownership so a certificate can be issued.",
+  "variableDescription": "ownership: hostname ownership token",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "hippolink.app",
+  "syncRedirectDomain": "platform.dev.hippolink.app",
+  "hostRequired": true,
+  "records": [
+    {"type": "CNAME", "host": "@", "pointsTo": "cname.buylist.dev.onhippolink.com", "ttl": 3600},
+    {"type": "TXT", "host": "_cf-custom-hostname", "data": "%ownership%", "ttl": 3600, "txtConflictMatchingMode": "None"}
+  ]
+}

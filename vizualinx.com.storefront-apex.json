@@ -1,0 +1,17 @@
+{
+  "providerId": "vizualinx.com",
+  "providerName": "Vizualinx",
+  "serviceId": "storefront-apex",
+  "serviceName": "Online ordering on your main address",
+  "version": 1,
+  "description": "Opens a restaurant's online ordering page on Vizualinx at its main address (for example restaurant.be). Replaces the A and AAAA records of the main address; e-mail records are not changed.",
+  "variableDescription": "%storeId%: the restaurant's store id on Vizualinx ('s-' followed by 10 letters and digits), published as the TXT record _vizualinx to prove which store the domain is for.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "shop.vizualinx.com",
+  "syncRedirectDomain": "admin.shop.vizualinx.com",
+  "hostRequired": false,
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "76.76.21.21", "ttl": 3600 },
+    { "type": "TXT", "host": "_vizualinx", "data": "%storeId%", "ttl": 3600, "txtConflictMatchingMode": "All" }
+  ]
+}

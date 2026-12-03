@@ -3,9 +3,9 @@
     "providerName": "Emayler",
     "serviceId": "email",
     "serviceName": "Emayler email",
-    "version": 1,
+    "version": 2,
     "logoUrl": "https://emayler.com/icon.svg",
-    "description": "Connects a domain to Emayler email hosting: receives mail, authorises Emayler to send as the domain (SPF and DKIM) and proves ownership.",
+    "description": "Connects a domain to Emayler email hosting: receives mail, authorises Emayler to send as the domain (SPF and DKIM), proves ownership and optionally adds a starter DMARC policy.",
     "variableDescription": "dkimselector: DKIM key selector issued by Emayler, for example e202611. verifytoken: random domain ownership token issued by Emayler.",
     "syncBlock": false,
     "syncPubKeyDomain": "domainconnect.emayler.com",
@@ -13,6 +13,7 @@
     "hostRequired": false,
     "records": [
         {
+            "groupId": "core",
             "type": "MX",
             "host": "@",
             "pointsTo": "mx1.emayler.com",
@@ -20,29 +21,42 @@
             "ttl": 3600
         },
         {
+            "groupId": "core",
             "type": "SPFM",
             "host": "@",
             "spfRules": "include:spf.emayler.com"
         },
         {
+            "groupId": "core",
             "type": "CNAME",
             "host": "bounce",
             "pointsTo": "bounces.emayler.com",
             "ttl": 3600
         },
         {
+            "groupId": "core",
             "type": "CNAME",
             "host": "%dkimselector%._domainkey",
             "pointsTo": "%dkimselector%._domainkey.%fqdn%.dkim.emayler.net",
             "ttl": 3600
         },
         {
+            "groupId": "core",
             "type": "TXT",
             "host": "emayler-verify",
             "data": "emayler-verify=%verifytoken%",
             "ttl": 3600,
             "txtConflictMatchingMode": "Prefix",
             "txtConflictMatchingPrefix": "emayler-verify="
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; rua=mailto:dmarc@emayler.com",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
         }
     ]
 }

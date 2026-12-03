@@ -1,0 +1,27 @@
+{
+  "providerId": "creatl.dev",
+  "providerName": "Creatl",
+  "serviceId": "subdomain",
+  "serviceName": "Website on a subdomain",
+  "version": 1,
+  "description": "Connects a subdomain (the host parameter) to a site built and hosted on Creatl: the ownership TXT Creatl reads before it serves the name, and a CNAME to the platform.",
+  "variableDescription": "%challenge%: the per-domain ownership token Creatl generated for this connection (64 lowercase hex characters), matched exactly by Creatl's own check.",
+  "syncPubKeyDomain": "creatl.dev",
+  "syncBlock": false,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_creatl-challenge",
+      "data": "%challenge%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 600
+    }
+  ]
+}

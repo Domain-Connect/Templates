@@ -1,0 +1,26 @@
+{
+    "providerId": "sportpaws.com",
+    "providerName": "SportPaws",
+    "serviceId": "website",
+    "serviceName": "SportPaws website",
+    "version": 1,
+    "logoUrl": "https://media.sportpaws.com/sportpaws/logos/sportpaws-logo-emerald.svg",
+    "description": "Points a subdomain (for example club.example.org) at a SportPaws site and lets its SSL certificate be issued and renewed.",
+    "syncPubKeyDomain": "domainconnect.sportpaws.com",
+    "syncRedirectDomain": "sportpaws.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "sites.sportpaws.com",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "_acme-challenge",
+            "pointsTo": "%fqdn%.5e94bcaa54b843c1.dcv.cloudflare.com",
+            "ttl": 3600
+        }
+    ]
+}
