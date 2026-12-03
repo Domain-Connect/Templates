@@ -1,0 +1,35 @@
+{
+  "providerId": "rexium.ai",
+  "providerName": "Rexium",
+  "serviceId": "storefront",
+  "serviceName": "Website domain",
+  "version": 1,
+  "logoUrl": "https://www.rexium.ai/brand/rexium-logo-square.svg",
+  "description": "Points your domain at your Rexium website (pages, online store, sign-up pages and bookings, on Firebase App Hosting) and lets Google issue its HTTPS certificate. Applied once per host: for an apex domain, once at the apex and once with host=www (each host has its own ownership and certificate values).",
+  "variableDescription": "fahclaim: the App Hosting ownership token (002-02-<uuid>). acmelabel: the 16-character label of the certificate challenge record. acmetarget: the start of the certificate challenge target (<uuid>.<n>).",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "rexium.ai",
+  "syncRedirectDomain": "www.rexium.ai",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "35.219.200.8",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "fah-claim=%fahclaim%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge_%acmelabel%",
+      "pointsTo": "%acmetarget%.authorize.certificatemanager.goog",
+      "ttl": 3600
+    }
+  ]
+}
