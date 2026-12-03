@@ -1,0 +1,35 @@
+{
+    "providerId": "shopsentry.com",
+    "providerName": "Shop Sentry",
+    "serviceId": "caa",
+    "serviceName": "Allow Shopify's certificate companies",
+    "version": 1,
+    "logoUrl": "https://app.shopsentry.com/images/shopsentry-logo.svg",
+    "description": "Adds CAA records that let the certificate companies Shopify uses issue the store's security certificate. Existing CAA records are kept.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.shopsentry.com",
+    "syncRedirectDomain": "app.shopsentry.com",
+    "records": [
+        {
+            "groupId": "letsencrypt",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"letsencrypt.org\"",
+            "ttl": 3600
+        },
+        {
+            "groupId": "pkigoog",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"pki.goog; cansignhttpexchanges=yes\"",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sslcom",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"ssl.com\"",
+            "ttl": 3600
+        }
+    ]
+}

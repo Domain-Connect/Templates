@@ -1,0 +1,24 @@
+{
+  "providerId": "cyber.neowerx.ai",
+  "providerName": "Cyber Sniffer",
+  "serviceId": "email-dmarc",
+  "serviceName": "Email spoofing policy (DMARC)",
+  "version": 1,
+  "logoUrl": "https://cyber.neowerx.ai/icon.svg",
+  "description": "Publishes a DMARC record for your domain so receiving servers know what to do with email that pretends to come from you, and where to send reports.",
+  "variableDescription": "dmarcpolicy: none, quarantine or reject (we start at none); dmarcrua: the mailbox that receives the aggregate reports",
+  "syncPubKeyDomain": "cyber.neowerx.ai",
+  "syncRedirectDomain": "cyber.neowerx.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%dmarcpolicy%; rua=mailto:%dmarcrua%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

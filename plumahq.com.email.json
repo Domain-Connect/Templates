@@ -3,10 +3,10 @@
 	"providerName": "Pluma",
 	"serviceId": "email",
 	"serviceName": "Email (sending and receiving)",
-	"version": 1,
+	"version": 2,
 	"syncPubKeyDomain": "plumahq.com",
 	"syncRedirectDomain": "plumahq.com,app.plumahq.com",
-	"description": "Verifies a domain to send email with Pluma (DKIM, SPF and DMARC) and, optionally, to receive email at it.",
+	"description": "Verifies a domain to send email with Pluma (DKIM, SPF and, when the domain has no policy yet, DMARC) and, optionally, to receive email at it.",
 	"variableDescription": "dkim1, dkim2, dkim3: the domain's Amazon SES Easy DKIM tokens (group sesdkim). dkimselector, dkimkey: the selector and base64 public key of a DKIM key Pluma made for the domain (group ownkey). region: the AWS region that sends and receives for the account, such as us-east-1.",
 	"logoUrl": "https://plumahq.com/icon.svg",
 	"records": [
@@ -55,7 +55,7 @@
 			"ttl": 3600
 		},
 		{
-			"groupId": "sending",
+			"groupId": "dmarc",
 			"type": "TXT",
 			"host": "_dmarc",
 			"data": "v=DMARC1; p=none;",
