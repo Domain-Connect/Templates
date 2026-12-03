@@ -3,9 +3,9 @@
   "providerName": "Miniemail",
   "serviceId": "email-sending",
   "serviceName": "Envío de emails desde tu dominio",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://miniemail.io/ui/logo.png",
-  "description": "Authenticates the email Miniemail sends from the creator's own domain through Amazon SES (eu-west-1): three Easy DKIM CNAMEs, a custom MAIL FROM subdomain (MX for bounces plus SPF merged with SPFM) and an optional monitoring-only DMARC record that Miniemail only requests (groupId=dmarc) after checking that the domain has no DMARC record. Apply on the sending domain: domain=<zone>, host=<subdomain> when the creator sends from a subdomain. No root SPF and no root MX are touched. CNAMEs must be DNS only (not proxied).",
+  "description": "Authenticates the email Miniemail sends from the creator's own domain through Amazon SES (eu-west-1): three Easy DKIM CNAMEs, a custom MAIL FROM subdomain (MX for bounces plus SPF merged with SPFM) and an optional monitoring-only DMARC record that Miniemail only requests (groupId=dmarc) after checking that the domain has no DMARC record, and an optional MX on the `respuestas` subdomain (groupId=respuestas) that points to Amazon SES inbound so Miniemail can count and forward the replies to the creator's campaigns; Miniemail only requests it when that subdomain has no MX. Apply on the sending domain: domain=<zone>, host=<subdomain> when the creator sends from a subdomain. No root SPF and no root MX are touched. CNAMEs must be DNS only (not proxied).",
   "variableDescription": "%dkim1%, %dkim2%, %dkim3%: the three Amazon SES Easy DKIM tokens of the sending identity (32 lowercase letters or digits each). Set by Miniemail, never by the user.",
   "syncPubKeyDomain": "miniemail.io",
   "syncRedirectDomain": "app.miniemail.io",
@@ -44,6 +44,14 @@
       "type": "SPFM",
       "host": "envios",
       "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "respuestas",
+      "type": "MX",
+      "host": "respuestas",
+      "pointsTo": "inbound-smtp.eu-west-1.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
     },
     {
       "groupId": "dmarc",
