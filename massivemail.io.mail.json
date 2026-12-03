@@ -4,15 +4,15 @@
   "serviceId": "mail",
   "serviceName": "Set up email and verify domain ownership",
   "description": "Verify domain ownership, authorize Massive Mail sending, and route incoming email to Massive Mail.",
-  "variableDescription": "%token%: Massive Mail ownership verification token; %dkim_public_key%: Domain-specific RSA public key in Base64",
-  "version": 1,
+  "variableDescription": "%ownership_code%: Massive Mail ownership verification token; %dkim_public_key%: Domain-specific RSA public key in Base64",
+  "version": 2,
   "syncPubKeyDomain": "domainconnect.massivemail.io",
   "syncBlock": false,
   "records": [
     {
       "type": "TXT",
       "host": "_massivemail",
-      "data": "massivemail-verification=%token%",
+      "data": "massivemail-verification=%ownership_code%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "massivemail-verification="
@@ -46,5 +46,6 @@
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1"
     }
-  ]
+  ],
+  "syncRedirectDomain": "app.massivemail.io"
 }
