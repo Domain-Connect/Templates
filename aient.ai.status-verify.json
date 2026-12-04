@@ -1,0 +1,20 @@
+{
+    "providerId": "aient.ai",
+    "providerName": "Aient",
+    "serviceId": "status-verify",
+    "serviceName": "Verify a status page domain",
+    "version": 1,
+    "logoUrl": "https://aient.ai/marketing/mark.svg",
+    "description": "Confirm ownership of the hostname for your Aient status page. This adds one verification record and leaves visitor traffic unchanged.",
+    "variableDescription": "%verification%: Aient domain verification token",
+    "syncPubKeyDomain": "aient.ai",
+    "syncRedirectDomain": "aient.ai",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_aient-status",
+            "data": "aient-verify=%verification%",
+            "ttl": 3600
+        }
+    ]
+}
