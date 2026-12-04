@@ -1,0 +1,30 @@
+{
+  "providerId": "ruevive.fr",
+  "providerName": "Rue Vive",
+  "serviceId": "site",
+  "serviceName": "Rue Vive website",
+  "version": 1,
+  "logoUrl": "https://ruevive.fr/apple-icon",
+  "description": "Points the domain to the Rue Vive website of a local business (hosted on Vercel). Email records (MX, SPF) are left untouched.",
+  "variableDescription": "ip: the IPv4 address recommended by Vercel; cname: the CNAME target recommended by Vercel",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "domainconnect.ruevive.fr",
+  "syncRedirectDomain": "ruevive.fr",
+  "warnPhishing": true,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cname%",
+      "ttl": 600
+    }
+  ]
+}
