@@ -1,0 +1,31 @@
+{
+  "providerId": "smallpopmarketing.com",
+  "providerName": "SmallPOP Marketing",
+  "serviceId": "websitesubdomain",
+  "serviceName": "SmallPOP website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://smallpopmarketing.com/logo-badge.svg",
+  "description": "Shows a website SmallPOP Marketing runs for you, such as a translated copy of your site, on one new subdomain of %domain% and proves the domain is yours. Your main website, email and every other record stay as they are.",
+  "variableDescription": "sub: the new subdomain label, such as es (never empty); verify: the token after smallpop-verify= that proves this domain belongs to the SmallPOP account that asked",
+  "syncBlock": false,
+  "syncPubKeyDomain": "smallpopmarketing.com",
+  "syncRedirectDomain": "app.smallpopmarketing.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_smallpop-verify.%sub%",
+      "data": "smallpop-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "smallpop-verify=",
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "%sub%",
+      "pointsTo": "sites.smallpophost.com",
+      "ttl": 3600
+    }
+  ]
+}
