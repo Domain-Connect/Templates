@@ -3,18 +3,18 @@
   "providerName": "Domain Connect Helper",
   "serviceId": "addon-platform",
   "serviceName": "Addon Platform",
-  "version": 1,
-  "description": "Connect your selected platform hostname to its assigned hosting server.",
-  "variableDescription": "%serverIpv4%: public IPv4 address of the hosting server assigned to this platform.",
+  "version": 2,
+  "description": "Connect your addon subdomain to the shared SaaS platform.",
   "syncBlock": false,
   "syncPubKeyDomain": "domainconnect.automationkaro.com",
   "syncRedirectDomain": "connect.automationkaro.com",
   "records": [
     {
-      "type": "A",
+      "type": "CNAME",
       "host": "@",
-      "pointsTo": "%serverIpv4%",
+      "pointsTo": "saas.automationkaro.com",
       "ttl": 300
     }
-  ]
+  ],
+  "hostRequired": true
 }
