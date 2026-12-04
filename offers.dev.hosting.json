@@ -7,7 +7,7 @@
   "logoUrl": "https://offers.dev/assets/domain-connect-logo.png",
   "description": "Connects your domain apex and www subdomain to offers.dev web hosting with automated TLS certificate DNS validation. No email (MX, SPF, DKIM, DMARC) or other existing records are modified.",
   "syncBlock": false,
-  "syncPubKeyDomain": "_dcsync.offers.dev",
+  "syncPubKeyDomain": "offers.dev",
   "syncRedirectDomain": "offers.dev",
   "variableDescription": "anycastIp1, anycastIp2, anycastIp3: offers.dev edge IPv4 addresses; tenantId: site routing identifier; acmName and acmValue: TLS certificate DNS validation token values.",
   "records": [
