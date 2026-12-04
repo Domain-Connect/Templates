@@ -1,0 +1,21 @@
+{
+  "providerId": "range-scope.com",
+  "providerName": "RangeScope",
+  "serviceId": "website-apex",
+  "serviceName": "RangeScope website (main domain)",
+  "version": 1,
+  "logoUrl": "https://manage.range-scope.com/favicon.svg",
+  "description": "Points the domain itself, such as yourrange.com, at the shooting range's website hosted by RangeScope.",
+  "variableDescription": "ip: the IPv4 address RangeScope's hosting gives for this domain, such as 76.76.21.21",
+  "syncBlock": false,
+  "syncPubKeyDomain": "range-scope.com",
+  "syncRedirectDomain": "range-scope.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    }
+  ]
+}
