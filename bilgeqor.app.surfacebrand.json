@@ -1,0 +1,20 @@
+{
+  "providerId": "bilgeqor.app",
+  "providerName": "BilgeQor",
+  "serviceId": "surfacebrand",
+  "serviceName": "Surface & Brand domain ownership",
+  "version": 1,
+  "description": "Adds the _bilgeqor TXT record that proves domain ownership in the BilgeQor Surface & Brand app. The value is personal to the user's device.",
+  "variableDescription": "token: personal proof value shown in the app, 24 lowercase hex characters (written after the fixed sab-verify- prefix)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "bilgeqor.app",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_bilgeqor",
+      "data": "sab-verify-%token%",
+      "ttl": 3600
+    }
+  ]
+}

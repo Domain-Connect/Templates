@@ -1,0 +1,37 @@
+{
+    "providerId": "seedwebs.com",
+    "providerName": "SeedWebs",
+    "serviceId": "website-cloudflare",
+    "serviceName": "SeedWebs website on your domain (Cloudflare DNS)",
+    "version": 1,
+    "logoUrl": "https://seedwebs.com/domain-connect/logo.svg",
+    "description": "For domains on Cloudflare DNS. Points the bare domain and its www name at the customer's SeedWebs site and adds the one-time ownership TXT record SeedWebs checks before it connects the domain. Cloudflare flattens the CNAME at the zone apex and does not support APEXCNAME. SeedWebs requests this service only when discovery returns cloudflare.com, without host. hostRequired is set only because a CNAME at @ requires it (DCTL1012, template.schema); Cloudflare ignores it.",
+    "variableDescription": "slug: the site's SeedWebs subdomain label, for example mystore for mystore.seedwebs.app; verify: the 32-character hex ownership token SeedWebs issued to that site for this domain",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.seedwebs.com",
+    "syncRedirectDomain": "seedwebs.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%slug%.seedwebs.app",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%slug%.seedwebs.app",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_seedwebs-verify",
+            "data": "seedwebs-verify=%verify%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "seedwebs-verify=",
+            "essential": "OnApply"
+        }
+    ]
+}

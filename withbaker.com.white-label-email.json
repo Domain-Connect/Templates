@@ -1,0 +1,39 @@
+{
+  "providerId": "withbaker.com",
+  "providerName": "Baker",
+  "serviceId": "white-label-email",
+  "serviceName": "Agency email sending",
+  "version": 1,
+  "logoUrl": "https://withbaker.com/brand/baker-isotipo-black.svg",
+  "description": "Let Baker send an agency's emails from its own address (such as noreply@ads.agency.com) through Resend: the DKIM key, the bounce MX, SPF and the return-path CNAME on the sending subdomain the apply request names.",
+  "variableDescription": "dkimkey: the base64 public key Resend issued for this domain's DKIM record, without its leading p=. region: the domain's Resend region, as in feedback-smtp.<region>.amazonses.com (us-east-1 today). rsend: the label before .rmta.net in the domain's return-path CNAME (send.forge today).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.withbaker.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%rsend%.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}
