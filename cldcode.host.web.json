@@ -1,0 +1,29 @@
+{
+  "providerId": "cldcode.host",
+  "providerName": "Cloudcode",
+  "serviceId": "web",
+  "serviceName": "Cloudcode App Custom Domain",
+  "version": 1,
+  "logoUrl": "https://clooud.codes/logo.png",
+  "description": "Connects your domain or subdomain to an application hosted on Cloudcode with automatic HTTPS via Cloudflare for SaaS. Sets the CNAME to Cloudcode's edge target and adds the ownership TXT record required for SSL issuance without modifying email or other records.",
+  "variableDescription": "ownership: the hostname ownership verification token issued by Cloudflare for SaaS for this custom domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cldcode.host",
+  "syncRedirectDomain": "apps.clooud.codes,clooud.codes,my.cloudcode.io.vn",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "edge.cldcode.host",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
