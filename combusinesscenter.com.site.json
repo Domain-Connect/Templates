@@ -5,13 +5,12 @@
   "serviceName": "Store and website",
   "version": 1,
   "logoUrl": "https://img.combusinesscenter.com/com-logo.svg",
-  "description": "Opens the business's COM Business Center store or website on its own domain (root and www).",
+  "description": "Points a host of the business's own domain (for example www or shop) to its COM Business Center store or website.",
   "syncBlock": false,
   "syncPubKeyDomain": "combc.us",
   "syncRedirectDomain": "combusinesscenter.com",
-  "hostRequired": false,
+  "hostRequired": true,
   "records": [
-    { "type": "CNAME", "host": "@", "pointsTo": "connect.combc.us", "ttl": 3600 },
-    { "type": "CNAME", "host": "www", "pointsTo": "connect.combc.us", "ttl": 3600 }
+    { "type": "CNAME", "host": "@", "pointsTo": "connect.combc.us", "ttl": 3600 }
   ]
 }
