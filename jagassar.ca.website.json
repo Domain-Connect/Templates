@@ -1,0 +1,20 @@
+{
+    "providerId": "jagassar.ca",
+    "providerName": "Jagassar",
+    "serviceId": "website",
+    "serviceName": "Website",
+    "version": 1,
+    "logoUrl": "https://jagassar.ca/brand/jagassar-icon.svg",
+    "description": "Points one hostname of a business's domain (for example www, or admin for the short address of its website editor) at the business's website built with Jagassar Studio, served through Cloudflare for SaaS. It adds a single CNAME to Jagassar's fixed custom-hostname target and contains no variables. Apply it once per hostname with the host parameter set. hostRequired is true because a CNAME cannot sit at a zone apex; on Cloudflare, which flattens a CNAME at the apex, the service provider may apply it with an empty host. It never touches MX, SPF, DKIM, DMARC or any other mail record.",
+    "syncPubKeyDomain": "jagassar.ca",
+    "syncRedirectDomain": "studio.jagassar.ca",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "sites.jagassar.site",
+            "ttl": 3600
+        }
+    ]
+}
