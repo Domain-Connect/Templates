@@ -4,6 +4,7 @@
   "serviceId": "envio-email",
   "serviceName": "Envio de e-mail",
   "version": 1,
+  "logoUrl": "https://staging.reativatech.com.br/domain-connect-logo.svg",
   "description": "Lets Reativa send email for the company's domain through Amazon SES: DKIM signing and a custom MAIL FROM subdomain (MX and SPF).",
   "variableDescription": "dkim1, dkim2, dkim3: the DKIM selectors Amazon SES generated for the domain. region: the Amazon SES region (e.g. us-east-2).",
   "syncBlock": false,
