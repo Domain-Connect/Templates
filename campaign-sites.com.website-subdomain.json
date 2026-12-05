@@ -1,0 +1,21 @@
+{
+    "providerId": "campaign-sites.com",
+    "providerName": "CampaignSites",
+    "serviceId": "website-subdomain",
+    "serviceName": "Campaign website on a subdomain",
+    "version": 1,
+    "logoUrl": "https://campaign-sites.com/icon-512.svg",
+    "description": "Points a subdomain (for example vote.example.com) at a campaign website hosted by CampaignSites on Vercel. Never changes mail records.",
+    "variableDescription": "target: the Vercel project's recommended CNAME target",
+    "syncPubKeyDomain": "campaign-sites.com",
+    "syncRedirectDomain": "campaign-sites.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 600
+        }
+    ]
+}
