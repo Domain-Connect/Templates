@@ -1,0 +1,25 @@
+{
+  "providerId": "349websites.de",
+  "providerName": "349websites",
+  "serviceId": "website",
+  "serviceName": "349websites Website",
+  "version": 1,
+  "logoUrl": "https://vorschau.349websites.de/domainconnect/logo.svg",
+  "description": "Points the apex and www of a customer domain to the 349websites web server, where the customer's website is hosted. Fixed IP, no variables.",
+  "syncPubKeyDomain": "domainconnect.349websites.de",
+  "syncRedirectDomain": "vorschau.349websites.de",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "178.105.183.27",
+      "ttl": 3600
+    },
+    {
+      "type": "A",
+      "host": "www",
+      "pointsTo": "178.105.183.27",
+      "ttl": 3600
+    }
+  ]
+}
