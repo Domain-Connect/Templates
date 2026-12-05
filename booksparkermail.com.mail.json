@@ -2,10 +2,10 @@
   "providerId": "booksparkermail.com",
   "providerName": "BookSparker Mail",
   "serviceId": "mail",
-  "serviceName": "Email sending",
-  "version": 1,
+  "serviceName": "BookSparker Mail",
+  "version": 2,
   "description": "Lets BookSparker Mail send email from this domain through Amazon SES: DKIM signing, a MAIL FROM subdomain for bounces, a starting DMARC policy, and the host for the links in the emails.",
-  "variableDescription": "dkim1, dkim2, dkim3: the DKIM tokens Amazon SES gave the domain. dkimzone: dkim, or dkim.<region> where SES signs in a region of its own. region: the SES region.",
+  "variableDescription": "dkim1, dkim2, dkim3: the DKIM tokens Amazon SES gave the domain. dkimzone: dkim, or dkim.<region> where SES signs in a region of its own.",
   "syncBlock": false,
   "sharedProviderName": false,
   "syncPubKeyDomain": "booksparkermail.com",
@@ -38,18 +38,10 @@
     },
     {
       "groupId": "bounce",
-      "type": "MX",
+      "type": "CNAME",
       "host": "bounce",
-      "pointsTo": "feedback-smtp.%region%.amazonses.com",
-      "priority": 10,
+      "pointsTo": "mailfrom.booksparkermail.com",
       "ttl": 3600,
-      "essential": "OnApply"
-    },
-    {
-      "groupId": "bounce",
-      "type": "SPFM",
-      "host": "bounce",
-      "spfRules": "include:amazonses.com",
       "essential": "OnApply"
     },
     {
