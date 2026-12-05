@@ -1,0 +1,77 @@
+{
+	"providerId": "nine.fish",
+	"providerName": "nine fish",
+	"serviceId": "domain",
+	"serviceName": "Mail forwarding, sign-in and a website",
+	"version": 1,
+	"logoUrl": "https://nine.fish/icon.svg",
+	"description": "Proves the domain is yours, forwards its mail, signs your people in at auth.<domain>, and serves a website at www.<domain>. Each group is applied only when the domain needs it.",
+	"variableDescription": "proof: the domain's proof token; dkim: the domain's DKIM public key; authacme and wwwacme: the labels its certificates are proved at",
+	"syncBlock": false,
+	"syncPubKeyDomain": "nine.fish",
+	"hostRequired": false,
+	"records": [
+		{
+			"groupId": "proof",
+			"type": "TXT",
+			"host": "_nf-challenge",
+			"data": "nf-verify=%proof%",
+			"ttl": 300,
+			"txtConflictMatchingMode": "All"
+		},
+		{
+			"groupId": "mail",
+			"type": "MX",
+			"host": "@",
+			"pointsTo": "inbound-smtp.us-east-1.amazonaws.com",
+			"priority": 10,
+			"ttl": 300
+		},
+		{
+			"groupId": "mail",
+			"type": "TXT",
+			"host": "nf1._domainkey",
+			"data": "v=DKIM1; k=rsa; p=%dkim%",
+			"ttl": 300,
+			"txtConflictMatchingMode": "All"
+		},
+		{
+			"groupId": "dmarc",
+			"type": "TXT",
+			"host": "_dmarc",
+			"data": "v=DMARC1; p=none; rua=mailto:dmarc@reports.nine.fish",
+			"ttl": 300,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "v=DMARC1",
+			"essential": "OnApply"
+		},
+		{
+			"groupId": "signin",
+			"type": "CNAME",
+			"host": "auth",
+			"pointsTo": "edge.nine.fish",
+			"ttl": 300
+		},
+		{
+			"groupId": "signin",
+			"type": "CNAME",
+			"host": "_acme-challenge.auth",
+			"pointsTo": "%authacme%.acme.nine.fish",
+			"ttl": 300
+		},
+		{
+			"groupId": "site",
+			"type": "CNAME",
+			"host": "www",
+			"pointsTo": "web.nine.fish",
+			"ttl": 300
+		},
+		{
+			"groupId": "site",
+			"type": "CNAME",
+			"host": "_acme-challenge.www",
+			"pointsTo": "%wwwacme%.site.acme.nine.fish",
+			"ttl": 300
+		}
+	]
+}
