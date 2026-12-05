@@ -1,0 +1,19 @@
+{
+  "providerId": "tidysender.com",
+  "providerName": "TidySender",
+  "serviceId": "spf",
+  "serviceName": "Approved senders list (SPF)",
+  "version": 1,
+  "logoUrl": "https://tidysender.com/brand/tidysender.svg",
+  "description": "Adds the domain's email provider to its SPF record, merged with any rules already there. Offered only when the domain has no SPF record and its mail servers belong to a provider we recognise, such as Google Workspace or Microsoft 365.",
+  "variableDescription": "%spfinclude%: the domain named in the email provider's own SPF include, such as _spf.google.com",
+  "syncPubKeyDomain": "tidysender.com",
+  "syncRedirectDomain": "tidysender.com",
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:%spfinclude%"
+    }
+  ]
+}
