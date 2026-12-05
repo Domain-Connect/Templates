@@ -1,0 +1,36 @@
+{
+  "providerId": "exavin.ai",
+  "providerName": "Exavin",
+  "serviceId": "website",
+  "serviceName": "Exavin dealer website",
+  "version": 1,
+  "logoUrl": "https://exavin.ai/img/mark.svg",
+  "description": "Points your domain at the website you built in Exavin CMS Studio: first the certificate check, then www and the bare domain.",
+  "variableDescription": "target: your site’s address at Exavin; proofHost and proofValue: the certificate check Exavin asks for.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "exavin.ai",
+  "syncRedirectDomain": "platform.exavin.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "proof",
+      "type": "CNAME",
+      "host": "%proofHost%",
+      "pointsTo": "%proofValue%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apexRedirect",
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}
