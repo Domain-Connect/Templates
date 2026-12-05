@@ -1,0 +1,24 @@
+{
+    "providerId": "mcpstat.com",
+    "providerName": "MCPStat",
+    "serviceId": "mcp-proxy-verification",
+    "serviceName": "MCP proxy domain verification",
+    "version": 2,
+    "logoUrl": "https://mcpstat.com/brand/mcpstat.svg",
+    "description": "Confirm ownership of your public MCP domain without changing its traffic routing.",
+    "variableDescription": "verificationToken is the MCPStat domain ownership token. Use the standard host parameter to select the public MCP subdomain.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.mcpstat.com",
+    "syncRedirectDomain": "app.mcpstat.com,admin.mcpstat.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_mcpstat",
+            "data": "mcpstat-verification=%verificationToken%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "mcpstat-verification=",
+            "essential": "OnApply",
+            "ttl": 300
+        }
+    ]
+}
