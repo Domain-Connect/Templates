@@ -1,0 +1,28 @@
+{
+  "providerId": "websitevoila.com",
+  "providerName": "Website Voilà",
+  "serviceId": "website",
+  "serviceName": "Website Voilà website",
+  "version": 1,
+  "logoUrl": "https://websitevoila.com/icon.svg",
+  "description": "Points a domain (and its www) to a website built and hosted with Website Voilà.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "websitevoila.com",
+  "syncRedirectDomain": "websitevoila.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "185.234.69.100",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 3600
+    }
+  ]
+}
