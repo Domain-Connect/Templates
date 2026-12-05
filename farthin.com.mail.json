@@ -1,0 +1,47 @@
+{
+    "providerId": "farthin.com",
+    "providerName": "Farthin",
+    "serviceId": "mail",
+    "serviceName": "Farthin business email",
+    "version": 1,
+    "logoUrl": "https://test.farthin.com/s/icon.svg",
+    "description": "Sets up a domain for Farthin business email. Group sending: the domain's DKIM key and SPF. Group dmarc: a starting DMARC policy, applied only when the domain has none. Group mail: the MX record that brings email to Farthin, applied only after the customer has agreed to move their email from any current provider (any existing MX records are replaced).",
+    "variableDescription": "dkim is the domain's own DKIM public key (base64, RSA 2048).",
+    "syncBlock": false,
+    "syncPubKeyDomain": "farthin.com",
+    "syncRedirectDomain": "farthin.com,test.farthin.com",
+    "records": [
+        {
+            "groupId": "sending",
+            "type": "TXT",
+            "host": "farthin._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkim%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "sending",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.farthin.com"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx.farthin.com",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}
