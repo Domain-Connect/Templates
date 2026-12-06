@@ -1,0 +1,21 @@
+{
+  "providerId": "kinetexai.com",
+  "providerName": "Kinetex AI",
+  "serviceId": "website",
+  "serviceName": "Kinetex AI Website",
+  "version": 1,
+  "logoUrl": "https://kinetexai.com/logo.svg",
+  "description": "Connects a customer's own address (for example www.theirbusiness.com) to their Kinetex AI website with one CNAME record. Email (MX) and nameservers are not changed.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kinetexai.com",
+  "syncRedirectDomain": "start.kinetexai.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.kinetexai.com",
+      "ttl": 3600
+    }
+  ]
+}
