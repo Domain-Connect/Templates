@@ -1,0 +1,30 @@
+{
+  "providerId": "coveapp.cc",
+  "providerName": "Cove",
+  "serviceId": "whitelabel",
+  "serviceName": "Cove workspace domain",
+  "version": 1,
+  "logoUrl": "https://coveapp.cc/Brand/CoveTransparent.png",
+  "description": "Points a subdomain at a Cove workspace and adds its ownership check, so the workspace opens on its own domain.",
+  "variableDescription": "cfverify: the ownership token Cloudflare for SaaS issues for the hostname. The subdomain is the host parameter.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "coveapp.cc",
+  "syncRedirectDomain": "coveapp.cc",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.coveapp.cc",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%cfverify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

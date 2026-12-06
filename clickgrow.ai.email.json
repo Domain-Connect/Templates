@@ -3,42 +3,52 @@
   "providerName": "ClickGrow",
   "serviceId": "email",
   "serviceName": "ClickGrow Email",
-  "version": 2,
-  "logoUrl": "https://app-assets.s3.clickgrow.ai/public/lovable-uploads/bc0d29e0-e8d1-43c1-accd-54408fda86c2.png",
-  "description": "Adds SendGrid domain authentication CNAMEs, link branding CNAMEs, and a reply subdomain MX so ClickGrow can send and receive email on the business owner's domain.",
-  "variableDescription": "%mailCnameTarget%: SendGrid mail_cname / return-path CNAME target from createWhitelabelDomain (automatic_security). %dkim1Target% / %dkim2Target%: SendGrid dkim1 / dkim2 CNAME targets (hosts fixed as s1._domainkey / s2._domainkey). %linkDomainTarget%: SendGrid link domain_cname target (host fixed as url). %linkOwnerHost%: SendGrid owner_cname verification host label (no fixed suffix — bare host variable required); pointsTo is fixed sendgrid.net (DCTL1040 / merge-or-fail forbids bare host+pointsTo together). Reply MX host is fixed as reply → mx.sendgrid.net priority 10 (never apex MX). All variable values come from stored SendGrid WhitelabelDnsRecord blobs; never invent targets.",
+  "version": 5,
+  "logoUrl": "https://clickgrow-v2-prod-public.s3.clickgrow.ai/domain-connect/icon.svg",
+  "description": "Adds SendGrid domain authentication CNAMEs, an optional starter DMARC TXT (separate group), link branding CNAMEs with Auto SSL records, and a reply subdomain MX so ClickGrow can send and receive email on a customer's own domain.",
+  "variableDescription": "%mailSg%: from SendGrid domain authentication DNS — strip the leading u and trailing .sendgrid.net from the mail CNAME target (mail_cname.data), e.g. u119224206.wl207.sendgrid.net becomes 119224206.wl207. Return-path CNAME host is fixed clickgrow and points to u%mailSg%.sendgrid.net. DKIM CNAME hosts are fixed s1._domainkey and s2._domainkey and point to s1.domainkey.u%mailSg%.sendgrid.net and s2.domainkey.u%mailSg%.sendgrid.net. Link branding with SendGrid Auto SSL uses fixed host clickgrowurl pointing at click.sendgrid.net. %linkOwnerHost%: relative host label from SendGrid's owner_cname record (typically a numeric account id); points to sendgrid.net. %linkAcmeTarget%: SendGrid acme_challenge_cname.data with the fixed .dcv.cloudflare.com suffix removed (e.g. clickgrowurl.example.com.4a767ed83ff78982); host is fixed _acme-challenge.clickgrowurl and points to %linkAcmeTarget%.dcv.cloudflare.com. %linkCfOwnership%: full value of SendGrid's cf_custom_hostname_txt record (Cloudflare custom-hostname ownership token); host is fixed _cf-custom-hostname.clickgrowurl. Reply MX host is fixed as reply pointing to mx.sendgrid.net at priority 10 (never apex MX). Fill variables only from the DNS records SendGrid returns for that domain and link branding. Optional groupId dmarc adds TXT _dmarc = v=DMARC1; p=none; (txtConflictMatchingMode Prefix, prefix v=DMARC1, essential OnApply); apply that group only when the zone has no DMARC record.",
   "syncBlock": false,
   "syncPubKeyDomain": "keys.clickgrow.ai",
-  "syncRedirectDomain": "clickgrow.ai,sandbox.clickgrow.ai,clickgrow-dev.pages.dev,clickgrow-sandbox.pages.dev",
+  "syncRedirectDomain": "clickgrow.ai,sandbox.clickgrow.ai,app.clickgrow.ai,sandbox.app.clickgrow.ai,clickgrow-dev.pages.dev,clickgrow-sandbox.pages.dev",
   "shared": false,
   "hostRequired": false,
   "records": [
     {
       "groupId": "domain-auth",
       "type": "CNAME",
-      "host": "em",
-      "pointsTo": "%mailCnameTarget%",
+      "host": "clickgrow",
+      "pointsTo": "u%mailSg%.sendgrid.net",
       "ttl": 3600
     },
     {
       "groupId": "domain-auth",
       "type": "CNAME",
       "host": "s1._domainkey",
-      "pointsTo": "%dkim1Target%",
+      "pointsTo": "s1.domainkey.u%mailSg%.sendgrid.net",
       "ttl": 3600
     },
     {
       "groupId": "domain-auth",
       "type": "CNAME",
       "host": "s2._domainkey",
-      "pointsTo": "%dkim2Target%",
+      "pointsTo": "s2.domainkey.u%mailSg%.sendgrid.net",
       "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
     },
     {
       "groupId": "link-branding",
       "type": "CNAME",
-      "host": "url",
-      "pointsTo": "%linkDomainTarget%",
+      "host": "clickgrowurl",
+      "pointsTo": "click.sendgrid.net",
       "ttl": 3600
     },
     {
@@ -47,6 +57,21 @@
       "host": "%linkOwnerHost%",
       "pointsTo": "sendgrid.net",
       "ttl": 3600
+    },
+    {
+      "groupId": "link-branding",
+      "type": "CNAME",
+      "host": "_acme-challenge.clickgrowurl",
+      "pointsTo": "%linkAcmeTarget%.dcv.cloudflare.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "link-branding",
+      "type": "TXT",
+      "host": "_cf-custom-hostname.clickgrowurl",
+      "data": "%linkCfOwnership%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
     },
     {
       "groupId": "reply",

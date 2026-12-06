@@ -1,0 +1,22 @@
+{
+  "providerId": "blogframe.app",
+  "providerName": "BlogFrame",
+  "serviceId": "blog",
+  "serviceName": "BlogFrame blog",
+  "version": 1,
+  "logoUrl": "https://blogframe.app/app-logo.png",
+  "description": "Connects a subdomain of your domain (for example blog.yourcompany.com) to your BlogFrame blog with one CNAME record. Nothing else on your domain changes.",
+  "variableDescription": "No variables. The record is created on the subdomain passed as host.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "blogframe.app",
+  "syncRedirectDomain": "blogframe.app,stage.blogframe.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.blogframe.app",
+      "ttl": 3600
+    }
+  ]
+}

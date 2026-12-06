@@ -1,0 +1,26 @@
+{
+  "providerId": "mycircolo.com",
+  "providerName": "CIRCOLO",
+  "serviceId": "club-site",
+  "serviceName": "Sito web del circolo",
+  "version": 1,
+  "description": "Collega il sito e verifica il dominio del circolo.",
+  "syncPubKeyDomain": "dc-keys.mycircolo.com",
+  "variableDescription": "%proof%: unique hostname ownership challenge",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "168.119.191.35",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_circolo",
+      "data": "%proof%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None"
+    }
+  ],
+  "logoUrl": "https://mycircolo.com/app-icons/circolo.svg"
+}

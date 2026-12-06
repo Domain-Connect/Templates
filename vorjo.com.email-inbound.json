@@ -1,0 +1,16 @@
+{
+  "providerId": "vorjo.com",
+  "providerName": "Vorjo",
+  "serviceId": "email-inbound",
+  "serviceName": "Vorjo email receiving",
+  "version": 1,
+  "logoUrl": "https://vorjo.com/brand/logo.svg",
+  "description": "Lets a website hosted on Vorjo receive email at the domain through Amazon SES: one MX record to the SES inbound mail server of the region. Only offered when the host has no MX records yet, so no existing mailbox is replaced. Applied with the host parameter set to the subdomain (for example mail) when receiving at a subdomain.",
+  "variableDescription": "mx: the Amazon SES inbound mail server (inbound-smtp.<region>.amazonaws.com).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "vorjo.com",
+  "syncRedirectDomain": "vorjo.com,portal.vorjo.com",
+  "records": [
+    { "type": "MX", "host": "@", "pointsTo": "%mx%", "priority": 10, "ttl": 3600 }
+  ]
+}

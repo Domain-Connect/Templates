@@ -1,0 +1,44 @@
+{
+  "providerId": "withbaker.com",
+  "providerName": "Baker",
+  "serviceId": "white-label",
+  "serviceName": "Agency domain",
+  "version": 1,
+  "logoUrl": "https://withbaker.com/brand/baker-isotipo-black.svg",
+  "description": "Point an agency's own address (such as ads.agency.com) at Baker, with the hosts under it that serve its media, reports, API and previews, so all of them are served on the agency's domain.",
+  "hostRequired": true,
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.withbaker.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.withbaker.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "media",
+      "pointsTo": "customers.withbaker.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "reports",
+      "pointsTo": "customers.withbaker.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "api",
+      "pointsTo": "customers.withbaker.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "preview",
+      "pointsTo": "customers.withbaker.com",
+      "ttl": 3600
+    }
+  ]
+}

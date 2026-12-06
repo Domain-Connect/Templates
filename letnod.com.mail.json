@@ -1,0 +1,70 @@
+{
+  "providerId": "letnod.com",
+  "providerName": "Letnod",
+  "serviceId": "mail",
+  "serviceName": "Kurumsal e-posta",
+  "version": 1,
+  "logoUrl": "https://cdn.letnod.com/domainconnect/letnod.svg",
+  "description": "Letnod business email: domain ownership verification, MX, SPF, DKIM, DMARC and mail client autodiscover/autoconfig records. Groups are applied separately: 'dogrulama' before setup, the others after setup only when missing.",
+  "variableDescription": "token: ownership verification token; mx: MX host of the mail node; spf: SPF mechanism of the mail node (e.g. include:_spf.mail.letnod.com); dkimselector: DKIM selector (e.g. dkim); dkimkey: DKIM public key (base64, the p= value); web: autodiscover/autoconfig host",
+  "syncBlock": false,
+  "syncPubKeyDomain": "letnod.com",
+  "syncRedirectDomain": "mail.letnod.com",
+  "records": [
+    {
+      "groupId": "dogrulama",
+      "type": "TXT",
+      "host": "_mail-verify",
+      "data": "mail-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "mx",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "%mx%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "%spf%"
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "%web%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "autoconfig",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "%web%",
+      "ttl": 3600
+    }
+  ]
+}

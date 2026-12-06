@@ -1,0 +1,48 @@
+{
+  "providerId": "niamail.in",
+  "providerName": "NIA Mail",
+  "serviceId": "email",
+  "serviceName": "NIA Mail email",
+  "version": 1,
+  "logoUrl": "https://niamail.in/niamail-logo.png",
+  "description": "Sets up NIA Mail email for your domain: domain ownership, DKIM and SPF (authentication), and MX records (incoming mail).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "niamail.in",
+  "syncRedirectDomain": "api.niamail.in",
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "@",
+      "data": "nia-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "nia-verify=",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dkim_spf",
+      "type": "CNAME",
+      "host": "nia._domainkey",
+      "pointsTo": "nia._domainkey.niamail.in",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dkim_spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "a:smtp.niamail.in",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mx",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "smtp.niamail.in",
+      "priority": 10,
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

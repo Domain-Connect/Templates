@@ -1,0 +1,24 @@
+{
+  "providerId": "brandnew.network",
+  "providerName": "Brand New",
+  "serviceId": "website-apex",
+  "serviceName": "Published website on a root domain",
+  "version": 1,
+  "description": "Connect a root domain to a published Brand New website.",
+  "variableDescription": "%address%: IPv4 address of the Brand New website edge; %verification%: ownership verification token for this address",
+  "syncPubKeyDomain": "domainconnect.brandnew.network",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%address%",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_brandnew",
+      "data": "brandnew=%verification%",
+      "ttl": 300
+    }
+  ]
+}

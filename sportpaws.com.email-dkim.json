@@ -1,0 +1,21 @@
+{
+    "providerId": "sportpaws.com",
+    "providerName": "SportPaws",
+    "serviceId": "email-dkim",
+    "serviceName": "SportPaws email signing (DKIM)",
+    "version": 1,
+    "logoUrl": "https://media.sportpaws.com/sportpaws/logos/sportpaws-logo-emerald.svg",
+    "description": "Publishes the DKIM key the mail host issues for the domain once ownership and the mail records are verified. Separate from the email template because the key does not exist when that one is applied.",
+    "variableDescription": "dkimselector: the selector the mail host chose for the domain (random per domain). dkimkey: the base64 public key.",
+    "syncPubKeyDomain": "domainconnect.sportpaws.com",
+    "syncRedirectDomain": "sportpaws.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "%dkimselector%._domainkey",
+            "data": "v=DKIM1;p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

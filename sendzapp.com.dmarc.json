@@ -1,0 +1,17 @@
+{
+  "providerId": "sendzapp.com",
+  "providerName": "Sendzapp",
+  "serviceId": "dmarc",
+  "serviceName": "DMARC policy (monitoring)",
+  "version": 1,
+  "logoUrl": "https://sendzapp.com/icon.svg",
+  "description": "Adds a DMARC record in monitoring mode (p=none), which Gmail and Yahoo require from bulk senders. Only applied when the domain has none.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "sendzapp.com",
+  "syncRedirectDomain": "app.sendzapp.com",
+  "hostRequired": false,
+  "records": [
+    { "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none;", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" }
+  ]
+}

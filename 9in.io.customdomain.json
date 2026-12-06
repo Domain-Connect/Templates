@@ -1,0 +1,21 @@
+{
+  "providerId": "9in.io",
+  "providerName": "9in",
+  "serviceId": "customdomain",
+  "serviceName": "Custom login domain",
+  "version": 1,
+  "logoUrl": "https://9in.io/favicon.svg",
+  "description": "Points a subdomain such as login.example.com at 9in, which then serves your hosted login pages on it with a TLS certificate it issues and renews.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "9in.io",
+  "syncRedirectDomain": "app.9in.io",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.9in.io",
+      "ttl": 3600
+    }
+  ]
+}

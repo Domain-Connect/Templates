@@ -1,0 +1,18 @@
+{
+  "providerId": "jobtract.ca",
+  "providerName": "Jobtract",
+  "serviceId": "website",
+  "serviceName": "Jobtract website",
+  "version": 1,
+  "logoUrl": "https://jobtract.ca/logo.png",
+  "description": "Points a domain at a business website built and hosted with Jobtract.",
+  "variableDescription": "ip: the address the bare domain's A record points to; cname: where www points",
+  "syncBlock": false,
+  "syncPubKeyDomain": "jobtract.ca",
+  "syncRedirectDomain": "jobtract.ca",
+  "hostRequired": false,
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "%cname%", "ttl": 3600 }
+  ]
+}

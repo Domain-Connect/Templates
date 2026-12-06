@@ -1,0 +1,81 @@
+{
+  "providerId": "maestrogtm.com",
+  "providerName": "Maestro",
+  "serviceId": "workspace-setup",
+  "serviceName": "Maestro workspace setup",
+  "version": 1,
+  "logoUrl": "https://dash.maestrogtm.com/maestro-logo.svg",
+  "description": "Adds the DNS records Maestro needs on a company's own domain in one approval: the page hostname its landing pages are served on (CNAME to Maestro, with Cloudflare's hostname ownership and certificate tokens), its email sending domain at Postmark (DKIM key and return path) and its first-party tracking subdomain. Each record is its own group, and Maestro applies only the groups whose records are still missing.",
+  "variableDescription": "pagehost: the page hostname's label, chosen by the company (e.g. 'try' for try.example.com); pageownership: Cloudflare for SaaS hostname ownership token; pagecertificate: Cloudflare certificate validation token; dkimselector: DKIM selector Postmark assigned (e.g. '20240101123456pm'); dkimkey: base64 DKIM public key from Postmark (the part after 'p='); senderhost: the sending subdomain's label when the company sends from a subdomain (e.g. 'mail' for mail.example.com); trackinghost and websitetrackinghost: the tracking subdomain's label, chosen by the company (e.g. 't'); trackingtarget and websitetrackingtarget: the label of the tracking edge hostname under customers.qinto.io the company's tracking site was given.",
+  "syncPubKeyDomain": "maestrogtm.com",
+  "syncRedirectDomain": "dash.maestrogtm.com",
+  "records": [
+    {
+      "groupId": "page",
+      "type": "CNAME",
+      "host": "%pagehost%",
+      "pointsTo": "domains.maestrogtm.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "pageownership",
+      "type": "TXT",
+      "host": "_cf-custom-hostname.%pagehost%",
+      "data": "%pageownership%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "pagecertificate",
+      "type": "TXT",
+      "host": "_acme-challenge.%pagehost%",
+      "data": "%pagecertificate%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "k=rsa;p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "subdomaindkim",
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey.%senderhost%",
+      "data": "k=rsa;p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "returnpath",
+      "type": "CNAME",
+      "host": "pm-bounces",
+      "pointsTo": "pm.mtasv.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "subdomainreturnpath",
+      "type": "CNAME",
+      "host": "pm-bounces.%senderhost%",
+      "pointsTo": "pm.mtasv.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "%trackinghost%",
+      "pointsTo": "%trackingtarget%.customers.qinto.io",
+      "ttl": 3600
+    },
+    {
+      "groupId": "websitetracking",
+      "type": "CNAME",
+      "host": "%websitetrackinghost%",
+      "pointsTo": "%websitetrackingtarget%.customers.qinto.io",
+      "ttl": 3600
+    }
+  ]
+}

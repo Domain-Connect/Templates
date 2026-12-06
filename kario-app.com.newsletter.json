@@ -1,0 +1,51 @@
+{
+  "providerId": "kario-app.com",
+  "providerName": "Kario",
+  "serviceId": "newsletter",
+  "serviceName": "Kario newsletter sending domain",
+  "version": 1,
+  "logoUrl": "https://kario-app.com/pwa-512x512.png",
+  "description": "Lets Kario send a business's newsletters from its own domain or subdomain through Resend: DKIM key, the send subdomain with its bounce MX and SPF, Resend's rsend CNAME, and the links CNAME used to measure opens and clicks.",
+  "variableDescription": "dkimkey: DKIM public key Resend issued for this domain (base64, the part after p=). region: AWS region of Resend's return-path host (us-east-1, eu-west-1, sa-east-1, ap-northeast-1). tracking: label of Resend's tracking host (links1, links2...).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kario-app.com",
+  "syncRedirectDomain": "kario-app.com",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "spf",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "rsend",
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "links",
+      "pointsTo": "%tracking%.resend-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

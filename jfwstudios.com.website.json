@@ -1,0 +1,17 @@
+{
+  "providerId": "jfwstudios.com",
+  "providerName": "JFWSTUDIOS",
+  "serviceId": "website",
+  "serviceName": "JFWSTUDIOS Website",
+  "version": 2,
+  "logoUrl": "https://jfwstudios.com/assets/img/favicon.svg",
+  "description": "Points this domain and www to a website hosted by JFWSTUDIOS. Email records are not changed.",
+  "variableDescription": "%ip%: IPv4 address of the JFWSTUDIOS server that hosts this website",
+  "syncBlock": false,
+  "syncPubKeyDomain": "jfwstudios.com",
+  "syncRedirectDomain": "jfwstudios.com",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    { "type": "A", "host": "www", "pointsTo": "%ip%", "ttl": 3600 }
+  ]
+}

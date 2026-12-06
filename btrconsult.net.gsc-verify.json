@@ -1,0 +1,23 @@
+{
+  "providerId": "btrconsult.net",
+  "providerName": "BTR Consult",
+  "serviceId": "gsc-verify",
+  "serviceName": "Search Console domain verification",
+  "version": 1,
+  "logoUrl": "https://btrconsult.net/apple-touch-icon.png",
+  "description": "Adds the Google Search Console domain verification TXT record for this domain and leaves all other TXT records as they are.",
+  "variableDescription": "%token%: the Google Search Console verification token issued for this domain (the value after 'google-site-verification=')",
+  "syncBlock": false,
+  "syncPubKeyDomain": "btrconsult.net",
+  "syncRedirectDomain": "portal.btrconsult.net",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "ttl": 3600,
+      "data": "google-site-verification=%token%",
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    }
+  ]
+}

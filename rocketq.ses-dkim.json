@@ -1,0 +1,22 @@
+{
+  "providerId": "rocketq",
+  "providerName": "RocketQ",
+  "serviceId": "ses-dkim",
+  "serviceName": "Email sending for RocketQ",
+  "version": 1,
+  "logoUrl": "https://rocketq.app/logo.svg",
+  "description": "Adds the DNS records RocketQ needs to send lifecycle email from your domain: DKIM, a bounce subdomain and, if you have none yet, a DMARC policy that only monitors.",
+  "variableDescription": "dkim1, dkim2 and dkim3 are the three DKIM tokens of your sending identity; region is the region that receives bounces; rua is the address that receives your DMARC reports.",
+  "syncPubKeyDomain": "rocketq.app",
+  "syncRedirectDomain": "dash.rocketq.app",
+  "syncBlock": false,
+  "hostRequired": false,
+  "records": [
+    { "groupId": "dkim", "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "dkim", "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "dkim", "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "bounce", "type": "MX", "host": "bounce", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "bounce", "type": "SPFM", "host": "bounce", "spfRules": "include:amazonses.com" },
+    { "groupId": "dmarc", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none; rua=mailto:%rua%;", "ttl": 3600, "essential": "OnApply", "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1" }
+  ]
+}

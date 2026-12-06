@@ -1,0 +1,58 @@
+{
+    "providerId": "dispracloud.app",
+    "providerName": "Dispra Cloud",
+    "serviceId": "customdomain-apex",
+    "serviceName": "Custom domain (root domain)",
+    "version": 1,
+    "logoUrl": "https://cloud.dispralabs.com/favicon.svg",
+    "syncBlock": false,
+    "syncPubKeyDomain": "dispracloud.app",
+    "syncRedirectDomain": "cloud.dispralabs.com,cloud.dev.dispralabs.com",
+    "description": "Connect a root domain (example.com) to an application on Dispra Cloud: A records to the edge servers that serve the application and a TXT record that proves ownership.",
+    "variableDescription": "ip1 to ip4: the IPv4 addresses of the Dispra Cloud edge servers that serve the application (one per region; only the groups a1 to aN that are needed are applied). verify: the domain's ownership token (32 hexadecimal characters).",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "a1",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip1%",
+            "ttl": 300,
+            "essential": "Always"
+        },
+        {
+            "groupId": "a2",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip2%",
+            "ttl": 300,
+            "essential": "Always"
+        },
+        {
+            "groupId": "a3",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip3%",
+            "ttl": 300,
+            "essential": "Always"
+        },
+        {
+            "groupId": "a4",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip4%",
+            "ttl": 300,
+            "essential": "Always"
+        },
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "_dispra-verify",
+            "data": "dispra-verify=%verify%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "dispra-verify=",
+            "essential": "Always"
+        }
+    ]
+}

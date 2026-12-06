@@ -1,0 +1,22 @@
+{
+  "providerId": "vorjo.com",
+  "providerName": "Vorjo",
+  "serviceId": "website-email",
+  "serviceName": "Vorjo website and email",
+  "version": 1,
+  "logoUrl": "https://vorjo.com/brand/logo.svg",
+  "description": "Connects a root domain (example.com and www.example.com) to a website hosted on Vorjo and lets the site send its emails from the domain through Amazon SES: an A record at the root, a CNAME for www, three DKIM CNAME records, and a bounce MX plus SPF on the send subdomain. The domain's own MX records are not changed.",
+  "variableDescription": "ip: the IPv4 address of the Vorjo web server. target: the Vorjo hostname www points at (customers.vorjo.site in production). dkim1, dkim2, dkim3: the Amazon SES Easy DKIM tokens. mx: the SES bounce mail server for the send subdomain (feedback-smtp.<region>.amazonses.com).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "vorjo.com",
+  "syncRedirectDomain": "vorjo.com,portal.vorjo.com",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "%target%", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "MX", "host": "send", "pointsTo": "%mx%", "priority": 10, "ttl": 3600 },
+    { "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com" }
+  ]
+}

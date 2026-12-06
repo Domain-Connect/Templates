@@ -1,0 +1,30 @@
+{
+  "providerId": "hirevire.com",
+  "providerName": "Hirevire",
+  "serviceId": "custom-domain",
+  "serviceName": "Careers page and job links",
+  "version": 1,
+  "logoUrl": "https://app.hirevire.com/logo-square.png",
+  "description": "Points a subdomain at Hirevire so the company's careers page and job application links use its own domain.",
+  "variableDescription": "token: workspace verification code issued by Hirevire",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hirevire.com",
+  "syncRedirectDomain": "app.hirevire.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.hirevire.live",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_hirevire",
+      "data": "hirevire-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hirevire-verification="
+    }
+  ]
+}
