@@ -3,11 +3,11 @@
     "providerName": "Rinpush Mail",
     "serviceId": "mail",
     "serviceName": "Configuration automatique de la messagerie Rinpush",
-    "version": 3,
+    "version": 5,
     "syncPubKeyDomain": "rinpush.com",
     "syncRedirectDomain": "mail.rinpush.com",
     "description": "Configuration automatique des enregistrements MX, SPF, DKIM, DMARC, preuve de possession et autoconfiguration pour Rinpush Mail.",
-    "variableDescription": "%dkim_key%: clé publique DKIM du domaine (base64), écrite dans rinpush._domainkey. %verifytoken%: jeton de possession émis par Rinpush (rpv_…), publié en rinpush-verify=%verifytoken% sur _rinpush.",
+    "variableDescription": "%mail_host%: cellule Rinpush (node-us.rinpush.com ou node-ma.rinpush.com selon la zone choisie). %dkim_key%: clé publique DKIM (base64). %verifytoken%: jeton de possession (rpv_…).",
     "records": [
         {
             "groupId": "verify",
@@ -22,16 +22,18 @@
             "groupId": "mx",
             "type": "MX",
             "host": "@",
-            "pointsTo": "node-us.rinpush.com",
+            "pointsTo": "%mail_host%",
             "ttl": 3600,
             "priority": 10
         },
         {
             "groupId": "spf",
-            "type": "SPFM",
+            "type": "TXT",
             "host": "@",
             "ttl": 3600,
-            "spfRules": "mx a:node-us.rinpush.com ip4:193.106.248.120"
+            "data": "v=spf1 mx a:%mail_host% -all",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=spf1"
         },
         {
             "groupId": "dkim",
@@ -55,14 +57,14 @@
             "groupId": "autoconfig",
             "type": "CNAME",
             "host": "autodiscover",
-            "pointsTo": "node-us.rinpush.com",
+            "pointsTo": "%mail_host%",
             "ttl": 3600
         },
         {
             "groupId": "autoconfig",
             "type": "CNAME",
             "host": "autoconfig",
-            "pointsTo": "node-us.rinpush.com",
+            "pointsTo": "%mail_host%",
             "ttl": 3600
         }
     ]
