@@ -1,0 +1,66 @@
+{
+  "providerId": "booksparkermail.com",
+  "providerName": "BookSparker Mail",
+  "serviceId": "sending",
+  "serviceName": "BookSparker Mail",
+  "version": 1,
+  "description": "Lets BookSparker Mail send email from this domain: DKIM signing, a MAIL FROM subdomain for bounces, a starting DMARC policy, and the host for the links in the emails.",
+  "variableDescription": "dkim1, dkim2, dkim3: the domain's three DKIM tokens. dkimzone: dkim, or dkim.<region> where the domain signs in a region of its own.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "booksparkermail.com",
+  "syncRedirectDomain": "booksparkermail.com,app.booksparkermail.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.%dkimzone%.amazonses.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.%dkimzone%.amazonses.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.%dkimzone%.amazonses.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "bounce",
+      "type": "CNAME",
+      "host": "bounce",
+      "pointsTo": "mailfrom.booksparkermail.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "links",
+      "type": "CNAME",
+      "host": "links",
+      "pointsTo": "links.booksparkermail.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}
