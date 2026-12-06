@@ -1,0 +1,29 @@
+{
+  "providerId": "nxplug.com",
+  "providerName": "NX Plug",
+  "serviceId": "validation",
+  "serviceName": "Secure domain validation",
+  "version": 1,
+  "logoUrl": "https://app.nxplug.com/images/brand/nxplug-gold-mark-128.png",
+  "description": "Validate the custom hostname and TLS certificate before connecting the storefront.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.nxplug.com",
+  "syncRedirectDomain": "nxplug.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%certificate%",
+      "ttl": 300,
+      "essential": "OnApply"
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%hostname_verification%",
+      "ttl": 300,
+      "essential": "OnApply"
+    }
+  ],
+  "variableDescription": "%certificate%: exact certificate validation token; %hostname_verification%: exact hostname ownership token"
+}

@@ -1,0 +1,22 @@
+{
+  "providerId": "nxplug.com",
+  "providerName": "NX Plug",
+  "serviceId": "hostname",
+  "serviceName": "Hostname validation",
+  "version": 1,
+  "logoUrl": "https://app.nxplug.com/images/brand/nxplug-gold-mark-128.png",
+  "description": "Validate a Cloudflare for SaaS custom hostname.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.nxplug.com",
+  "syncRedirectDomain": "nxplug.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%hostname_verification%",
+      "ttl": 300,
+      "essential": "OnApply"
+    }
+  ],
+  "variableDescription": "%hostname_verification%: exact hostname ownership token"
+}

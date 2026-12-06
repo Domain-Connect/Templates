@@ -1,0 +1,24 @@
+{
+  "providerId": "nxplug.com",
+  "providerName": "NX Plug",
+  "serviceId": "verify-domain",
+  "serviceName": "Verify domain",
+  "version": 1,
+  "logoUrl": "https://app.nxplug.com/images/brand/nxplug-gold-mark-128.png",
+  "description": "Verify control of a domain for NX Plug.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.nxplug.com",
+  "syncRedirectDomain": "nxplug.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_br-commerce",
+      "data": "br-commerce-verification=%verification%",
+      "ttl": 300,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "br-commerce-verification="
+    }
+  ],
+  "variableDescription": "%verification%: NX Plug ownership challenge"
+}

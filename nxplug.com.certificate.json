@@ -1,0 +1,22 @@
+{
+  "providerId": "nxplug.com",
+  "providerName": "NX Plug",
+  "serviceId": "certificate",
+  "serviceName": "Certificate validation",
+  "version": 1,
+  "logoUrl": "https://app.nxplug.com/images/brand/nxplug-gold-mark-128.png",
+  "description": "Validate a TLS certificate before connecting the storefront.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.nxplug.com",
+  "syncRedirectDomain": "nxplug.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%certificate%",
+      "ttl": 300,
+      "essential": "OnApply"
+    }
+  ],
+  "variableDescription": "%certificate%: exact certificate validation token"
+}
