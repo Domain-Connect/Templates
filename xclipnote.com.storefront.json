@@ -1,0 +1,27 @@
+{
+  "providerId": "xclipnote.com",
+  "providerName": "XClip Legacy",
+  "serviceId": "storefront",
+  "serviceName": "XClip Legacy Customer Website",
+  "version": 1,
+  "description": "Connect a registered root domain to the XClip Legacy customer website.",
+  "variableDescription": "%ownershipToken%: XClip-issued random token for confirming the domain association.",
+  "syncPubKeyDomain": "domainconnect.xclipnote.com",
+  "syncRedirectDomain": "xclip-merchant-workspace-preview.vercel.app",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_xclip-verify",
+      "data": "xclip-%ownershipToken%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "xclip-"
+    }
+  ]
+}
