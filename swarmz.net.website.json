@@ -1,0 +1,37 @@
+{
+    "providerId": "swarmz.net",
+    "providerName": "Swarmz",
+    "serviceId": "website",
+    "serviceName": "Swarmz website",
+    "version": 1,
+    "logoUrl": "https://swarmz.net/swarmz-logo-black.svg",
+    "description": "Points a domain, or a subdomain through the host parameter, at a website built with Swarmz: an A record to the Swarmz edge, an A record for www on root domains, and a TXT record that proves ownership. Never changes mail (MX, SPF, DKIM) records.",
+    "variableDescription": "ip: the IPv4 address of the Swarmz edge servers; verify: the 32-character hex ownership token Swarmz issues for this domain",
+    "syncPubKeyDomain": "swarmz.net",
+    "syncRedirectDomain": "swarmz.net",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "site",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 600
+        },
+        {
+            "groupId": "www",
+            "type": "A",
+            "host": "www",
+            "pointsTo": "%ip%",
+            "ttl": 600
+        },
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "_verify",
+            "data": "%verify%",
+            "ttl": 600,
+            "txtConflictMatchingMode": "None"
+        }
+    ]
+}
