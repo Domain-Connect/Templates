@@ -1,0 +1,23 @@
+{
+  "providerId": "cvdportal.com",
+  "providerName": "CVD Portal",
+  "serviceId": "partner-portal",
+  "serviceName": "Partner portal domain",
+  "version": 1,
+  "logoUrl": "https://cvdportal.com/logo.svg",
+  "description": "Points a partner subdomain and its client portals at the partner's white-label vulnerability disclosure portals, proves ownership, and lets client email come from the subdomain.",
+  "variableDescription": "verifytoken: hex ownership token. dkimkey: the DKIM public key (without p=) the email service gives for the subdomain.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "cvdportal.com",
+  "syncRedirectDomain": "cvdportal.com",
+  "records": [
+    { "groupId": "portal", "type": "CNAME", "host": "@", "pointsTo": "portal.cvdportal.com", "ttl": 3600 },
+    { "groupId": "portal", "type": "CNAME", "host": "*", "pointsTo": "portal.cvdportal.com", "ttl": 3600 },
+    { "groupId": "portal", "type": "TXT", "host": "_cvd-verify", "data": "cvd-verify=%verifytoken%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "cvd-verify=" },
+    { "groupId": "email", "type": "TXT", "host": "resend._domainkey", "data": "p=%dkimkey%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "groupId": "email", "type": "MX", "host": "mail", "pointsTo": "feedback-smtp.eu-west-1.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "email", "type": "SPFM", "host": "mail", "spfRules": "include:amazonses.com" }
+  ]
+}
