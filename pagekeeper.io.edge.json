@@ -1,0 +1,22 @@
+{
+  "providerId": "pagekeeper.io",
+  "providerName": "PageKeeper",
+  "serviceId": "edge",
+  "serviceName": "Website speed and monitoring",
+  "version": 3,
+  "logoUrl": "https://pagekeeper.io/favicon.svg",
+  "description": "Routes a website's www hostname through PageKeeper's edge. One record; the HTTPS certificate is issued automatically once it points at the edge.",
+  "variableDescription": "slug: the customer's short label under edge.pagekeeperdns.net",
+  "syncBlock": false,
+  "syncPubKeyDomain": "pagekeeper.io",
+  "syncRedirectDomain": "pagekeeper.io",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%slug%.edge.pagekeeperdns.net",
+      "ttl": 300
+    }
+  ]
+}
