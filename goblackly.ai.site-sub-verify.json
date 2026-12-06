@@ -1,0 +1,29 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "logoUrl": "https://app.goblackly.ai/brand/icon-512.png",
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "serviceId": "site-sub-verify",
+    "serviceName": "GoBlackly Website",
+    "description": "Points a subdomain (for example shop.yourdomain.com) at a website hosted by GoBlackly and adds the hosting ownership check record (_cf-custom-hostname). Applied with the host parameter.",
+    "variableDescription": "target: the hosting host name. ownertxt: the ownership check value given by the hosting.",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%ownertxt%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ],
+    "hostRequired": true
+}
