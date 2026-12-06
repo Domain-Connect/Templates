@@ -1,0 +1,22 @@
+{
+  "providerId": "tidysender.com",
+  "providerName": "TidySender",
+  "serviceId": "dmarc",
+  "serviceName": "Fake-email protection (DMARC)",
+  "version": 1,
+  "logoUrl": "https://tidysender.com/brand/tidysender.svg",
+  "description": "Adds a DMARC record in watch-only mode (p=none). It turns on DMARC without blocking any email, the safe first step before a stricter policy. Offered only when the domain has no DMARC record.",
+  "syncPubKeyDomain": "tidysender.com",
+  "syncRedirectDomain": "tidysender.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

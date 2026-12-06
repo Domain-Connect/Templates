@@ -1,0 +1,23 @@
+{
+  "providerId": "tidysender.com",
+  "providerName": "TidySender",
+  "serviceId": "dmarcreports",
+  "serviceName": "Fake-email protection (DMARC) with reports",
+  "version": 1,
+  "logoUrl": "https://tidysender.com/brand/tidysender.svg",
+  "description": "Adds a DMARC record in watch-only mode (p=none) that sends the daily DMARC reports to the subscriber's own TidySender address, so their weekly summary can start. It blocks no email. Offered only to a subscriber whose domain has no DMARC record.",
+  "variableDescription": "%rua%: the subscriber's own report address at in.tidysender.com",
+  "syncPubKeyDomain": "tidysender.com",
+  "syncRedirectDomain": "tidysender.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:%rua%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
