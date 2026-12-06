@@ -1,0 +1,34 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "logoUrl": "https://app.goblackly.ai/brand/icon-512.png",
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "serviceId": "website-verify",
+    "serviceName": "GoBlackly Website",
+    "description": "Points a domain and its www at a website hosted by GoBlackly and adds the hosting ownership check record.",
+    "variableDescription": "ip: the hosting IP address. target: the hosting host name for www. verifyhost / verifytxt: the ownership check record's name and value given by the hosting.",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "%verifyhost%",
+            "data": "%verifytxt%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}
