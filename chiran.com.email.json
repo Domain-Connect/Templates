@@ -7,6 +7,12 @@
             "host": "@",
             "ttl": 200,
             "type": "TXT"
+        },
+        {
+            "host": "_acme-challenge",
+            "pointsTo": "%dcv%",
+            "ttl": 3600,
+            "type": "CNAME"
         }
     ],
     "serviceId": "email",
