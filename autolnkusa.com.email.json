@@ -1,0 +1,45 @@
+{
+	"providerId": "autolnkusa.com",
+	"providerName": "AutoLNK",
+	"serviceId": "email",
+	"serviceName": "Email sending",
+	"version": 1,
+	"syncPubKeyDomain": "autolnkusa.com",
+	"syncRedirectDomain": "dash.autolnkusa.com",
+	"description": "Lets AutoLNK send email from this domain for your organization.",
+	"variableDescription": "recordId: AutoLNK's identifier for this sending domain",
+	"logoUrl": "https://media.autolnkusa.com/brand/autolnk-logo.svg",
+	"records": [
+		{
+			"groupId": "dkim",
+			"type": "CNAME",
+			"host": "autolnk._domainkey",
+			"pointsTo": "%recordId%.dkim.mail.autolnkusa.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dkim",
+			"type": "CNAME",
+			"host": "autolnk2._domainkey",
+			"pointsTo": "%recordId%-2.dkim.mail.autolnkusa.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "sending",
+			"type": "CNAME",
+			"host": "autolnk-bounce",
+			"pointsTo": "%recordId%.bounce.mail.autolnkusa.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dmarc",
+			"type": "TXT",
+			"host": "_dmarc",
+			"data": "v=DMARC1; p=none;",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "v=DMARC1",
+			"essential": "OnApply"
+		}
+	]
+}
