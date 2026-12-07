@@ -13,12 +13,14 @@
     "records": [
         {
             "type": "CNAME",
+            "groupId": "cname",
             "host": "@",
             "pointsTo": "%target%.hostsrc.app",
             "ttl": 3600
         },
         {
             "type": "TXT",
+            "groupId": "verification",
             "host": "_hostsrc-challenge",
             "data": "hostsrc-verify=%token%",
             "ttl": 3600,
