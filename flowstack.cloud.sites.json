@@ -5,7 +5,7 @@
   "serviceName": "FlowStack sites on your domain",
   "version": 1,
   "logoUrl": "https://login.flowstack.cloud/img/flowstack-icon-180.png",
-  "description": "Puts your organisation's FlowStack sites (sign-in, admin, help desk, feedback, Learning Zone, rosters and chat) on your own domain.",
+  "description": "Puts your organisation's FlowStack sites (sign-in, admin, support, feedback, Learning Zone, rosters, hiring, careers and chat) on your own domain.",
   "variableDescription": "No variables. host is the subdomain the FlowStack sites go under, e.g. flowstack for flowstack.example.com. Each group is one FlowStack site; FlowStack applies only the groups for the products the organisation uses.",
   "syncBlock": false,
   "syncPubKeyDomain": "flowstack.cloud",
@@ -57,6 +57,20 @@
       "groupId": "rosters-admin",
       "type": "CNAME",
       "host": "admin.rosters",
+      "pointsTo": "customers.flowstack.cloud",
+      "ttl": 3600
+    },
+    {
+      "groupId": "hire",
+      "type": "CNAME",
+      "host": "hire",
+      "pointsTo": "customers.flowstack.cloud",
+      "ttl": 3600
+    },
+    {
+      "groupId": "careers",
+      "type": "CNAME",
+      "host": "careers",
       "pointsTo": "customers.flowstack.cloud",
       "ttl": 3600
     },
