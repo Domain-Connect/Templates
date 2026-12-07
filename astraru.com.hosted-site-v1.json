@@ -1,0 +1,22 @@
+{
+  "providerId": "astraru.com",
+  "providerName": "Astra",
+  "serviceId": "hosted-site-v1",
+  "serviceName": "Astra Sites",
+  "version": 1,
+  "description": "Connect a domain or subdomain to a published Astra site.",
+  "variableDescription": "IP is the IPv4 address serving the site. PROOF is the project-specific value Astra checks before activating the domain.",
+  "syncPubKeyDomain": "astraru.com",
+  "syncRedirectDomain": "astraru.com",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%IP%", "ttl": "1800" },
+    {
+      "type": "TXT",
+      "host": "_astra-connect",
+      "data": "astra-site-verification=%PROOF%",
+      "ttl": "1800",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "astra-site-verification="
+    }
+  ]
+}
