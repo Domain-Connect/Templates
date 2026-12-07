@@ -1,0 +1,34 @@
+{
+  "providerId": "opensuits.com",
+  "providerName": "OpenSuits",
+  "serviceId": "website",
+  "serviceName": "Shop website",
+  "version": 1,
+  "logoUrl": "https://opensuits.com/favicon-512x512.png",
+  "description": "Shows your OpenSuits shop site at www, proves ownership for its SSL certificate, and forwards your bare domain to www",
+  "variableDescription": "acmName: certificate validation record name without the leading underscore; acmValue: certificate validation target without the leading underscore and the acm-validations.aws suffix; target: OpenSuits connection host label, normally origin",
+  "syncPubKeyDomain": "dc.opensuits.com",
+  "syncRedirectDomain": "suit.opensuits.com,suit.dev.opensuits.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "groupId": "validation",
+      "host": "_%acmName%.www",
+      "pointsTo": "_%acmValue%.acm-validations.aws.",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "groupId": "www",
+      "host": "www",
+      "pointsTo": "%target%.opensuits.com",
+      "ttl": 600
+    },
+    {
+      "type": "REDIR301",
+      "groupId": "apex",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}
