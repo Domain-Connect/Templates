@@ -1,0 +1,18 @@
+{
+  "providerId": "nowwhathq.com",
+  "providerName": "Now What HQ",
+  "serviceId": "website",
+  "serviceName": "Website hosting",
+  "version": 1,
+  "logoUrl": "https://nowwhathq.com/apple-touch-icon.png",
+  "description": "Points your domain at your website on Now What HQ: www goes to your site, and the bare domain forwards to www.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "nowwhathq.com",
+  "syncRedirectDomain": "app.nowwhathq.com",
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "customers.nowwhathq.site", "ttl": 3600 },
+    { "type": "REDIR301", "host": "@", "target": "https://www.%domain%" }
+  ]
+}
