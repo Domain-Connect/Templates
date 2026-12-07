@@ -1,0 +1,40 @@
+{
+  "providerId": "luma.com",
+  "providerName": "Luma",
+  "serviceId": "email",
+  "serviceName": "Luma Custom Email Domain",
+  "version": 1,
+  "logoUrl": "https://images.lumacdn.com/uploads/rcs-logo-224x224.png",
+  "description": "Configure DKIM and DMARC DNS records to send event emails from your domain through Luma.",
+  "variableDescription": "%dkim1% and %dkim2% are Luma DKIM selectors issued for your domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "luma.com",
+  "syncRedirectDomain": "luma.com,lu.ma",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "dkim1.luma-email.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "dkim2.luma-email.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}
