@@ -1,0 +1,26 @@
+{
+  "providerId": "kovarn.net",
+  "providerName": "Kovarn",
+  "serviceId": "minecraft",
+  "serviceName": "Connect your domain to your Minecraft server",
+  "version": 1,
+  "logoUrl": "https://r2.kovarn.net/logo/kovarn.svg",
+  "description": "Creates a Minecraft SRV record so players can join your Kovarn server using your domain",
+  "variableDescription": "%srv%: server label under kovarn.net (e.g. game -> game.kovarn.net); %port%: Minecraft server port",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dckey.kovarn.net",
+  "syncRedirectDomain": "kovarn.net,mcf.vn",
+  "records": [
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_minecraft",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 5,
+      "port": "%port%",
+      "target": "%srv%.kovarn.net",
+      "ttl": 3600
+    }
+  ]
+}
