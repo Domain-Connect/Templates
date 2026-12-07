@@ -1,0 +1,46 @@
+{
+  "providerId": "ridgesend.app",
+  "providerName": "RidgeSend",
+  "serviceId": "ses-sending",
+  "serviceName": "RidgeSend Email Sending (SES DKIM + MAIL FROM)",
+  "version": 1,
+  "logoUrl": "https://ridgesend.app/icon.svg",
+  "description": "Configures Amazon SES Easy DKIM (3 CNAME records) and Custom MAIL FROM (MX and SPF records) for sending email with RidgeSend.",
+  "variableDescription": "DKIM1, DKIM2, and DKIM3 are the three Amazon SES Easy DKIM tokens. MAILFROM_HOST is the Custom MAIL FROM label relative to the sending domain (or host parameter when sending from a subdomain). AWS_REGION is the Amazon SES region identifier (e.g. us-west-2).",
+  "syncBlock": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "domainconnect.ridgesend.app",
+  "syncRedirectDomain": "ridgesend.app,testing.ridgesend.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%DKIM1%._domainkey",
+      "pointsTo": "%DKIM1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%DKIM2%._domainkey",
+      "pointsTo": "%DKIM2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%DKIM3%._domainkey",
+      "pointsTo": "%DKIM3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "%MAILFROM_HOST%",
+      "pointsTo": "feedback-smtp.%AWS_REGION%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "%MAILFROM_HOST%",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}
