@@ -1,0 +1,54 @@
+{
+  "providerId": "sendviser.com",
+  "providerName": "Sendviser",
+  "serviceId": "sending-domain",
+  "serviceName": "Sending domain",
+  "logoUrl": "https://sendviser.com/favicon.svg",
+  "version": 1,
+  "description": "Verify ownership of a sending domain and connect its email authentication records to Sendviser.",
+  "syncPubKeyDomain": "domainconnect.sendviser.com",
+  "syncRedirectDomain": "api.sendviser.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "_sendviser",
+      "data": "sendviser=%ownership%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sendviser=",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "sv1._domainkey",
+      "pointsTo": "sv1.%sv1Id%.dkim.sendviser.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "sv2._domainkey",
+      "pointsTo": "sv2.%sv2Id%.dkim.sendviser.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "bounce",
+      "pointsTo": "rp.sendviser.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "essential": "OnApply",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%policy%; adkim=%adkim%; aspf=%aspf%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "ttl": 3600
+    }
+  ]
+}
