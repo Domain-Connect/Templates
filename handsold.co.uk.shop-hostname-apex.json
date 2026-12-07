@@ -9,7 +9,8 @@
   "serviceId": "shop-hostname-apex",
   "serviceName": "Your shop on your own domain",
   "description": "Points your domain (like yourname.co.uk) and its www at your Handsold shop, with a TXT record that proves it's yours.",
-  "variableDescription": "token: the shop's ownership token, a random string from Handsold.",
+  "variableDescription": "token: the shop's ownership token, a random string from Handsold. For DNS hosts that flatten a CNAME at the root (Cloudflare): Handsold applies this without host. hostRequired is set only because a CNAME at @ requires it (DCTL1012); Cloudflare ignores it.",
+  "hostRequired": true,
   "records": [
     {
       "type": "TXT",
