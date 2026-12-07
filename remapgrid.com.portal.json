@@ -1,0 +1,52 @@
+{
+    "providerId": "remapgrid.com",
+    "providerName": "RemapGrid",
+    "serviceId": "portal",
+    "serviceName": "RemapGrid Cloud",
+    "version": 1,
+    "description": "Connect your portal address and outgoing email.",
+    "syncPubKeyDomain": "domainconnect.remapgrid.com",
+    "logoUrl": "https://cloud.remapgrid.com/images/logo-remapgrid-mark-color.svg",
+    "records": [
+        {
+            "groupId": "ipv4",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%address%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "TXT",
+            "host": "%selector%._domainkey",
+            "data": "p=%dkim%",
+            "txtConflictMatchingMode": "All",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "mailglyph",
+            "pointsTo": "feedback-smtp.%region%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "SPFM",
+            "host": "mailglyph",
+            "spfRules": "include:amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "essential": "OnApply",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "ttl": 3600
+        }
+    ]
+}
