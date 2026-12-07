@@ -9,6 +9,12 @@
             "type": "TXT"
         },
         {
+            "host": "secureserver2._domainkey",
+            "pointsTo": "%ip%s2.dkim.%dkimSuffix%.onsecureserver.net",
+            "ttl": 3600,
+            "type": "CNAME"
+        },
+        {
             "host": "_acme-challenge",
             "pointsTo": "%dcv%",
             "ttl": 3600,
