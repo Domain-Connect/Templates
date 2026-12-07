@@ -1,0 +1,23 @@
+{
+  "providerId": "hostgym.ro",
+  "providerName": "HostGym",
+  "serviceId": "aplicatie-sala",
+  "serviceName": "Aplicația sălii pe domeniul propriu",
+  "version": 1,
+  "logoUrl": "https://hostgym.ro/brand/icon-512.png",
+  "description": "Points a subdomain of the gym (for example app.gym.ro) to the HostGym member and staff application.",
+  "variableDescription": "No variables: the CNAME always points to app.hostgym.ro.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "dc.hostgym.ro",
+  "syncRedirectDomain": "app.hostgym.ro",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "app.hostgym.ro",
+      "ttl": 3600
+    }
+  ]
+}
