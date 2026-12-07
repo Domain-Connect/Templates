@@ -1,0 +1,28 @@
+{
+  "providerId": "pulseline.io",
+  "providerName": "Pulse Ventures",
+  "serviceId": "stagecraft",
+  "serviceName": "Stagecraft conference site on a subdomain",
+  "version": 1,
+  "logoUrl": "https://stagecraft.pulseline.io/images/icons/icon-192.png",
+  "description": "Points a subdomain of your domain at your Stagecraft conference site, and adds the record that proves you own it.",
+  "variableDescription": "%target%: the host Stagecraft asks the subdomain to point at; %ownershiptoken%: the token that proves you own the subdomain",
+  "syncPubKeyDomain": "pulseline.io",
+  "syncRedirectDomain": "stagecraft.pulseline.io",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_stagecraft-verify",
+      "data": "stagecraft-verify=%ownershiptoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ],
+  "hostRequired": true
+}
