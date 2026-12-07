@@ -1,0 +1,68 @@
+{
+  "providerId": "zinqmail.com",
+  "providerName": "Zinq Mail",
+  "serviceId": "mail",
+  "serviceName": "Zinq Mail email hosting",
+  "version": 1,
+  "logoUrl": "https://zinqmail.com/icon-512.png",
+  "description": "Receive email for your domain at Zinq Mail and send it signed (SPF, DKIM, DMARC).",
+  "variableDescription": "dkimsel/dkimkey: Zinq DKIM selector and public key. mgsel/mgkey: sending DKIM TXT key. mgcsel1/mgctarget1, mgcsel2/mgctarget2: sending DKIM CNAMEs.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "zinqmail.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.zinqmail.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "a:mail.zinqmail.com include:mailgun.org"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "%dkimsel%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine; rua=mailto:postmaster@%fqdn%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "mgtxt",
+      "type": "TXT",
+      "host": "%mgsel%._domainkey",
+      "data": "k=rsa; p=%mgkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "mgcname1",
+      "type": "CNAME",
+      "host": "%mgcsel1%._domainkey",
+      "pointsTo": "%mgctarget1%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mgcname2",
+      "type": "CNAME",
+      "host": "%mgcsel2%._domainkey",
+      "pointsTo": "%mgctarget2%",
+      "ttl": 3600
+    }
+  ]
+}
