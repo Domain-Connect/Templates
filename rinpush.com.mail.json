@@ -28,12 +28,10 @@
         },
         {
             "groupId": "spf",
-            "type": "TXT",
+            "type": "SPFM",
             "host": "@",
             "ttl": 3600,
-            "data": "v=spf1 mx a:%mail_host% -all",
-            "txtConflictMatchingMode": "Prefix",
-            "txtConflictMatchingPrefix": "v=spf1"
+            "spfRules": "mx a:%mail_host%"
         },
         {
             "groupId": "dkim",
