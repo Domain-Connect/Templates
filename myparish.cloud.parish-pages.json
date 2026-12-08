@@ -1,0 +1,30 @@
+{
+  "providerId": "myparish.cloud",
+  "providerName": "ParishCloud",
+  "serviceId": "parish-pages",
+  "serviceName": "ParishCloud parish pages",
+  "version": 1,
+  "logoUrl": "https://myparish.cloud/images/logo-icon.svg",
+  "description": "Serves your parish's ParishCloud pages (forms, pledges, giving, the parishioner portal) on a subdomain of your own domain, such as my.yourparish.org: points the subdomain at ParishCloud and adds the record that proves the domain is yours.",
+  "variableDescription": "verifyToken: the one-time verification token ParishCloud shows for this domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dckeys.myparish.cloud",
+  "syncRedirectDomain": "myparish.cloud",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "parishes.myparish.cloud",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_myparishcloud-verify",
+      "data": "myparishcloud-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "myparishcloud-verify="
+    }
+  ]
+}

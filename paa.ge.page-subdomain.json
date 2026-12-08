@@ -1,0 +1,32 @@
+{
+  "providerId": "paa.ge",
+  "providerName": "Paage",
+  "serviceId": "page-subdomain",
+  "serviceName": "Paage custom subdomain",
+  "version": 1,
+  "logoUrl": "https://paa.ge/_mkt/brand/paage-wordmark-black.svg",
+  "description": "Connects a subdomain (shop.brand.com, www.brand.com) to a Paage page, applied with the host parameter. Adds the TXT record proving the merchant owns the subdomain and the CNAME record pointing it to Paage. Email and other records are not changed.",
+  "variableDescription": "%token%: the ownership code Paage issues for this subdomain. %cname%: the hostname Paage's hosting (Vercel) assigns for the CNAME (e.g. 7bb471704a40ba67.vercel-dns-016.com).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "paa.ge",
+  "syncRedirectDomain": "app.paa.ge",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_paage",
+      "data": "paage-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "paage-verification="
+    },
+    {
+      "groupId": "cname",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%cname%",
+      "ttl": 600
+    }
+  ]
+}

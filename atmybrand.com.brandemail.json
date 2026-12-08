@@ -1,0 +1,70 @@
+{
+  "providerId": "atmybrand.com",
+  "providerName": "AtMyBrand",
+  "serviceId": "brandemail",
+  "serviceName": "Brand Email",
+  "version": 1,
+  "logoUrl": "https://atmybrand.com/logo.svg",
+  "description": "Sets up email for your domain with AtMyBrand: receiving (MX), sending authorization (SPF), DKIM signing keys delegated to AtMyBrand for rotation, DMARC, domain ownership verification, and mail app auto-configuration.",
+  "variableDescription": "dkimid: per-domain DKIM key id issued by AtMyBrand (letters, digits and dashes). dmarcp: DMARC policy, none, quarantine or reject. verify: domain ownership token issued by AtMyBrand.",
+  "syncPubKeyDomain": "atmybrand.com",
+  "syncRedirectDomain": "atmybrand.com,test.atmybrand.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.atmybrand.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.atmybrand.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "amb1._domainkey",
+      "pointsTo": "amb1-%dkimid%.dkim.atmybrand.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "amb2._domainkey",
+      "pointsTo": "amb2-%dkimid%.dkim.atmybrand.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%dmarcp%; rua=mailto:dmarc@atmybrand.com",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "atmybrand-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "atmybrand-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "autoconfig.atmybrand.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "autodiscover.atmybrand.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

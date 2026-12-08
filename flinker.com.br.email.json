@@ -1,0 +1,109 @@
+{
+    "providerId": "flinker.com.br",
+    "providerName": "flinker",
+    "serviceId": "email",
+    "serviceName": "flinker E-mail",
+    "version": 1,
+    "logoUrl": "https://flinker.com.br/img/flinker-logo-domainconnect.svg",
+    "description": "Points the domain's e-mail to flinker mail hosting: incoming mail (MX), sender authorization (SPF), mail client connection names and autodiscovery, plus optional DKIM signing and a starter DMARC policy.",
+    "variableDescription": "mailhost: mail server host name assigned to the customer's mailbox cluster (e.g. mail84.flinker.com.br). autodiscover: client autodiscovery host name for the customer's cluster. dkimkey: the domain's DKIM public key (base64, the value of p=).",
+    "syncBlock": false,
+    "syncPubKeyDomain": "flinker.com.br",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mia1-load.flinker.com.br",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:spf.flinker.com.br"
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "mail",
+            "pointsTo": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "imap",
+            "pointsTo": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "pop",
+            "pointsTo": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "pop3",
+            "pointsTo": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "smtp",
+            "pointsTo": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "webmail",
+            "pointsTo": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "autoconfig",
+            "pointsTo": "%autodiscover%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "autodiscover",
+            "type": "SRV",
+            "name": "@",
+            "service": "_autodiscover",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 443,
+            "target": "%autodiscover%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dkim",
+            "type": "TXT",
+            "host": "dkim._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DKIM1",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply",
+            "ttl": 3600
+        }
+    ]
+}
