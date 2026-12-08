@@ -6,7 +6,7 @@
   "version": 1,
   "logoUrl": "https://hajor.sa/icons/hajor-512.png",
   "description": "Routes the domain's inbound mail (MX at the root) to Hajor work mailboxes. This replaces any existing MX records (e.g. Google Workspace or Microsoft 365) - Hajor shows an explicit warning and asks for confirmation before applying it.",
-  "variableDescription": "inboundmx: inbound mail host issued for this domain.",
+  "variableDescription": "region: mail receiving region assigned to this domain (e.g. eu-west-1), used only inside the fixed host inbound-smtp.<region>.amazonaws.com.",
   "syncBlock": false,
   "syncPubKeyDomain": "hajor.sa",
   "syncRedirectDomain": "hajor.sa",
@@ -15,7 +15,7 @@
     {
       "type": "MX",
       "host": "@",
-      "pointsTo": "%inboundmx%",
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
       "priority": 10,
       "ttl": 3600
     }
