@@ -6,7 +6,7 @@
   "version": 1,
   "logoUrl": "https://hajor.sa/icons/hajor-512.png",
   "description": "Points the domain website (root and www) to Hajor and authorizes Hajor to send work mail for the domain (DKIM + SPF on the send sub-domain). Does not change the domain's existing inbound mail (MX at the root).",
-  "variableDescription": "dkim: DKIM public key issued for this domain (TXT value). sendmx: return-path / bounce mail host issued for this domain.",
+  "variableDescription": "dkim: base64 DKIM public key issued for this domain (the template adds the fixed p= prefix). region: mail sending region assigned to this domain (e.g. eu-west-1), used only inside the fixed host feedback-smtp.<region>.amazonses.com.",
   "syncBlock": false,
   "syncPubKeyDomain": "hajor.sa",
   "syncRedirectDomain": "hajor.sa",
@@ -27,14 +27,14 @@
     {
       "type": "TXT",
       "host": "resend._domainkey",
-      "data": "%dkim%",
+      "data": "p=%dkim%",
       "ttl": 3600,
       "txtConflictMatchingMode": "All"
     },
     {
       "type": "MX",
       "host": "send",
-      "pointsTo": "%sendmx%",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
       "priority": 10,
       "ttl": 3600
     },
