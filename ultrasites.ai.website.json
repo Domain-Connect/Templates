@@ -1,0 +1,24 @@
+{
+    "providerId": "ultrasites.ai",
+    "providerName": "UltraSites",
+    "serviceId": "website",
+    "serviceName": "Website on www",
+    "version": 1,
+    "logoUrl": "https://ultrasites.ai/favicon.svg",
+    "description": "Serves an UltraSites website on www and forwards the bare domain to it. For DNS providers that cannot point a zone apex at another hostname.",
+    "syncPubKeyDomain": "ultrasites.ai",
+    "syncRedirectDomain": "ultrasites.ai,dev.ultrasites.ai",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%origin%.ultrasites.ai",
+            "ttl": 3600
+        },
+        {
+            "type": "REDIR301",
+            "host": "@",
+            "target": "https://www.%fqdn%"
+        }
+    ]
+}
