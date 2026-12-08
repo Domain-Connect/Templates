@@ -5,7 +5,7 @@
   "serviceName": "Zinq Mail email hosting",
   "version": 1,
   "logoUrl": "https://zinqmail.com/icon-512.png",
-  "description": "Receive email for your domain at Zinq Mail and send it signed (SPF, DKIM, DMARC).",
+  "description": "Receive email for your domain at Zinq Mail and send it signed (SPF, DKIM, DMARC), and let mail apps set themselves up (SRV).",
   "variableDescription": "dkimsel/dkimkey: Zinq DKIM selector and public key. mgsel/mgkey: sending DKIM TXT key. mgcsel1/mgctarget1, mgcsel2/mgctarget2: sending DKIM CNAMEs.",
   "syncBlock": false,
   "syncPubKeyDomain": "zinqmail.com",
@@ -62,6 +62,42 @@
       "type": "CNAME",
       "host": "%mgcsel2%._domainkey",
       "pointsTo": "%mgctarget2%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apps",
+      "type": "SRV",
+      "name": "@",
+      "service": "_autodiscover",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "target": "app.zinqmail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apps",
+      "type": "SRV",
+      "name": "@",
+      "service": "_imaps",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 993,
+      "target": "mail.zinqmail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apps",
+      "type": "SRV",
+      "name": "@",
+      "service": "_submission",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 587,
+      "target": "mail.zinqmail.com",
       "ttl": 3600
     }
   ]
