@@ -1,0 +1,54 @@
+{
+  "providerId": "uptomic.com",
+  "providerName": "Uptomic",
+  "serviceId": "upforce-email-sending",
+  "serviceName": "Upforce email sending",
+  "version": 2,
+  "description": "Verify the company’s sending subdomain and enable Upforce email.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "uptomic.com",
+  "syncRedirectDomain": "uptomic.com",
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_upforce",
+      "ttl": 3600,
+      "data": "upforce-domain=%ownershipId%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "upforce-domain="
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "ttl": 3600,
+      "data": "p=%dkimKey%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "p="
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "send",
+      "ttl": 3600,
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "mx",
+      "type": "MX",
+      "host": "send",
+      "ttl": 3600,
+      "pointsTo": "%mxTarget%",
+      "priority": "%mxPriority%"
+    },
+    {
+      "groupId": "rsend",
+      "type": "CNAME",
+      "host": "rsend",
+      "ttl": 3600,
+      "pointsTo": "%rsendTarget%.rmta.net"
+    }
+  ],
+  "variableDescription": "ownershipId is the Upforce domain verification ID. dkimKey is Resend's public signing key without the p= prefix. mxTarget and mxPriority are the return-path host and priority supplied by Resend. rsendTarget is the prefix before .rmta.net in the Resend return-path CNAME."
+}
