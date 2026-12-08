@@ -1,0 +1,47 @@
+{
+  "providerId": "hajor.sa",
+  "providerName": "Hajor",
+  "serviceId": "website",
+  "serviceName": "Hajor website and work mail sending",
+  "version": 1,
+  "logoUrl": "https://hajor.sa/icons/hajor-512.png",
+  "description": "Points the domain website (root and www) to Hajor and authorizes Hajor to send work mail for the domain (DKIM + SPF on the send sub-domain). Does not change the domain's existing inbound mail (MX at the root).",
+  "variableDescription": "dkim: DKIM public key issued for this domain (TXT value). sendmx: return-path / bounce mail host issued for this domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hajor.sa",
+  "syncRedirectDomain": "hajor.sa",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "144.24.208.139",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "%sendmx%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}
