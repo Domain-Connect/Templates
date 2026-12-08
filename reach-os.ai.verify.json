@@ -1,0 +1,35 @@
+{
+    "providerId": "reach-os.ai",
+    "providerName": "Reach OS",
+    "serviceId": "verify",
+    "serviceName": "Reach OS domain verification",
+    "version": 1,
+    "logoUrl": "https://portal.reach-os.ai/brand/logo-mark.png",
+    "description": "Proves ownership of the hostname and validates its TLS certificate before any traffic is switched. Adds TXT records only.",
+    "variableDescription": "ownership: hostname ownership token. cert1, cert2: certificate validation tokens (ACME DNS-01).",
+    "syncPubKeyDomain": "reach-os.ai",
+    "syncRedirectDomain": "portal.reach-os.ai",
+    "records": [
+        {
+            "type": "TXT",
+            "groupId": "ownership",
+            "host": "_cf-custom-hostname",
+            "data": "%ownership%",
+            "ttl": 300
+        },
+        {
+            "type": "TXT",
+            "groupId": "cert1",
+            "host": "_acme-challenge",
+            "data": "%cert1%",
+            "ttl": 300
+        },
+        {
+            "type": "TXT",
+            "groupId": "cert2",
+            "host": "_acme-challenge",
+            "data": "%cert2%",
+            "ttl": 300
+        }
+    ]
+}
