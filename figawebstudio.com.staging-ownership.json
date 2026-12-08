@@ -1,0 +1,24 @@
+{
+  "providerId": "figawebstudio.com",
+  "providerName": "FIGA Web Studio",
+  "serviceId": "staging-ownership",
+  "serviceName": "Domain ownership verification (staging)",
+  "version": 1,
+  "description": "Add only the FIGA domain ownership verification TXT record. Does not configure hosting or email.",
+  "variableDescription": "%verification%: exact FIGA-generated 64-character lowercase hexadecimal ownership challenge",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc-staging.figawebstudio.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_figa",
+      "data": "figa-domain-verification=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "figa-domain-verification="
+    }
+  ],
+  "hostRequired": true,
+  "multiInstance": true,
+  "logoUrl": "https://figa-screenshot-studio.lovable.app/figa-web-studio-logo-512.jpg"
+}
