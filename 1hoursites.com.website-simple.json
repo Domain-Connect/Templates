@@ -1,0 +1,16 @@
+{
+  "providerId": "1hoursites.com",
+  "providerName": "1HourSites",
+  "serviceId": "website-simple",
+  "serviceName": "Website (simple)",
+  "version": 1,
+  "logoUrl": "https://1hoursites.com/apple-touch-icon.png",
+  "description": "Points the domain and www at the 1HourSites hosting platform.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "1hoursites.com",
+  "syncRedirectDomain": "1hoursites.com",
+  "records": [
+    { "type": "A", "host": "@",   "pointsTo": "5.78.205.126", "ttl": 600, "essential": "Always" },
+    { "type": "A", "host": "www", "pointsTo": "5.78.205.126", "ttl": 600, "essential": "OnApply" }
+  ]
+}
