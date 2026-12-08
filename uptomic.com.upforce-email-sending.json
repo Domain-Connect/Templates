@@ -50,6 +50,5 @@
       "pointsTo": "%rsendTarget%.rmta.net"
     }
   ],
-  "logoUrl": "https://uptomic.com/uptomic-logo.png",
   "variableDescription": "ownershipId is the Upforce domain verification ID. dkimKey is Resend's public signing key without the p= prefix. mxTarget and mxPriority are the return-path host and priority supplied by Resend. rsendTarget is the prefix before .rmta.net in the Resend return-path CNAME."
 }
