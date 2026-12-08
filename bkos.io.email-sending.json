@@ -7,46 +7,37 @@
 	"syncBlock": false,
 	"syncPubKeyDomain": "domainconnect.bkos.io",
 	"syncRedirectDomain": "bkos.io,komunily.com",
-	"logoUrl": "https://pub-21e4931ef4774e378bca73afe99a4ba4.r2.dev/brands/bkos/logo-light.png",
+	"logoUrl": "https://www.thesuccessfulbookkeeper.com/hubfs/BKOS/tsb-bkos-lockup-light.svg",
 	"description": "Add outgoing email DNS records for BKOS via Mailtrap without changing inbound MX or overwriting an existing DMARC policy.",
-	"variableDescription": "%c1Host%/%c1Target% through %c4Host%/%c4Target%: per-domain Mailtrap CNAME verification, DKIM, and tracking pairs relative to the sending domain. %t1Host%/%t1Data%: optional non-SPF TXT pair. %spfRules%: SPF mechanisms merged via SPFM. %dmarcParams%: DMARC policy parameters after v=DMARC1; when no DMARC policy exists. Only selected groups are applied.",
+	"variableDescription": "%mtCode%: Mailtrap domain verification CNAME suffix after mt (e.g. 47 for mt47). %dkim1% and %dkim2%: Mailtrap DKIM selector prefixes before ._domainkey (e.g. rwmt1, rwmt2). %spfRules%: optional SPF mechanisms merged via SPFM. %dmarcParams%: DMARC policy parameters after v=DMARC1; when no DMARC policy exists. Only selected groups are applied.",
 	"records": [
 		{
-			"groupId": "c1",
+			"groupId": "verify",
 			"type": "CNAME",
-			"host": "%c1Host%",
-			"pointsTo": "%c1Target%",
+			"host": "mt%mtCode%",
+			"pointsTo": "smtp.mailtrap.live",
 			"ttl": 3600
 		},
 		{
-			"groupId": "c2",
+			"groupId": "dkim1",
 			"type": "CNAME",
-			"host": "%c2Host%",
-			"pointsTo": "%c2Target%",
+			"host": "%dkim1%._domainkey",
+			"pointsTo": "%dkim1%.dkim.smtp.mailtrap.live",
 			"ttl": 3600
 		},
 		{
-			"groupId": "c3",
+			"groupId": "dkim2",
 			"type": "CNAME",
-			"host": "%c3Host%",
-			"pointsTo": "%c3Target%",
+			"host": "%dkim2%._domainkey",
+			"pointsTo": "%dkim2%.dkim.smtp.mailtrap.live",
 			"ttl": 3600
 		},
 		{
-			"groupId": "c4",
+			"groupId": "link",
 			"type": "CNAME",
-			"host": "%c4Host%",
-			"pointsTo": "%c4Target%",
+			"host": "mt-link",
+			"pointsTo": "t.mailtrap.live",
 			"ttl": 3600
-		},
-		{
-			"groupId": "t1",
-			"type": "TXT",
-			"host": "%t1Host%",
-			"data": "%t1Data%",
-			"ttl": 3600,
-			"essential": "OnApply",
-			"txtConflictMatchingMode": "All"
 		},
 		{
 			"groupId": "spf",
