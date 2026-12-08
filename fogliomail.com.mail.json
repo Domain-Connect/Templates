@@ -4,7 +4,10 @@
   "serviceId": "mail",
   "serviceName": "Foglio Mail Hosting",
   "version": 1,
-  "description": "Configures DNS records (verification TXT, MX, SPF, DMARC, DKIM, and Outlook/Apple Mail Autodiscover SRV) for Foglio Mail.",
+  "logoUrl": "https://fogliomail.com/apple-touch-icon.png",
+  "description": "Configures DNS records (ownership verification, MX, SPF, DMARC, DKIM, and Outlook/Apple Mail Autodiscover SRV) for Foglio Mail.",
+  "variableDescription": "%verifyToken%: one-time ownership token; %dkimSelector%: DKIM selector label (e.g. v1-rsa-20261209); %dkimKey%: base64 RSA public key for DKIM",
+  "syncBlock": false,
   "syncPubKeyDomain": "dc.fogliomail.com",
   "syncRedirectDomain": "go.fogliomail.com",
   "records": [
@@ -29,7 +32,8 @@
       "groupId": "mail",
       "type": "SPFM",
       "host": "@",
-      "spfRules": "ip4:52.64.224.169"
+      "spfRules": "ip4:52.64.224.169",
+      "ttl": 300
     },
     {
       "groupId": "mail",
@@ -37,6 +41,7 @@
       "host": "_dmarc",
       "data": "v=DMARC1; p=quarantine; rua=mailto:postmaster@%domain%",
       "ttl": 300,
+      "essential": "OnApply",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1"
     },
@@ -82,8 +87,8 @@
     {
       "groupId": "dkim",
       "type": "TXT",
-      "host": "%dkimHost%",
-      "data": "%dkimValue%",
+      "host": "%dkimSelector%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimKey%",
       "ttl": 300,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DKIM1"
