@@ -1,0 +1,30 @@
+{
+  "providerId": "hostenberg.de",
+  "providerName": "Hostenberg",
+  "serviceId": "app",
+  "serviceName": "Hostenberg App",
+  "version": 1,
+  "logoUrl": "https://www.hostenberg.de/icon.svg",
+  "description": "Verbindet eine Subdomain (z. B. shop.example.com) mit einer App auf Hostenberg: CNAME auf die App-Adresse und TXT-Eintrag als Besitznachweis.",
+  "variableDescription": "app: Name der App bei Hostenberg (<projekt> oder <projekt>-<dienst>); verify: Code für den Besitznachweis",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "hostenberg.de",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%app%.hostenberg.app",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_hostenberg-verify",
+      "data": "hostenberg-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hostenberg-verify="
+    }
+  ]
+}
