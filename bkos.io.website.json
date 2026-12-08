@@ -1,0 +1,28 @@
+{
+	"providerId": "bkos.io",
+	"providerName": "BKOS",
+	"serviceId": "website",
+	"serviceName": "BKOS website",
+	"version": 1,
+	"syncBlock": false,
+	"syncPubKeyDomain": "domainconnect.bkos.io",
+	"syncRedirectDomain": "bkos.io,komunily.com",
+	"logoUrl": "https://pub-21e4931ef4774e378bca73afe99a4ba4.r2.dev/brands/bkos/logo-light.png",
+	"description": "Connect your website or client portal domain to BKOS hosting, with an optional www redirect CNAME at the apex.",
+	"records": [
+		{
+			"groupId": "hosting",
+			"type": "A",
+			"host": "@",
+			"pointsTo": "37.16.1.127",
+			"ttl": 3600
+		},
+		{
+			"groupId": "www",
+			"type": "CNAME",
+			"host": "www",
+			"pointsTo": "%domain%",
+			"ttl": 3600
+		}
+	]
+}

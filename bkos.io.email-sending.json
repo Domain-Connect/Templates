@@ -1,0 +1,69 @@
+{
+	"providerId": "bkos.io",
+	"providerName": "BKOS",
+	"serviceId": "email-sending",
+	"serviceName": "BKOS outgoing email",
+	"version": 1,
+	"syncBlock": false,
+	"syncPubKeyDomain": "domainconnect.bkos.io",
+	"syncRedirectDomain": "bkos.io,komunily.com",
+	"logoUrl": "https://pub-21e4931ef4774e378bca73afe99a4ba4.r2.dev/brands/bkos/logo-light.png",
+	"description": "Add outgoing email DNS records for BKOS via Mailtrap without changing inbound MX or overwriting an existing DMARC policy.",
+	"variableDescription": "%c1Host%/%c1Target% through %c4Host%/%c4Target%: per-domain Mailtrap CNAME verification, DKIM, and tracking pairs relative to the sending domain. %t1Host%/%t1Data%: optional non-SPF TXT pair. %spfRules%: SPF mechanisms merged via SPFM. %dmarcParams%: DMARC policy parameters after v=DMARC1; when no DMARC policy exists. Only selected groups are applied.",
+	"records": [
+		{
+			"groupId": "c1",
+			"type": "CNAME",
+			"host": "%c1Host%",
+			"pointsTo": "%c1Target%",
+			"ttl": 3600
+		},
+		{
+			"groupId": "c2",
+			"type": "CNAME",
+			"host": "%c2Host%",
+			"pointsTo": "%c2Target%",
+			"ttl": 3600
+		},
+		{
+			"groupId": "c3",
+			"type": "CNAME",
+			"host": "%c3Host%",
+			"pointsTo": "%c3Target%",
+			"ttl": 3600
+		},
+		{
+			"groupId": "c4",
+			"type": "CNAME",
+			"host": "%c4Host%",
+			"pointsTo": "%c4Target%",
+			"ttl": 3600
+		},
+		{
+			"groupId": "t1",
+			"type": "TXT",
+			"host": "%t1Host%",
+			"data": "%t1Data%",
+			"ttl": 3600,
+			"essential": "OnApply",
+			"txtConflictMatchingMode": "All"
+		},
+		{
+			"groupId": "spf",
+			"type": "SPFM",
+			"host": "@",
+			"spfRules": "%spfRules%",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dmarc",
+			"type": "TXT",
+			"host": "_dmarc",
+			"data": "v=DMARC1; %dmarcParams%",
+			"ttl": 3600,
+			"essential": "OnApply",
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "v=DMARC1"
+		}
+	]
+}

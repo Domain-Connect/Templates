@@ -1,0 +1,21 @@
+{
+	"providerId": "bkos.io",
+	"providerName": "BKOS",
+	"serviceId": "email-inbound",
+	"serviceName": "BKOS inbound email",
+	"version": 1,
+	"syncBlock": false,
+	"syncPubKeyDomain": "domainconnect.bkos.io",
+	"syncRedirectDomain": "bkos.io,komunily.com",
+	"logoUrl": "https://pub-21e4931ef4774e378bca73afe99a4ba4.r2.dev/brands/bkos/logo-light.png",
+	"description": "Add BKOS inbound email MX for this hostname only. Existing mail services are never replaced automatically.",
+	"records": [
+		{
+			"type": "MX",
+			"host": "@",
+			"pointsTo": "inbound.smtp.mailtrap.io",
+			"priority": 10,
+			"ttl": 3600
+		}
+	]
+}
