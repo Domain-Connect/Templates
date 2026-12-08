@@ -1,0 +1,20 @@
+{
+    "providerId": "reach-os.ai",
+    "providerName": "Reach OS",
+    "serviceId": "edge",
+    "serviceName": "Reach OS Edge",
+    "version": 1,
+    "logoUrl": "https://portal.reach-os.ai/brand/logo-mark.png",
+    "description": "Routes the hostname through the Reach OS edge. Sets one CNAME record on the given host.",
+    "syncPubKeyDomain": "reach-os.ai",
+    "syncRedirectDomain": "portal.reach-os.ai",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "edge.reach-os.ai",
+            "ttl": 300
+        }
+    ]
+}
