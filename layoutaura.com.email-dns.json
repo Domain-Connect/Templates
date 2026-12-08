@@ -26,16 +26,16 @@
     {
       "groupId": "mx",
       "type": "MX",
-      "host": "%mxHost%",
-      "pointsTo": "%mxValue%",
+      "host": "send%mxSub%",
+      "pointsTo": "feedback-smtp.%mxRegion%.amazonses.com",
       "priority": "%mxPriority%",
       "ttl": 3600
     },
     {
       "groupId": "cname",
       "type": "CNAME",
-      "host": "%cnameHost%",
-      "pointsTo": "%cnameValue%",
+      "host": "%cnameHost%._domainkey",
+      "pointsTo": "%cnameTarget%.dkim.brevo.com",
       "ttl": 3600
     }
   ]
