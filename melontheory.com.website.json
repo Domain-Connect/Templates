@@ -1,0 +1,43 @@
+{
+  "providerId": "melontheory.com",
+  "providerName": "Melon Theory",
+  "serviceId": "website",
+  "serviceName": "Melon Theory Website",
+  "version": 1,
+  "logoUrl": "https://melontheory-live.itsnimbus.com/logo.svg",
+  "description": "Connects a domain to a website built and hosted by Melon Theory: the root address points to the hosting load balancer IP, www follows the root, and two CNAMEs (one for the root, one for www) let Google Certificate Manager issue the HTTPS certificates. Email records (MX, SPF, DKIM, DMARC, TXT) are never touched.",
+  "variableDescription": "%IP%: IPv4 address of the Melon Theory hosting load balancer. %ACMEHOST% / %ACMEHOSTWWW%: the token after _acme-challenge_ in the Google Certificate Manager DNS authorization host for the root and for www. %ACMETARGET% / %ACMETARGETWWW%: the part of each DNS authorization target before .authorize.certificatemanager.goog.",
+  "syncPubKeyDomain": "domainconnect.melontheory.com",
+  "syncRedirectDomain": "melontheory.com,engine.itsnimbus.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%IP%",
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge_%ACMEHOST%",
+      "pointsTo": "%ACMETARGET%.authorize.certificatemanager.goog",
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge_%ACMEHOSTWWW%.www",
+      "pointsTo": "%ACMETARGETWWW%.authorize.certificatemanager.goog",
+      "ttl": 3600,
+      "essential": "Always"
+    }
+  ]
+}
