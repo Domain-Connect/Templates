@@ -3,10 +3,10 @@
     "providerName": "Enpire",
     "serviceId": "sending",
     "serviceName": "Enpire email sending",
-    "version": 2,
+    "version": 3,
     "logoUrl": "https://enpire.app/brand/basely-logo.svg",
-    "description": "Adds the records that let your domain send the email you write in Enpire, through Amazon SES: the DKIM keys, the bounce (MAIL FROM) MX and SPF, and a report-only DMARC policy, on the mail subdomain only. Records at the bare domain, including your own MX, SPF and DMARC, are not touched.",
-    "variableDescription": "For the sending subdomain (mail): mailDkim1..3 are the Amazon SES Easy DKIM tokens; mailDkimZone is dkim or dkim.<region>, the SES DKIM domain; mailRegion is the SES region bounces return to; mailRua is empty, or ; rua=mailto:<address> for aggregate DMARC reports.",
+    "description": "Adds the records that let your domain send the email you write in Enpire, through Amazon SES: the DKIM keys, the bounce (MAIL FROM) MX and SPF, and a report-only DMARC policy, and, when you set an email logo, its BIMI record, on the mail subdomain only. Records at the bare domain, including your own MX, SPF and DMARC, are not touched.",
+    "variableDescription": "For the sending subdomain (mail): mailDkim1..3 are the Amazon SES Easy DKIM tokens; mailDkimZone is dkim or dkim.<region>, the SES DKIM domain; mailRegion is the SES region bounces return to; mailRua is empty, or ; rua=mailto:<address> for aggregate DMARC reports; mailBimiLogo is the https URL of the SVG logo; mailBimiVmc is empty, or ; a=<https URL of the PEM certificate> for a Verified Mark Certificate.",
     "syncBlock": false,
     "syncPubKeyDomain": "enpire.app",
     "hostRequired": false,
@@ -59,6 +59,16 @@
             "essential": "OnApply",
             "txtConflictMatchingMode": "Prefix",
             "txtConflictMatchingPrefix": "v=DMARC1"
+        },
+        {
+            "groupId": "mail-bimi",
+            "type": "TXT",
+            "host": "default._bimi.mail",
+            "data": "v=BIMI1; l=%mailBimiLogo%%mailBimiVmc%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=BIMI1"
         }
     ]
 }
