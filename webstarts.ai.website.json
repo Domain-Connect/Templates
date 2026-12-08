@@ -1,0 +1,16 @@
+{
+  "providerId": "webstarts.ai",
+  "providerName": "WebStarts",
+  "serviceId": "website",
+  "serviceName": "WebStarts Website",
+  "version": 1,
+  "logoUrl": "https://labs.webstarts.ai/mailtrace/assets/webstarts-logo.png",
+  "description": "Connects www to a WebStarts website, forwards the root domain to www and verifies ownership.",
+  "variableDescription": "verification: WebStarts ownership verification digest for this domain and workspace",
+  "syncPubKeyDomain": "webstarts.ai",
+  "records": [
+    {"type":"CNAME","host":"www","pointsTo":"labs-connect.wstarts.com","ttl":600},
+    {"type":"REDIR301","host":"@","target":"https://www.%fqdn%"},
+    {"type":"TXT","host":"_webstarts","data":"webstarts-verification=%verification%","ttl":600,"txtConflictMatchingMode":"Prefix","txtConflictMatchingPrefix":"webstarts-verification="}
+  ]
+}
