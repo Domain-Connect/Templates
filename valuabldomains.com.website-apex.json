@@ -1,0 +1,21 @@
+{
+  "providerId": "valuabldomains.com",
+  "providerName": "ValuablDomains",
+  "serviceId": "website-apex",
+  "serviceName": "Website (main address only)",
+  "version": 1,
+  "description": "Points the domain itself at a website hosted for you.",
+  "variableDescription": "%ip%: IPv4 address of the website",
+  "syncBlock": false,
+  "syncPubKeyDomain": "valuabldomains.com",
+  "syncRedirectDomain": "valuabldomains.com,valuablsites.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    }
+  ]
+}
