@@ -1,0 +1,38 @@
+{
+  "providerId": "hiresnappy.com",
+  "providerName": "Snappy",
+  "serviceId": "website",
+  "serviceName": "Your Snappy website",
+  "version": 1,
+  "logoUrl": "https://www.hiresnappy.com/brand/snappy/app-icon-512.png",
+  "description": "Points your domain and its www at your Snappy website. Email and every other record stay as they are.",
+  "variableDescription": "ip: the address Vercel gives the domain itself; target: the Vercel name www points to; verify: Vercel's ownership value after vc-domain-verify=, only when the domain was used in another Vercel account",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hiresnappy.com",
+  "syncRedirectDomain": "www.hiresnappy.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
