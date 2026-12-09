@@ -1,0 +1,21 @@
+{
+  "providerId": "hyperzod.com",
+  "providerName": "Hyperzod",
+  "serviceId": "admin",
+  "serviceName": "Hyperzod admin domain",
+  "version": 1,
+  "logoUrl": "https://www.hyperzod.com/images/hyperzod_logo.png",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hyperzod.com",
+  "syncRedirectDomain": "hyperzod.app,hyperzod.com",
+  "hostRequired": true,
+  "description": "Points your admin web address to your Hyperzod dashboard.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "t.hyperzod.app",
+      "ttl": 3600
+    }
+  ]
+}
