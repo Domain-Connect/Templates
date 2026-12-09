@@ -1,0 +1,55 @@
+{
+  "providerId": "arc-studio.ai",
+  "providerName": "Arc Studio",
+  "serviceId": "email-sending",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://arc-studio.ai/brand/arc-mark.svg",
+  "description": "Lets Arc send your business's marketing email from your own address, signed for your domain.",
+  "variableDescription": "dkimkey: the base64 DKIM public key Arc's mail service issues for this domain. region: the mail service's region for the send subdomain's bounce host (e.g. us-east-1). arcverify: the hex token that shows this Arc workspace controls the domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.arc-studio.ai",
+  "syncRedirectDomain": "arc-studio.ai,dev.arc-studio.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "ttl": 3600,
+      "data": "p=%dkimkey%",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "sending",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "_arc-verify",
+      "ttl": 3600,
+      "data": "arc-verify=%arcverify%",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "data": "v=DMARC1; p=none;",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}
