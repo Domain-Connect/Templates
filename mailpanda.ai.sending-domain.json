@@ -1,0 +1,62 @@
+{
+    "providerId": "mailpanda.ai",
+    "providerName": "MailPanda",
+    "serviceId": "sending-domain",
+    "serviceName": "Email sending domain",
+    "version": 1,
+    "logoUrl": "https://mailpanda.ai/brand/logo-mark.svg",
+    "description": "Lets MailPanda send your brand's email from your own domain through Amazon SES: three DKIM records sign your mail, the bounce subdomain receives bounces and carries the SPF for the return path, and, for a domain without one, a DMARC policy that starts at p=none.",
+    "variableDescription": "dkim1, dkim2, dkim3: the domain's Amazon SES Easy DKIM tokens. region: the Amazon SES region the domain sends from, e.g. us-east-1.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "mailpanda.ai",
+    "syncRedirectDomain": "app.mailpanda.ai,staging.mailpanda.ai",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "%dkim1%._domainkey",
+            "pointsTo": "%dkim1%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "%dkim2%._domainkey",
+            "pointsTo": "%dkim2%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "%dkim3%._domainkey",
+            "pointsTo": "%dkim3%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "bounce",
+            "pointsTo": "feedback-smtp.%region%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "SPFM",
+            "host": "bounce",
+            "spfRules": "include:amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; rua=mailto:dmarc@%fqdn%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}
