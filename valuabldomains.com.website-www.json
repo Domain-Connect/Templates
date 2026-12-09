@@ -1,0 +1,21 @@
+{
+  "providerId": "valuabldomains.com",
+  "providerName": "ValuablDomains",
+  "serviceId": "website-www",
+  "serviceName": "Website (www only)",
+  "version": 1,
+  "description": "Points the www address at a website hosted for you.",
+  "variableDescription": "%target%: host name the www address points to",
+  "syncBlock": false,
+  "syncPubKeyDomain": "valuabldomains.com",
+  "syncRedirectDomain": "valuabldomains.com,valuablsites.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}
