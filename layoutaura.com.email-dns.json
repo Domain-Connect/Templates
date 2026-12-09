@@ -1,42 +1,42 @@
-{
-  "providerId": "layoutaura.com",
-  "providerName": "LayoutAura",
-  "serviceId": "email-dns",
-  "serviceName": "Email & Notification DNS",
-  "version": 1,
-  "logoUrl": "https://layoutaura.com/assets/logo.png",
-  "description": "Configures DKIM, SPF, MX, and CNAME DNS records for LayoutAura Notification Engine.",
-  "syncPubKeyDomain": "dcpubkey.layoutaura.com",
-  "syncRedirectDomain": "layoutaura.com",
-  "records": [
-    {
-      "groupId": "dkim",
-      "type": "TXT",
-      "host": "%dkimHost%",
-      "data": "%dkimValue%",
-      "ttl": 3600
-    },
-    {
-      "groupId": "spf",
-      "type": "TXT",
-      "host": "%spfHost%",
-      "data": "%spfValue%",
-      "ttl": 3600
-    },
-    {
-      "groupId": "mx",
-      "type": "MX",
-      "host": "send%mxSub%",
-      "pointsTo": "feedback-smtp.%mxRegion%.amazonses.com",
-      "priority": "%mxPriority%",
-      "ttl": 3600
-    },
-    {
-      "groupId": "cname",
-      "type": "CNAME",
-      "host": "%cnameHost%._domainkey",
-      "pointsTo": "%cnameTarget%.dkim.brevo.com",
-      "ttl": 3600
-    }
-  ]
+﻿{
+    "providerId":  "layoutaura.com",
+    "providerName":  "LayoutAura",
+    "serviceId":  "email-dns",
+    "serviceName":  "Email \u0026 Notification DNS",
+    "version":  1,
+    "logoUrl":  "https://layoutaura.com/assets/logo.png",
+    "description":  "Configures DKIM, SPF, MX, and CNAME DNS records for LayoutAura Notification Engine.",
+    "syncPubKeyDomain":  "dcpubkey.layoutaura.com",
+    "syncRedirectDomain":  "layoutaura.com",
+    "records":  [
+                    {
+                        "groupId":  "dkim",
+                        "type":  "TXT",
+                        "host":  "%dkimHost%._domainkey",
+                        "data":  "p=%dkimValue%",
+                        "ttl":  3600
+                    },
+                    {
+                        "groupId":  "spf",
+                        "type":  "TXT",
+                        "host":  "%spfHost%",
+                        "data":  "v=spf1 %spfValue%",
+                        "ttl":  3600
+                    },
+                    {
+                        "groupId":  "mx",
+                        "type":  "MX",
+                        "host":  "send%mxSub%",
+                        "pointsTo":  "feedback-smtp.%mxRegion%.amazonses.com",
+                        "priority":  "%mxPriority%",
+                        "ttl":  3600
+                    },
+                    {
+                        "groupId":  "cname",
+                        "type":  "CNAME",
+                        "host":  "%cnameHost%._domainkey",
+                        "pointsTo":  "%cnameTarget%.dkim.brevo.com",
+                        "ttl":  3600
+                    }
+                ]
 }
