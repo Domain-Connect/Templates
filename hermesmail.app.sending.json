@@ -1,0 +1,50 @@
+{
+  "providerId": "hermesmail.app",
+  "providerName": "Hermesmail",
+  "serviceId": "sending",
+  "serviceName": "Hermesmail Transactional Email",
+  "version": 1,
+  "logoUrl": "https://hermesmail.app/favicon-32.png",
+  "description": "Configures DKIM, custom MAIL FROM MX, SPF, and optional DMARC DNS records for sending transactional email through Hermesmail.",
+  "variableDescription": "%dkimKey%: 2048-bit RSA DKIM public key base64 material (placed after p=); %region%: AWS SES sending region code (e.g. us-east-2)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hermesmail.app",
+  "syncRedirectDomain": "hermesmail.app",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "hermes._domainkey",
+      "data": "p=%dkimKey%",
+      "ttl": 3600,
+      "essential": "Always",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "sending",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "groupId": "sending",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com",
+      "essential": "Always"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

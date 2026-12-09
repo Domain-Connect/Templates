@@ -2,10 +2,10 @@
   "providerId": "niftrip.com",
   "providerName": "Niftrip",
   "serviceId": "advisordomain-cloudflare",
-  "serviceName": "Niftrip advisor website and email (Cloudflare DNS)",
-  "version": 1,
+  "serviceName": "Niftrip advisor website, client portal and email (Cloudflare DNS)",
+  "version": 2,
   "logoUrl": "https://niftrip.com/domain-connect/logo.svg",
-  "description": "For domains on Cloudflare DNS. Points www and the bare domain at the advisor's Niftrip website (Cloudflare flattens the bare-domain CNAME), and sets up the domain's email on Niftrip's Google Workspace: Google verification, MX, Google in SPF, a DKIM key Niftrip publishes, and a DMARC record when the domain has none. Each part is its own group so only the parts the advisor chose are applied.",
+  "description": "For domains on Cloudflare DNS. Points www and the bare domain at the advisor's Niftrip website (Cloudflare flattens the bare-domain CNAME), points trips at the advisor's Niftrip client portal when used without the Niftrip website, and sets up the domain's email on Niftrip's Google Workspace: Google verification, MX, Google in SPF, a DKIM key Niftrip publishes, and a DMARC record when the domain has none. Each part is its own group so only the parts the advisor chose are applied.",
   "variableDescription": "gsv: the Google Site Verification token for this domain (the part after google-site-verification=); dkimid: Niftrip's id for this domain's DKIM key, published by Niftrip at <dkimid>.dkim.niftrip.com; dkimkey: the base64 public key Google Admin shows (only for the dkimtxt group, used if the CNAME form is refused)",
   "syncBlock": false,
   "syncPubKeyDomain": "niftrip.com",
@@ -65,6 +65,13 @@
       "type": "TXT",
       "host": "_dmarc",
       "data": "v=DMARC1; p=none; rua=mailto:dmarc-reports@niftrip.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "portal",
+      "type": "CNAME",
+      "host": "trips",
+      "pointsTo": "sites.niftrip.com",
       "ttl": 3600
     }
   ]

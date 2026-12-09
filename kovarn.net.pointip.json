@@ -1,0 +1,21 @@
+{
+  "providerId": "kovarn.net",
+  "providerName": "Kovarn",
+  "serviceId": "pointip",
+  "serviceName": "Point your domain to your server",
+  "version": 1,
+  "logoUrl": "https://r2.kovarn.net/logo/kovarn.svg",
+  "description": "Creates an A record pointing your domain to your server's IPv4 address",
+  "variableDescription": "%ip%: IPv4 address of your server",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dckey.kovarn.net",
+  "syncRedirectDomain": "kovarn.net,mcf.vn",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    }
+  ]
+}

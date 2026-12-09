@@ -1,0 +1,45 @@
+{
+  "providerId": "zapiack.com",
+  "providerName": "Zapiack",
+  "serviceId": "email-domain",
+  "serviceName": "Zapiack email sending",
+  "version": 1,
+  "logoUrl": "https://app.zapiack.com/brand/zapiack-lockup-black.svg",
+  "description": "Adds the DKIM, bounce-handling (MAIL FROM) and DMARC records Zapiack needs to send email from your domain.",
+  "variableDescription": "selector: the DKIM selector Zapiack signs with. dkimpub: the DKIM public key for this domain. region: the sending region (for example eu-west-2), used for the bounce-handling mail server.",
+  "syncPubKeyDomain": "zapiack.com",
+  "syncRedirectDomain": "app.zapiack.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "%selector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimpub%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1"
+    },
+    {
+      "type": "MX",
+      "host": "bounces",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": "10",
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "bounces",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

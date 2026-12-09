@@ -1,0 +1,29 @@
+{
+  "providerId": "gatecheck.me",
+  "providerName": "GateCheck",
+  "serviceId": "protect",
+  "serviceName": "GateCheck bot protection",
+  "version": 1,
+  "logoUrl": "https://gatecheck.me/icon.svg",
+  "description": "Proves the domain belongs to the GateCheck account and gives GateCheck its own address on the domain (check.<domain>) for the visitor checks. The website itself stays where it is.",
+  "variableDescription": "verify: the domain proof value GateCheck shows in its dashboard (letters and numbers). target: the first label of GateCheck's Heroku DNS target for check.<domain>, as given by Heroku (for example agile-whale-t5pl34f2i5yz51o6m8hfh7ql).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "gatecheck.me",
+  "syncRedirectDomain": "gatecheck.me",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_gatecheck",
+      "data": "gatecheck-verify=%verify%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "gatecheck-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "check",
+      "pointsTo": "%target%.herokudns.com",
+      "ttl": 300
+    }
+  ]
+}

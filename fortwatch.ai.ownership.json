@@ -1,0 +1,25 @@
+{
+  "providerId": "fortwatch.ai",
+  "providerName": "FortWatch",
+  "serviceId": "ownership",
+  "serviceName": "Domain ownership check",
+  "version": 1,
+  "logoUrl": "https://fortwatch.ai/images/logo/fortwatch-icon.svg",
+  "description": "Adds the TXT record that proves to FortWatch you own the domain, so FortWatch can run its full security scan of it.",
+  "variableDescription": "token: the FortWatch ownership token of the domain or subdomain",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "fortwatch.ai",
+  "syncRedirectDomain": "app.fortwatch.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_fortwatch-verify",
+      "data": "fortwatch-site-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "fortwatch-site-verification="
+    }
+  ]
+}

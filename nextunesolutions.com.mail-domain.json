@@ -1,0 +1,47 @@
+{
+  "providerId": "nextunesolutions.com",
+  "providerName": "Nextune Solutions",
+  "serviceId": "mail-domain",
+  "serviceName": "Nextune Mail Domain",
+  "version": 1,
+  "logoUrl": "https://www.nextunesolutions.com/logo.png",
+  "description": "Set up email for your domain with Nextune Mail.",
+  "variableDescription": "mxHost is the mail server host name. spfInclude is the SPF include host. dkimSelector is the DKIM key name and dkimKey is the DKIM public key. dmarcPolicy is none, quarantine or reject and dmarcReportAddress is the address that receives DMARC reports.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "nextunesolutions.com",
+  "syncRedirectDomain": "www.nextunesolutions.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "MX",
+      "groupId": "mx",
+      "host": "@",
+      "pointsTo": "%mxHost%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "groupId": "spf",
+      "host": "@",
+      "spfRules": "include:%spfInclude%"
+    },
+    {
+      "type": "TXT",
+      "groupId": "dkim",
+      "host": "%dkimSelector%._domainkey",
+      "ttl": 3600,
+      "data": "v=DKIM1; k=rsa; p=%dkimKey%"
+    },
+    {
+      "type": "TXT",
+      "groupId": "dmarc",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "data": "v=DMARC1; p=%dmarcPolicy%; rua=mailto:%dmarcReportAddress%",
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}
