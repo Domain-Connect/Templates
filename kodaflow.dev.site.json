@@ -1,0 +1,19 @@
+{
+  "providerId": "kodaflow.dev",
+  "providerName": "Koda",
+  "serviceId": "site",
+  "serviceName": "Koda website",
+  "version": 2,
+  "logoUrl": "https://kodaflow.dev/koda-logo.svg",
+  "description": "Points a domain at the website Koda built for its owner. Website records only: email is in Koda's separate sending and mail templates.",
+  "variableDescription": "ip: the website's IPv4 address; target: the website's www host; vercelproof: the hosting provider's domain proof (the part after vc-domain-verify=); gsv: Google site verification token",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kodaflow.dev",
+  "syncRedirectDomain": "app.kodaflow.dev",
+  "records": [
+    { "groupId": "website", "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 600 },
+    { "groupId": "website", "type": "CNAME", "host": "www", "pointsTo": "%target%", "ttl": 600 },
+    { "groupId": "vercelverify", "type": "TXT", "host": "_vercel", "data": "vc-domain-verify=%vercelproof%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "groupId": "verify", "type": "TXT", "host": "@", "data": "google-site-verification=%gsv%", "ttl": 3600 }
+  ]
+}

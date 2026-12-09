@@ -1,0 +1,17 @@
+{
+  "providerId": "bettersites.agency",
+  "providerName": "BetterSites",
+  "serviceId": "website",
+  "serviceName": "BetterSites website",
+  "version": 1,
+  "logoUrl": "https://bettersites.agency/icon.svg",
+  "description": "Points a domain at the website BetterSites builds and hosts for the customer on Vercel. Sets the A record and the www CNAME only. Mail and verification records are not touched.",
+  "variableDescription": "ip: the IPv4 address Vercel assigns to the customer's website project; target: the project-specific CNAME target Vercel assigns to that project (for example xxxx.vercel-dns-017.com)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "bettersites.agency",
+  "syncRedirectDomain": "bettersites.agency",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "%target%", "ttl": 3600 }
+  ]
+}

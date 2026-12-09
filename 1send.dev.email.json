@@ -1,0 +1,34 @@
+{
+    "providerId": "1send.dev",
+    "providerName": "1send",
+    "serviceId": "email",
+    "serviceName": "1send email sending",
+    "version": 1,
+    "logoUrl": "https://1send.dev/brand/1send-mark.svg",
+    "description": "Sets up a domain to send email through 1send: a DKIM key, and a MAIL FROM subdomain with its MX and SPF records.",
+    "variableDescription": "dkimkey is the domain's DKIM public key (base64). region is the Amazon SES region that sends the email, e.g. eu-west-1.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "1send.dev",
+    "syncRedirectDomain": "1send.dev",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "sesmailer._domainkey",
+            "data": "p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "MX",
+            "host": "send",
+            "pointsTo": "feedback-smtp.%region%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "send",
+            "spfRules": "include:amazonses.com"
+        }
+    ]
+}

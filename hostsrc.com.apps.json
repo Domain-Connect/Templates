@@ -1,0 +1,30 @@
+{
+    "providerId": "hostsrc.com",
+    "providerName": "hostsrc",
+    "serviceId": "apps",
+    "serviceName": "hostsrc Apps custom domain",
+    "version": 1,
+    "logoUrl": "https://hostsrc.com/domain-connect/logo.svg",
+    "description": "Points a custom domain at a hostsrc Apps service: a CNAME to the service's hostname under hostsrc.app and the TXT record that proves ownership.",
+    "variableDescription": "%target%: the service's CNAME target without the fixed .hostsrc.app suffix, for example my-app-production.up or my-app-production.sbg1; %token%: the 32-character hex ownership token of the domain.",
+    "syncPubKeyDomain": "domainconnect.hostsrc.com",
+    "syncRedirectDomain": "control.hostsrc.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "groupId": "cname",
+            "host": "@",
+            "pointsTo": "%target%.hostsrc.app",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "groupId": "verification",
+            "host": "_hostsrc-challenge",
+            "data": "hostsrc-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

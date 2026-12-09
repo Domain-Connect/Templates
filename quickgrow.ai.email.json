@@ -1,0 +1,54 @@
+{
+  "providerId": "quickgrow.ai",
+  "providerName": "QuickGrow",
+  "serviceId": "email",
+  "serviceName": "QuickGrow Email",
+  "version": 1,
+  "logoUrl": "https://app.quickgrow.ai/brand/app-icon.svg",
+  "description": "Authenticates a customer's sending domain for QuickGrow email: DKIM key, return path, bounce (MAIL FROM) address, link tracking and a starter DMARC policy.",
+  "variableDescription": "dkimkey: DKIM selector label (e.g. grow1a2b3c). dkimpublickey: base64 RSA public key of that selector. mailfromid: per-domain label of the bounce target under mf.quickgrow.ai.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "quickgrow.ai",
+  "syncRedirectDomain": "app.quickgrow.ai",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimkey%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimpublickey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "returnpath",
+      "type": "CNAME",
+      "host": "bounces",
+      "pointsTo": "mail.quickgrow.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "CNAME",
+      "host": "bounce",
+      "pointsTo": "%mailfromid%.mf.quickgrow.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "t",
+      "pointsTo": "track.quickgrow.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

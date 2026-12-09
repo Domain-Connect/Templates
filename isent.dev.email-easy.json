@@ -1,0 +1,55 @@
+{
+  "providerId": "isent.dev",
+  "providerName": "isent",
+  "serviceId": "email-easy",
+  "serviceName": "isent email sending",
+  "version": 1,
+  "description": "Verifies the domain with isent and lets isent send email from it: an ownership TXT record, three DKIM CNAME records and the return-path MX and SPF records.",
+  "variableDescription": "verify: the domain's ownership token. dkim1, dkim2, dkim3: the DKIM tokens. returnpath: the return-path subdomain, for example send. region: the sending region, for example us-east-1.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "isent.dev",
+  "syncRedirectDomain": "isent.dev",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_isent",
+      "data": "isent-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "isent-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "%returnpath%",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "%returnpath%",
+      "spfRules": "include:_spf.isent.dev",
+      "ttl": 3600
+    }
+  ]
+}

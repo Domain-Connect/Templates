@@ -1,0 +1,20 @@
+{
+  "providerId": "heisthq.com",
+  "providerName": "Heist",
+  "serviceId": "domainverification",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://api.heisthq.com/mcp-icon.png",
+  "description": "Adds the TXT record that proves domain ownership to Heist before it runs security tests against the domain.",
+  "variableDescription": "token is the per-domain verification token issued by Heist.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "heisthq.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_heist-challenge",
+      "data": "heist-domain-verification=%token%",
+      "ttl": 300
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+    "providerId": "dispracloud.app",
+    "providerName": "Dispra Cloud",
+    "serviceId": "customdomain",
+    "serviceName": "Custom domain (subdomain)",
+    "version": 1,
+    "logoUrl": "https://cloud.dispralabs.com/favicon.svg",
+    "syncBlock": false,
+    "syncPubKeyDomain": "dispracloud.app",
+    "syncRedirectDomain": "cloud.dispralabs.com,cloud.dev.dispralabs.com",
+    "description": "Connect a subdomain (for example www or app) to an application on Dispra Cloud: a CNAME to the application's Dispra Cloud hostname and a TXT record that proves ownership.",
+    "variableDescription": "target: the application's Dispra Cloud hostname, for example my-app-1a2b3c4d.in.dispracloud.app. verify: the domain's ownership token (32 hexadecimal characters).",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "route",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 300,
+            "essential": "Always"
+        },
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "_dispra-verify",
+            "data": "dispra-verify=%verify%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "dispra-verify=",
+            "essential": "Always"
+        }
+    ]
+}

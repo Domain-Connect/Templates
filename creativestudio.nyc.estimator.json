@@ -1,0 +1,21 @@
+{
+  "providerId": "creativestudio.nyc",
+  "providerName": "Creative.Studio",
+  "serviceId": "estimator",
+  "serviceName": "Estimates website and email",
+  "version": 1,
+  "logoUrl": "https://family-air-estimates.vercel.app/icon.png",
+  "description": "Connects estimates.<your domain> to your Creative.Studio estimator so customers open estimates on your own website, and sets up sending email from send.<your domain>. Your existing website and email are not changed.",
+  "variableDescription": "dkimkey: the public email signing key for send.<domain> (the part after p=); region: the Amazon SES region that receives bounce reports for send.<domain>, e.g. us-east-1",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "creativestudio.nyc",
+  "syncRedirectDomain": "family-air-estimates.vercel.app",
+  "hostRequired": false,
+  "records": [
+    { "type": "CNAME", "host": "estimates", "pointsTo": "cname.vercel-dns.com", "ttl": 3600 },
+    { "type": "TXT", "host": "resend._domainkey.send", "data": "p=%dkimkey%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "type": "MX", "host": "send", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com" }
+  ]
+}

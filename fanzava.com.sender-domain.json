@@ -1,0 +1,123 @@
+{
+  "providerId": "fanzava.com",
+  "providerName": "Fanzava",
+  "serviceId": "sender-domain",
+  "serviceName": "Fanzava hub email",
+  "version": 1,
+  "logoUrl": "https://www.fanzava.com/favicon.svg",
+  "description": "Lets a Fanzava hub send its email from this domain: an ownership TXT, Amazon SES Easy DKIM, a custom MAIL FROM per email region, and DMARC.",
+  "variableDescription": "verifytoken: per-hub ownership token. dkim1-dkim3: SES Easy DKIM selectors. dmarcpolicy: none, quarantine or reject. dmarcrua: aggregate report mailbox. Groups: core always; mailfrom-<zone> for each email region the hub sends from.",
+  "syncPubKeyDomain": "fanzava.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_fanzava-verify",
+      "data": "%verifytoken%",
+      "ttl": 3600,
+      "groupId": "core",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 300,
+      "groupId": "core"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 300,
+      "groupId": "core"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 300,
+      "groupId": "core"
+    },
+    {
+      "type": "MX",
+      "host": "bounce-au",
+      "pointsTo": "feedback-smtp.ap-southeast-2.amazonses.com",
+      "priority": 10,
+      "ttl": 300,
+      "groupId": "mailfrom-au"
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce-au",
+      "spfRules": "include:amazonses.com",
+      "groupId": "mailfrom-au"
+    },
+    {
+      "type": "MX",
+      "host": "bounce-us",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 300,
+      "groupId": "mailfrom-us"
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce-us",
+      "spfRules": "include:amazonses.com",
+      "groupId": "mailfrom-us"
+    },
+    {
+      "type": "MX",
+      "host": "bounce-eu",
+      "pointsTo": "feedback-smtp.eu-central-1.amazonses.com",
+      "priority": 10,
+      "ttl": 300,
+      "groupId": "mailfrom-eu"
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce-eu",
+      "spfRules": "include:amazonses.com",
+      "groupId": "mailfrom-eu"
+    },
+    {
+      "type": "MX",
+      "host": "bounce-uk",
+      "pointsTo": "feedback-smtp.eu-west-2.amazonses.com",
+      "priority": 10,
+      "ttl": 300,
+      "groupId": "mailfrom-uk"
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce-uk",
+      "spfRules": "include:amazonses.com",
+      "groupId": "mailfrom-uk"
+    },
+    {
+      "type": "MX",
+      "host": "bounce-fr",
+      "pointsTo": "feedback-smtp.eu-west-3.amazonses.com",
+      "priority": 10,
+      "ttl": 300,
+      "groupId": "mailfrom-fr"
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce-fr",
+      "spfRules": "include:amazonses.com",
+      "groupId": "mailfrom-fr"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%dmarcpolicy%; rua=mailto:%dmarcrua%",
+      "ttl": 3600,
+      "groupId": "core",
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

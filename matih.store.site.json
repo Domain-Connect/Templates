@@ -1,0 +1,29 @@
+{
+    "providerId": "matih.store",
+    "providerName": "Matih",
+    "serviceId": "site",
+    "serviceName": "Matih shop website",
+    "version": 1,
+    "logoUrl": "https://business.matih.ai/matih-logo.png",
+    "description": "Connects a shop's own domain (www, or another name the owner picks) to the shop's website on Matih: a CNAME to the shop's address on Matih's edge, and a TXT record that proves this shop owns the name.",
+    "variableDescription": "%sitekey%: the shop website's key on Matih's edge (lower-case letters and digits); %token%: this shop's ownership proof for this name (lower-case letters and digits)",
+    "syncPubKeyDomain": "domainconnect.matih.store",
+    "syncRedirectDomain": "business.matih.ai",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "s-%sitekey%.edge.matih.store",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_matih",
+            "data": "mb-site-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "mb-site-verify="
+        }
+    ]
+}

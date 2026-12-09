@@ -1,0 +1,16 @@
+{
+  "providerId": "combusinesscenter.com",
+  "providerName": "COM Business Center",
+  "serviceId": "site",
+  "serviceName": "Store and website",
+  "version": 1,
+  "logoUrl": "https://img.combusinesscenter.com/com-logo.svg",
+  "description": "Points a host of the business's own domain (for example www or shop) to its COM Business Center store or website.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "combc.us",
+  "syncRedirectDomain": "combusinesscenter.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "connect.combc.us", "ttl": 3600 }
+  ]
+}

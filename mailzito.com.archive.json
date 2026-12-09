@@ -1,0 +1,22 @@
+{
+  "providerId": "mailzito.com",
+  "providerName": "MailZito",
+  "serviceId": "archive",
+  "serviceName": "Newsletter archive on your domain",
+  "version": 1,
+  "logoUrl": "https://mailzito.com/icon.svg",
+  "description": "Shows your public newsletter archive on a subdomain you choose (for example news.yourcompany.com). Adds one CNAME record for that subdomain only; your website and email are not changed.",
+  "variableDescription": "none; the subdomain is chosen with the standard host parameter (hostRequired)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.mailzito.com",
+  "syncRedirectDomain": "app.mailzito.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "newsletters.mailzito.com",
+      "ttl": 3600
+    }
+  ]
+}

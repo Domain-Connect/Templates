@@ -1,0 +1,21 @@
+{
+  "providerId": "frithx.com",
+  "providerName": "FrithX",
+  "serviceId": "domain-verification",
+  "serviceName": "FrithX domain verification",
+  "version": 1,
+  "logoUrl": "https://www.frithx.com/images/FrithX_Seal_icon.png",
+  "description": "Adds the TXT record FrithX uses to verify you own this domain before serving its consent banner.",
+  "variableDescription": "token: the hex part of the domain's FrithX verification token (shown in the FrithX dashboard)",
+  "syncPubKeyDomain": "frithx.com",
+  "syncRedirectDomain": "app.frithx.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_frithx-verify",
+      "data": "frithx-verify-%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

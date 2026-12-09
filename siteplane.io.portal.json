@@ -1,0 +1,32 @@
+{
+  "providerId": "siteplane.io",
+  "providerName": "Siteplane",
+  "serviceId": "portal",
+  "serviceName": "Siteplane client portal on a subdomain",
+  "version": 1,
+  "logoUrl": "https://siteplane.io/domain-connect/logo.svg",
+  "description": "Connects a subdomain, passed as host (for example portal), to the client portal Siteplane hosts for the customer on Vercel. The portal group adds the CNAME record. The optional vercel-verification group adds the TXT record Vercel asks for at the zone apex when the domain is already used on another Vercel account; it is marked OnApply, so removing it later leaves the portal's record in place.",
+  "variableDescription": "%vercelcode%: Vercel's verification code for the host, the part after the comma in vc-domain-verify=<host>,<code>.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "siteplane.io",
+  "syncRedirectDomain": "siteplane.io",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "portal",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "vercel-verification",
+      "type": "TXT",
+      "host": "_vercel.%domain%.",
+      "data": "vc-domain-verify=%fqdn%,%vercelcode%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    }
+  ]
+}

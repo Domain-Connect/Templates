@@ -1,0 +1,24 @@
+{
+    "providerId": "shopsentry.com",
+    "providerName": "Shop Sentry",
+    "serviceId": "emailprotection",
+    "serviceName": "DMARC reject policy for domains that don't send email",
+    "version": 1,
+    "logoUrl": "https://app.shopsentry.com/images/shopsentry-logo.svg",
+    "description": "Publishes a DMARC policy of reject for a domain that sends no email. Shop Sentry only offers it when no DMARC record exists, because some DNS providers add template records next to existing ones.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.shopsentry.com",
+    "syncRedirectDomain": "app.shopsentry.com",
+    "records": [
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=reject",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

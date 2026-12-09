@@ -1,0 +1,35 @@
+{
+  "providerId": "repeatcrew.com",
+  "providerName": "RepeatCrew",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://repeatcrew.com/brand/logo-mark.png",
+  "description": "Lets a business send email from its own domain through RepeatCrew. Adds the sending records only: a DKIM key at resend._domainkey, and an SPF rule (merged with any existing SPF through SPFM) and a bounce MX record on the send subdomain. The domain's own MX, SPF and website records are left alone, so existing mailboxes keep working. Applied at the email domain (a host is passed when it is a subdomain); RepeatCrew signs every request.",
+  "variableDescription": "dkimkey: the DKIM public key (the part after p=). region: the sending region of the bounce host, e.g. us-east-1.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.repeatcrew.com",
+  "syncRedirectDomain": "repeatcrew.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}

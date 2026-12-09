@@ -1,0 +1,19 @@
+{
+    "providerId": "corpuscorp.us",
+    "providerName": "Corpus",
+    "serviceId": "record",
+    "serviceName": "Corpus record",
+    "version": 1,
+    "logoUrl": "https://gist.githubusercontent.com/NateCorpus/9172bc3f1fdbb4ba145f1d3d370daa94/raw/ff48d62778acddac18201db8b99604222b9b3429/logo.svg",
+    "description": "Points record on this domain at the artist's Corpus record.",
+    "syncPubKeyDomain": "corpuscorp.us",
+    "syncRedirectDomain": "corpuscorp.us",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "record",
+            "pointsTo": "fallback.corpuscorp.us",
+            "ttl": "3600"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+  "providerId": "konrado.ai",
+  "providerName": "Konrado",
+  "serviceId": "email-sending",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://app.konrado.ai/konrado-logo-mark.svg",
+  "description": "Lets Konrado send a customer's support replies from their own domain through Resend: the DKIM key, the bounce MX and SPF on send, the return-path CNAME on rsend.",
+  "variableDescription": "dkimkey: the base64 DKIM public key Resend issued for this domain, without p=. region: the domain's Resend region, as in feedback-smtp.<region>.amazonses.com (eu-west-1). rsend: the label before .rmta.net in the return-path CNAME (send.forge today).",
+  "syncPubKeyDomain": "konrado.ai",
+  "syncRedirectDomain": "app.konrado.ai",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    { "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com" },
+    { "type": "CNAME", "host": "rsend", "pointsTo": "%rsend%.rmta.net", "ttl": 3600 }
+  ]
+}

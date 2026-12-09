@@ -1,0 +1,53 @@
+{
+  "providerId": "woengage.com",
+  "providerName": "WoEngage",
+  "serviceId": "email-sending",
+  "serviceName": "WoEngage email sending domain",
+  "version": 2,
+  "logoUrl": "https://app.woengage.com/woengage-logo-transparent.png",
+  "description": "Verifies your domain for sending email through WoEngage: an ownership record, DKIM signing keys, a bounce (MAIL FROM) subdomain and its SPF record.",
+  "variableDescription": "dkim1, dkim2, dkim3: Amazon SES DKIM tokens for the domain; sesregion: the AWS region WoEngage sends from, e.g. us-east-1; verifytoken: the code that proves this WoEngage account set the domain up",
+  "syncBlock": false,
+  "syncPubKeyDomain": "woengage.com",
+  "syncRedirectDomain": "app.woengage.com,devapp.woengage.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_woengage-verify",
+      "data": "woengage-verify=%verifytoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "wobounce",
+      "pointsTo": "feedback-smtp.%sesregion%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "wobounce",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}

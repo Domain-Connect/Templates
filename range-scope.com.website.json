@@ -1,0 +1,22 @@
+{
+  "providerId": "range-scope.com",
+  "providerName": "RangeScope",
+  "serviceId": "website",
+  "serviceName": "RangeScope website (sub-domain)",
+  "version": 1,
+  "logoUrl": "https://manage.range-scope.com/favicon.svg",
+  "description": "Points a sub-domain, such as www or book, at the shooting range's website hosted by RangeScope.",
+  "variableDescription": "target: the host name RangeScope's hosting gives for this sub-domain, such as cname.vercel-dns.com",
+  "syncBlock": false,
+  "syncPubKeyDomain": "range-scope.com",
+  "syncRedirectDomain": "range-scope.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}

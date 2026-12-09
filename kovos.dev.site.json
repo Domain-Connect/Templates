@@ -1,0 +1,43 @@
+{
+  "providerId": "kovos.dev",
+  "providerName": "Kovos",
+  "serviceId": "site",
+  "serviceName": "Kovos website",
+  "version": 1,
+  "logoUrl": "https://kovos.dev/kovos-logo-192.png",
+  "description": "Points the domain (and www) to a website published with Kovos",
+  "variableDescription": "ip: IPv4 address of the Kovos server; ipv6: IPv6 address of the Kovos server",
+  "syncPubKeyDomain": "kovos.dev",
+  "syncRedirectDomain": "kovos.dev",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "racine",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "racine",
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "%ipv6%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "A",
+      "host": "www",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "AAAA",
+      "host": "www",
+      "pointsTo": "%ipv6%",
+      "ttl": 3600
+    }
+  ]
+}

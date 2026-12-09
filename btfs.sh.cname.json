@@ -1,0 +1,17 @@
+{
+  "providerId": "btfs.sh",
+  "providerName": "btfs.sh",
+  "serviceId": "cname",
+  "serviceName": "Custom domain (CNAME only)",
+  "version": 1,
+  "logoUrl": "https://btfs.sh/logo.svg",
+  "description": "Points a subdomain at the hosting service of the app that sent you here.",
+  "variableDescription": "target: hostname the subdomain should point to",
+  "sharedProviderName": true,
+  "shared": true,
+  "hostRequired": true,
+  "syncPubKeyDomain": "btfs.sh",
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%target%", "ttl": 3600 }
+  ]
+}

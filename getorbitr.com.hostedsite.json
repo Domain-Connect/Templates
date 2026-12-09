@@ -1,0 +1,26 @@
+{
+  "providerId": "getorbitr.com",
+  "providerName": "Orbitr",
+  "serviceId": "hostedsite",
+  "serviceName": "Orbitr hosted website",
+  "version": 1,
+  "description": "Points a subdomain such as www at a website hosted by Orbitr and proves the domain owner asked for it.",
+  "variableDescription": "cfownership: the ownership value Orbitr's host shows for this address",
+  "syncBlock": false,
+  "syncPubKeyDomain": "getorbitr.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "fallback.orbitr.site",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%cfownership%",
+      "ttl": 3600
+    }
+  ]
+}

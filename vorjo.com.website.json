@@ -1,0 +1,22 @@
+{
+  "providerId": "vorjo.com",
+  "providerName": "Vorjo",
+  "serviceId": "website",
+  "serviceName": "Vorjo website",
+  "version": 1,
+  "logoUrl": "https://vorjo.com/brand/logo.svg",
+  "description": "Connects a subdomain (for example www) to a website hosted on Vorjo with one CNAME record. Applied with the host parameter set to the subdomain.",
+  "variableDescription": "target: the Vorjo hostname customer domains point at (customers.vorjo.site in production).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "vorjo.com",
+  "syncRedirectDomain": "vorjo.com,portal.vorjo.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}

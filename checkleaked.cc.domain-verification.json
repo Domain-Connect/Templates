@@ -1,0 +1,23 @@
+{
+  "providerId": "checkleaked.cc",
+  "providerName": "CheckLeaked.cc",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://checkleaked.cc/icons/512.png",
+  "description": "Proves to CheckLeaked.cc that you control the domain, so its exposed accounts are shown to you.",
+  "variableDescription": "%token%: the verification token CheckLeaked.cc issued for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "checkleaked.cc",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "ttl": 3600,
+      "data": "checkleaked-verify=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "checkleaked-verify=",
+      "essential": "OnApply"
+    }
+  ]
+}

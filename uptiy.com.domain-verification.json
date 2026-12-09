@@ -1,0 +1,22 @@
+{
+  "providerId": "uptiy.com",
+  "providerName": "Uptiy",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://uptiy.com/favicon.svg",
+  "description": "Adds the TXT record that proves to Uptiy you control a domain, so it may load-test and security-scan it. %token% is the per-domain token Uptiy shows.",
+  "variableDescription": "token: the domain's Uptiy verification token",
+  "syncBlock": false,
+  "syncPubKeyDomain": "uptiy.com",
+  "syncRedirectDomain": "uptiy.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_uptiy-verify",
+      "data": "uptiy-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

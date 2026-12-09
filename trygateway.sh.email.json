@@ -1,0 +1,60 @@
+{
+  "providerId": "trygateway.sh",
+  "providerName": "Gateway",
+  "serviceId": "email",
+  "serviceName": "Gateway email",
+  "version": 1,
+  "logoUrl": "https://trygateway.sh/favicon.svg",
+  "description": "Sends and receives email from your domain with Gateway: three DKIM records, a return path for bounces with its SPF record, and an MX record for the subdomain that receives mail.",
+  "variableDescription": "dkim1, dkim2 and dkim3 are the domain's DKIM tokens; receive is the subdomain label that receives mail.",
+  "syncBlock": false,
+  "shared": false,
+  "syncPubKeyDomain": "domainconnect.trygateway.sh",
+  "syncRedirectDomain": "trygateway.sh",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "send",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 1800
+    },
+    {
+      "groupId": "send",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 1800
+    },
+    {
+      "groupId": "send",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 1800
+    },
+    {
+      "groupId": "send",
+      "type": "MX",
+      "host": "gw-bounces",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 1800
+    },
+    {
+      "groupId": "send",
+      "type": "SPFM",
+      "host": "gw-bounces",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "receive",
+      "type": "MX",
+      "host": "%receive%",
+      "pointsTo": "inbound-smtp.us-east-1.amazonaws.com",
+      "priority": 10,
+      "ttl": 1800
+    }
+  ]
+}

@@ -3,9 +3,11 @@
   "providerName": "Automasend",
   "serviceId": "email-forwarding",
   "serviceName": "Automasend Email Forwarding",
-  "version": 1,
+  "version": 2,
   "syncPubKeyDomain": "automasend.com",
   "syncRedirectDomain": "automasend.com",
+  "description": "Configures MX, SPF, and DKIM CNAME records for custom domain email forwarding and outbound sending with Automasend.",
+  "logoUrl": "https://automasend.com/icons/app-icon.png",
   "records": [
     {
       "type": "MX",
@@ -24,7 +26,14 @@
     {
       "type": "SPFM",
       "host": "@",
-      "spfRules": "include:_spf.cloudflare.net"
+      "spfRules": "include:automasend.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "automasend._domainkey",
+      "pointsTo": "s20261114777._domainkey.fwd.automasend.com",
+      "ttl": 3600
     }
   ]
 }

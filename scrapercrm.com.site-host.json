@@ -1,0 +1,39 @@
+{
+	"providerId": "scrapercrm.com",
+	"providerName": "scraperCRM",
+	"serviceId": "site-host",
+	"serviceName": "Connect your domain to your scraperCRM website",
+	"version": 1,
+	"logoUrl": "https://www.scrapercrm.com/assets/icons/icon-192x192.png",
+	"description": "Points the domain (or a subdomain) at the website made with scraperCRM, adds www for a domain apex, and adds the ownership check record.",
+	"variableDescription": "ip: scraperCRM's serving address (IPv4). token: the ownership check value shown in the customer's Website Maker. Groups: 'site' (the host and the check record, always applied), 'www' (applied for a domain apex only).",
+	"syncBlock": false,
+	"sharedProviderName": false,
+	"hostRequired": false,
+	"syncPubKeyDomain": "scrapercrm.com",
+	"syncRedirectDomain": "www.scrapercrm.com",
+	"records": [
+		{
+			"groupId": "site",
+			"type": "A",
+			"host": "@",
+			"pointsTo": "%ip%",
+			"ttl": 1800
+		},
+		{
+			"groupId": "www",
+			"type": "A",
+			"host": "www",
+			"pointsTo": "%ip%",
+			"ttl": 1800
+		},
+		{
+			"groupId": "site",
+			"type": "TXT",
+			"host": "_scrapercrm-verify",
+			"data": "%token%",
+			"ttl": 1800,
+			"txtConflictMatchingMode": "All"
+		}
+	]
+}

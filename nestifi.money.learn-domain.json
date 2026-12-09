@@ -1,0 +1,31 @@
+{
+  "providerId": "nestifi.money",
+  "providerName": "NestiFi",
+  "serviceId": "learn-domain",
+  "serviceName": "NestiFi Learn custom domain",
+  "version": 1,
+  "logoUrl": "https://learn.nestifi.money/brand/logos/nestifi-full-logo.svg",
+  "description": "Points a domain or subdomain at a NestiFi Learn Learning Center and adds the TXT record that proves the organisation owns it.",
+  "variableDescription": "%claim% is the NestiFi Learn domain claim id, written into the ownership TXT record.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "nestifi.money",
+  "syncRedirectDomain": "learn.nestifi.money",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_nestifi-learn",
+      "data": "nestifi-learn=%claim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "nestifi-learn="
+    }
+  ]
+}

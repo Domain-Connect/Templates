@@ -1,0 +1,46 @@
+{
+  "providerId": "levitateapp.com",
+  "providerName": "Levitate",
+  "serviceId": "website",
+  "serviceName": "Levitate Website",
+  "version": 1,
+  "logoUrl": "https://www.levitate.ai/nav-logo.svg",
+  "description": "Points a domain at a website built by Levitate: the site's CNAME, its apex addresses and its TLS certificate validation record. Email and other records are not touched.",
+  "variableDescription": "target: the hosting platform's CNAME target; ip1/ip2: the platform's apex addresses; txtvalue: the certificate validation token.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "levitateapp.com",
+  "syncRedirectDomain": "dns-auto-launch.levitateinternal.tools",
+  "records": [
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip1%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip2%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "txtwww",
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www",
+      "data": "%txtvalue%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

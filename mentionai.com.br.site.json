@@ -1,0 +1,30 @@
+{
+  "providerId": "mentionai.com.br",
+  "providerName": "Mention",
+  "serviceId": "site",
+  "serviceName": "Site e blog da Mention",
+  "version": 1,
+  "logoUrl": "https://www.mentionai.com.br/brand/mention-symbol.png",
+  "description": "Liga um endereço do seu domínio (como blog.seunegocio.com.br) ao site publicado pela Mention: um registro TXT que prova que o domínio é seu e um CNAME para os sites da Mention. Autorize só se foi você quem começou esta ligação no seu painel da Mention.",
+  "variableDescription": "token: código de verificação do endereço, gerado pela Mention",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mentionai.com.br",
+  "syncRedirectDomain": "www.mentionai.com.br",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "clientes.mentionai.com.br",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_mention-verify",
+      "data": "mention-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "mention-verify="
+    }
+  ]
+}

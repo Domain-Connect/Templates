@@ -1,0 +1,45 @@
+{
+    "providerId": "craftintertech.co.th",
+    "providerName": "Craft Intertech",
+    "serviceId": "mailcraft",
+    "serviceName": "MailCraft transactional email",
+    "version": 1,
+    "logoUrl": "https://send.craftintertech.co.th/favicon.svg",
+    "description": "Authenticates a sending domain for MailCraft transactional email: DKIM public key, Return-Path (bounce) CNAME, SPF include via SPFM, and an optional starter DMARC policy (group 'dmarc', applied only when the domain has no DMARC record).",
+    "variableDescription": "selector: DKIM selector label (e.g. maas); dkimkey: base64 RSA public key of the DKIM key pair; bounceid: per-sender bounce label, the CNAME target is %bounceid%.bounce.craftintertech.co.th",
+    "syncPubKeyDomain": "craftintertech.co.th",
+    "syncRedirectDomain": "send.craftintertech.co.th",
+    "records": [
+        {
+            "type": "TXT",
+            "groupId": "mail",
+            "host": "%selector%._domainkey",
+            "ttl": "3600",
+            "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+            "txtConflictMatchingMode": "None"
+        },
+        {
+            "type": "CNAME",
+            "groupId": "mail",
+            "host": "bounce",
+            "pointsTo": "%bounceid%.bounce.craftintertech.co.th",
+            "ttl": "3600"
+        },
+        {
+            "type": "SPFM",
+            "groupId": "mail",
+            "host": "@",
+            "spfRules": "include:_spf.craftintertech.co.th"
+        },
+        {
+            "type": "TXT",
+            "groupId": "dmarc",
+            "essential": "OnApply",
+            "host": "_dmarc",
+            "ttl": "3600",
+            "data": "v=DMARC1; p=none",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        }
+    ]
+}
