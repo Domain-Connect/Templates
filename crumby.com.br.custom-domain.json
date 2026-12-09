@@ -1,0 +1,21 @@
+{
+  "providerId": "crumby.com.br",
+  "providerName": "Crumby",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "logoUrl": "https://crumby.com.br/favicon.ico",
+  "description": "Points a subdomain to the business page hosted on Crumby.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "crumby.com.br",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.crumby.com.br",
+      "ttl": 3600
+    }
+  ]
+}
