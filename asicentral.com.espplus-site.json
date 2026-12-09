@@ -1,0 +1,21 @@
+{
+  "providerId": "asicentral.com",
+  "providerName": "ASI",
+  "serviceId": "espplus-site",
+  "serviceName": "ESP+ Websites and Stores",
+  "version": 1,
+  "logoUrl": "https://asicentral.com/wp-content/themes/asitheme/images/logo.svg",
+  "description": "Points a subdomain at an ESP+ Website or Store with a CNAME to the ESP+ storefront host",
+  "variableDescription": "target: the ESP+ storefront host the subdomain is a CNAME of",
+  "syncBlock": false,
+  "syncPubKeyDomain": "asicentral.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}
