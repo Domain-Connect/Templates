@@ -1,19 +1,20 @@
 {
-  "providerId": "likas.dev",
-  "providerName": "likas.dev",
-  "serviceId": "website",
-  "serviceName": "likas.dev website",
-  "version": 1,
-  "logoUrl": "https://likas.dev/public/icons/icon-512-20261008.png",
-  "description": "Points www of the customer's domain at the website likas.dev built for them (served through Cloudflare for SaaS at sites.likas.dev). The root domain is forwarded to www by the customer.",
-  "syncPubKeyDomain": "likas.dev",
-  "syncRedirectDomain": "likas.dev",
-  "records": [
-    {
-      "type": "CNAME",
-      "host": "www",
-      "pointsTo": "sites.likas.dev",
-      "ttl": 3600
-    }
-  ]
+    "providerId": "likas.dev",
+    "providerName": "likas.dev",
+    "serviceId": "website",
+    "serviceName": "likas.dev website",
+    "version": 1,
+    "logoUrl": "https://likas.dev/public/icons/icon-512-20261008.png",
+    "description": "Points www of the customer's domain at the website likas.dev built for them (served through Cloudflare for SaaS; each connection gets its own target under sites.likas.dev, so a record left behind by a former customer proves nothing). The root domain is forwarded to www by the customer.",
+    "syncPubKeyDomain": "likas.dev",
+    "syncRedirectDomain": "likas.dev",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%site%.sites.likas.dev",
+            "ttl": 3600
+        }
+    ],
+    "variableDescription": "site: a 12-character label likas.dev gives each connection, so the CNAME target is unique to that customer site (for example k3j9x0q2m7a1.sites.likas.dev)"
 }

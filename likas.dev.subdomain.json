@@ -1,20 +1,21 @@
 {
-  "providerId": "likas.dev",
-  "providerName": "likas.dev",
-  "serviceId": "subdomain",
-  "serviceName": "likas.dev website on a subdomain",
-  "version": 1,
-  "logoUrl": "https://likas.dev/public/icons/icon-512-20261008.png",
-  "description": "Points a subdomain of the customer's domain (for example shop.example.com) at the website likas.dev built for them (served through Cloudflare for SaaS at sites.likas.dev).",
-  "syncPubKeyDomain": "likas.dev",
-  "syncRedirectDomain": "likas.dev",
-  "hostRequired": true,
-  "records": [
-    {
-      "type": "CNAME",
-      "host": "@",
-      "pointsTo": "sites.likas.dev",
-      "ttl": 3600
-    }
-  ]
+    "providerId": "likas.dev",
+    "providerName": "likas.dev",
+    "serviceId": "subdomain",
+    "serviceName": "likas.dev website on a subdomain",
+    "version": 1,
+    "logoUrl": "https://likas.dev/public/icons/icon-512-20261008.png",
+    "description": "Points a subdomain of the customer's domain (for example shop.example.com) at the website likas.dev built for them (served through Cloudflare for SaaS; each connection gets its own target under sites.likas.dev, so a record left behind by a former customer proves nothing).",
+    "syncPubKeyDomain": "likas.dev",
+    "syncRedirectDomain": "likas.dev",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%site%.sites.likas.dev",
+            "ttl": 3600
+        }
+    ],
+    "variableDescription": "site: a 12-character label likas.dev gives each connection, so the CNAME target is unique to that customer site (for example k3j9x0q2m7a1.sites.likas.dev)"
 }
