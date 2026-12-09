@@ -1,0 +1,27 @@
+{
+  "providerId": "akkropay.app",
+  "providerName": "AkkroPay",
+  "serviceId": "checkout",
+  "serviceName": "Checkout domain",
+  "version": 1,
+  "syncPubKeyDomain": "domainconnect.akkropay.app",
+  "syncBlock": false,
+  "hostRequired": true,
+  "variableDescription": "%dcvTarget%: Exact Cloudflare SaaS delegated DCV target for the selected checkout hostname, provisioned by AkkroPay.",
+  "logoUrl": "https://docs.akkropay.app/assets/akkro-icon.svg",
+  "syncRedirectDomain": "finance.akkropay.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname-checkout.akkropay.app.",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%dcvTarget%",
+      "ttl": 300
+    }
+  ]
+}
