@@ -2,10 +2,10 @@
   "providerId": "niftrip.com",
   "providerName": "Niftrip",
   "serviceId": "advisordomain",
-  "serviceName": "Niftrip advisor website and email",
-  "version": 1,
+  "serviceName": "Niftrip advisor website, client portal and email",
+  "version": 2,
   "logoUrl": "https://niftrip.com/domain-connect/logo.svg",
-  "description": "Points www at the advisor's Niftrip website, forwards the bare domain to https://www, and sets up the domain's email on Niftrip's Google Workspace: Google verification, MX, Google in SPF, a DKIM key Niftrip publishes, and a DMARC record when the domain has none. Each part is its own group so only the parts the advisor chose are applied.",
+  "description": "Points www at the advisor's Niftrip website, forwards the bare domain to https://www, points trips at the advisor's Niftrip client portal when used without the Niftrip website, and sets up the domain's email on Niftrip's Google Workspace: Google verification, MX, Google in SPF, a DKIM key Niftrip publishes, and a DMARC record when the domain has none. Each part is its own group so only the parts the advisor chose are applied.",
   "variableDescription": "gsv: the Google Site Verification token for this domain (the part after google-site-verification=); dkimid: Niftrip's id for this domain's DKIM key, published by Niftrip at <dkimid>.dkim.niftrip.com; dkimkey: the base64 public key Google Admin shows (only for the dkimtxt group, used if the CNAME form is refused)",
   "syncBlock": false,
   "syncPubKeyDomain": "niftrip.com",
@@ -70,6 +70,13 @@
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1",
       "essential": "OnApply"
+    },
+    {
+      "groupId": "portal",
+      "type": "CNAME",
+      "host": "trips",
+      "pointsTo": "sites.niftrip.com",
+      "ttl": 3600
     }
   ]
 }

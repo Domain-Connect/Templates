@@ -1,0 +1,23 @@
+{
+  "providerId": "fixmydomain.net",
+  "providerName": "Fix My Domain",
+  "serviceId": "dmarc",
+  "serviceName": "One-time DMARC setup",
+  "version": 1,
+  "logoUrl": "https://fixmydomain.net/icon.svg",
+  "description": "Set a DMARC quarantine policy, preserving an existing reject policy and existing reporting destinations. No monitoring subscription is added.",
+  "variableDescription": "%policyTags%: validated DMARC tags following v=DMARC1; generated from the customer's current policy. Preserves existing reporting destinations and reject policy.",
+  "syncPubKeyDomain": "fixmydomain.net",
+  "syncRedirectDomain": "fixmydomain.net",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "data": "v=DMARC1; %policyTags%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

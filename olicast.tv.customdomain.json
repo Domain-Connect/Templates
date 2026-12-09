@@ -1,0 +1,30 @@
+{
+  "providerId": "olicast.tv",
+  "providerName": "Olicast",
+  "serviceId": "customdomain",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "logoUrl": "https://olicast.tv/favicon.svg",
+  "description": "Points a subdomain at an Olicast TV channel (CNAME to <channel>.olicast.tv) and adds the TXT record that shows the domain belongs to the channel's owner.",
+  "variableDescription": "slug: the channel's name; the CNAME points at <slug>.olicast.tv. verify: the channel's ownership code.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "olicast.tv",
+  "syncRedirectDomain": "app.olicast.tv",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%slug%.olicast.tv",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_olicast-verify",
+      "data": "olicast-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "olicast-verify="
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "providerId": "fh1.app",
+  "providerName": "Firehouse One",
+  "serviceId": "website-subdomain",
+  "serviceName": "Firehouse One department website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://fh1.app/beacon.svg",
+  "description": "Points a subdomain of a city or county domain (for example fire.examplecity.gov, applied with host=fire) at the fire department's public website on Firehouse One (https://fh1.app), the fire department app from EnRoute Firehouse Technologies, LLC. The host becomes a CNAME to the department's site, <slug>.fh1.app.",
+  "variableDescription": "slug: the department's short name on Firehouse One; its site is served at <slug>.fh1.app (lower-case letters, digits and hyphens)",
+  "syncPubKeyDomain": "domainconnect.fh1.app",
+  "syncRedirectDomain": "fh1.app,app.fh1.app,test.fh1.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%slug%.fh1.app",
+      "ttl": 3600
+    }
+  ]
+}

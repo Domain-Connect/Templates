@@ -1,0 +1,39 @@
+{
+  "providerId": "sealsby.com",
+  "providerName": "Sealsby",
+  "serviceId": "email",
+  "serviceName": "Sending domain",
+  "version": 1,
+  "description": "Verify ownership and authenticate email sent from a Sealsby workspace. Adds one dedicated ownership TXT record and three DKIM CNAME records without changing website, mail routing, SPF or DMARC settings.",
+  "variableDescription": "%verification%: existing Sealsby domain ownership token; %dkim1%: first DKIM selector; %dkim2%: second DKIM selector; %dkim3%: third DKIM selector",
+  "syncPubKeyDomain": "sealsby.com",
+  "syncRedirectDomain": "sealsby.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_sealsby-verification",
+      "data": "%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}
