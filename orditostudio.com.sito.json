@@ -1,0 +1,37 @@
+{
+    "providerId": "orditostudio.com",
+    "providerName": "Ordito Studio",
+    "serviceId": "sito",
+    "serviceName": "Sito web Ordito Studio",
+    "version": 1,
+    "logoUrl": "https://www.orditostudio.com/apple-icon.png",
+    "description": "Points the domain and its www to the website built and hosted by Ordito Studio (on Vercel), and adds the Google Search Console verification TXT. Email records are never touched.",
+    "variableDescription": "gsv: the token of the google-site-verification TXT record, given by Google Search Console for this domain.",
+    "syncPubKeyDomain": "orditostudio.com",
+    "syncRedirectDomain": "orditostudio.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "76.76.21.21",
+            "ttl": 3600,
+            "groupId": "sito"
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "cname.vercel-dns.com",
+            "ttl": 3600,
+            "groupId": "sito"
+        },
+        {
+            "type": "TXT",
+            "host": "@",
+            "data": "google-site-verification=%gsv%",
+            "ttl": 3600,
+            "groupId": "verifica",
+            "txtConflictMatchingMode": "None"
+        }
+    ]
+}
