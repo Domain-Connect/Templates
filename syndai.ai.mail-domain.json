@@ -1,0 +1,18 @@
+{
+  "providerId": "syndai.ai",
+  "providerName": "Syndai",
+  "serviceId": "mail-domain",
+  "serviceName": "Email from your own domain",
+  "version": 1,
+  "logoUrl": "https://syndai.ai/icon.png",
+  "description": "Lets your app send email from this address (mail.yourdomain.com) through Syndai's mail provider: a DKIM key, and a return path with its SPF. Your own inbox and its records are not touched.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "domainconnect.syndai.ai",
+  "records": [
+    { "type": "TXT", "host": "resend._domainkey", "data": "p=%dkim%", "ttl": 3600 },
+    { "type": "CNAME", "host": "rsend", "pointsTo": "rsend.forge.rmta.net", "ttl": 3600 },
+    { "type": "CNAME", "host": "send", "pointsTo": "send.forge.rmta.net", "ttl": 3600 }
+  ]
+}
