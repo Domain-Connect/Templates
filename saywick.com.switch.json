@@ -1,0 +1,23 @@
+{
+  "providerId": "saywick.com",
+  "providerName": "Saywick",
+  "serviceId": "switch",
+  "serviceName": "Saywick website: switch to the new site",
+  "version": 1,
+  "logoUrl": "https://saywick.com/favicon.svg",
+  "description": "Points this name at your Saywick website. Its HTTPS certificate is already in place, so visitors go straight to the new site.",
+  "variableDescription": "target: the Saywick hostname to point at.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "domainconnect.saywick.com",
+  "syncRedirectDomain": "app.saywick.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 300
+    }
+  ]
+}
