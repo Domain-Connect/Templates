@@ -1,0 +1,24 @@
+{
+  "providerId": "officmail.com",
+  "providerName": "OfficMail",
+  "serviceId": "verify",
+  "serviceName": "OfficMail domain verification",
+  "version": 1,
+  "logoUrl": "https://officmail.com/logo.png",
+  "description": "Proves you own this domain so OfficMail can host business email for it.",
+  "variableDescription": "verifytoken: one-time token shown in the OfficMail panel",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "officmail.com",
+  "syncRedirectDomain": "auth.officmail.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_officmail-challenge",
+      "data": "officmail-verify=%verifytoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
