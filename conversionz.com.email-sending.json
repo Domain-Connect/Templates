@@ -1,0 +1,46 @@
+{
+  "providerId": "conversionz.com",
+  "providerName": "Conversionz",
+  "serviceId": "email-sending",
+  "serviceName": "Conversionz email sending",
+  "version": 1,
+  "logoUrl": "https://conversionz.com/static/logo.png",
+  "description": "Lets Conversionz send your workflow emails and auto-replies from your domain. It adds a DKIM key and the return-path records on the send subdomain; your website and mailbox records are not changed.",
+  "variableDescription": "dkimKey: the DKIM public key issued for your domain. region: the sending region of the return-path host (for example us-east-1). rsendTarget: the return-path host issued for your domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "conversionz.com",
+  "syncRedirectDomain": "conversionz.com,qa-staging.conversionz.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "outbound",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "outbound",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "forge",
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%rsendTarget%.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}
