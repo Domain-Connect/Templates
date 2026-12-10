@@ -1,0 +1,22 @@
+{
+    "providerId": "domains-twr.com",
+    "providerName": "The White Rabbit",
+    "serviceId": "connect",
+    "serviceName": "The White Rabbit custom domain",
+    "version": 1,
+    "logoUrl": "https://thewhiterabbit.app/logo.png",
+    "description": "Points a subdomain at The White Rabbit so it can serve the customer's campaigns.",
+    "variableDescription": "No variables: the subdomain comes from the host parameter.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domains-twr.com",
+    "syncRedirectDomain": "thewhiterabbit.app",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "connect.domains-twr.com",
+            "ttl": 3600
+        }
+    ]
+}
