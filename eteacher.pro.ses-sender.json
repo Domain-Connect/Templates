@@ -1,0 +1,19 @@
+{
+  "providerId": "eteacher.pro",
+  "providerName": "eTeacher PRO",
+  "serviceId": "ses-sender",
+  "serviceName": "Email sending",
+  "version": 1,
+  "description": "eTeacher PRO email sending: the three DKIM CNAMEs, the MAIL FROM MX and the SPF record that let a sending subdomain deliver mail through eTeacher PRO. Five records, all under the sending subdomain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eteacher.pro",
+  "syncRedirectDomain": "ecomms.eteacher.pro",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "MX", "host": "bounce", "pointsTo": "feedback-smtp.eu-west-2.amazonses.com", "priority": "10", "ttl": 3600 },
+    { "type": "SPFM", "host": "bounce", "spfRules": "include:amazonses.com" }
+  ]
+}
