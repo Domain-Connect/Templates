@@ -1,0 +1,79 @@
+{
+  "providerId": "oserp.in",
+  "providerName": "OS Mail",
+  "logoUrl": "https://mail.oserp.in/osmail-mark.png",
+  "syncPubKeyDomain": "mail.oserp.in",
+  "syncRedirectDomain": "mail.oserp.in",
+  "hostRequired": false,
+  "serviceId": "osmail",
+  "serviceName": "OS Mail business email",
+  "version": 1,
+  "description": "Business email on your own domain with OS Mail: proves ownership, routes incoming mail to OS Mail, authorises OS Mail to send (SPF), publishes a DMARC policy and lets mail apps set themselves up.",
+  "variableDescription": "verifytoken: ownership token issued by OS Mail; mxhost, imaphost, smtphost: the OS Mail engine serving the domain (e.g. mail.oserp.in); dmarcpolicy: none, quarantine or reject.",
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "_osmail-verify",
+      "data": "osmail-verify=%verifytoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "osmail-verify="
+    },
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "%mxhost%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.mail.oserp.in"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%dmarcpolicy%; adkim=r; aspf=r; pct=100",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "mail",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "%imaphost%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "discovery",
+      "type": "SRV",
+      "name": "@",
+      "protocol": "_tcp",
+      "service": "_imaps",
+      "priority": 0,
+      "weight": 1,
+      "port": 993,
+      "target": "%imaphost%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "discovery",
+      "type": "SRV",
+      "name": "@",
+      "protocol": "_tcp",
+      "service": "_submissions",
+      "priority": 0,
+      "weight": 1,
+      "port": 465,
+      "target": "%smtphost%",
+      "ttl": 3600
+    }
+  ]
+}
