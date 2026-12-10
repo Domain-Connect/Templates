@@ -1,0 +1,14 @@
+{
+  "providerId": "chameoai.com",
+  "providerName": "Chameo",
+  "serviceId": "chameo-inbox",
+  "serviceName": "Chameo Inbox",
+  "description": "Verify domain ownership and route incoming mail to Chameo.",
+  "variableDescription": "challenge is the account-specific verification token.",
+  "version": 1,
+  "syncPubKeyDomain": "connect.chameoai.com",
+  "records": [
+    {"type": "TXT", "host": "_chameo", "data": "chameo=%challenge%", "ttl": 300, "txtConflictMatchingMode": "None"},
+    {"type": "MX", "host": "@", "pointsTo": "inbox.chameoai.com.", "priority": 10, "ttl": 300}
+  ]
+}
