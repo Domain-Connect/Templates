@@ -1,0 +1,55 @@
+{
+  "providerId": "saywick.com",
+  "providerName": "Saywick",
+  "serviceId": "prepare",
+  "serviceName": "Saywick website: HTTPS ready before the switch",
+  "version": 1,
+  "logoUrl": "https://saywick.com/favicon.svg",
+  "description": "Proves you own the domain and gets its HTTPS certificate ready for your Saywick website. These records don't change where the domain points: your current website stays up.",
+  "variableDescription": "verify: Saywick's ownership token. cfowner, wwwcfowner: Cloudflare's ownership values for the domain and its www. dcv, wwwdcv: where the certificate checks are delegated.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "domainconnect.saywick.com",
+  "syncRedirectDomain": "app.saywick.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "root",
+      "type": "TXT",
+      "host": "_saywick-verify",
+      "data": "%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "root",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%cfowner%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "root",
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%dcv%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www",
+      "data": "%wwwcfowner%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "_acme-challenge.www",
+      "pointsTo": "%wwwdcv%",
+      "ttl": 3600
+    }
+  ]
+}
