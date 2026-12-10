@@ -3,10 +3,10 @@
   "providerName": "SmartCommerce",
   "serviceId": "storefront",
   "serviceName": "Mis tiendas",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://app.smartcommerce.lat/images/logo/logo-black.png",
   "description": "Connect your domain to your SmartCommerce storefront with Cloudflare DNS.",
-  "variableDescription": "verificationLabel is cf-custom-hostname or acme-challenge, selected by SmartCommerce from the verification record issued for this hostname. verificationToken is the exact Cloudflare-issued value. Use the standard host parameter for subdomains; never include the domain or subdomain in verificationLabel.",
+  "variableDescription": "Always include the routing group. For each selected validationN group (1 through 8), verificationLabelN is either acme-challenge or cf-custom-hostname, and verificationTokenN is the exact Cloudflare-issued value for that name. Use the standard host parameter for subdomains.",
   "syncPubKeyDomain": "domainconnect.smartcommerce.lat",
   "syncRedirectDomain": "api.smartcommerce.lat",
   "hostRequired": true,
@@ -15,14 +15,72 @@
       "type": "CNAME",
       "host": "@",
       "pointsTo": "landings.smartcommerce.lat",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "routing"
     },
     {
       "type": "TXT",
-      "host": "_%verificationLabel%",
-      "data": "%verificationToken%",
+      "host": "_%verificationLabel1%",
+      "data": "%verificationToken1%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "groupId": "validation1",
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "TXT",
+      "host": "_%verificationLabel2%",
+      "data": "%verificationToken2%",
+      "ttl": 3600,
+      "groupId": "validation2",
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "TXT",
+      "host": "_%verificationLabel3%",
+      "data": "%verificationToken3%",
+      "ttl": 3600,
+      "groupId": "validation3",
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "TXT",
+      "host": "_%verificationLabel4%",
+      "data": "%verificationToken4%",
+      "ttl": 3600,
+      "groupId": "validation4",
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "TXT",
+      "host": "_%verificationLabel5%",
+      "data": "%verificationToken5%",
+      "ttl": 3600,
+      "groupId": "validation5",
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "TXT",
+      "host": "_%verificationLabel6%",
+      "data": "%verificationToken6%",
+      "ttl": 3600,
+      "groupId": "validation6",
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "TXT",
+      "host": "_%verificationLabel7%",
+      "data": "%verificationToken7%",
+      "ttl": 3600,
+      "groupId": "validation7",
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "TXT",
+      "host": "_%verificationLabel8%",
+      "data": "%verificationToken8%",
+      "ttl": 3600,
+      "groupId": "validation8",
+      "txtConflictMatchingMode": "None"
     }
   ]
 }
