@@ -5,18 +5,29 @@
     "serviceName": "The White Rabbit custom domain",
     "version": 1,
     "logoUrl": "https://thewhiterabbit.app/logo.png",
-    "description": "Points a subdomain at The White Rabbit so it can serve the customer's campaigns.",
-    "variableDescription": "No variables: the subdomain comes from the host parameter.",
+    "description": "Points a subdomain at The White Rabbit (connect.domains-twr.com) and/or adds a TXT record that proves ownership of it.",
+    "variableDescription": "%token%: verification token issued by The White Rabbit for this subdomain (group verification).",
     "syncBlock": false,
     "syncPubKeyDomain": "domains-twr.com",
     "syncRedirectDomain": "thewhiterabbit.app",
     "hostRequired": true,
     "records": [
         {
+            "groupId": "pointing",
             "type": "CNAME",
             "host": "@",
             "pointsTo": "connect.domains-twr.com",
             "ttl": 3600
+        },
+        {
+            "groupId": "verification",
+            "type": "TXT",
+            "host": "_twr-verification",
+            "data": "twr-verification=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "twr-verification=",
+            "essential": "OnApply"
         }
     ]
 }
