@@ -1,0 +1,66 @@
+{
+  "providerId": "inboxroster.com",
+  "providerName": "InboxRoster",
+  "serviceId": "mail",
+  "serviceName": "InboxRoster Mail",
+  "version": 1,
+  "logoUrl": "https://inboxroster.com/icon-512.png",
+  "description": "Sets up a domain for InboxRoster mail in stages: the ownership record (verify), Amazon SES DKIM signing records (dkim), the bounce subdomain for branded MAIL FROM (bounce), and, as a separate step the owner chooses, the root MX that routes incoming mail to InboxRoster (inbound).",
+  "variableDescription": "proof: the domain's ownership token; dkim1, dkim2, dkim3: the Amazon SES DKIM tokens for the domain; region: the Amazon SES region, for example us-east-2",
+  "syncPubKeyDomain": "inboxroster.com",
+  "syncRedirectDomain": "inboxroster.com",
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_inboxroster-verify",
+      "data": "inboxroster=%proof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "inboxroster="
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "bounce",
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "bounce",
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}
