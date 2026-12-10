@@ -8,7 +8,7 @@
   "syncBlock": false,
   "syncPubKeyDomain": "dc.centrive.uk",
   "syncRedirectDomain": "admin.centrive.uk",
-  "description": "Connect an unused domain or subdomain to Centrive Mail.",
+  "description": "Connect an unused domain or subdomain to Centrive Mail, including mail client discovery.",
   "variableDescription": "%dkimKey%: public RSA signing key generated for the mail domain; %verifyToken%: Centrive ownership verification token",
   "records": [
     {
@@ -38,6 +38,18 @@
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "centrive-verification="
+    },
+    {
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.centrive.uk",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mail.centrive.uk",
+      "ttl": 3600
     }
   ]
 }
