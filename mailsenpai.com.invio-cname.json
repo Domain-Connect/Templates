@@ -3,10 +3,10 @@
   "providerName": "MailSenpai",
   "serviceId": "invio-cname",
   "serviceName": "SMTP Senpai sending subdomain",
-  "version": 2,
+  "version": 3,
   "logoUrl": "https://www.mailsenpai.com/wp-content/uploads/2026/11/mailsenpai-logo-quadrato-1200.png",
-  "description": "Sets up a sending subdomain (passed as host) for SMTP Senpai: a CNAME on the subdomain that carries SPF and bounce handling, a CNAME for the DKIM key and a DMARC policy for the subdomain.",
-  "variableDescription": "dkimkey: the 10 hexadecimal characters of the DKIM selector assigned by MailSenpai (the selector is sm followed by dkimkey)",
+  "description": "Sets up a sending subdomain (passed as host) for SMTP Senpai and MailSenpai. Records are grouped so that only the missing ones are applied: invio is the CNAME on the subdomain that carries SPF and bounce handling, firma is the CNAME for the DKIM key, dmarc is the DMARC policy of the subdomain, traccia is the CNAME of the click tracking subdomain and is applied on its own with the tracking label as host.",
+  "variableDescription": "dkimkey: the 10 hexadecimal characters of the DKIM selector assigned by MailSenpai (the selector is sm followed by dkimkey), used by group firma. tracciaid: the 12 hexadecimal characters of the tracking target assigned by MailSenpai (the target is t followed by tracciaid under mailsenpai.net), used only by group traccia, which is applied with groupId=traccia and the tracking label as host.",
   "syncBlock": false,
   "sharedProviderName": false,
   "syncPubKeyDomain": "mailsenpai.com",
@@ -14,18 +14,21 @@
   "hostRequired": true,
   "records": [
     {
+      "groupId": "invio",
       "type": "CNAME",
       "host": "@",
       "pointsTo": "rp.senpaimta.net",
       "ttl": 3600
     },
     {
+      "groupId": "firma",
       "type": "CNAME",
       "host": "sm%dkimkey%._domainkey",
       "pointsTo": "sm%dkimkey%.dkim.senpaimta.net",
       "ttl": 3600
     },
     {
+      "groupId": "dmarc",
       "type": "TXT",
       "host": "_dmarc",
       "data": "v=DMARC1; p=reject; rua=mailto:dmarc@%fqdn%; pct=100",
@@ -33,6 +36,13 @@
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1",
       "essential": "OnApply"
+    },
+    {
+      "groupId": "traccia",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "t%tracciaid%.mailsenpai.net",
+      "ttl": 3600
     }
   ]
 }
