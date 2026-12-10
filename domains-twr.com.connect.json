@@ -22,11 +22,9 @@
         {
             "groupId": "verification",
             "type": "TXT",
-            "host": "_twr-verification",
-            "data": "twr-verification=%token%",
+            "host": "_twrcheckv1",
+            "data": "twr=%token%",
             "ttl": 3600,
-            "txtConflictMatchingMode": "Prefix",
-            "txtConflictMatchingPrefix": "twr-verification=",
             "essential": "OnApply"
         }
     ]
