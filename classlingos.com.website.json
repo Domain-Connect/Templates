@@ -1,0 +1,29 @@
+{
+  "providerId": "classlingos.com",
+  "providerName": "ClassLingos",
+  "serviceId": "website",
+  "serviceName": "Teacher website",
+  "version": 1,
+  "logoUrl": "https://classlingos.com/icon-512.png",
+  "description": "Points a name on your domain to your ClassLingos teacher website and adds a TXT record that proves you own it. E-mail records are not touched.",
+  "variableDescription": "token: the ownership proof value ClassLingos made for this domain",
+  "syncBlock": false,
+  "syncRedirectDomain": "classlingos.com,staging.classlingos.com",
+  "warnPhishing": true,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "custom.classlingos.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_classlingos-verify",
+      "data": "%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
