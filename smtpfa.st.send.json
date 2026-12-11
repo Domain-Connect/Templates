@@ -1,0 +1,52 @@
+{
+  "providerId": "smtpfa.st",
+  "providerName": "SMTPfast",
+  "serviceId": "send",
+  "serviceName": "SMTPfast Email",
+  "version": 1,
+  "logoUrl": "https://smtpfa.st/logo.png",
+  "description": "Configures DKIM (one TXT record with SMTPfast's signing key), SPF, DMARC, and the MAIL FROM subdomain for sending email through SMTPfast.",
+  "variableDescription": "dkimPublicKey: the base64 public key of the domain's DKIM key pair, without the p= prefix. region: the sending region (e.g. eu-west-2). spfDomain: subdomain used for the bounce / MAIL FROM (typically 'bounce').",
+  "syncPubKeyDomain": "smtpfa.st",
+  "syncRedirectDomain": "smtpfa.st",
+  "syncBlock": false,
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "smtpfast._domainkey",
+      "data": "p=%dkimPublicKey%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "outbound",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "outbound",
+      "type": "MX",
+      "host": "%spfDomain%",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "outbound",
+      "type": "SPFM",
+      "host": "%spfDomain%",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; adkim=r; aspf=r; rua=mailto:postmaster@%domain%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
