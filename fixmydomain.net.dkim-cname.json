@@ -1,0 +1,22 @@
+{
+  "providerId": "fixmydomain.net",
+  "providerName": "Fix My Domain",
+  "version": 1,
+  "logoUrl": "https://fixmydomain.net/icon.svg",
+  "syncPubKeyDomain": "fixmydomain.net",
+  "syncRedirectDomain": "fixmydomain.net",
+  "multiInstance": true,
+  "serviceId": "dkim-cname",
+  "serviceName": "One-time DKIM setup (1 CNAME)",
+  "description": "Publish one email-provider DKIM CNAME record. Only the selectors' _domainkey names are changed; no private key or ongoing access is requested.",
+  "variableDescription": "%selector1%: validated relative DKIM selector, without the ._domainkey suffix or base domain. %target1%: complete validated email-provider DKIM destination hostname. Full destination variables are required because this service publishes provider-prescribed DKIM records for different email providers; adding a fixed suffix would change the required DNS destination.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%selector1%._domainkey",
+      "ttl": 3600,
+      "pointsTo": "%target1%",
+      "essential": "OnApply"
+    }
+  ]
+}

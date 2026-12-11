@@ -1,0 +1,23 @@
+{
+  "providerId": "fixmydomain.net",
+  "providerName": "Fix My Domain",
+  "version": 1,
+  "logoUrl": "https://fixmydomain.net/icon.svg",
+  "syncPubKeyDomain": "fixmydomain.net",
+  "syncRedirectDomain": "fixmydomain.net",
+  "multiInstance": true,
+  "serviceId": "dkim-txt",
+  "serviceName": "One-time DKIM TXT setup",
+  "description": "Publish one email-provider DKIM public-key TXT record. Only the selector's _domainkey name is changed; no private key or ongoing access is requested.",
+  "variableDescription": "%selector1%: validated relative DKIM selector, without the ._domainkey suffix or base domain. %value1%: complete validated public DKIM TXT value supplied by the email provider. The full value is required because provider-specified DKIM tag sets differ and may omit the optional v=DKIM1 tag; a fixed service prefix would invalidate the record.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "%selector1%._domainkey",
+      "ttl": 3600,
+      "data": "%value1%",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}
