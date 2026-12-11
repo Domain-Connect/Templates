@@ -1,0 +1,24 @@
+{
+  "providerId": "casemate.in",
+  "providerName": "CaseMate India",
+  "serviceId": "website",
+  "serviceName": "CaseMate Advocate & Law Firm Website",
+  "version": 1,
+  "logoUrl": "https://casemate.in/logo.png",
+  "description": "Connect your domain to your static chamber website hosted on CaseMate India without affecting your existing email (MX) records.",
+  "syncRedirectDomain": "app.casemate.in,casemate.in",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "200.234.43.63",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.casemate.co.in",
+      "ttl": 600
+    }
+  ]
+}
