@@ -1,0 +1,28 @@
+{
+  "providerId": "yizio.com",
+  "providerName": "YIZIO",
+  "serviceId": "custom-domain",
+  "serviceName": "YIZIO Custom Domain",
+  "version": 1,
+  "logoUrl": "https://yizio.com/brand/yiz-mark-yellow.svg",
+  "description": "Connect a domain or subdomain to YIZIO by adding a verification TXT record and pointing the selected address to YIZIO.",
+  "variableDescription": "verification is the per-connection ownership token issued by YIZIO.",
+  "syncPubKeyDomain": "yizio.com",
+  "syncRedirectDomain": "yizio.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_yizio-verification",
+      "data": "yizio-verification=%verification%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "yizio-verification=",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "%fqdn%.",
+      "pointsTo": "connect.yiz.io",
+      "ttl": 600
+    }
+  ]
+}
