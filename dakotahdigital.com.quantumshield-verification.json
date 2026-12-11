@@ -1,0 +1,19 @@
+{
+  "providerId": "dakotahdigital.com",
+  "providerName": "Dakotah Digital",
+  "serviceId": "quantumshield-verification",
+  "serviceName": "QuantumShield website verification",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "dakotahdigital.com",
+  "multiInstance": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_quantumshield",
+      "data": "%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
