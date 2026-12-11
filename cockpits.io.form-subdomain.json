@@ -1,0 +1,30 @@
+{
+  "providerId": "cockpits.io",
+  "providerName": "Cockpit",
+  "serviceId": "form-subdomain",
+  "serviceName": "Cockpit Form Storefront (Subdomain)",
+  "version": 1,
+  "logoUrl": "https://dashboard.cockpits.io/logo.png",
+  "description": "Connects your subdomain to Cockpit Form storefront with CNAME routing and TXT ownership verification.",
+  "variableDescription": "verify_key is the Cockpit domain ownership verification UUID issued for this storefront.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.cockpits.io",
+  "syncRedirectDomain": "cockpits.io",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "proxy.cockpits.io",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cockpit",
+      "data": "cockpit_verification_key=%verify_key%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "cockpit_verification_key="
+    }
+  ]
+}
