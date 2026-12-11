@@ -1,0 +1,82 @@
+{
+  "providerId": "stageorigin.com",
+  "providerName": "StageOrigin",
+  "serviceId": "portfolio-domain",
+  "serviceName": "StageOrigin portfolio domain",
+  "version": 2,
+  "logoUrl": "https://stageorigin.com/icon-192.png",
+  "description": "Connects a domain and its www name to a performer's StageOrigin portfolio: StageOrigin ownership TXT records, a www CNAME to StageOrigin, and the hostname-ownership and certificate TXT records issued for the bare domain and www.",
+  "variableDescription": "claim is the portfolio's unique StageOrigin ownership token. own and ownwww are the hostname-ownership values issued for the bare domain and www; cert1, cert2, certwww1 and certwww2 are certificate validation values. Groups whose values were not issued are not applied, and their variables carry a placeholder.",
+  "syncPubKeyDomain": "stageorigin.com",
+  "syncRedirectDomain": "stageorigin.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "route",
+      "type": "TXT",
+      "host": "_stageorigin",
+      "data": "%claim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "route",
+      "type": "TXT",
+      "host": "_stageorigin.www",
+      "data": "%claim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "route",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "proxy-fallback.stageorigin.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "own",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%own%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "ownwww",
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www",
+      "data": "%ownwww%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "cert1",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%cert1%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "cert2",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%cert2%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "certwww1",
+      "type": "TXT",
+      "host": "_acme-challenge.www",
+      "data": "%certwww1%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "certwww2",
+      "type": "TXT",
+      "host": "_acme-challenge.www",
+      "data": "%certwww2%",
+      "ttl": 3600
+    }
+  ]
+}
