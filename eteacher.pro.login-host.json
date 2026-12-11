@@ -1,0 +1,17 @@
+{
+  "providerId": "eteacher.pro",
+  "providerName": "eTeacher PRO",
+  "serviceId": "login-host",
+  "serviceName": "Sign-in",
+  "version": 1,
+  "logoUrl": "https://eteacher.pro/Portals/87/SingleLine_200.jpg",
+  "description": "eTeacher PRO sign-in on the customer's own domain: one CNAME at the chosen host pointing at the eTeacher PRO sign-in front door, and the domain-validation TXT that the front door issues for that host (a different value per host).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eteacher.pro",
+  "syncRedirectDomain": "ecomms.eteacher.pro",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "tffrontdoor-a9gmdkd6cff4fseh.a01.azurefd.net", "ttl": 3600 },
+    { "type": "TXT", "host": "_dnsauth", "data": "%dnsauth%", "ttl": 3600, "txtConflictMatchingMode": "All" }
+  ]
+}
