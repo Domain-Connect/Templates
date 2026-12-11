@@ -1,0 +1,43 @@
+{
+  "providerId": "ironcrewgarage.com",
+  "providerName": "Iron Crew Garage",
+  "serviceId": "email",
+  "serviceName": "Customer email from your domain",
+  "version": 1,
+  "logoUrl": "https://app.ironcrewgarage.com/brand/iron-crew-mark.svg",
+  "description": "Lets your business send customer emails from your own domain, and proves the domain is yours.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "ironcrewgarage.com",
+  "syncRedirectDomain": "app.ironcrewgarage.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_sending-verify",
+      "data": "sending-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sending-verify="
+    },
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "%bouncehost%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}
