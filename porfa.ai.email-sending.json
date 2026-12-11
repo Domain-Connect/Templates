@@ -3,11 +3,12 @@
   "providerName": "Porfa",
   "serviceId": "email-sending",
   "serviceName": "Email sending domain",
-  "version": 2,
+  "version": 3,
   "logoUrl": "https://app.porfa.ai/icon.svg",
-  "description": "Lets your brand send email from its own domain: the DKIM key, a sending subdomain (send) with its SPF and bounce MX, the sending route (rsend) when the email service asks for it, plus a DMARC policy when the domain has none. Add-only: it never removes records.",
-  "variableDescription": "dkimkey: the DKIM public key issued for this domain (the part after p=); region: the sending region in the bounce host feedback-smtp.{region}.amazonses.com (e.g. us-east-1)",
+  "description": "Lets your brand send email from a subdomain of its own domain (for example mail): the DKIM key, a sending subdomain (send) with its SPF and bounce MX, the sending route (rsend) when the email service asks for it, a DMARC policy when the domain has none, the email links address (a CNAME on the subdomain itself, for unsubscribe and click links), and the replies subdomain (r) with its MX and DKIM key. Add-only: it never removes records.",
+  "variableDescription": "dkimkey: the DKIM public key issued for this domain (the part after p=); region: the sending region in the bounce host feedback-smtp.{region}.amazonses.com (e.g. us-east-1); rdkimkey: the DKIM public key issued for the replies subdomain r (the part after p=)",
   "syncBlock": false,
+  "hostRequired": true,
   "syncPubKeyDomain": "porfa.ai",
   "syncRedirectDomain": "app.porfa.ai",
   "records": [
@@ -48,6 +49,29 @@
       "ttl": 3600,
       "txtConflictMatchingMode": "None",
       "essential": "OnApply"
+    },
+    {
+      "groupId": "links",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "replies",
+      "type": "MX",
+      "host": "r",
+      "pointsTo": "receive.forge.rmta.net",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "replies",
+      "type": "TXT",
+      "host": "resend._domainkey.r",
+      "data": "p=%rdkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
     }
   ]
 }
