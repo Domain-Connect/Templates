@@ -1,0 +1,15 @@
+{
+  "providerId": "eteacher.pro",
+  "providerName": "eTeacher PRO",
+  "serviceId": "meta-domain-verification",
+  "serviceName": "WhatsApp business domain verification",
+  "version": 1,
+  "logoUrl": "https://eteacher.pro/Portals/87/SingleLine_200.jpg",
+  "description": "eTeacher PRO WhatsApp messaging: the Meta domain-verification TXT that proves the customer owns the domain named in their Meta business account. The value is the code Meta shows for that business; any other TXT record is left as it is.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eteacher.pro",
+  "syncRedirectDomain": "ecomms.eteacher.pro",
+  "records": [
+    { "type": "TXT", "host": "@", "data": "facebook-domain-verification=%fbcode%", "ttl": 3600, "txtConflictMatchingMode": "None" }
+  ]
+}
