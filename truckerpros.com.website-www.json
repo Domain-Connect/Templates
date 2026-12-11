@@ -5,7 +5,7 @@
   "serviceName": "TruckerPros company website at www",
   "version": 1,
   "logoUrl": "https://app.truckerpros.com/brand/logo-mark.svg",
-  "description": "Shows a trucking company's TruckerPros website at www and forwards the bare domain to it. Email and every other record stay as they are.",
+  "description": "Shows a trucking company's TruckerPros website at www. Email and every other record stay as they are.",
   "syncBlock": false,
   "syncPubKeyDomain": "truckerpros.com",
   "syncRedirectDomain": "app.truckerpros.com",
@@ -15,11 +15,6 @@
       "host": "www",
       "pointsTo": "sites.mytrucksite.com",
       "ttl": 3600
-    },
-    {
-      "type": "REDIR301",
-      "host": "@",
-      "target": "https://www.%fqdn%"
     }
   ]
 }
