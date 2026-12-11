@@ -1,0 +1,19 @@
+{
+  "providerId": "sendi.mn",
+  "providerName": "Sendi",
+  "serviceId": "email",
+  "serviceName": "Sendi Email",
+  "version": 1,
+  "logoUrl": "https://sendi.mn/favicon.svg",
+  "description": "Set up DNS authentication for outbound email sent with Sendi.",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: the three Amazon SES Easy DKIM selectors for the sending domain.",
+  "syncPubKeyDomain": "sendi.mn",
+  "syncRedirectDomain": "app.sendi.mn",
+  "records": [
+    { "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "MX", "host": "bounce", "pointsTo": "feedback-smtp.ap-northeast-1.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "type": "SPFM", "host": "bounce", "spfRules": "include:amazonses.com", "ttl": 3600 }
+  ]
+}
