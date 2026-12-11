@@ -1,0 +1,33 @@
+{
+  "providerId": "tarvent.com",
+  "providerName": "Tarvent",
+  "serviceId": "sendingdomain",
+  "serviceName": "Tarvent email sending domain",
+  "version": 1,
+  "logoUrl": "https://www.tarvent.com/images/brand/tarvent-mark-color.svg",
+  "description": "Authenticates a subdomain for sending email with Tarvent (DKIM and bounce handling)",
+  "variableDescription": "token: per-domain ownership token issued by Tarvent",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dck.tarvent.com",
+  "syncRedirectDomain": "app.mytarvent.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "tv1._domainkey",
+      "pointsTo": "%token%.tv1.dkim.trvt.io",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "tv2._domainkey",
+      "pointsTo": "%token%.tv2.dkim.trvt.io",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "tvb",
+      "pointsTo": "%token%.mx.trvt.io",
+      "ttl": 3600
+    }
+  ]
+}

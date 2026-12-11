@@ -1,0 +1,17 @@
+{
+  "providerId": "eteacher.pro",
+  "providerName": "eTeacher PRO",
+  "serviceId": "tracking-host",
+  "serviceName": "Link tracking",
+  "version": 1,
+  "logoUrl": "https://eteacher.pro/Portals/87/SingleLine_200.jpg",
+  "description": "eTeacher PRO link tracking: one CNAME at the chosen host pointing at the eTeacher PRO link service, and the Azure ownership TXT that lets the link service answer for that host. Two records, both constant.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eteacher.pro",
+  "syncRedirectDomain": "ecomms.eteacher.pro",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "app-comms-public-prod.azurewebsites.net", "ttl": 3600 },
+    { "type": "TXT", "host": "asuid", "data": "BE788E8EFE79731833998AF0A9A391FE1F31563A96634B05183BC5A26EE51FA0", "ttl": 3600 }
+  ]
+}

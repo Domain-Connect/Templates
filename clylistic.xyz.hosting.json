@@ -1,0 +1,27 @@
+{
+  "providerId": "clylistic.xyz",
+  "providerName": "Synthient Cloud",
+  "serviceId": "hosting",
+  "serviceName": "Synthient Custom Domain",
+  "version": 1,
+  "description": "Connects a custom domain or subdomain to a Synthient Cloud hosted container with CNAME routing and TXT ownership verification.",
+  "variableDescription": "target: the container tunnel subdomain label (before .clylistic.xyz); verify: the hex ownership verification token",
+  "syncBlock": false,
+  "syncPubKeyDomain": "clylistic.xyz",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.clylistic.xyz",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_synthient-verify",
+      "data": "synthient-verify=%verify%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 300
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "providerId": "doobler.ca",
+  "providerName": "Doobler",
+  "serviceId": "webshop",
+  "serviceName": "Web shop",
+  "version": 1,
+  "logoUrl": "https://media.doobler.ca/brand/domain-connect/doobler-logo.svg",
+  "description": "Connects a domain to a Doobler web shop: a CNAME to the shop host, and a TXT record that proves the owner of the domain.",
+  "variableDescription": "%token%: the proof code that Doobler shows to the owner of the domain",
+  "syncPubKeyDomain": "doobler.ca",
+  "syncRedirectDomain": "app.doobler.ca",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "shops.dooblerhost.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_doobler-challenge",
+      "data": "doobler-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}

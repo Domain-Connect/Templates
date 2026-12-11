@@ -1,0 +1,36 @@
+{
+  "providerId": "hetchy.com",
+  "providerName": "Hetchy",
+  "serviceId": "connect",
+  "serviceName": "Hetchy page",
+  "logoUrl": "https://hetchy.com/brand/hetchy-mark.svg",
+  "version": 1,
+  "description": "Points a domain at the person's or business's Hetchy page: a TXT record that proves control of the name, an A record on the bare name and a CNAME on www. Mail records are not touched.",
+  "variableDescription": "token: the domain's verification token, shown on its Hetchy domain screen. ip: the address of connect.hetchy.com.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.hetchy.com",
+  "syncRedirectDomain": "app.hetchy.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_hetchy-verify",
+      "data": "hetchy-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hetchy-verify="
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "connect.hetchy.com",
+      "ttl": 3600
+    }
+  ]
+}
