@@ -3,10 +3,10 @@
   "providerName": "Melon Theory",
   "serviceId": "website",
   "serviceName": "Melon Theory Website",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://melontheory.com/logo.svg",
-  "description": "Connects a domain to a website built and hosted by Melon Theory: the root address points to the hosting load balancer IP, www follows the root, and two CNAMEs (one for the root, one for www) let Google Certificate Manager issue the HTTPS certificates. Email records (MX, SPF, DKIM, DMARC, TXT) are never touched.",
-  "variableDescription": "%IP%: IPv4 address of the Melon Theory hosting load balancer. %ACMEHOST% / %ACMEHOSTWWW%: the token after _acme-challenge_ in the Google Certificate Manager DNS authorization host for the root and for www. %ACMETARGET% / %ACMETARGETWWW%: the part of each DNS authorization target before .authorize.certificatemanager.goog.",
+  "description": "Connects a domain to a website built and hosted by Melon Theory: the root address points to the hosting load balancer IP, www follows the root, two CNAMEs (one for the root, one for www) let Google Certificate Manager issue the HTTPS certificates, and one TXT record verifies the domain in Google Search Console. The TXT record is added without replacing any existing TXT records. Email records (MX, SPF, DKIM, DMARC) are never touched.",
+  "variableDescription": "%IP%: IPv4 address of the Melon Theory hosting load balancer. %ACMEHOST% / %ACMEHOSTWWW%: the token after _acme-challenge_ in the Google Certificate Manager DNS authorization host for the root and for www. %ACMETARGET% / %ACMETARGETWWW%: the part of each DNS authorization target before .authorize.certificatemanager.goog. %GSCTOKEN%: the Google Search Console verification token (the part after google-site-verification=).",
   "syncPubKeyDomain": "domainconnect.melontheory.com",
   "syncRedirectDomain": "melontheory.com,engine.itsnimbus.com",
   "hostRequired": false,
@@ -38,6 +38,13 @@
       "pointsTo": "%ACMETARGETWWW%.authorize.certificatemanager.goog",
       "ttl": 3600,
       "essential": "Always"
+    },
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "google-site-verification=%GSCTOKEN%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
     }
   ]
 }
