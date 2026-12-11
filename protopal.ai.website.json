@@ -1,0 +1,16 @@
+{
+  "providerId": "protopal.ai",
+  "providerName": "ProtoPal",
+  "serviceId": "website",
+  "serviceName": "ProtoPal website",
+  "version": 1,
+  "logoUrl": "https://protopal.ai/icon.png",
+  "description": "Points www at a website built and hosted on ProtoPal and forwards the bare domain to www. Email (MX) and other records are not touched.",
+  "variableDescription": "claim: the ProtoPal connection id for this domain; www points at <claim>.cname.protopal.ai",
+  "syncPubKeyDomain": "protopal.ai",
+  "syncRedirectDomain": "app.protopal.ai",
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "%claim%.cname.protopal.ai", "ttl": 3600 },
+    { "type": "REDIR301", "host": "@", "target": "https://www.%fqdn%" }
+  ]
+}
