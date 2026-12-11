@@ -1,0 +1,36 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "shared": true,
+    "sharedProviderName": true,
+    "sharedServiceName": true,
+    "serviceId": "sending-partner",
+    "serviceName": "GoBlackly Email Sending",
+    "description": "Sets up a domain or subdomain (for example mail.yourdomain.com) to send marketing email through GoBlackly: a DKIM signing key and a bounce subdomain with its MX and SPF records. Partner version: the agency or reseller that set up the service passes its own providerName and serviceName so the consent screen shows its name.",
+    "variableDescription": "dkimselector: DKIM selector (e.g. gb1). dkimkey: the domain's DKIM public key (base64). region: the sending region (e.g. us-east-1).",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "%dkimselector%._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "MX",
+            "host": "bounce",
+            "pointsTo": "feedback-smtp.%region%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "bounce",
+            "spfRules": "include:_spf.goblackly.com"
+        }
+    ]
+}
