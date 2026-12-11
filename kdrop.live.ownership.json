@@ -1,0 +1,23 @@
+{
+  "providerId": "kdrop.live",
+  "providerName": "KDrop",
+  "serviceId": "ownership",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "syncPubKeyDomain": "kdrop.live",
+  "syncRedirectDomain": "kdrop.live",
+  "description": "Adds the TXT record KDrop uses to verify business domain ownership.",
+  "logoUrl": "https://kdrop.live/icon.svg",
+  "variableDescription": "%verification%: The ownership verification value generated for the business domain.",
+  "records": [
+    {
+      "host": "_kdrop-verification",
+      "type": "TXT",
+      "data": "kdrop-verification=%verification%",
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "kdrop-verification=",
+      "ttl": 3600
+    }
+  ]
+}
