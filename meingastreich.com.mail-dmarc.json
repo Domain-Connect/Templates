@@ -1,0 +1,22 @@
+{
+  "providerId": "meingastreich.com",
+  "providerName": "Mein Gastreich",
+  "serviceId": "mail-dmarc",
+  "serviceName": "E-Mail-Schutz (DMARC)",
+  "version": 1,
+  "logoUrl": "https://app.meingastreich.com/static/brand/mg-mark.svg",
+  "description": "Adds a starter DMARC record (monitoring only, p=none) to a domain that has none.",
+  "hostRequired": false,
+  "syncPubKeyDomain": "dcsig.meingastreich.com",
+  "syncRedirectDomain": "app.meingastreich.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}
