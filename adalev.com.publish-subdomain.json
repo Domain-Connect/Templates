@@ -1,0 +1,29 @@
+{
+  "providerId": "adalev.com",
+  "providerName": "Adalev",
+  "serviceId": "publish-subdomain",
+  "serviceName": "Adalev published app on a subdomain",
+  "version": 1,
+  "logoUrl": "https://adalev.com/icon.png",
+  "description": "Points a subdomain of your domain at the app you published on Adalev and adds the HTTPS certificate check record.",
+  "variableDescription": "app is the Adalev app name (the label before .fly.dev). acmeTarget is the certificate CNAME target Adalev returns for this subdomain.",
+  "syncPubKeyDomain": "adalev.com",
+  "syncRedirectDomain": "adalev.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "cname",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%app%.fly.dev",
+      "ttl": 3600
+    },
+    {
+      "groupId": "acme",
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%acmeTarget%",
+      "ttl": 3600
+    }
+  ]
+}
