@@ -1,0 +1,21 @@
+{
+  "providerId": "arvices.com",
+  "providerName": "Arvices",
+  "serviceId": "website",
+  "serviceName": "Arvices website",
+  "version": 1,
+  "logoUrl": "https://arvices.com/arvices.svg",
+  "description": "Points www at your Arvices website and proves to the certificate authority that it is yours, so it opens with a padlock.",
+  "variableDescription": "target: the address your website is served from. verify: proves the domain is yours. ownvalue: certificate ownership token. dcvvalue: certificate challenge token.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "arvices.com",
+  "syncRedirectDomain": "arvices.com",
+  "hostRequired": false,
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "%target%", "ttl": 3600 },
+    { "type": "TXT", "host": "@", "data": "arvices-verify-%verify%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "arvices-verify-" },
+    { "type": "TXT", "host": "_cf-custom-hostname.www", "data": "%ownvalue%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "type": "TXT", "host": "_acme-challenge.www", "data": "%dcvvalue%", "ttl": 3600, "txtConflictMatchingMode": "All" }
+  ]
+}
