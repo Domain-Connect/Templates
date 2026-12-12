@@ -1,0 +1,35 @@
+{
+  "providerId": "meingastreich.com",
+  "providerName": "Mein Gastreich",
+  "serviceId": "mail-sender",
+  "serviceName": "E-Mail-Versand",
+  "version": 1,
+  "logoUrl": "https://app.meingastreich.com/static/brand/mg-mark.svg",
+  "description": "Lets Mein Gastreich send e-mails from your domain: the DKIM key and the bounce records.",
+  "hostRequired": false,
+  "syncPubKeyDomain": "dcsig.meingastreich.com",
+  "syncRedirectDomain": "app.meingastreich.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "%dkimhost%",
+      "data": "%dkimvalue%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "MX",
+      "host": "%bounce%",
+      "pointsTo": "feedback-smtp.eu-central-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "%bounce%",
+      "data": "v=spf1 include:amazonses.com ~all",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
