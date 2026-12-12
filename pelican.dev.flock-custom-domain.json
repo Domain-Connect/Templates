@@ -1,0 +1,20 @@
+{
+    "providerId": "pelican.dev",
+    "providerName": "Pelican",
+    "serviceId": "flock-custom-domain",
+    "serviceName": "Flock custom domain",
+    "version": 1,
+    "logoUrl": "https://pelican.dev/img/site/logo.png",
+    "description": "Points a subdomain at a Pelican Flock game server panel.",
+    "syncPubKeyDomain": "pelican.dev",
+    "syncRedirectDomain": "pelicanpanel.com,flock.pelican.dev",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "custom.pelicanpanel.com",
+            "ttl": 3600
+        }
+    ]
+}
