@@ -1,0 +1,22 @@
+{
+  "providerId": "hookrabbit.com",
+  "providerName": "HookRabbit",
+  "serviceId": "landingpage",
+  "serviceName": "HookRabbit landing page",
+  "version": 1,
+  "logoUrl": "https://www.hookrabbit.com/brand/logo.png",
+  "description": "Points a subdomain (for example go.yoursite.com) at a landing page built with HookRabbit.",
+  "variableDescription": "No variables. The subdomain is passed as host.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hookrabbit.com",
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.hookrabbit.com",
+      "ttl": 3600
+    }
+  ]
+}
