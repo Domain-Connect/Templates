@@ -1,0 +1,29 @@
+{
+    "providerId": "tourtify.com",
+    "providerName": "Tourtify",
+    "serviceId": "subdomain",
+    "serviceName": "Website address on a subdomain",
+    "version": 1,
+    "logoUrl": "https://app.tourtify.com/logo.svg",
+    "description": "Connects one name under a domain (such as shop.example.com) to a website hosted on Tourtify: proves ownership with a TXT record and points the name at the hosting host name.",
+    "variableDescription": "verify: the ownership code Tourtify gives the domain (the part after tourtify-verify=). target: the Tourtify hosting host name the record points at.",
+    "syncPubKeyDomain": "tourtify.com",
+    "syncRedirectDomain": "app.tourtify.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_tourtify",
+            "data": "tourtify-verify=%verify%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "tourtify-verify="
+        },
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        }
+    ]
+}
