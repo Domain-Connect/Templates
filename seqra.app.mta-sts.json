@@ -3,10 +3,9 @@
     "providerName": "Seqra",
     "serviceId": "mta-sts",
     "serviceName": "Hosted MTA-STS",
-    "version": 1,
+    "version": 2,
     "logoUrl": "https://seqra.app/favicon.svg",
-    "description": "Sets up MTA-STS hosted by Seqra in two steps. Group cname points the mta-sts name at Seqra, which then serves the domain's policy over HTTPS. Group id publishes the _mta-sts record that switches the policy on; Seqra offers it only after the policy is served with a valid certificate, and only when no _mta-sts record exists.",
-    "variableDescription": "%stsid%: the policy id Seqra issued for the domain's hosted policy (letters and digits, at most 32), e.g. '20261203T120000'.",
+    "description": "Sets up MTA-STS hosted by Seqra. Both records are CNAMEs that delegate to Seqra, as RFC 8461 section 8.2 allows: group cname points the mta-sts name at Seqra, which serves the domain's policy over HTTPS, and group id points _mta-sts at Seqra's policy id record. One apply writes both. Seqra can then change the policy, and the id that announces it, without the customer touching DNS again.",
     "syncPubKeyDomain": "seqra.app",
     "syncRedirectDomain": "dash.seqra.app,dev-dash.seqra.app",
     "records": [
@@ -19,13 +18,10 @@
         },
         {
             "groupId": "id",
-            "type": "TXT",
+            "type": "CNAME",
             "host": "_mta-sts",
-            "data": "v=STSv1; id=%stsid%",
-            "ttl": 3600,
-            "txtConflictMatchingMode": "Prefix",
-            "txtConflictMatchingPrefix": "v=STSv1",
-            "essential": "OnApply"
+            "pointsTo": "_mta-sts.sts.seqra.app",
+            "ttl": 3600
         }
     ]
 }
