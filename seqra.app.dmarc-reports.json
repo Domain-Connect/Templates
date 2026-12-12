@@ -1,0 +1,23 @@
+{
+    "providerId": "seqra.app",
+    "providerName": "Seqra",
+    "serviceId": "dmarc-reports",
+    "serviceName": "DMARC record with reports",
+    "version": 1,
+    "logoUrl": "https://seqra.app/favicon.svg",
+    "description": "Publishes a DMARC record for a domain that has none yet: policy none (monitoring only, nothing is rejected) with aggregate reports sent to Seqra's reporting mailbox (dmarc@reports.seqra.app), where Seqra reads them for the customer. Seqra offers it only for a registrable domain whose scan and fresh lookup right before the redirect find no DMARC record, no organisational-domain record above it and no CNAME at _dmarc.",
+    "variableDescription": "No variables. The report address is always dmarc@reports.seqra.app.",
+    "syncPubKeyDomain": "seqra.app",
+    "syncRedirectDomain": "dash.seqra.app,dev-dash.seqra.app",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; rua=mailto:dmarc@reports.seqra.app",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}
