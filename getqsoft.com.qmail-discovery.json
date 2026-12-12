@@ -1,0 +1,25 @@
+{
+    "providerId": "getqsoft.com",
+    "providerName": "qSoft",
+    "serviceId": "qmail-discovery",
+    "serviceName": "qMail email client discovery",
+    "version": 1,
+    "logoUrl": "https://qmail.getqsoft.com/brand/qmail-logo.svg",
+    "description": "Lets email clients find qMail IMAP/SMTP settings automatically (Thunderbird autoconfig, Outlook autodiscover).",
+    "syncPubKeyDomain": "domainconnect.getqsoft.com",
+    "syncRedirectDomain": "qmail.getqsoft.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "autoconfig",
+            "pointsTo": "mail.getqsoft.com",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "autodiscover",
+            "pointsTo": "mail.getqsoft.com",
+            "ttl": 3600
+        }
+    ]
+}
