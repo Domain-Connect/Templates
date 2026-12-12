@@ -1,0 +1,27 @@
+{
+  "providerId": "hyperzod.com",
+  "providerName": "Hyperzod",
+  "serviceId": "store-root",
+  "serviceName": "Hyperzod store on your root domain",
+  "version": 1,
+  "logoUrl": "https://www.hyperzod.com/images/hyperzod_logo.png",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hyperzod.com",
+  "syncRedirectDomain": "hyperzod.app,hyperzod.com",
+  "hostRequired": true,
+  "description": "Points the root of your domain and its www address to your Hyperzod store. For Cloudflare DNS: Cloudflare flattens a CNAME at the root and does not support APEXCNAME. Hyperzod requests this service only when discovery returns Cloudflare, without host. hostRequired is set only because a CNAME at @ requires it (DCTL1012); Cloudflare ignores it.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "shop.hyperzod.app",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "shop.hyperzod.app",
+      "ttl": 3600
+    }
+  ]
+}
