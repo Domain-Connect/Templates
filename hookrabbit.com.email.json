@@ -1,0 +1,22 @@
+{
+  "providerId": "hookrabbit.com",
+  "providerName": "HookRabbit",
+  "serviceId": "email",
+  "serviceName": "HookRabbit guide email",
+  "version": 1,
+  "logoUrl": "https://www.hookrabbit.com/brand/logo.png",
+  "description": "Lets HookRabbit sign your guide emails as your own domain (DKIM), so inboxes trust them.",
+  "variableDescription": "No variables. Applied to the main domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hookrabbit.com",
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "hr1._domainkey",
+      "pointsTo": "hr1._domainkey.hookrabbit.com",
+      "ttl": 3600
+    }
+  ]
+}
