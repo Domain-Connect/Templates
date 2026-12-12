@@ -1,0 +1,30 @@
+{
+    "providerId": "blokhan.com",
+    "providerName": "Blokhan",
+    "serviceId": "customdomain",
+    "serviceName": "Blokhan custom domain",
+    "version": 1,
+    "logoUrl": "https://blokhan.com/images/blokhan-logo.png",
+    "description": "Connects a domain or subdomain to a Minecraft server website hosted on Blokhan: CNAME to the Blokhan edge and a TXT ownership record.",
+    "variableDescription": "token: per-site ownership verification token",
+    "syncBlock": false,
+    "syncPubKeyDomain": "blokhan.com",
+    "syncRedirectDomain": "blokhan.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "sites.blokhan.com",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_blokhan",
+            "data": "blokhan-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "blokhan-verify="
+        }
+    ]
+}
