@@ -1,0 +1,21 @@
+{
+  "providerId": "onestopagent.com",
+  "providerName": "One Stop Agent",
+  "serviceId": "verify",
+  "serviceName": "Verify website ownership",
+  "description": "Confirm control of a domain for One Stop Agent without changing the website address.",
+  "version": 1,
+  "logoUrl": "https://onestopagent.com/brand/osa-emblem-512.png",
+  "syncPubKeyDomain": "onestopagent.com",
+  "syncRedirectDomain": "studio.onestopagent.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_osa-verification",
+      "data": "osa-verify=%token%",
+      "ttl": "3600",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "osa-verify="
+    }
+  ]
+}
