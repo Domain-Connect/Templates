@@ -3,18 +3,21 @@
   "providerName": "ThaiBulkSMS",
   "serviceId": "email",
   "serviceName": "ThaiBulkMail Email Service",
-  "version": 4,
+  "version": 5,
   "logoUrl": "https://www.thaibulksms.com/assets/images/og-tbs-main.jpg",
-  "description": "Configure the DKIM and SPF records required to verify a ThaiBulkMail sending domain.",
-  "variableDescription": "dkimSelector1..4 are the DKIM selectors issued by ThaiBulkMail.",
+  "description": "Configure the DNS records that let ThaiBulkMail send email as your domain: DKIM and SPF for authentication, plus optional aliases so the Mailed-by (Return-Path) domain and tracked links use your own domain.",
+  "variableDescription": "dkimSelector1..4 are the DKIM selectors issued by ThaiBulkMail. mailFromId is the four-digit id ThaiBulkMail derives from the domain; it names the alias hosts em####, rp#### and link#### (em1234 -> mailFromId=1234). Callers choose the record groups with groupId.",
   "syncPubKeyDomain": "thaibulksms.com",
   "syncBlock": false,
-  "syncRedirectDomain": "thaibulksms.com",
+  "syncRedirectDomain": "thaibulksms.com,thaibulkmail.com",
   "records": [
     { "groupId": "dkim", "type": "CNAME", "host": "%dkimSelector1%._domainkey", "pointsTo": "%dkimSelector1%._domainkey.v.thaibulkmail.com", "ttl": 3600 },
     { "groupId": "dkim", "type": "CNAME", "host": "%dkimSelector2%._domainkey", "pointsTo": "%dkimSelector2%._domainkey.v.thaibulkmail.com", "ttl": 3600 },
     { "groupId": "dkim", "type": "CNAME", "host": "%dkimSelector3%._domainkey", "pointsTo": "%dkimSelector3%._domainkey.v.thaibulkmail.com", "ttl": 3600 },
     { "groupId": "dkim", "type": "CNAME", "host": "%dkimSelector4%._domainkey", "pointsTo": "%dkimSelector4%._domainkey.v.thaibulkmail.com", "ttl": 3600 },
-    { "groupId": "spf", "type": "SPFM", "host": "@", "spfRules": "include:v.thaibulkmail.com" }
+    { "groupId": "spf", "type": "SPFM", "host": "@", "spfRules": "include:v.thaibulkmail.com", "essential": "OnApply" },
+    { "groupId": "mailfrom", "type": "CNAME", "host": "em%mailFromId%", "pointsTo": "mf.v.thaibulkmail.com", "ttl": 3600, "essential": "OnApply" },
+    { "groupId": "mailfrom2", "type": "CNAME", "host": "rp%mailFromId%", "pointsTo": "rp.v.thaibulkmail.com", "ttl": 3600, "essential": "OnApply" },
+    { "groupId": "link", "type": "CNAME", "host": "link%mailFromId%", "pointsTo": "link.v.thaibulkmail.com", "ttl": 3600, "essential": "OnApply" }
   ]
 }
