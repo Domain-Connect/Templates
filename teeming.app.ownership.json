@@ -1,0 +1,22 @@
+{
+  "providerId": "teeming.app",
+  "providerName": "Teeming",
+  "serviceId": "ownership",
+  "serviceName": "Workspace domain verification",
+  "version": 1,
+  "logoUrl": "https://www.teeming.app/brand/teeming-mark.svg",
+  "description": "Confirm ownership of a workspace domain without changing email or website routing.",
+  "variableDescription": "%token%: A 32-character hexadecimal verification token issued by Teeming for this workspace domain.",
+  "syncPubKeyDomain": "teeming.app",
+  "syncRedirectDomain": "teeming.app",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_teeming",
+      "data": "teeming-verify=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "teeming-verify=",
+      "ttl": 3600
+    }
+  ]
+}
