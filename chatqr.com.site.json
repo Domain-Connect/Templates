@@ -1,0 +1,21 @@
+{
+  "providerId": "chatqr.com",
+  "providerName": "ChatQR",
+  "serviceId": "site",
+  "serviceName": "ChatQR Site",
+  "version": 1,
+  "logoUrl": "https://www.chatqr.com/brand/chatqr-logo.svg",
+  "description": "Shows your ChatQR site at your own domain. Adds one CNAME record pointing your address (like www) to sites.chatqr.com.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "domainconnect.chatqr.com",
+  "syncRedirectDomain": "chatqr.com,www.chatqr.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.chatqr.com",
+      "ttl": 3600
+    }
+  ]
+}
