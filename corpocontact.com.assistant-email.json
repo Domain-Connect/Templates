@@ -1,0 +1,12 @@
+{
+  "providerId": "corpocontact.com",
+  "providerName": "Corpo Contact",
+  "serviceId": "assistant-email",
+  "serviceName": "Corpo Assistant email",
+  "version": 1,
+  "description": "Publish a monitoring-only DMARC policy for a domain sending email to Corpo Assistant.",
+  "syncPubKeyDomain": "domainconnect.corpocontact.com",
+  "records": [
+    {"type":"TXT","host":"_dmarc","data":"v=DMARC1; p=none","ttl":300,"txtConflictMatchingMode":"Prefix","txtConflictMatchingPrefix":"v=DMARC1","essential":"OnApply"}
+  ]
+}
