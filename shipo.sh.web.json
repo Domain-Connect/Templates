@@ -1,0 +1,31 @@
+{
+    "providerId": "shipo.sh",
+    "providerName": "Shipo",
+    "serviceId": "web",
+    "serviceName": "Shipo app on a subdomain",
+    "version": 1,
+    "logoUrl": "https://shipo.sh/favicon.svg",
+    "description": "Serve a Shipo app at a subdomain of your domain (www, app…), with HTTPS.",
+    "variableDescription": "target is the app's Shipo address (CNAME). verify is the domain's id at Shipo, proving the owner asked for it.",
+    "syncPubKeyDomain": "domainconnect.shipo.sh",
+    "syncRedirectDomain": "api.shipo.sh",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "groupId": "cname",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": "3600"
+        },
+        {
+            "type": "TXT",
+            "groupId": "verify",
+            "host": "_shipo",
+            "ttl": "3600",
+            "data": "shipo-verify=%verify%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "shipo-verify="
+        }
+    ]
+}
