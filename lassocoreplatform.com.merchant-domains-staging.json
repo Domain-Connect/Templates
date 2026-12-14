@@ -1,0 +1,44 @@
+{
+  "providerId": "lassocoreplatform.com",
+  "providerName": "Lasso",
+  "serviceId": "merchant-domains-staging",
+  "serviceName": "Lasso merchant domains (staging)",
+  "version": 4,
+  "description": "Connect a Store's API subdomain, and its selected Checkout and Subscriptions subdomains, to Lasso staging with one Store ownership proof. Apply group api, plus checkout and/or subscriptions for the products the Store uses.",
+  "variableDescription": "apiHost, checkoutHost and subscriptionsHost: exact non-apex names relative to the authoritative zone, one per applied group; ownershipHost: server-derived relative _lasso-verification name for the Store domain; ownershipProof: one 256-bit one-attempt Store domain proof. All variables are signed.",
+  "syncPubKeyDomain": "domain-connect.lassocoreplatform.tech",
+  "syncRedirectDomain": "dashboard.lassomerchants.tech,admin.lassomerchants.tech",
+  "syncBlock": false,
+  "multiInstance": true,
+  "records": [
+    {
+      "groupId": "api",
+      "type": "CNAME",
+      "host": "%apiHost%",
+      "pointsTo": "fallback.lassocoreplatform.tech",
+      "ttl": 600
+    },
+    {
+      "groupId": "api",
+      "type": "TXT",
+      "host": "%ownershipHost%",
+      "data": "%ownershipProof%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "checkout",
+      "type": "CNAME",
+      "host": "%checkoutHost%",
+      "pointsTo": "fallback.lassocoreplatform.tech",
+      "ttl": 600
+    },
+    {
+      "groupId": "subscriptions",
+      "type": "CNAME",
+      "host": "%subscriptionsHost%",
+      "pointsTo": "fallback.lassocoreplatform.tech",
+      "ttl": 600
+    }
+  ]
+}
