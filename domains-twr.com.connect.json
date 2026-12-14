@@ -1,0 +1,31 @@
+{
+    "providerId": "domains-twr.com",
+    "providerName": "The White Rabbit",
+    "serviceId": "connect",
+    "serviceName": "The White Rabbit custom domain",
+    "version": 1,
+    "logoUrl": "https://images.thewhiterabbit.app/brand/twr-icon.png",
+    "description": "Points a subdomain at The White Rabbit (connect.domains-twr.com) and/or adds a TXT record that proves ownership of it.",
+    "variableDescription": "%token%: verification token issued by The White Rabbit for this subdomain (group verification).",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domains-twr.com",
+    "syncRedirectDomain": "thewhiterabbit.app",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "pointing",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "connect.domains-twr.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "verification",
+            "type": "TXT",
+            "host": "_twrcheckv1",
+            "data": "twr=%token%",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}
