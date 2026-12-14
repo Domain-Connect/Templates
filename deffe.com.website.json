@@ -4,7 +4,7 @@
   "serviceId": "website",
   "serviceName": "Deffe website hosting",
   "version": 1,
-  "description": "Connect your website to Deffe.com without changing your email records.",
+  "description": "Connect your website to Deffe.com without changing email records. Cloudflare DNS only: apex CNAME uses flattening; hostRequired is ignored by Cloudflare.",
   "syncPubKeyDomain": "domainconnect.deffe.com",
   "syncRedirectDomain": "deffe.com",
   "syncBlock": false,
@@ -30,5 +30,7 @@
       "ttl": 600,
       "groupId": "www"
     }
-  ]
+  ],
+  "hostRequired": true,
+  "logoUrl": "https://deffe.com/domain-connect/deffe-logo.svg"
 }
