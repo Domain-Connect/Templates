@@ -1,0 +1,21 @@
+{
+    "providerId": "ferryfi.xyz",
+    "providerName": "FerryFi",
+    "serviceId": "verify",
+    "serviceName": "Domain verification",
+    "version": 1,
+    "logoUrl": "https://console.ferryfi.xyz/console/assets/ferryfi_wordmark.svg",
+    "description": "Adds one TXT record proving you control this domain, enabling live keys on your FerryFi payment project.",
+    "variableDescription": "TOKEN is the one-time proof token FerryFi generates for your project. It is not a credential: it can only be published in your own DNS.",
+    "syncPubKeyDomain": "sync.ferryfi.xyz",
+    "syncRedirectDomain": "console.ferryfi.xyz",
+    "syncBlock": false,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_ferry",
+            "ttl": "300",
+            "data": "ferry-verify=%TOKEN%"
+        }
+    ]
+}
