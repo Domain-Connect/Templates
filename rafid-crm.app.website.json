@@ -1,0 +1,29 @@
+{
+  "providerId": "rafid-crm.app",
+  "providerName": "RAFID",
+  "serviceId": "website",
+  "serviceName": "Website Studio",
+  "version": 1,
+  "description": "Verify your address and point it to your RAFID website. This changes where visitors reach the site. Email routing stays unchanged.",
+  "variableDescription": "token is the website ownership challenge for this address.",
+  "logoUrl": "https://rafid-crm.app/rafid-mark.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "rafid-crm.app",
+  "syncRedirectDomain": "rafid-crm.app",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_rafid-site",
+      "data": "rafid-website=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "rafid-website=",
+      "ttl": 600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "213.136.71.191",
+      "ttl": 600
+    }
+  ]
+}

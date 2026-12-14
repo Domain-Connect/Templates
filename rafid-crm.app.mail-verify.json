@@ -1,0 +1,23 @@
+{
+  "providerId": "rafid-crm.app",
+  "providerName": "RAFID",
+  "serviceId": "mail-verify",
+  "serviceName": "Business Email verification",
+  "version": 1,
+  "description": "Verify control of your email domain before creating its signing key. Incoming mail stays with your current provider.",
+  "variableDescription": "token is the email ownership challenge for this domain.",
+  "logoUrl": "https://rafid-crm.app/rafid-mark.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "rafid-crm.app",
+  "syncRedirectDomain": "rafid-crm.app",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_rafid-mail",
+      "data": "rafid-verification=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "rafid-verification=",
+      "ttl": 600
+    }
+  ]
+}
