@@ -5,7 +5,7 @@
   "serviceName": "Website Studio",
   "version": 1,
   "description": "Verify your address and point it to your RAFID website. This changes where visitors reach the site. Email routing stays unchanged.",
-  "variableDescription": "token is the website ownership challenge for this address.",
+  "variableDescription": "verification is the website ownership challenge for this address.",
   "logoUrl": "https://rafid-crm.app/rafid-mark.svg",
   "syncBlock": false,
   "syncPubKeyDomain": "rafid-crm.app",
@@ -14,7 +14,7 @@
     {
       "type": "TXT",
       "host": "_rafid-site",
-      "data": "rafid-website=%token%",
+      "data": "rafid-website=%verification%",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "rafid-website=",
       "ttl": 600
