@@ -1,13 +1,13 @@
 {
     "providerId": "tryvita.app",
-    "providerName": "Vita",
+    "providerName": "Hometown AI",
     "serviceId": "website",
-    "serviceName": "Vita website",
-    "version": 1,
-    "logoUrl": "https://www.tryvita.app/icon.svg",
-    "description": "Points a domain at the website Vita builds and hosts for a local business.",
+    "serviceName": "Hometown AI website",
+    "version": 2,
+    "logoUrl": "https://gethometownai.com/icon.svg",
+    "description": "Points a domain at the website Hometown AI builds and hosts for a local business.",
     "syncPubKeyDomain": "tryvita.app",
-    "syncRedirectDomain": "tryvita.app,www.tryvita.app",
+    "syncRedirectDomain": "tryvita.app,www.tryvita.app,gethometownai.com,app.gethometownai.com",
     "variableDescription": "vercelVerify is the part after \"vc-domain-verify=\" in the TXT value Vercel issues to prove ownership of the domain (group \"verify\", only applied when Vercel asks for it).",
     "records": [
         {
@@ -32,5 +32,6 @@
             "txtConflictMatchingMode": "None",
             "groupId": "verify"
         }
-    ]
+    ],
+    "syncBlock": false
 }
