@@ -1,0 +1,15 @@
+{
+  "providerId": "tekhelet.de",
+  "providerName": "Tekhelet",
+  "serviceId": "ses-dkim",
+  "serviceName": "Tekhelet E-Mail-Versand",
+  "version": 1,
+  "description": "Set up DKIM for business email sent through Tekhelet.",
+  "syncPubKeyDomain": "domainconnect.tekhelet.de",
+  "variableDescription": "dkim1, dkim2, dkim3: the three Easy DKIM selectors assigned by Amazon SES.",
+  "records": [
+    {"type":"CNAME","host":"%dkim1%._domainkey","pointsTo":"%dkim1%.dkim.amazonses.com.","ttl":3600},
+    {"type":"CNAME","host":"%dkim2%._domainkey","pointsTo":"%dkim2%.dkim.amazonses.com.","ttl":3600},
+    {"type":"CNAME","host":"%dkim3%._domainkey","pointsTo":"%dkim3%.dkim.amazonses.com.","ttl":3600}
+  ]
+}
