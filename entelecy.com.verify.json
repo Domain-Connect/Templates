@@ -16,6 +16,8 @@
       "type": "TXT",
       "host": "@",
       "data": "entelecy-verification=%verificationToken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "entelecy-verification=",
       "ttl": 3600
     }
   ]

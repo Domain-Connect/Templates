@@ -31,6 +31,7 @@
       "type": "TXT",
       "host": "entelecy._domainkey",
       "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimKey%",
+      "txtConflictMatchingMode": "All",
       "ttl": 3600
     },
     {
@@ -38,6 +39,9 @@
       "type": "TXT",
       "host": "_dmarc",
       "data": "v=DMARC1; p=reject; rua=mailto:postmaster@%fqdn%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
       "ttl": 3600
     },
     {
@@ -45,6 +49,8 @@
       "type": "TXT",
       "host": "_smtp._tls",
       "data": "v=TLSRPTv1; rua=mailto:postmaster@%fqdn%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=TLSRPTv1",
       "ttl": 3600
     },
     {
@@ -52,6 +58,8 @@
       "type": "TXT",
       "host": "_mta-sts",
       "data": "v=STSv1; id=%mtaStsId%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=STSv1",
       "ttl": 3600
     },
     {
@@ -138,6 +146,8 @@
       "type": "TXT",
       "host": "_ua-auto-config",
       "data": "v=UAAC1; a=sha256; d=%uaacDigest%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=UAAC1",
       "ttl": 3600
     },
     {
