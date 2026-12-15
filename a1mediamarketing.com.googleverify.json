@@ -1,0 +1,22 @@
+{
+  "providerId": "a1mediamarketing.com",
+  "providerName": "A1 Media Marketing",
+  "serviceId": "googleverify",
+  "serviceName": "Google Search Console verification",
+  "version": 1,
+  "logoUrl": "https://sites.a1mediamarketing.com/static/icon-512.png",
+  "description": "Adds the Google Search Console verification TXT record so the business can see its Google search results on its A1 Media Marketing dashboard.",
+  "variableDescription": "gsv: the google-site-verification token Google issued for this domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.a1mediamarketing.com",
+  "syncRedirectDomain": "sites.a1mediamarketing.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "google-site-verification=%gsv%",
+      "ttl": 3600
+    }
+  ]
+}
