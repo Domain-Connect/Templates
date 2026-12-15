@@ -1,0 +1,34 @@
+{
+  "providerId": "katalystalliance.com",
+  "providerName": "Katalyst Alliance",
+  "serviceId": "hub-sending-domain",
+  "serviceName": "Katalyst Hub email authentication",
+  "version": 1,
+  "logoUrl": "https://hub.katalystalliance.com/brand/logo-hub-email.png",
+  "description": "Adds SendGrid DKIM and return-path records for a Katalyst Hub sending subdomain.",
+  "variableDescription": "%dkim1TargetPrefix%: SendGrid DKIM 1 target before .sendgrid.net; %dkim2TargetPrefix%: SendGrid DKIM 2 target before .sendgrid.net; %returnPathTargetPrefix%: SendGrid return-path target before .sendgrid.net",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.katalystalliance.com",
+  "syncRedirectDomain": "hub.katalystalliance.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "s1._domainkey",
+      "pointsTo": "%dkim1TargetPrefix%.sendgrid.net.",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "s2._domainkey",
+      "pointsTo": "%dkim2TargetPrefix%.sendgrid.net.",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "hub-bounce",
+      "pointsTo": "%returnPathTargetPrefix%.sendgrid.net.",
+      "ttl": 3600
+    }
+  ]
+}
