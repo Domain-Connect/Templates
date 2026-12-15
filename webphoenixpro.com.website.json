@@ -1,0 +1,28 @@
+{
+  "providerId": "webphoenixpro.com",
+  "providerName": "WebPhoenixPro",
+  "serviceId": "website",
+  "serviceName": "WebPhoenixPro Website",
+  "version": 1,
+  "logoUrl": "https://www.webphoenixpro.com/brand/Favicon_512x512.png",
+  "description": "Connects your domain to the new website WebPhoenixPro built for you. Your email and other records are not changed.",
+  "variableDescription": "No variables: every WebPhoenixPro site uses the same two records.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "webphoenixpro.com",
+  "syncRedirectDomain": "webphoenixpro.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "167.99.2.59",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "edge.webphoenixpro.com",
+      "ttl": 3600
+    }
+  ]
+}
