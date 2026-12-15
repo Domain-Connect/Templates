@@ -1,0 +1,55 @@
+{
+  "providerId": "crayon.email",
+  "providerName": "Crayon Email",
+  "serviceId": "mail",
+  "serviceName": "Custom domain email",
+  "version": 1,
+  "description": "Receive and authenticate email for your domain with Crayon Email.",
+  "variableDescription": "selector: DKIM selector; dkim: base64 Ed25519 public key; proof: domain ownership challenge token.",
+  "syncPubKeyDomain": "domainconnect.crayon.email",
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "priority": 10,
+      "pointsTo": "mail.crayon.email",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.crayon.email",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "%selector%._domainkey",
+      "data": "v=DKIM1; k=ed25519; p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "_rmail-verify",
+      "data": "rmail-verification=%proof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "rmail-verification="
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ],
+  "syncRedirectDomain": "crayon.email"
+}
