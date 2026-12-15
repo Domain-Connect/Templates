@@ -1,0 +1,27 @@
+{
+    "providerId": "mia.store",
+    "providerName": "Mia",
+    "serviceId": "customdomain",
+    "serviceName": "Custom domain for a Mia store",
+    "version": 1,
+    "logoUrl": "https://mia.store/brand/wordmark.svg",
+    "description": "Points a subdomain at your Mia store and proves you own it.",
+    "variableDescription": "token is the ownership code Mia shows in your domain settings.",
+    "syncPubKeyDomain": "mia.store",
+    "syncRedirectDomain": "mia.store",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "custom.mia.store",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_mia-verify",
+            "data": "%token%",
+            "ttl": 3600
+        }
+    ]
+}
