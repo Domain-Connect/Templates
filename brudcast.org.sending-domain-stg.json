@@ -1,0 +1,52 @@
+{
+  "providerId": "brudcast.org",
+  "providerName": "Brudcast",
+  "serviceId": "sending-domain-stg",
+  "serviceName": "Email sending (staging)",
+  "version": 1,
+  "description": "Authenticates email sent through the Brudcast staging environment and enables open and click tracking",
+  "logoUrl": "https://brudcast.com/favicon.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "brudcast.org",
+  "syncRedirectDomain": "app.stg.brudcast.com",
+  "records": [
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "brd1._domainkey",
+      "pointsTo": "brd1.%cuid%._domainkey.stg.brudcast.org",
+      "ttl": 300
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "brd2._domainkey",
+      "pointsTo": "brd2.%cuid%._domainkey.stg.brudcast.org",
+      "ttl": 300
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "brd.spf",
+      "pointsTo": "brd.%cuid%._spf.stg.brudcast.org",
+      "ttl": 300
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "%trackinghost%",
+      "pointsTo": "track.stg.brudcast.org",
+      "ttl": 300
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@stg.brudcast.org; ruf=mailto:dmarc@stg.brudcast.org; fo=1",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
