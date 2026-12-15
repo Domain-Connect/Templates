@@ -12,8 +12,8 @@
   "records": [
     {
       "type": "TXT",
-      "host": "%dkimhost%",
-      "data": "%dkimvalue%",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
       "ttl": 3600,
       "txtConflictMatchingMode": "None"
     },
@@ -25,11 +25,10 @@
       "ttl": 3600
     },
     {
-      "type": "TXT",
+      "type": "SPFM",
       "host": "%bounce%",
-      "data": "v=spf1 include:amazonses.com ~all",
-      "ttl": 3600,
-      "txtConflictMatchingMode": "None"
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
     }
   ]
 }
