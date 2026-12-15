@@ -5,6 +5,7 @@
   "serviceName": "Email sending (development)",
   "version": 1,
   "description": "Authenticates email sent through the Brudcast development environment and enables open and click tracking",
+  "variableDescription": "%cuid%: Brudcast's id for the sending domain, used only inside fixed DKIM and SPF targets. %trackinghost%: a single DNS label the customer picks for their branded tracking host, e.g. track",
   "logoUrl": "https://brudcast.com/favicon.svg",
   "syncBlock": false,
   "syncPubKeyDomain": "brudcast.org",
@@ -36,13 +37,14 @@
       "type": "CNAME",
       "host": "%trackinghost%",
       "pointsTo": "track.dev.brudcast.org",
-      "ttl": 300
+      "ttl": 300,
+      "essential": "OnApply"
     },
     {
       "groupId": "dmarc",
       "type": "TXT",
       "host": "_dmarc",
-      "data": "v=DMARC1; p=none; rua=mailto:dmarc@dev.brudcast.org; ruf=mailto:dmarc@dev.brudcast.org; fo=1",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@brudcast.com",
       "ttl": 300,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1",
