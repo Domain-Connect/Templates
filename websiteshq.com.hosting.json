@@ -1,0 +1,34 @@
+{
+  "providerId": "websiteshq.com",
+  "providerName": "WebsitesHQ",
+  "serviceId": "hosting",
+  "serviceName": "Website Hosting",
+  "version": 1,
+  "logoUrl": "https://websiteshq.com/favicon.svg",
+  "description": "Connect your domain and its www address to a WebsitesHQ site and verify domain ownership.",
+  "syncPubKeyDomain": "websiteshq.com",
+  "syncRedirectDomain": "websiteshq.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "217.77.15.87",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_websiteshq",
+      "data": "websiteshq-verification=%verification%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "websiteshq-verification=",
+      "essential": "OnApply"
+    }
+  ]
+}
