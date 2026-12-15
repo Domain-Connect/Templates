@@ -1,0 +1,27 @@
+{
+    "providerId": "haus.makenart.com",
+    "providerName": "Art Haus",
+    "serviceId": "site",
+    "serviceName": "Association website",
+    "version": 1,
+    "logoUrl": "https://makenart.com/wp-content/uploads/2026/05/logo-makenart.png",
+    "description": "Points a hostname, such as www, at an association's website and lets its HTTPS certificate be issued.",
+    "variableDescription": "target: host name the site is served from; dcv: certificate validation target",
+    "syncPubKeyDomain": "haus.makenart.com",
+    "syncRedirectDomain": "haus.makenart.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "_acme-challenge",
+            "pointsTo": "%dcv%",
+            "ttl": 3600
+        }
+    ]
+}

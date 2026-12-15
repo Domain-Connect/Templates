@@ -1,0 +1,26 @@
+{
+    "providerId": "haus.makenart.com",
+    "providerName": "Art Haus",
+    "serviceId": "site-apex",
+    "serviceName": "Association website (bare domain)",
+    "version": 1,
+    "logoUrl": "https://makenart.com/wp-content/uploads/2026/05/logo-makenart.png",
+    "description": "Points a bare domain at an association's website and lets its HTTPS certificate be issued.",
+    "variableDescription": "target: IPv4 address the site is served from; dcv: certificate validation target",
+    "syncPubKeyDomain": "haus.makenart.com",
+    "syncRedirectDomain": "haus.makenart.com",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "_acme-challenge",
+            "pointsTo": "%dcv%",
+            "ttl": 3600
+        }
+    ]
+}
