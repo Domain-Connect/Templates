@@ -1,0 +1,26 @@
+{
+  "providerId": "marketeer.agency",
+  "providerName": "Marketeer",
+  "serviceId": "website",
+  "serviceName": "Marketeer website",
+  "version": 1,
+  "logoUrl": "https://marketeer.agency/icon-512.png",
+  "description": "Points a domain (its root and www) at a website hosted by Marketeer.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "marketeer.agency",
+  "syncRedirectDomain": "marketeer.agency",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "saas.marketeer.agency",
+      "ttl": 3600
+    },
+    {
+      "type": "APEXCNAME",
+      "host": "@",
+      "pointsTo": "saas.marketeer.agency",
+      "ttl": 3600
+    }
+  ]
+}
