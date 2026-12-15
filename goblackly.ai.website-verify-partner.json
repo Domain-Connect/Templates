@@ -11,7 +11,7 @@
     "serviceId": "website-verify-partner",
     "serviceName": "GoBlackly Website",
     "description": "Points a domain and its www at a website hosted by GoBlackly and adds the hosting ownership check record. Partner version: the agency or reseller that set up the service passes its own providerName and serviceName so the consent screen shows its name.",
-    "variableDescription": "ip: the hosting IP address. target: the hosting host name for www. verifyhost / verifytxt: the ownership check record's name and value given by the hosting.",
+    "variableDescription": "ip: the hosting IP address. target: the hosting host name for www. verifytxt: the ownership check value given by the hosting.",
     "records": [
         {
             "type": "A",
@@ -27,7 +27,7 @@
         },
         {
             "type": "TXT",
-            "host": "%verifyhost%",
+            "host": "_cf-custom-hostname",
             "data": "%verifytxt%",
             "ttl": 3600,
             "txtConflictMatchingMode": "All"
