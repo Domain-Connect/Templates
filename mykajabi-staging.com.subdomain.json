@@ -1,0 +1,17 @@
+{
+  "providerId": "mykajabi-staging.com",
+  "providerName": "Kajabi (staging)",
+  "serviceId": "subdomain",
+  "serviceName": "Kajabi website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://cdn.prod.website-files.com/693317e747432cd054b3bdc6/693a057a27ade1233a0c9ed9_Footer%20Icon.svg",
+  "description": "Points a subdomain at a website hosted on Kajabi. Email (MX) and other records are not touched.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mykajabi-staging.com",
+  "syncRedirectDomain": "app.newkajabi-qa3.com,app.newkajabi-staging.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "ssl.mykajabi-staging.com", "ttl": 3600 }
+  ]
+}
