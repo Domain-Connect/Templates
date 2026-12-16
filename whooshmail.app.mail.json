@@ -1,0 +1,52 @@
+{
+    "providerId": "whooshmail.app",
+    "providerName": "Whoosh mail",
+    "serviceId": "mail",
+    "serviceName": "Whoosh mail",
+    "version": 1,
+    "logoUrl": "https://whooshmail.app/favicon.svg",
+    "description": "Business email on your own domain. Adds the records Whoosh mail needs to send and receive email: DKIM, SPF, a bounce address, DMARC (only when the domain has none) and MX. Website records are not changed.",
+    "variableDescription": "dkimselector: DKIM selector, usually 'whoosh'. dkimid: the domain's DKIM key ID at Whoosh, as in <dkimid>.dkim.whooshmail.app.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.whooshmail.app",
+    "syncRedirectDomain": "app.whooshmail.app",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "prepare",
+            "type": "CNAME",
+            "host": "%dkimselector%._domainkey",
+            "pointsTo": "%dkimid%.dkim.whooshmail.app",
+            "ttl": 3600
+        },
+        {
+            "groupId": "prepare",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:spf.whooshmail.app"
+        },
+        {
+            "groupId": "prepare",
+            "type": "CNAME",
+            "host": "bounce",
+            "pointsTo": "bounce.whooshmail.app",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "CNAME",
+            "host": "_dmarc",
+            "pointsTo": "dmarc.whooshmail.app",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "mx",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "inbound-smtp.eu-west-1.amazonaws.com",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}
