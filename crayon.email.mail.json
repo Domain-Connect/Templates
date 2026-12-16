@@ -3,13 +3,13 @@
   "providerName": "Crayon Email",
   "serviceId": "mail",
   "serviceName": "Custom domain email",
-  "version": 1,
+  "version": 2,
   "description": "Receive and authenticate email for your domain with Crayon Email.",
   "variableDescription": "selector: DKIM selector; dkim: base64 Ed25519 public key; proof: domain ownership challenge token.",
   "syncPubKeyDomain": "domainconnect.crayon.email",
   "records": [
     {
-      "groupId": "mail",
+      "groupId": "receive",
       "type": "MX",
       "host": "@",
       "priority": 10,
@@ -17,14 +17,14 @@
       "ttl": 3600
     },
     {
-      "groupId": "mail",
+      "groupId": "send",
       "type": "SPFM",
       "host": "@",
       "spfRules": "include:_spf.crayon.email",
       "ttl": 3600
     },
     {
-      "groupId": "mail",
+      "groupId": "send",
       "type": "TXT",
       "host": "%selector%._domainkey",
       "data": "v=DKIM1; k=ed25519; p=%dkim%",
@@ -32,7 +32,7 @@
       "txtConflictMatchingMode": "All"
     },
     {
-      "groupId": "mail",
+      "groupId": "receive",
       "type": "TXT",
       "host": "_rmail-verify",
       "data": "rmail-verification=%proof%",
