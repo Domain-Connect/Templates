@@ -1,0 +1,30 @@
+{
+    "providerId": "everqr.io",
+    "providerName": "EverQR",
+    "serviceId": "qrdomain",
+    "serviceName": "Custom QR code domain",
+    "version": 1,
+    "logoUrl": "https://everqr.io/logo.svg",
+    "description": "Use your own subdomain (for example qr.example.com) in your EverQR codes.",
+    "variableDescription": "proof: a token that shows which EverQR account may use this subdomain.",
+    "syncBlock": false,
+    "hostRequired": true,
+    "syncPubKeyDomain": "everqr.io",
+    "syncRedirectDomain": "everqr.io",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "saas.everqr.io",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_everqr",
+            "data": "everqr=%proof%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "everqr="
+        }
+    ]
+}
