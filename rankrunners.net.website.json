@@ -1,0 +1,22 @@
+{
+  "providerId": "rankrunners.net",
+  "providerName": "RankRunners",
+  "version": 1,
+  "logoUrl": "https://app.rankrunners.org/api/brand/logo.png",
+  "description": "Points a domain at a website hosted on RankRunners.",
+  "variableDescription": "None. The record values are fixed.",
+  "syncBlock": false,
+  "syncRedirectDomain": "app.rankrunners.org",
+  "warnPhishing": true,
+  "hostRequired": true,
+  "serviceId": "website",
+  "serviceName": "RankRunners website",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "rankrunners-cms.onrender.com",
+      "ttl": 600
+    }
+  ]
+}
