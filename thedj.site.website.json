@@ -1,0 +1,29 @@
+{
+  "providerId": "thedj.site",
+  "providerName": "The DJ Site",
+  "serviceId": "website",
+  "serviceName": "DJ website on your domain",
+  "version": 1,
+  "logoUrl": "https://thedj.site/thedj-logo.svg",
+  "description": "Points your domain (or a subdomain such as www) at your The DJ Site website and adds the TXT record that proves you own it.",
+  "variableDescription": "verifyToken: the ownership token shown on the Custom Domain card",
+  "syncBlock": false,
+  "syncPubKeyDomain": "thedj.site",
+  "syncRedirectDomain": "thedj.site",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "thedj.site",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_balulab-verify",
+      "data": "%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
