@@ -1,0 +1,34 @@
+{
+  "providerId": "missioncontrolhq.net",
+  "providerName": "Mission Control",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://app.missioncontrolhq.net/icon.svg",
+  "description": "Lets Mission Control send email from your domain: domain ownership, DKIM signing and SPF.",
+  "variableDescription": "%verifytoken%: the ownership token Mission Control shows for this domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "missioncontrolhq.net",
+  "syncRedirectDomain": "app.missioncontrolhq.net",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_mc-verify",
+      "data": "mc-verify=%verifytoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "mc-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "mc1._domainkey",
+      "pointsTo": "mc1.dkim.missioncontrolhq.net",
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.missioncontrolhq.net"
+    }
+  ]
+}
