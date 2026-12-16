@@ -1,0 +1,22 @@
+{
+    "providerId": "takedown.tech",
+    "providerName": "Takedown",
+    "serviceId": "teamstore",
+    "serviceName": "Takedown Team Store",
+    "version": 1,
+    "logoUrl": "https://takedown.tech/logo-512.png",
+    "description": "Point a subdomain (for example shop.yourteam.org) at a Takedown team store.",
+    "variableDescription": "No variables. Every Takedown store is reached through the same hostname; which store a request belongs to is resolved from the hostname itself by Cloudflare for SaaS, not from DNS. The host parameter is required: a CNAME cannot sit at a zone apex.",
+    "syncBlock": false,
+    "hostRequired": true,
+    "syncPubKeyDomain": "takedown.tech",
+    "syncRedirectDomain": "takedown.tech,www.takedown.tech,takedown-web-staging.pages.dev",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "stores.takedown.tech",
+            "ttl": 1800
+        }
+    ]
+}
