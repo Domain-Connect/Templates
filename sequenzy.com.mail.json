@@ -3,12 +3,12 @@
   "providerName": "Sequenzy",
   "serviceId": "mail",
   "serviceName": "Mail",
-  "version": 4,
+  "version": 5,
   "syncBlock": false,
   "syncPubKeyDomain": "sequenzy.com",
   "syncRedirectDomain": "sequenzy.com,www.sequenzy.com",
-  "description": "Authenticate email sent from your domain with Sequenzy: DKIM, bounce handling, DMARC and tracking.",
-  "logoUrl": "https://www.sequenzy.com/logo.png",
+  "description": "Authenticate email sent from your domain with Sequenzy and optionally receive mail in your Sequenzy Inbox.",
+  "logoUrl": "https://raw.githubusercontent.com/Sequenzy/mcp/c0a89e972c7fb831ef11547e2f92f53710ddd125/ui/logo.png",
   "records": [
     {
       "groupId": "dkim",
@@ -53,6 +53,15 @@
       "type": "CNAME",
       "host": "%trackingHost%",
       "pointsTo": "%trackingCnameTarget%.sequenzydns.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.sequenzydns.com",
+      "priority": 10,
       "ttl": 3600,
       "essential": "OnApply"
     }
