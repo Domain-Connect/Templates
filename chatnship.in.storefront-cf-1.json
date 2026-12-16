@@ -1,0 +1,36 @@
+{
+  "providerId": "chatnship.in",
+  "providerName": "Chatnship",
+  "serviceId": "storefront-cf-1",
+  "serviceName": "Chatnship storefront",
+  "version": 1,
+  "hostRequired": true,
+  "syncPubKeyDomain": "chatnship.in",
+  "syncRedirectDomain": "app.chatnship.in",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.chatnship.in",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_chatnship-verification",
+      "data": "%ownership%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%cloudflare%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%cert1%",
+      "ttl": 3600
+    }
+  ]
+}
