@@ -3,10 +3,11 @@
   "providerName": "Crayon Email",
   "serviceId": "mail",
   "serviceName": "Custom domain email",
-  "version": 2,
+  "version": 1,
   "description": "Receive and authenticate email for your domain with Crayon Email.",
-  "variableDescription": "selector: DKIM selector; dkim: base64 Ed25519 public key; proof: domain ownership challenge token.",
+  "variableDescription": "proof: domain ownership token; selector, dkim: Ed25519 DKIM selector and base64 public key; rsaselector, rsadkim: RSA DKIM selector and base64 public key.",
   "syncPubKeyDomain": "domainconnect.crayon.email",
+  "syncRedirectDomain": "crayon.email",
   "records": [
     {
       "groupId": "receive",
@@ -15,6 +16,15 @@
       "priority": 10,
       "pointsTo": "mail.crayon.email",
       "ttl": 3600
+    },
+    {
+      "groupId": "receive",
+      "type": "TXT",
+      "host": "_crayon-verify",
+      "data": "crayon-verification=%proof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "crayon-verification="
     },
     {
       "groupId": "send",
@@ -26,19 +36,18 @@
     {
       "groupId": "send",
       "type": "TXT",
-      "host": "%selector%._domainkey",
-      "data": "v=DKIM1; k=ed25519; p=%dkim%",
+      "host": "%rsaselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%rsadkim%",
       "ttl": 3600,
       "txtConflictMatchingMode": "All"
     },
     {
-      "groupId": "receive",
+      "groupId": "send",
       "type": "TXT",
-      "host": "_rmail-verify",
-      "data": "rmail-verification=%proof%",
+      "host": "%selector%._domainkey",
+      "data": "v=DKIM1; k=ed25519; p=%dkim%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "Prefix",
-      "txtConflictMatchingPrefix": "rmail-verification="
+      "txtConflictMatchingMode": "All"
     },
     {
       "groupId": "dmarc",
@@ -50,6 +59,5 @@
       "txtConflictMatchingPrefix": "v=DMARC1",
       "essential": "OnApply"
     }
-  ],
-  "syncRedirectDomain": "crayon.email"
+  ]
 }
