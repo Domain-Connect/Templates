@@ -1,0 +1,21 @@
+{
+    "providerId": "werkopus.com",
+    "providerName": "WerkOpus",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom domain of the customer pages",
+    "version": 1,
+    "logoUrl": "https://cdn.veiwa.re/assets/werkopus/v1/icon.svg",
+    "description": "Points a subdomain of a business to WerkOpus, so the pages for its customers run on its own domain",
+    "syncBlock": false,
+    "syncPubKeyDomain": "werkopus.com",
+    "syncRedirectDomain": "office.werkopus.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "kunden.werkopus.me",
+            "ttl": 3600
+        }
+    ]
+}
