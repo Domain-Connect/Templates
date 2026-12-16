@@ -1,0 +1,65 @@
+{
+  "providerId": "agentic-edit.com",
+  "providerName": "Agentic Edit",
+  "version": 1,
+  "logoUrl": "https://agentic-edit.com/agentic-edit-logo.svg",
+  "serviceId": "website-apex",
+  "serviceName": "Root domain website hosting",
+  "description": "Connects a root domain (apex, without www) to a website hosted by Agentic Edit, one step at a time: a TXT record that proves ownership, the TXT records Cloudflare uses to issue its HTTPS certificate, and the A and AAAA records that route web traffic without modifying existing MX, SPF, DKIM or DMARC email records.",
+  "variableDescription": "%claim%: the ownership value Agentic Edit shows for this address, after ae-verify=; %prevalidation%: the hostname pre-validation value Cloudflare issues; %acme1% and %acme2%: the certificate validation values Cloudflare issues",
+  "syncPubKeyDomain": "domainconnect.agentic-edit.com",
+  "syncRedirectDomain": "agentic-edit.com",
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_agentic-edit",
+      "data": "ae-verify=%claim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ae-verify=",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "prevalidation",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%prevalidation%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "certificate",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%acme1%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "certificate2",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%acme2%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "traffic",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "137.66.60.14",
+      "ttl": 3600
+    },
+    {
+      "groupId": "traffic6",
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "2a09:8280:1::237:70f0:0",
+      "ttl": 3600
+    }
+  ]
+}
