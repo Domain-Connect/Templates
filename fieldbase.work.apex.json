@@ -1,0 +1,19 @@
+{
+  "providerId": "fieldbase.work",
+  "providerName": "Fieldbase",
+  "serviceId": "apex",
+  "serviceName": "Custom root domain",
+  "version": 1,
+  "logoUrl": "https://fieldbase.pt/logos/fieldbase.svg",
+  "description": "Connect your domain to Fieldbase.",
+  "syncPubKeyDomain": "domainconnect.fieldbase.work",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "142.132.157.156",
+      "ttl": 300
+    }
+  ]
+}
