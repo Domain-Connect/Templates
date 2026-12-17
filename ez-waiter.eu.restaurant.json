@@ -1,0 +1,21 @@
+{
+  "providerId": "ez-waiter.eu",
+  "providerName": "EZ-Waiter",
+  "serviceId": "restaurant",
+  "serviceName": "Restaurant website and menu",
+  "version": 1,
+  "description": "Connects the selected restaurant domain or subdomain to the EZ-Waiter website, digital menu and delivery service.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.ez-waiter.eu",
+  "syncRedirectDomain": "ez-waiter.eu",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "connect.ez-waiter.eu",
+      "ttl": 3600,
+      "essential": "Always"
+    }
+  ],
+  "hostRequired": true
+}
