@@ -1,0 +1,29 @@
+{
+  "providerId": "peticionaaqui.com.br",
+  "providerName": "PeticionaAqui",
+  "serviceId": "portal",
+  "serviceName": "Portal do cliente",
+  "version": 1,
+  "logoUrl": "https://peticionaaqui.com.br/icones/icon-512.png",
+  "description": "Conecta um subdomínio ao portal do cliente do escritório.",
+  "variableDescription": "%verification%: código TXT de ownership emitido pelo PeticionaAqui para este hostname.",
+  "syncPubKeyDomain": "dcpubkey.peticionaaqui.com.br",
+  "syncRedirectDomain": "peticionaaqui.com.br",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "clientes.peticionaaqui.com.br",
+      "ttl": "3600"
+    },
+    {
+      "type": "TXT",
+      "host": "_pa-verify",
+      "data": "peticionaaqui-verification=%verification%",
+      "ttl": "3600",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "peticionaaqui-verification="
+    }
+  ]
+}
