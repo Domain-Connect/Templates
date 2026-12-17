@@ -1,0 +1,57 @@
+{
+  "providerId": "ardovia.com",
+  "providerName": "Ardovia",
+  "serviceId": "website",
+  "serviceName": "Ardovia website",
+  "version": 1,
+  "logoUrl": "https://ardovia.com/images/logo/Ardovia-Logo-Light.png",
+  "description": "Connects www or another subdomain to a website or landing pages hosted on Ardovia: a CNAME to the Ardovia edge, the hostname ownership and SSL certificate TXT records our CDN asks for, and (only when the domain was used on Ardovia by another account before) an Ardovia ownership TXT record. Apply with host set to the subdomain (www, go, promo...).",
+  "variableDescription": "cfToken: the hostname ownership token issued by our CDN for this hostname (a UUID), TXT at _cf-custom-hostname.<host>. sslToken: the DV certificate validation token for this hostname (about 43 base64url characters), TXT at _acme-challenge.<host>. verifyToken: Ardovia's per-account ownership token, 32 hexadecimal characters, stored as ardovia-verify=<token> at _ardovia-verify.<domain> (group verifyapex, used for www) or _ardovia-verify.<host> (group verifyhost, used for other subdomains). Groups are applied only when their value exists; unused variables are sent as 'unused'.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.ardovia.com",
+  "syncRedirectDomain": "ardovia.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.ardoviasites.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "cfverify",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%cfToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "ssl",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%sslToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "verifyapex",
+      "type": "TXT",
+      "host": "_ardovia-verify.%domain%.",
+      "data": "ardovia-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ardovia-verify="
+    },
+    {
+      "groupId": "verifyhost",
+      "type": "TXT",
+      "host": "_ardovia-verify",
+      "data": "ardovia-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ardovia-verify="
+    }
+  ]
+}
