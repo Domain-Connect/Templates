@@ -1,0 +1,72 @@
+{
+  "providerId": "voiceanalytica.com",
+  "providerName": "Voice Analytica",
+  "serviceId": "clientsending",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://www.voiceanalytica.com/apple-touch-icon.png",
+  "description": "Lets Voice Analytica send your marketing emails from your own sub-domain (for example mail.yourcompany.com), with a backup email service if the main one has a problem. Adds the sending service's ownership and signing (DKIM) records, adds both services to the sub-domain's one SPF record, the reply (MX) record and the backup service's link-tracking record. Your everyday email on your main domain is not changed.",
+  "variableDescription": "telnyxverify: the main email service's domain ownership code. telnyxdkimselector and telnyxdkim: the name in front of ._domainkey and the value of its DKIM signing key. mailgundkimselector and mailgundkim: the same for the backup email service. Each DKIM value is the full record each service issues for this domain (for example \"k=rsa; p=...\"), passed as issued because the two services write it differently.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "voiceanalytica.com",
+  "syncRedirectDomain": "app.voiceanalytica.com,dev-app.voiceanalytica.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "telnyx",
+      "type": "TXT",
+      "host": "@",
+      "data": "telnyx-domain-verification=%telnyxverify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "telnyx-domain-verification="
+    },
+    {
+      "groupId": "telnyx",
+      "type": "TXT",
+      "host": "%telnyxdkimselector%._domainkey",
+      "data": "%telnyxdkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "telnyx",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.telnyx.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailgun",
+      "type": "TXT",
+      "host": "%mailgundkimselector%._domainkey",
+      "data": "%mailgundkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "mailgun",
+      "type": "CNAME",
+      "host": "email",
+      "pointsTo": "mailgun.org",
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.telnyx.com include:mailgun.org"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
