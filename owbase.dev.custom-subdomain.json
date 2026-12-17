@@ -1,0 +1,39 @@
+{
+    "providerId": "owbase.dev",
+    "providerName": "Owbase",
+    "serviceId": "custom-subdomain",
+    "serviceName": "Custom subdomain",
+    "version": 1,
+    "logoUrl": "https://owbase.dev/favicon.svg",
+    "description": "Points a custom subdomain (given in host, e.g. blog) to a site, function or project API hosted on Owbase. Groups: 'sub' (CNAME), 'subown' (Cloudflare for SaaS ownership TXT) and 'subcert' (ACME DNS-01 TXT). TXT values are issued per hostname and are only needed until the hostname is active.",
+    "variableDescription": "target: CNAME target of the Owbase edge; own: Cloudflare for SaaS ownership token; cert: ACME DNS-01 challenge value",
+    "syncBlock": false,
+    "syncPubKeyDomain": "owbase.dev",
+    "syncRedirectDomain": "cloud.owbase.dev",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "sub",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "subown",
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%own%",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "subcert",
+            "type": "TXT",
+            "host": "_acme-challenge",
+            "data": "%cert%",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}
