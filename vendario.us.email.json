@@ -8,7 +8,7 @@
   "description": "Configures DNS records required to verify a domain and send/receive email through Vendario (Amazon SES): domain ownership TXT, Easy DKIM CNAMEs, custom MAIL FROM (bounce subdomain), SPF authorization, and optional inbound MX.",
   "variableDescription": "%ses_token%: Amazon SES domain verification TXT token. %dkim1%, %dkim2%, %dkim3%: Amazon SES Easy DKIM tokens. %aws_region%: AWS SES region (e.g. us-east-2).",
   "syncBlock": false,
-  "syncPubKeyDomain": "_dcpubkey.vendario.us",
+  "syncPubKeyDomain": "dcpubkey.vendario.us",
   "syncRedirectDomain": "vendario.us",
   "hostRequired": false,
   "records": [
