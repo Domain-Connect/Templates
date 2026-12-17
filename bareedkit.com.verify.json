@@ -1,0 +1,21 @@
+{
+  "providerId": "bareedkit.com",
+  "providerName": "BareedKit",
+  "serviceId": "verify",
+  "serviceName": "Domain ownership",
+  "version": 1,
+  "syncPubKeyDomain": "bareedkit.com",
+  "syncRedirectDomain": "bareedkit.com",
+  "description": "Verify your sending domain in BareedKit.",
+  "logoUrl": "https://bareedkit.com/icon.svg",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_bareedkit",
+      "ttl": 3600,
+      "data": "bareedkit-verification=%verification%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "bareedkit-verification="
+    }
+  ]
+}
