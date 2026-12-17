@@ -1,0 +1,54 @@
+{
+  "providerId": "mucka.ai",
+  "providerName": "Mucka",
+  "serviceId": "email-sending",
+  "serviceName": "Email marketing",
+  "version": 1,
+  "logoUrl": "https://app.mucka.ai/mucka-orange-logo.png",
+  "description": "Lets a business send its email marketing through Mucka from a subdomain of its own (news.yourbusiness.co.uk), sent by Mailgun in the EU. Apply with host set to the sending subdomain. The website and the business's everyday email are not touched.",
+  "variableDescription": "%dkimselector%: the DKIM selector Mailgun gives the sending domain, e.g. pic; %dkimkey%: the p= part of that DKIM key",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mucka.ai",
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:mailgun.org"
+    },
+    {
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "k=rsa; p=%dkimkey%",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mxa.eu.mailgun.org",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mxb.eu.mailgun.org",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "email",
+      "pointsTo": "eu.mailgun.org",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
