@@ -3,8 +3,8 @@
   "providerName": "MailScience",
   "serviceId": "ses-optin",
   "serviceName": "MailScience Opt-In Email Sending",
-  "version": 1,
-  "description": "Configures DKIM, custom MAIL FROM (SPF/MX), and DMARC records on a dedicated sending subdomain for MailScience opt-in email delivery.",
+  "version": 2,
+  "description": "Configures DKIM, custom MAIL FROM (SPF/MX), subdomain SPF (for Apple Private Relay), inbound Thin Inbox MX, and DMARC records on a dedicated sending subdomain for MailScience opt-in email delivery.",
   "variableDescription": "%dkim1%, %dkim2%, %dkim3%: AWS SES DKIM CNAME tokens; %region%: AWS SES region (e.g. us-east-2).",
   "syncPubKeyDomain": "mailscience.com",
   "syncRedirectDomain": "mailscience.com",
@@ -45,6 +45,22 @@
       "host": "bounce",
       "spfRules": "include:amazonses.com",
       "ttl": 3600
+    },
+    {
+      "groupId": "outbound",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600,
+      "essential": "OnApply"
     },
     {
       "groupId": "dmarc",
