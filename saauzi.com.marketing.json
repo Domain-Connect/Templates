@@ -1,0 +1,22 @@
+{
+  "providerId": "saauzi.com",
+  "providerName": "Saauzi",
+  "serviceId": "marketing",
+  "serviceName": "Saauzi Campaigns",
+  "version": 1,
+  "logoUrl": "https://one.saauzi.com/logo.png",
+  "description": "Lets Saauzi send your newsletters from a subdomain of yours (e.g. news.yourdomain.com) through Amazon SES: message signing (DKIM), bounce handling (MX + SPF) and a DMARC record. Your main domain's email is not changed.",
+  "variableDescription": "dkim1-3: Amazon SES DKIM tokens for this subdomain; region: the Amazon SES region (e.g. ap-south-1)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "saauzi.com",
+  "syncRedirectDomain": "one.saauzi.com",
+  "hostRequired": false,
+  "records": [
+    {"type": "CNAME", "host": "%dkim1%._domainkey.news", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600},
+    {"type": "CNAME", "host": "%dkim2%._domainkey.news", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600},
+    {"type": "CNAME", "host": "%dkim3%._domainkey.news", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600},
+    {"type": "MX", "host": "bounce.news", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600},
+    {"type": "SPFM", "host": "bounce.news", "spfRules": "include:amazonses.com"},
+    {"type": "TXT", "host": "_dmarc.news", "data": "v=DMARC1; p=none", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply"}
+  ]
+}
