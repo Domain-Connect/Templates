@@ -1,0 +1,45 @@
+{
+  "providerId": "iletops.makrops.com",
+  "providerName": "İletops",
+  "serviceId": "eposta-gonderimi",
+  "serviceName": "E-posta gönderimi",
+  "version": 1,
+  "logoUrl": "https://panel.iletops.makrops.com/marka/iletops-simge.svg",
+  "description": "Publishes the DKIM, SPF and return-path records required to send email through Iletops. The dmarc group is applied only when the domain has no DMARC policy.",
+  "variableDescription": "selector: DKIM selector generated for the domain. dkim: base64-encoded DKIM public key.",
+  "syncPubKeyDomain": "iletops.makrops.com",
+  "syncRedirectDomain": "panel.iletops.makrops.com",
+  "records": [
+    {
+      "groupId": "gonderim",
+      "type": "TXT",
+      "host": "%selector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkim%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "gonderim",
+      "type": "SPFM",
+      "host": "geri",
+      "spfRules": "include:spf.iletops.makrops.com"
+    },
+    {
+      "groupId": "gonderim",
+      "type": "MX",
+      "host": "geri",
+      "pointsTo": "geri.iletops.makrops.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}
