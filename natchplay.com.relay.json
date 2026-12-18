@@ -1,0 +1,31 @@
+{
+  "providerId": "natchplay.com",
+  "providerName": "NatchPlay",
+  "serviceId": "relay",
+  "serviceName": "Game server address",
+  "version": 1,
+  "logoUrl": "https://natchplay.com/mark.svg",
+  "description": "Lets players join your game server on your own domain",
+  "variableDescription": "relay: the relay's name on natchplay.com, code: proves the domain is for this relay",
+  "syncBlock": false,
+  "syncPubKeyDomain": "natchplay.com",
+  "syncRedirectDomain": "natchplay.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%relay%.natchplay.com",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_natchplay",
+      "data": "natchplay-verify=%code%",
+      "ttl": 300,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "natchplay-verify="
+    }
+  ]
+}
