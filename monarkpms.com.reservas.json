@@ -1,0 +1,20 @@
+{
+  "providerId": "monarkpms.com",
+  "providerName": "Monark PMS",
+  "serviceId": "reservas",
+  "serviceName": "Motor de reservas",
+  "version": 1,
+  "logoUrl": "https://monarkpms.com/hero/monark-mark.svg",
+  "description": "Connects a subdomain to the Monark PMS booking site",
+  "syncPubKeyDomain": "monarkpms.com",
+  "syncRedirectDomain": "monarkpms.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}
