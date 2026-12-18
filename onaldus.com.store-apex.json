@@ -1,0 +1,32 @@
+{
+  "providerId": "onaldus.com",
+  "providerName": "Aldus",
+  "serviceId": "store-apex",
+  "serviceName": "Aldus Store on a Root Domain",
+  "version": 1,
+  "logoUrl": "https://askaldus.com/site/brand/aldus-leaf-bold-ink.svg",
+  "description": "Verify ownership of a root domain and connect it to your Aldus store. Routing requires CNAME flattening or ALIAS support.",
+  "variableDescription": "Aldus issues a unique 32-character hexadecimal token for this store address.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "onaldus.com",
+  "syncRedirectDomain": "askaldus.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%fqdn%.",
+      "pointsTo": "origin.onaldus.com",
+      "ttl": 300,
+      "groupId": "routing"
+    },
+    {
+      "type": "TXT",
+      "host": "_aldus-store",
+      "data": "aldus-store=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "aldus-store=",
+      "ttl": 300,
+      "groupId": "ownership"
+    }
+  ]
+}
