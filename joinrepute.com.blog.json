@@ -1,0 +1,23 @@
+{
+  "providerId": "joinrepute.com",
+  "providerName": "Repute",
+  "serviceId": "blog",
+  "serviceName": "Blog",
+  "version": 1,
+  "logoUrl": "https://joinrepute.com/icon-192.png",
+  "description": "Points a subdomain (for example blog.example.com) at the blog Repute hosts for this domain. Nothing else on the domain changes.",
+  "variableDescription": "target: the address this domain's blog is served from, issued by Repute",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "joinrepute.com",
+  "syncRedirectDomain": "joinrepute.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}
