@@ -1,0 +1,25 @@
+{
+    "providerId": "findgames.co.uk",
+    "providerName": "FindGames",
+    "serviceId": "ownership",
+    "serviceName": "FindGames ownership check",
+    "version": 1,
+    "logoUrl": "https://findgames.co.uk/images/findgames-logo.svg",
+    "description": "Adds one TXT record that proves you own this domain, so you can manage your game on FindGames.",
+    "variableDescription": "%token%: the random part of the ownership code FindGames shows the owner (32 hex characters). The record reads findgames-<token>.",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncRedirectDomain": "findgames.co.uk",
+    "syncPubKeyDomain": "findgames.co.uk",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_findgames",
+            "ttl": 3600,
+            "data": "findgames-%token%",
+            "txtConflictMatchingMode": "All",
+            "essential": "OnApply"
+        }
+    ]
+}
