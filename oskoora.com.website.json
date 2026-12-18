@@ -1,0 +1,30 @@
+{
+  "providerId": "oskoora.com",
+  "providerName": "OSKOORA",
+  "serviceId": "website",
+  "serviceName": "Office website and client portal",
+  "version": 1,
+  "logoUrl": "https://app.oskoora.com/brand/oskora-icon-512.png",
+  "description": "Connects a domain to an accounting office's website and client portal hosted on OSKOORA: an ownership TXT record and an A record to the hosting.",
+  "variableDescription": "%token%: the 32-character ownership token OSKOORA issued for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "oskoora.com",
+  "syncRedirectDomain": "app.oskoora.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_oskora",
+      "data": "oskora-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "oskora-verify="
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    }
+  ]
+}
