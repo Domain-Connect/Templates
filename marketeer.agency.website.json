@@ -3,9 +3,10 @@
   "providerName": "Marketeer",
   "serviceId": "website",
   "serviceName": "Marketeer website",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://marketeer.agency/icon-512.png",
-  "description": "Points a domain (its root and www) at a website hosted by Marketeer.",
+  "description": "Points a domain (its root and www) at a website hosted by Marketeer, and adds the record that shows Marketeer the domain is the site owner's.",
+  "variableDescription": "%proof%: the site's own code, shown to its owner in Marketeer. Marketeer looks for it at _marketeer before the site answers on the domain.",
   "syncBlock": false,
   "syncPubKeyDomain": "marketeer.agency",
   "syncRedirectDomain": "marketeer.agency",
@@ -21,6 +22,14 @@
       "host": "@",
       "pointsTo": "saas.marketeer.agency",
       "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_marketeer",
+      "data": "marketeer-site=%proof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "marketeer-site="
     }
   ]
 }
