@@ -3,14 +3,14 @@
   "providerName": "Skaly",
   "serviceId": "email-sending",
   "serviceName": "Skaly Outreach Email Sending",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://skalyapp.com/pwa-192x192.png",
-  "description": "Lets Skaly send your outreach emails from your own domain through Amazon SES. Adds the three Amazon SES DKIM signing records only; your website, mailbox and existing email settings are not changed.",
+  "description": "Lets Skaly send your outreach emails from your own domain through Amazon SES. Adds the three Amazon SES DKIM signing records, plus a bounce-handling MX and SPF record on a new \"mail\" subdomain used only for bounces. Your website, your mailbox (root MX) and your existing SPF/DMARC records are not changed.",
   "syncBlock": false,
   "syncPubKeyDomain": "skalyapp.com",
   "syncRedirectDomain": "skalyapp.com,develop.skalyapp.com",
   "hostRequired": false,
-  "variableDescription": "%dkimToken1%, %dkimToken2%, %dkimToken3%: the three Easy DKIM tokens Amazon SES issues for this domain",
+  "variableDescription": "%dkimToken1%, %dkimToken2%, %dkimToken3%: the three Easy DKIM tokens Amazon SES issues for this domain; the MX and SPF are fixed values on the mail subdomain (custom MAIL FROM for Amazon SES us-east-1)",
   "records": [
     {
       "type": "CNAME",
@@ -29,6 +29,21 @@
       "host": "%dkimToken3%._domainkey",
       "pointsTo": "%dkimToken3%.dkim.amazonses.com",
       "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "mail",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "mail",
+      "data": "v=spf1 include:amazonses.com ~all",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=spf1"
     }
   ]
 }
