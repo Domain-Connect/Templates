@@ -3,15 +3,16 @@
     "providerName": "Modulify",
     "serviceId": "connect-v2-www",
     "serviceName": "Connect your domain (with www) to Modulify",
-    "description": "Points your domain and its www subdomain to your Modulify-hosted site. The SSL certificates are issued automatically once the records are in place.",
-    "variableDescription": "The IP address and the www target hostname are supplied by Modulify.",
-    "version": 1,
-    "logoUrl": "https://modulify.ai/logo.svg",
+    "description": "Points your domain and its www subdomain to your Modulify-hosted site and adds the TXT record that proves you own the domain. The SSL certificates are issued automatically once the records are in place.",
+    "variableDescription": "%rootip%: the IP address of your site. %target%: the www target hostname. %token%: the ownership code Modulify issued for this domain. All are supplied by Modulify.",
+    "version": 2,
+    "logoUrl": "https://modulify.ai/images/Modulify.svg",
     "syncPubKeyDomain": "modulify.ai",
     "syncRedirectDomain": "app.modulify.ai",
     "syncBlock": false,
     "records": [
-        { "type": "A", "host": "@", "pointsTo": "%rootip%", "ttl": 300 },
-        { "type": "CNAME", "host": "www", "pointsTo": "%target%", "ttl": 300 }
+        { "groupId": "address", "type": "A", "host": "@", "pointsTo": "%rootip%", "ttl": 300 },
+        { "groupId": "address", "type": "CNAME", "host": "www", "pointsTo": "%target%", "ttl": 300 },
+        { "groupId": "ownership", "type": "TXT", "host": "_modulify-verification", "data": "modulify-verify=%token%", "ttl": 300, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "modulify-verify=", "essential": "OnApply" }
     ]
 }
