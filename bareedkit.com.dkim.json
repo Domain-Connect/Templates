@@ -1,0 +1,31 @@
+{
+  "providerId": "bareedkit.com",
+  "providerName": "BareedKit",
+  "serviceId": "dkim",
+  "serviceName": "Email authentication",
+  "version": 1,
+  "syncPubKeyDomain": "bareedkit.com",
+  "syncRedirectDomain": "bareedkit.com",
+  "description": "Sign outgoing BareedKit email using DKIM.",
+  "logoUrl": "https://bareedkit.com/icon.svg",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%keyOne%._domainkey",
+      "pointsTo": "%keyOne%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%keyTwo%._domainkey",
+      "pointsTo": "%keyTwo%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%keyThree%._domainkey",
+      "pointsTo": "%keyThree%.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}
