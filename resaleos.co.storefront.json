@@ -1,0 +1,22 @@
+{
+  "providerId": "resaleos.co",
+  "providerName": "ResaleOS",
+  "serviceId": "storefront",
+  "serviceName": "ResaleOS Storefront (subdomain)",
+  "version": 1,
+  "logoUrl": "https://www.resaleos.co/logo/logo.png",
+  "description": "Points a subdomain (e.g. shop.yourbrand.com) at the customer's ResaleOS storefront, with automatic HTTPS.",
+  "variableDescription": "cnametarget: the ResaleOS edge hostname the subdomain is pointed at, supplied by ResaleOS at apply time.",
+  "syncPubKeyDomain": "resaleos.co",
+  "syncRedirectDomain": "resaleos.co,www.resaleos.co",
+  "syncBlock": false,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%cnametarget%",
+      "ttl": 3600
+    }
+  ]
+}
