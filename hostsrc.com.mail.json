@@ -1,0 +1,62 @@
+{
+    "providerId": "hostsrc.com",
+    "providerName": "hostsrc",
+    "serviceId": "mail",
+    "serviceName": "hostsrc Apps mail server",
+    "version": 1,
+    "logoUrl": "https://hostsrc.com/domain-connect/logo.svg",
+    "description": "Points a domain's mail at a mail server running on hostsrc Apps: an A record for the mail host on the server's dedicated IPv4, the MX to that host, mx added to the SPF record, the server's DKIM keys and a starting DMARC policy. Each group can be applied on its own.",
+    "variableDescription": "%mxlabel%: the mail host's label under the applied domain, for example mx or mail; %ip%: the mail server's dedicated IPv4 address; %dkimselector1%, %dkimselector2%: the DKIM selectors the mail server signs with; %dkim1%, %dkim2%: the DKIM public key records after the leading v=DKIM1, for example k=rsa; p=MIIB...",
+    "syncPubKeyDomain": "domainconnect.hostsrc.com",
+    "syncRedirectDomain": "control.hostsrc.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "A",
+            "groupId": "mx",
+            "host": "%mxlabel%",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "groupId": "mx",
+            "host": "@",
+            "pointsTo": "%mxlabel%.%fqdn%",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "groupId": "spf",
+            "host": "@",
+            "spfRules": "mx"
+        },
+        {
+            "type": "TXT",
+            "groupId": "dkim1",
+            "host": "%dkimselector1%._domainkey",
+            "data": "v=DKIM1; %dkim1%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "TXT",
+            "groupId": "dkim2",
+            "host": "%dkimselector2%._domainkey",
+            "data": "v=DKIM1; %dkim2%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "TXT",
+            "groupId": "dmarc",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}
