@@ -1,0 +1,32 @@
+{
+    "providerId": "websiterevive.ai",
+    "providerName": "WebsiteRevive",
+    "serviceId": "hosting",
+    "serviceName": "WebsiteRevive Managed Hosting",
+    "version": 2,
+    "logoUrl": "https://websiterevive.ai/logo.png",
+    "description": "Connect your domain to WebsiteRevive managed hosting. Adds a www CNAME and the Cloudflare for SaaS ownership TXT; no changes to MX, SPF, DKIM or DMARC.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "dc-keys.websiterevive.ai",
+    "syncRedirectDomain": "app.websiterevive.ai,websiterevive.ai",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "CNAME",
+            "groupId": "hosting",
+            "host": "www",
+            "pointsTo": "customers.websiterevive.ai",
+            "ttl": 300,
+            "essential": "Always"
+        },
+        {
+            "type": "TXT",
+            "groupId": "ownership",
+            "host": "_cf-custom-hostname.www",
+            "data": "%cf_ownership_token%",
+            "ttl": 300,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}
