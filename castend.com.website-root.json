@@ -1,0 +1,26 @@
+{
+  "providerId": "castend.com",
+  "providerName": "Castend",
+  "serviceId": "website-root",
+  "serviceName": "Studio website (root domain)",
+  "version": 1,
+  "logoUrl": "https://castend.com/favicon.svg",
+  "description": "Shows a studio's Castend site at its root domain and www. For DNS providers that support CNAME records at the zone apex, via flattening or ALIAS.",
+  "variableDescription": "code: the studio's own 12-character address under sites.castend.com",
+  "syncPubKeyDomain": "castend.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%code%.sites.castend.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%code%.sites.castend.com",
+      "ttl": 3600
+    }
+  ]
+}

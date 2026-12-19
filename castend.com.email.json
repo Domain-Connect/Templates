@@ -1,0 +1,38 @@
+{
+  "providerId": "castend.com",
+  "providerName": "Castend",
+  "serviceId": "email",
+  "serviceName": "Studio email",
+  "version": 1,
+  "logoUrl": "https://castend.com/favicon.svg",
+  "description": "Lets Castend send a studio's booking and sign-in emails from its own domain. Does not change where the domain receives email.",
+  "variableDescription": "dkimkey: public DKIM key; region: sending region; link: name of the sending host",
+  "syncPubKeyDomain": "castend.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%link%.forge.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}
