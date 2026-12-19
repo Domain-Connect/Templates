@@ -1,0 +1,22 @@
+{
+  "providerId": "inforcebook.com",
+  "providerName": "InForceBook",
+  "serviceId": "landing-page",
+  "serviceName": "Landing pages",
+  "version": 1,
+  "logoUrl": "https://inforcebook.com/logo.svg",
+  "description": "Points one subdomain the agency picks (such as quotes) at its InForceBook landing pages.",
+  "variableDescription": "target: the agency's InForceBook pages host name.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "inforcebook.com",
+  "syncRedirectDomain": "app.inforcebook.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}
