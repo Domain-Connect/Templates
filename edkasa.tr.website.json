@@ -1,0 +1,47 @@
+{
+  "providerId": "edkasa.tr",
+  "providerName": "ED Kasa",
+  "serviceId": "website",
+  "serviceName": "ED Kasa Commerce",
+  "version": 1,
+  "syncPubKeyDomain": "edkasa.tr",
+  "syncRedirectDomain": "www.edkasa.tr",
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_edkasa-domain",
+      "data": "edkasa-verify=%proof%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "edkasa-verify=",
+      "essential": "OnApply",
+      "ttl": 300
+    },
+    {
+      "groupId": "routing",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.edkasa.tr",
+      "ttl": 300
+    },
+    {
+      "groupId": "provider",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%cfverify%",
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply",
+      "ttl": 300
+    },
+    {
+      "groupId": "ssl",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%acme%",
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply",
+      "ttl": 300
+    }
+  ],
+  "hostRequired": true
+}
