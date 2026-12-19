@@ -1,0 +1,24 @@
+{
+  "providerId": "sidewalksites.org",
+  "providerName": "Sidewalk Sites",
+  "serviceId": "dashboard",
+  "serviceName": "Client dashboard address",
+  "version": 1,
+  "logoUrl": "https://partners.sidewalksites.org/domain-connect-logo.svg",
+  "description": "Points one subdomain (like dash) at the client dashboard. Only that name is set; the domain itself and every other record stay as they are.",
+  "variableDescription": "%target%: the agency's own label under clients.localsitesapp.com (12 letters and digits).",
+  "hostRequired": true,
+  "shared": true,
+  "sharedProviderName": true,
+  "syncBlock": false,
+  "syncPubKeyDomain": "localsitesapp.com",
+  "syncRedirectDomain": "localsitesapp.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "p-%target%.clients.localsitesapp.com",
+      "ttl": 3600
+    }
+  ]
+}
