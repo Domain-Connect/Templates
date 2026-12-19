@@ -1,0 +1,18 @@
+{
+  "providerId": "opis.in",
+  "providerName": "OPIS",
+  "serviceId": "transactional-email",
+  "serviceName": "OPIS Transactional Email",
+  "version": 1,
+  "logoUrl": "https://mail.opis.in/favicon.svg",
+  "description": "Authenticates a domain for sending transactional email through OPIS by adding three DKIM records.",
+  "variableDescription": "dkim1, dkim2 and dkim3 are the DKIM selector tokens issued to the domain.",
+  "syncBlock": false,
+  "syncRedirectDomain": "mail.opis.in",
+  "hostRequired": false,
+  "records": [
+    { "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 }
+  ]
+}
