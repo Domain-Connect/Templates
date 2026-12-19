@@ -1,0 +1,22 @@
+{
+  "providerId": "propelagent.studio",
+  "providerName": "Propel Homes",
+  "serviceId": "propel-homes",
+  "serviceName": "Propel Homes showroom",
+  "version": 1,
+  "logoUrl": "https://propelagent.studio/logo.png",
+  "description": "Points a subdomain of your domain to your Propel Homes showroom.",
+  "syncBlock": false,
+  "shared": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "propelagent.studio",
+  "syncRedirectDomain": "propelagent.studio",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "stores.propelagent.studio",
+      "ttl": 1800
+    }
+  ]
+}
