@@ -1,0 +1,32 @@
+{
+  "providerId": "leanlift.ai",
+  "providerName": "LeanLift",
+  "serviceId": "blog-subdomain",
+  "serviceName": "LeanLift blog",
+  "version": 2,
+  "logoUrl": "https://www.leanlift.ai/email/logo.png",
+  "description": "Points a subdomain at the LeanLift public blog on Vercel.",
+  "variableDescription": "%cnameHost%: the subdomain label; %txtValue%: the Vercel domain verification token, without the vc-domain-verify= prefix",
+  "syncBlock": false,
+  "syncPubKeyDomain": "leanlift.ai",
+  "syncRedirectDomain": "hq.leanlift.ai,hq-staging.leanlift.ai",
+  "records": [
+    {
+      "groupId": "subdomain",
+      "type": "CNAME",
+      "host": "%cnameHost%",
+      "pointsTo": "cname.vercel-dns.com.",
+      "ttl": 86400,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%txtValue%",
+      "ttl": 86400,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "vc-domain-verify="
+    }
+  ]
+}
