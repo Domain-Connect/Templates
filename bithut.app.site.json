@@ -1,0 +1,29 @@
+{
+  "providerId": "bithut.app",
+  "providerName": "BitHut",
+  "version": 1,
+  "logoUrl": "https://bithut.app/brand/bithut-mark-tile-512.png",
+  "syncPubKeyDomain": "bithut.app",
+  "syncRedirectDomain": "app.bithut.app",
+  "syncBlock": false,
+  "serviceId": "site",
+  "serviceName": "Site on BitHut",
+  "description": "Points the domain at a site on BitHut. Mail records stay as they are.",
+  "variableDescription": "ip: the address of the BitHut server the site runs on",
+  "records": [
+    {
+      "groupId": "root",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 600
+    }
+  ]
+}

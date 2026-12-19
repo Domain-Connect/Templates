@@ -1,0 +1,23 @@
+{
+  "providerId": "8200academy.com",
+  "providerName": "8200 Academy",
+  "serviceId": "cyber-verify",
+  "serviceName": "Domain ownership verification",
+  "version": 1,
+  "logoUrl": "https://cyber.8200academy.com/assets/brand/logo-8200.svg",
+  "description": "Adds the TXT record that proves a customer owns the domain, so 8200 Academy may run its recurring security scan on it.",
+  "variableDescription": "token: the verification token shown to the customer in their 8200 Academy dashboard",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cyber.8200academy.com",
+  "syncRedirectDomain": "cyber.8200academy.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_8200-verify",
+      "ttl": 3600,
+      "data": "8200-verify=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "8200-verify="
+    }
+  ]
+}

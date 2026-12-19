@@ -1,0 +1,21 @@
+{
+    "providerId": "abeliansystems.com.au",
+    "providerName": "Abelian Systems",
+    "serviceId": "domain-verification",
+    "serviceName": "Approved domain verification",
+    "version": 1,
+    "logoUrl": "https://console.abeliansystems.com.au/logo-primary.svg",
+    "description": "Adds the one TXT record that proves an organisation controls a domain it wants to approve in the Abelian console. The record sits at _abelian under the domain, or under the host when the template is applied to a subdomain.",
+    "variableDescription": "%token%: the verification token the Abelian console shows for the domain, 43 characters of base64url",
+    "syncPubKeyDomain": "abeliansystems.com.au",
+    "syncRedirectDomain": "console.abeliansystems.com.au,abeliansystems.com.au",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_abelian",
+            "data": "abelian-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "None"
+        }
+    ]
+}

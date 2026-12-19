@@ -1,0 +1,28 @@
+{
+  "providerId": "elmntone.com",
+  "serviceId": "website-subdomain",
+  "serviceName": "ELMNT Sphere website (subdomain)",
+  "providerName": "ELMNT ONE",
+  "version": 1,
+  "syncPubKeyDomain": "elmntone.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%SITE%.elmntsites.com",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_elmnt-verify",
+      "data": "elmnt-verify=%PROOF%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "elmnt-verify="
+    }
+  ],
+  "hostRequired": true,
+  "description": "Connect a selected subdomain to a website hosted by ELMNT Sphere.",
+  "logoUrl": "https://elmntone.com/brand/elmnt-mark-v1.png",
+  "variableDescription": "SITE: ELMNT-generated single-label website address on elmntsites.com. PROOF: ELMNT-generated ownership token for the _elmnt-verify TXT record."
+}

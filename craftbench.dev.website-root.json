@@ -1,0 +1,45 @@
+{
+  "providerId": "craftbench.dev",
+  "providerName": "Craftbench",
+  "serviceId": "website-root",
+  "serviceName": "Craftbench website with root redirect",
+  "version": 1,
+  "logoUrl": "https://app.craftbench.dev/brand/craftbench-mark.svg",
+  "description": "Connects www to a website published with Craftbench and securely redirects the root domain to www.",
+  "variableDescription": "verifyToken: the site-specific ownership token for www. gatewayProof: the root redirect ownership proof shown in Craftbench domain settings.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "craftbench.dev",
+  "syncRedirectDomain": "app.craftbench.dev",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_craftbench-verify.www",
+      "data": "cb-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "cb-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.cbench.app",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_craftbench-gateway-proof",
+      "data": "craftbench-gateway=%gatewayProof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "craftbench-gateway="
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "46.225.255.126",
+      "ttl": 300
+    }
+  ]
+}

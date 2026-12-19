@@ -1,0 +1,22 @@
+{
+    "providerId": "proveuptime.com",
+    "providerName": "ProveUptime",
+    "serviceId": "statuspage",
+    "serviceName": "Status page on your own domain",
+    "version": 1,
+    "logoUrl": "https://proveuptime.com/static/favicon.svg",
+    "description": "Points a subdomain (for example status.yourcompany.com) at your ProveUptime status page. ProveUptime issues the HTTPS certificate.",
+    "variableDescription": "No variables. Apply with host set to the subdomain, for example host=status.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "proveuptime.com",
+    "syncRedirectDomain": "proveuptime.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.proveuptime.com",
+            "ttl": 3600
+        }
+    ]
+}

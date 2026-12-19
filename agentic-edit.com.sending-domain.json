@@ -1,0 +1,69 @@
+{
+  "providerId": "agentic-edit.com",
+  "providerName": "Agentic Edit",
+  "version": 1,
+  "logoUrl": "https://agentic-edit.com/agentic-edit-logo.svg",
+  "serviceId": "sending-domain",
+  "serviceName": "Email sending domain",
+  "description": "Lets a website hosted by Agentic Edit send email from this domain through Amazon SES: a TXT record that proves the domain is yours, the three DKIM CNAMEs, and an MX record and SPF rule on the mail subdomain for bounces. A DMARC record is added only when the domain has none. The domain’s own MX and SPF records are never changed.",
+  "variableDescription": "%verify%: the value Agentic Edit shows after agentic-edit-verify=; %dkim1%, %dkim2% and %dkim3%: the Amazon SES Easy DKIM tokens; %region%: the Amazon SES region, such as us-east-1",
+  "syncPubKeyDomain": "domainconnect.agentic-edit.com",
+  "syncRedirectDomain": "agentic-edit.com",
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_agentic-edit",
+      "data": "agentic-edit-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "agentic-edit-verify=",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "MX",
+      "host": "mail",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "SPFM",
+      "host": "mail",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

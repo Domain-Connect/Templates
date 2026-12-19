@@ -1,0 +1,18 @@
+{
+  "providerId": "elyplex.com",
+  "providerName": "ElypleX",
+  "serviceId": "render-apex",
+  "serviceName": "Render root domain",
+  "version": 1,
+  "description": "Point the root domain to a Render site already attached to this domain.",
+  "syncPubKeyDomain": "domainconnect.elyplex.com",
+  "syncRedirectDomain": "elyplex.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "216.24.57.1",
+      "ttl": "3600"
+    }
+  ]
+}

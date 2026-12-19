@@ -1,0 +1,34 @@
+{
+    "providerId": "tourtify.com",
+    "providerName": "Tourtify",
+    "serviceId": "website",
+    "serviceName": "Website address",
+    "version": 1,
+    "logoUrl": "https://app.tourtify.com/logo.svg",
+    "description": "Connects a domain and its www name to a website hosted on Tourtify: proves ownership with a TXT record, points the domain at the hosting server and www at the hosting host name.",
+    "variableDescription": "verify: the ownership code Tourtify gives the domain (the part after tourtify-verify=). ip: the IPv4 address of the Tourtify hosting server. target: the Tourtify hosting host name the www record points at.",
+    "syncPubKeyDomain": "tourtify.com",
+    "syncRedirectDomain": "app.tourtify.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_tourtify",
+            "data": "tourtify-verify=%verify%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "tourtify-verify="
+        },
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        }
+    ]
+}

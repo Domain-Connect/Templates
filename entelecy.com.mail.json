@@ -1,0 +1,175 @@
+{
+  "providerId": "entelecy.com",
+  "providerName": "Entelecy",
+  "serviceId": "mail",
+  "serviceName": "Entelecy Mail",
+  "version": 1,
+  "logoUrl": "https://id.entelecy.com/brand/entelecy-mark-color.svg",
+  "description": "Configures Entelecy Mail DNS records (MX, SPF, DKIM, DMARC, TLS-RPT, MTA-STS, SRV and auto-configuration) for a custom domain.",
+  "variableDescription": "dkimKey is the base64 RSA public key for the entelecy DKIM selector; mtaStsId is the MTA-STS policy identifier; uaacDigest is the SHA-256 digest for user agent auto-configuration.",
+  "syncBlock": false,
+  "shared": false,
+  "syncPubKeyDomain": "dc.entelecy.com",
+  "syncRedirectDomain": "admin.entelecy.com",
+  "records": [
+    {
+      "groupId": "mail_core",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.entelecymail.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail_core",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx"
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "entelecy._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimKey%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=reject; rua=mailto:postmaster@%fqdn%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "tls_report",
+      "type": "TXT",
+      "host": "_smtp._tls",
+      "data": "v=TLSRPTv1; rua=mailto:postmaster@%fqdn%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=TLSRPTv1",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mta_sts",
+      "type": "TXT",
+      "host": "_mta-sts",
+      "data": "v=STSv1; id=%mtaStsId%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=STSv1",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mta_sts",
+      "type": "CNAME",
+      "host": "mta-sts",
+      "pointsTo": "mx.entelecymail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "services",
+      "type": "SRV",
+      "service": "_caldavs",
+      "protocol": "_tcp",
+      "name": "@",
+      "target": "mx.entelecymail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "ttl": 3600
+    },
+    {
+      "groupId": "services",
+      "type": "SRV",
+      "service": "_carddavs",
+      "protocol": "_tcp",
+      "name": "@",
+      "target": "mx.entelecymail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "ttl": 3600
+    },
+    {
+      "groupId": "services",
+      "type": "SRV",
+      "service": "_imaps",
+      "protocol": "_tcp",
+      "name": "@",
+      "target": "mx.entelecymail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 993,
+      "ttl": 3600
+    },
+    {
+      "groupId": "services",
+      "type": "SRV",
+      "service": "_jmap",
+      "protocol": "_tcp",
+      "name": "@",
+      "target": "mx.entelecymail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "ttl": 3600
+    },
+    {
+      "groupId": "services",
+      "type": "SRV",
+      "service": "_pop3s",
+      "protocol": "_tcp",
+      "name": "@",
+      "target": "mx.entelecymail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 995,
+      "ttl": 3600
+    },
+    {
+      "groupId": "services",
+      "type": "SRV",
+      "service": "_submissions",
+      "protocol": "_tcp",
+      "name": "@",
+      "target": "mx.entelecymail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 465,
+      "ttl": 3600
+    },
+    {
+      "groupId": "auto_config",
+      "type": "TXT",
+      "host": "_ua-auto-config",
+      "data": "v=UAAC1; a=sha256; d=%uaacDigest%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=UAAC1",
+      "ttl": 3600
+    },
+    {
+      "groupId": "auto_config",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mx.entelecymail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "auto_config",
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mx.entelecymail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "auto_config",
+      "type": "CNAME",
+      "host": "ua-auto-config",
+      "pointsTo": "mx.entelecymail.com",
+      "ttl": 3600
+    }
+  ]
+}

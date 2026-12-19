@@ -1,0 +1,35 @@
+{
+  "providerId": "saauzi.com",
+  "providerName": "Saauzi",
+  "serviceId": "mail",
+  "serviceName": "Saauzi Mail",
+  "version": 1,
+  "logoUrl": "https://one.saauzi.com/logo.png",
+  "description": "Sets up business email for your domain on Saauzi Mail: mail server (MX), sender authorization (SPF) and message signing (DKIM).",
+  "variableDescription": "dkimselector: the DKIM key name Saauzi generated for this domain; dkimkey: its public key",
+  "syncBlock": false,
+  "syncPubKeyDomain": "saauzi.com",
+  "syncRedirectDomain": "one.saauzi.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "my.mailbux.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:msg25.com"
+    },
+    {
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

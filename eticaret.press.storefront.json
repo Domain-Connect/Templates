@@ -1,0 +1,39 @@
+{
+  "providerId": "eticaret.press",
+  "providerName": "eticaret.press",
+  "serviceId": "storefront",
+  "serviceName": "Online Store",
+  "version": 1,
+  "logoUrl": "https://eticaret.press/icon-192.png",
+  "description": "Points a root domain and its www subdomain to an eticaret.press storefront without modifying email (MX) records.",
+  "variableDescription": "verification: base64url ownership verification token issued by eticaret.press for the _eticaret-verification TXT record.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.eticaret.press",
+  "syncRedirectDomain": "eticaret.press",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "46.225.224.4",
+      "ttl": 3600
+    },
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "edge.eticaret.press",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_eticaret-verification",
+      "data": "%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}

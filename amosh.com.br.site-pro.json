@@ -1,0 +1,30 @@
+{
+    "providerId": "amosh.com.br",
+    "providerName": "Amosh",
+    "serviceId": "site-pro",
+    "serviceName": "Site Pro",
+    "version": 1,
+    "logoUrl": "https://amosh.com.br/amosh-logo.png",
+    "description": "Aponta o endereço do site da igreja (ex.: www) para o Site Pro do Amosh e publica a prova de posse do domínio. Não altera e-mail (MX) nem outros registros. Só aprove se VOCÊ pediu isto agora no painel do Amosh da sua igreja; se recebeu este link de outra pessoa, cancele.",
+    "variableDescription": "token: código de prova de posse que o painel do Amosh gera para a igreja; vale por 1 hora",
+    "syncBlock": false,
+    "syncPubKeyDomain": "amosh.com.br",
+    "syncRedirectDomain": "app.amosh.com.br",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "sites.amosh.com.br",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_amosh-site",
+            "data": "amosh-site=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "amosh-site="
+        }
+    ]
+}

@@ -1,0 +1,55 @@
+{
+  "providerId": "folke.tech",
+  "providerName": "Folke",
+  "serviceId": "email",
+  "serviceName": "Email campaigns",
+  "version": 2,
+  "logoUrl": "https://app.folke.tech/folke-wordmark.svg",
+  "description": "Lets Folke send email campaigns from a subdomain of your domain through Amazon SES: three DKIM keys, a bounce address that points at Folke, and a DMARC policy for the subdomain when your domain has none.",
+  "variableDescription": "dkim1, dkim2, dkim3: the Amazon SES Easy DKIM tokens for the sending subdomain. region: the Amazon SES region, such as eu-north-1.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "folke.tech",
+  "syncRedirectDomain": "app.folke.tech",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600,
+      "groupId": "mail"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600,
+      "groupId": "mail"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600,
+      "groupId": "mail"
+    },
+    {
+      "groupId": "mail",
+      "type": "CNAME",
+      "host": "bounce",
+      "pointsTo": "%region%.bounce.folke.tech",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

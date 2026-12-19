@@ -1,0 +1,32 @@
+{
+  "providerId": "gatheredtype.com",
+  "providerName": "Gathered Type",
+  "serviceId": "cloud-devotional",
+  "serviceName": "Gathered Type Cloud Daily Devotional",
+  "version": 1,
+  "logoUrl": "https://gatheredtype.com/assets/mark.svg",
+  "syncPubKeyDomain": "gatheredtype.com",
+  "syncRedirectDomain": "gatheredtype.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_gathered-type",
+      "data": "gt-verify=%verification%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "gt-verify="
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "host": "cms",
+      "pointsTo": "%ip%",
+      "ttl": 300
+    }
+  ]
+}

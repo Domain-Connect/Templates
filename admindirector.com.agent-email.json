@@ -1,0 +1,17 @@
+{
+  "providerId": "admindirector.com",
+  "providerName": "AdminDirector",
+  "serviceId": "agent-email",
+  "serviceName": "AdminDirector Agent Email",
+  "version": 1,
+  "logoUrl": "https://admindirector.com/img/admindirector-logo-copper.svg",
+  "description": "Sets up mail delivery (MX) and the sending rule (SPF) for Agent Email, the business email AdminDirector provides through Titan.",
+  "variableDescription": "No variables.",
+  "syncPubKeyDomain": "admindirector.com",
+  "syncRedirectDomain": "admindirector.com",
+  "records": [
+    { "type": "MX", "host": "@", "priority": 10, "pointsTo": "mx1.titan.email", "ttl": 3600 },
+    { "type": "MX", "host": "@", "priority": 20, "pointsTo": "mx2.titan.email", "ttl": 3600 },
+    { "type": "SPFM", "host": "@", "spfRules": "include:spf.titan.email" }
+  ]
+}

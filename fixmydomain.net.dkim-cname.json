@@ -1,0 +1,47 @@
+{
+  "providerId": "fixmydomain.net",
+  "providerName": "Fix My Domain",
+  "version": 2,
+  "logoUrl": "https://fixmydomain.net/icon.svg",
+  "syncPubKeyDomain": "fixmydomain.net",
+  "syncRedirectDomain": "fixmydomain.net",
+  "multiInstance": true,
+  "serviceId": "dkim-cname",
+  "serviceName": "One-time DKIM setup (CNAME)",
+  "description": "Publish one to four email-provider DKIM CNAME records using selected record groups. Only the selectors' _domainkey names are changed; no private key or ongoing access is requested.",
+  "variableDescription": "%selector1%: validated relative DKIM selector, without the ._domainkey suffix or base domain. %target1%: complete validated email-provider DKIM destination hostname. %selector2%: validated relative DKIM selector, without the ._domainkey suffix or base domain. %target2%: complete validated email-provider DKIM destination hostname. %selector3%: validated relative DKIM selector, without the ._domainkey suffix or base domain. %target3%: complete validated email-provider DKIM destination hostname. %selector4%: validated relative DKIM selector, without the ._domainkey suffix or base domain. %target4%: complete validated email-provider DKIM destination hostname. Full destination variables are required because this service publishes provider-prescribed DKIM records for different email providers; adding a fixed suffix would change the required DNS destination.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%selector1%._domainkey",
+      "ttl": 3600,
+      "pointsTo": "%target1%",
+      "essential": "OnApply",
+      "groupId": "1"
+    },
+    {
+      "type": "CNAME",
+      "host": "%selector2%._domainkey",
+      "ttl": 3600,
+      "pointsTo": "%target2%",
+      "essential": "OnApply",
+      "groupId": "2"
+    },
+    {
+      "type": "CNAME",
+      "host": "%selector3%._domainkey",
+      "ttl": 3600,
+      "pointsTo": "%target3%",
+      "essential": "OnApply",
+      "groupId": "3"
+    },
+    {
+      "type": "CNAME",
+      "host": "%selector4%._domainkey",
+      "ttl": 3600,
+      "pointsTo": "%target4%",
+      "essential": "OnApply",
+      "groupId": "4"
+    }
+  ]
+}

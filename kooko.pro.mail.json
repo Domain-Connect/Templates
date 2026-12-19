@@ -1,0 +1,74 @@
+{
+  "providerId": "kooko.pro",
+  "providerName": "Kooko",
+  "serviceId": "mail",
+  "serviceName": "Kooko Mail",
+  "version": 1,
+  "logoUrl": "https://kooko.pro/icon.png",
+  "description": "Connects a domain to Kooko Mail: ownership proof, inbound mail (MX), outbound authorization (SPF, DKIM), mail client autoconfiguration and an optional DMARC record. Groups: verify, send, receive, dmarc.",
+  "variableDescription": "verif: ownership token issued by Kooko for this domain. dkimkey: identifier of the DKIM key Kooko publishes for this domain (32 hex characters).",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "kooko.pro",
+  "syncRedirectDomain": "app.kooko.pro",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "@",
+      "data": "kooko-verification=%verif%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "kooko-verification=",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "send",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.tem.scaleway.com include:_spf.kooko.me"
+    },
+    {
+      "groupId": "send",
+      "type": "CNAME",
+      "host": "100dc84e-1d24-44cd-b267-27caef916a1d._domainkey",
+      "pointsTo": "%dkimkey%.dkim.kooko.me",
+      "ttl": 3600
+    },
+    {
+      "groupId": "receive",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.kooko.me",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "receive",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.kooko.me",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "receive",
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mail.kooko.me",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; adkim=r; aspf=r; rua=mailto:dmarc@kooko.pro;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

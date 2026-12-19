@@ -1,0 +1,24 @@
+{
+    "providerId": "truealter.com",
+    "providerName": "~alter",
+    "serviceId": "website",
+    "serviceName": "Pair your website",
+    "version": 2,
+    "logoUrl": "https://truealter.com/alter-stroke.svg",
+    "description": "Adds the one _alter TXT record that pairs a website to its ~handle on ~alter. The record is a signed alter1 envelope made on the owner's device; the template fixes its v=alter1 prefix and the variable carries the rest. Re-applying replaces an earlier v=alter1 record at _alter and leaves other TXT records alone.",
+    "variableDescription": "%alter%: the signed alter1 envelope after its fixed 'v=alter1; ' prefix (h, pk, ilr, ts, rev, sig and code fields), about 324 characters. serviceName, when passed, names the ~handle that asked for the change ('asked for by ~ana'), so whoever approves can see who asked.",
+    "sharedServiceName": true,
+    "syncBlock": false,
+    "syncPubKeyDomain": "truealter.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_alter",
+            "data": "v=alter1; %alter%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=alter1"
+        }
+    ]
+}

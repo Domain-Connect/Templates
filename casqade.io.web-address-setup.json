@@ -1,0 +1,30 @@
+{
+    "providerId": "casqade.io",
+    "providerName": "Casqade",
+    "serviceId": "web-address-setup",
+    "serviceName": "Web address setup",
+    "version": 1,
+    "description": "Proves ownership of a web address to Casqade and lets its certificate be issued. Visitors are not redirected.",
+    "variableDescription": "ownership: the custom hostname ownership value; dcvtarget: the certificate validation target",
+    "logoUrl": "https://casqade.io/logo.svg",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "casqade.io",
+    "syncRedirectDomain": "app.casqade.io",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%ownership%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "CNAME",
+            "host": "_acme-challenge",
+            "pointsTo": "%fqdn%.%dcvtarget%",
+            "ttl": 3600
+        }
+    ]
+}
