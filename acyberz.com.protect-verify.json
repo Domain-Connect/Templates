@@ -1,0 +1,18 @@
+{
+  "providerId": "acyberz.com",
+  "providerName": "aCYBERz",
+  "serviceId": "protect-verify",
+  "serviceName": "Verify site ownership",
+  "version": 1,
+  "syncBlock": false,
+  "multiInstance": true,
+  "syncPubKeyDomain": "verify.dc.acyberz.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_acyberz-domain",
+      "data": "acyberz=%proof%",
+      "ttl": 600
+    }
+  ]
+}
