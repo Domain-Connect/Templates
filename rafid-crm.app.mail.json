@@ -3,7 +3,7 @@
   "providerName": "RAFID",
   "serviceId": "mail",
   "serviceName": "Business Email",
-  "version": 1,
+  "version": 2,
   "description": "Configure incoming mail and sender authentication for RAFID. Changing MX routes incoming mail to RAFID. Existing DMARC policies are kept by omitting the dmarc group.",
   "variableDescription": "publicKey is the base64 RSA public key generated for the verified mail domain.",
   "logoUrl": "https://rafid-crm.app/rafid-mark.svg",
@@ -15,7 +15,7 @@
       "type": "MX",
       "groupId": "mx",
       "host": "@",
-      "pointsTo": "mail.al-bir.org",
+      "pointsTo": "mail.rafid-crm.app",
       "priority": 10,
       "ttl": 600
     },
@@ -23,7 +23,7 @@
       "type": "SPFM",
       "groupId": "spf",
       "host": "@",
-      "spfRules": "ip4:213.136.71.191",
+      "spfRules": "ip4:169.58.8.45",
       "ttl": 600
     },
     {
