@@ -1,0 +1,53 @@
+{
+  "providerId": "postleaf.ng",
+  "providerName": "Postleaf",
+  "serviceId": "connect",
+  "serviceName": "Postleaf domain setup",
+  "version": 1,
+  "logoUrl": "https://postleaf.ng/leaf.svg",
+  "description": "Verify a domain and connect selected Postleaf email, website, storefront and tracking services.",
+  "variableDescription": "PROOF identifies the workspace claim. SELECTOR and DKIM publish the mail signing key. SITE, STORE and TRACKING are customer-selected labels. TENANT is the workspace ID.",
+  "syncPubKeyDomain": "domainconnect.postleaf.ng",
+  "syncBlock": false,
+  "syncRedirectDomain": "postleaf.ng",
+  "multiInstance": true,
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_postleaf",
+      "data": "postleaf=%PROOF%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "email",
+      "type": "TXT",
+      "host": "%SELECTOR%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%DKIM%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "%SITE%",
+      "pointsTo": "%TENANT%.domains.postleaf.ng",
+      "ttl": 3600
+    },
+    {
+      "groupId": "store",
+      "type": "CNAME",
+      "host": "%STORE%",
+      "pointsTo": "%TENANT%.domains.postleaf.ng",
+      "ttl": 3600
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "%TRACKING%",
+      "pointsTo": "%TENANT%.domains.postleaf.ng",
+      "ttl": 3600
+    }
+  ]
+}
