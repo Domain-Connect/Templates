@@ -1,0 +1,19 @@
+{
+  "providerId": "lumameld.com",
+  "providerName": "LumaMeld",
+  "serviceId": "maker-storefront-www",
+  "serviceName": "LumaMeld Maker Storefront (www)",
+  "version": 1,
+  "logoUrl": "https://lumameld.com/lumameld-logo.png",
+  "description": "Connect the www address of an eligible maker domain to its LumaMeld storefront. This installs one www CNAME and does not change the root domain, nameservers, or email records.",
+  "syncPubKeyDomain": "lumameld.com",
+  "syncRedirectDomain": "lumameld.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "lumameld-maker-pilot.pages.dev",
+      "ttl": 300
+    }
+  ]
+}
