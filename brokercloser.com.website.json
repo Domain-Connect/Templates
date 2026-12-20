@@ -1,0 +1,18 @@
+{
+  "providerId": "brokercloser.com",
+  "providerName": "BrokerCloser",
+  "logoUrl": "https://app.brokercloser.com/logo.png",
+  "serviceId": "website",
+  "serviceName": "Website or landing page",
+  "version": 1,
+  "description": "Connects a subdomain to BrokerCloser and confirms ownership for this connection.",
+  "variableDescription": "verification is a unique 32-character hexadecimal ownership code for this subdomain.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "dckeys.brokercloser.com",
+  "syncRedirectDomain": "app.brokercloser.com",
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "app.brokercloser.com", "ttl": 3600 },
+    { "type": "TXT", "host": "_brokercloser", "data": "brokercloser-verify=%verification%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "brokercloser-verify=" }
+  ]
+}
