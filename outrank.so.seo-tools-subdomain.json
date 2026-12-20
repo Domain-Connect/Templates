@@ -1,0 +1,22 @@
+{
+  "providerId": "outrank.so",
+  "providerName": "Outrank",
+  "serviceId": "seo-tools-subdomain",
+  "serviceName": "Outrank Tools on a subdomain",
+  "version": 1,
+  "logoUrl": "https://www.outrank.so/icon.svg",
+  "description": "Points a subdomain, passed as host (for example tools), to the free SEO tools Outrank hosts for the customer on Render. Render verifies the domain and issues its certificate once the CNAME resolves.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.outrank.so",
+  "syncRedirectDomain": "outrank.so,www.outrank.so",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "subdomain",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "seo-tools-container.onrender.com",
+      "ttl": 600
+    }
+  ]
+}
