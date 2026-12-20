@@ -3,9 +3,9 @@
   "providerName": "Faivelo",
   "serviceId": "email",
   "serviceName": "Faivelo Email",
-  "version": 3,
+  "version": 4,
   "logoUrl": "https://faivelo.com/logo.png",
-  "description": "Point this domain's email at Faivelo — MX, SPF, DKIM, DMARC and autoconfig, all at once.",
+  "description": "Point this domain's email at Faivelo — MX, SPF, DKIM, DMARC, autoconfig and mail-app discovery (SRV), all at once.",
   "variableDescription": "SES verification token and the three Easy-DKIM selectors, generated per-domain when the domain is added.",
   "syncPubKeyDomain": "domainconnect.faivelo.com",
   "syncRedirectDomain": "faivelo.com",
@@ -16,12 +16,14 @@
       "host": "@",
       "pointsTo": "mx.faivelo.com",
       "priority": 10,
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "SPFM",
       "host": "@",
-      "spfRules": "mx a:out.faivelo.com include:amazonses.com"
+      "spfRules": "mx include:amazonses.com",
+      "groupId": "mail"
     },
     {
       "type": "TXT",
@@ -29,56 +31,113 @@
       "data": "v=DMARC1; p=quarantine; sp=quarantine; adkim=r; aspf=r; pct=100; fo=1; rua=mailto:admin@faivelo.com",
       "ttl": 3600,
       "txtConflictMatchingMode": "All",
-      "essential": "OnApply"
+      "essential": "OnApply",
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "autodiscover",
       "pointsTo": "mx.faivelo.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "autoconfig",
       "pointsTo": "mx.faivelo.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "TXT",
       "host": "_amazonses",
       "data": "%sesverify%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "txtConflictMatchingMode": "All",
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "%dkim1%._domainkey",
       "pointsTo": "%dkim1%.dkim.amazonses.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "%dkim2%._domainkey",
       "pointsTo": "%dkim2%.dkim.amazonses.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "%dkim3%._domainkey",
       "pointsTo": "%dkim3%.dkim.amazonses.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "MX",
       "host": "bounce",
       "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
       "priority": 10,
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "SPFM",
       "host": "bounce",
-      "spfRules": "include:amazonses.com"
+      "spfRules": "include:amazonses.com",
+      "groupId": "mail"
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_imaps",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 993,
+      "target": "mx.faivelo.com",
+      "ttl": 3600,
+      "groupId": "apps"
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_submission",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 587,
+      "target": "mx.faivelo.com",
+      "ttl": 3600,
+      "groupId": "apps"
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_autodiscover",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 0,
+      "port": 443,
+      "target": "mx.faivelo.com",
+      "ttl": 3600,
+      "groupId": "apps"
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_jmap",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "target": "mx.faivelo.com",
+      "ttl": 3600,
+      "groupId": "apps"
     }
   ]
 }
