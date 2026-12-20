@@ -1,0 +1,59 @@
+{
+  "providerId": "maildas.com",
+  "providerName": "maildas",
+  "serviceId": "domain-setup",
+  "serviceName": "maildas email sending",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.maildas.com",
+  "syncRedirectDomain": "app.maildas.com",
+  "logoUrl": "https://maildas.com/favicon.svg",
+  "description": "Adds the DNS records that let maildas send email for a domain: an ownership TXT record, three DKIM CNAME records, and the MX and SPF records of the bounce subdomain (custom MAIL FROM with Amazon SES).",
+  "variableDescription": "%verify%: the ownership token. %dkim1%, %dkim2%, %dkim3%: the DKIM selectors. %region%: the Amazon SES region of the domain, e.g. ap-south-1.",
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_maildas-challenge",
+      "data": "maildas-verification=%verify%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "maildas-verification=",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}
