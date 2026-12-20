@@ -1,0 +1,30 @@
+{
+  "providerId": "optavet.com.br",
+  "providerName": "OPTAVET",
+  "serviceId": "lojaonline",
+  "serviceName": "OPTA Store online shop (subdomain)",
+  "version": 1,
+  "logoUrl": "https://optavet.com.br/favicon.png",
+  "description": "Points a subdomain of the clinic's domain (such as www or shop) to its OPTA Store online shop hosted by OPTAVET, and adds the Cloudflare for SaaS ownership TXT record.",
+  "variableDescription": "verificacao: Cloudflare for SaaS ownership TXT value for the hostname (a UUID Cloudflare issues per hostname)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.optavet.com.br",
+  "syncRedirectDomain": "app.optavet.com.br",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "lojas.optavet.com.br",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%verificacao%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}
