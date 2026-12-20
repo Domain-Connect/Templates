@@ -1,0 +1,111 @@
+{
+  "providerId": "ekrasunya.com",
+  "providerName": "EK Ra Sunya",
+  "serviceId": "ekmail",
+  "serviceName": "EK Mail",
+  "version": 1,
+  "description": "Mail for a domain on EK Mail. Groups: core (inbound MX, ownership TXT, ek1 DKIM, SPF), dkim (Amazon SES DKIM CNAMEs), ses (Amazon SES MAIL FROM on bounce, SPF include), dmarc, bimi. Applied to the zone, or with host for a domain below it.",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: the Amazon SES DKIM tokens. %sesregion%: the SES region, e.g. eu-west-1. %verify%: the EK Mail ownership token. %dkimkey%: the base64 public key of the ek1 DKIM selector. %bimi%: the BIMI logo URL and authority, '<logo url>; a=<authority url or empty>'. All set by EK Mail, never by the user.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dckey.ekrasunya.com",
+  "syncRedirectDomain": "mail.ekrasunya.com",
+  "records": [
+    {
+      "groupId": "core",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx1.ekrasunya.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx2.ekrasunya.com",
+      "priority": 20,
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "TXT",
+      "host": "_ekmail-verify",
+      "data": "%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "core",
+      "type": "TXT",
+      "host": "ek1._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "core",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.mx.cloudflare.net"
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "ses",
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.%sesregion%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "ses",
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "ses",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@%fqdn%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "bimi",
+      "type": "TXT",
+      "host": "default._bimi",
+      "data": "v=BIMI1; l=%bimi%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}
