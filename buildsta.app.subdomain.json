@@ -1,0 +1,29 @@
+{
+  "providerId": "buildsta.app",
+  "providerName": "Buildsta",
+  "serviceId": "subdomain",
+  "serviceName": "Buildsta subdomain hosting",
+  "version": 1,
+  "description": "Connect your domain to your Buildsta website.",
+  "syncPubKeyDomain": "domainconnect.buildsta.app",
+  "syncRedirectDomain": "buildsta.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.buildsta.app",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_buildsta-verify",
+      "data": "buildsta-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "buildsta-verification="
+    }
+  ],
+  "hostRequired": true,
+  "syncBlock": false,
+  "variableDescription": "token: Unique Buildsta domain ownership verification token."
+}
