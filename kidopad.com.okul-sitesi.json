@@ -10,12 +10,6 @@
     "syncRedirectDomain": "app.kidopad.com",
     "records": [
         {
-            "type": "A",
-            "host": "@",
-            "pointsTo": "%ip%",
-            "ttl": 3600
-        },
-        {
             "type": "CNAME",
             "host": "www",
             "pointsTo": "alanadi.kidopad.site",
