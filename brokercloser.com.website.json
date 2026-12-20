@@ -13,6 +13,6 @@
   "syncRedirectDomain": "app.brokercloser.com",
   "records": [
     { "type": "CNAME", "host": "@", "pointsTo": "app.brokercloser.com", "ttl": 3600 },
-    { "type": "TXT", "host": "_brokercloser", "data": "brokercloser-verify=%verification%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "brokercloser-verify=" }
+    { "type": "TXT", "host": "_brokercloser", "data": "brokercloser-verify=%verification%", "ttl": 3600, "essential": "OnApply", "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "brokercloser-verify=" }
   ]
 }
