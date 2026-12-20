@@ -1,0 +1,47 @@
+{
+    "providerId": "spade.design",
+    "providerName": "Spade Design",
+    "serviceId": "newsletter",
+    "serviceName": "Newsletter sending",
+    "version": 1,
+    "logoUrl": "https://spade.design/wp-content/uploads/2025/09/cropped-favicon.jpg",
+    "description": "Lets Spade Design send your email newsletter from your own domain, so it lands in inboxes and is not marked as spam.",
+    "variableDescription": "dkimkey: the public key (the p= value) Elastic Email shows for this domain",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "spade.design",
+    "syncRedirectDomain": "ops.spade.design",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "spf",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.elasticemail.com"
+        },
+        {
+            "groupId": "dkim",
+            "type": "TXT",
+            "host": "api._domainkey",
+            "data": "k=rsa; p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All",
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "tracking",
+            "type": "CNAME",
+            "host": "tracking",
+            "pointsTo": "api.elasticemail.com",
+            "ttl": 3600
+        }
+    ]
+}
