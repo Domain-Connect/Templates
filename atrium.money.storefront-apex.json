@@ -1,0 +1,29 @@
+{
+    "providerId": "atrium.money",
+    "providerName": "Atrium",
+    "serviceId": "storefront-apex",
+    "serviceName": "Store bare domain",
+    "version": 1,
+    "logoUrl": "https://atrium.money/icon.svg",
+    "description": "Points a bare domain the merchant owns (example.com) by an A record at the Atrium server that redirects it to www, with a TXT record that proves ownership.",
+    "variableDescription": "%ownership%: one-time ownership token Atrium issues for this domain (48 hex characters).",
+    "syncPubKeyDomain": "domainconnect.atrium.money",
+    "syncRedirectDomain": "app.atrium.money",
+    "syncBlock": false,
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_atrium-domain",
+            "data": "%ownership%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "8.234.81.221",
+            "ttl": 3600
+        }
+    ]
+}
