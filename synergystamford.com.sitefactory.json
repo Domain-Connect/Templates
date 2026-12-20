@@ -1,0 +1,14 @@
+{
+  "providerId": "synergystamford.com",
+  "providerName": "SYNERGY Consulting",
+  "serviceId": "sitefactory",
+  "serviceName": "Site Factory",
+  "version": 1,
+  "description": "Point your website and its www address to SYNERGY Site Factory hosting.",
+  "syncPubKeyDomain": "domainconnect.synergystamford.com",
+  "syncRedirectDomain": "synergystamford.com",
+  "records": [
+    {"type": "A", "host": "@", "pointsTo": "93.127.133.143", "ttl": 3600},
+    {"type": "A", "host": "www", "pointsTo": "93.127.133.143", "ttl": 3600}
+  ]
+}
