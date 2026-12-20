@@ -4,6 +4,7 @@
   "serviceId": "ekmail",
   "serviceName": "EK Mail",
   "version": 1,
+  "logoUrl": "https://mail.ekrasunya.com/logo-mark.svg",
   "description": "Mail for a domain on EK Mail. Groups: core (inbound MX, ownership TXT, ek1 DKIM, SPF), dkim (Amazon SES DKIM CNAMEs), ses (Amazon SES MAIL FROM on bounce, SPF include), dmarc, bimi. Applied to the zone, or with host for a domain below it.",
   "variableDescription": "%dkim1%, %dkim2%, %dkim3%: the Amazon SES DKIM tokens. %sesregion%: the SES region, e.g. eu-west-1. %verify%: the EK Mail ownership token. %dkimkey%: the base64 public key of the ek1 DKIM selector. %bimi%: the BIMI logo URL and authority, '<logo url>; a=<authority url or empty>'. All set by EK Mail, never by the user.",
   "syncBlock": false,
