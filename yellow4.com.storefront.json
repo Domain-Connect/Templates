@@ -6,38 +6,42 @@
   "version": 1,
   "logoUrl": "https://yellow4.com/images/yellow4/brand/organization-logo.png",
   "description": "Connect your custom domain to your Yellow4 eShop storefront via Cloudflare for SaaS with automatic HTTPS.",
+  "variableDescription": "ownershipValue: Cloudflare for SaaS ownership TXT token; dcvValue1 and dcvValue2: Cloudflare SSL DCV TXT tokens",
   "syncPubKeyDomain": "yellow4.com",
   "syncBlock": false,
-  "shared": true,
   "syncRedirectDomain": "yellow4.com",
+  "hostRequired": true,
   "records": [
     {
       "groupId": "routing",
       "type": "CNAME",
       "host": "@",
-      "pointsTo": "%target%",
+      "pointsTo": "shops.yellow4.com",
       "ttl": 300
     },
     {
       "groupId": "ownership",
       "type": "TXT",
-      "host": "%ownershipHost%",
+      "host": "_cf-custom-hostname",
       "data": "%ownershipValue%",
-      "ttl": 300
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
     },
     {
       "groupId": "ssl_dcv",
       "type": "TXT",
-      "host": "%dcvHost%",
+      "host": "_acme-challenge",
       "data": "%dcvValue1%",
-      "ttl": 300
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
     },
     {
       "groupId": "ssl_dcv",
       "type": "TXT",
-      "host": "%dcvHost%",
+      "host": "_acme-challenge",
       "data": "%dcvValue2%",
-      "ttl": 300
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
     }
   ]
 }
