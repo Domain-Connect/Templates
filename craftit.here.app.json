@@ -1,0 +1,52 @@
+{
+  "providerId": "craftit.here",
+  "providerName": "CraftIt",
+  "serviceId": "app",
+  "serviceName": "CraftIt app hosting",
+  "version": 1,
+  "logoUrl": "https://craftit.here/favicon.svg",
+  "description": "Serves your CraftIt apps at your own domain: a TXT record proves the domain is yours, and A (and AAAA) records point it, and optionally everything under it, at your CraftIt server.",
+  "variableDescription": "token: the proof CraftIt gave your account for this domain. ip4, ip6: the CraftIt server's public addresses.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "craftit.here",
+  "syncRedirectDomain": "craftit.here",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "proof",
+      "type": "TXT",
+      "host": "_craftit",
+      "data": "craftit-verify=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "address",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip4%",
+      "ttl": 300
+    },
+    {
+      "groupId": "address6",
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "%ip6%",
+      "ttl": 300
+    },
+    {
+      "groupId": "wildcard",
+      "type": "A",
+      "host": "*",
+      "pointsTo": "%ip4%",
+      "ttl": 300
+    },
+    {
+      "groupId": "wildcard6",
+      "type": "AAAA",
+      "host": "*",
+      "pointsTo": "%ip6%",
+      "ttl": 300
+    }
+  ]
+}
