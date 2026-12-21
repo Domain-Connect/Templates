@@ -1,0 +1,23 @@
+{
+  "providerId": "brand-revenue.com",
+  "providerName": "Brand Revenue",
+  "serviceId": "support-email-verification",
+  "serviceName": "Verify your support email domain",
+  "version": 1,
+  "logoUrl": "https://dashboard.brand-revenue.com/brand/brand-revenue-mark-black.png",
+  "description": "Adds the TXT record Brand Revenue checks to verify control of a support email domain.",
+  "variableDescription": "%verification%: challenge created by the Brand Revenue dashboard",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.brand-revenue.com",
+  "syncRedirectDomain": "dashboard.brand-revenue.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_br-support",
+      "data": "br-email=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "br-email="
+    }
+  ]
+}

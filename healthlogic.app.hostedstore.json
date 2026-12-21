@@ -1,0 +1,15 @@
+{
+  "providerId": "healthlogic.app",
+  "providerName": "HealthLogic",
+  "serviceId": "hostedstore",
+  "serviceName": "HealthLogic Hosted Store",
+  "version": 1,
+  "logoUrl": "https://partner.healthlogic.app/img/brand/healthlogic-logo.svg",
+  "description": "Points a domain (apex and www) at an online store hosted by HealthLogic. Email records are not changed.",
+  "syncPubKeyDomain": "healthlogic.app",
+  "syncRedirectDomain": "partner.healthlogic.app",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "184.193.187.202", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "stores.healthlogic.app", "ttl": 3600 }
+  ]
+}

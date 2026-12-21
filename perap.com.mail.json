@@ -3,9 +3,9 @@
     "providerName": "PerapMail",
     "serviceId": "mail",
     "serviceName": "PerapMail kurumsal e-posta",
-    "version": 2,
+    "version": 4,
     "logoUrl": "https://inbox.perap.com/assets/img/logo-mark.svg",
-    "description": "MX, SPF, DKIM, DMARC and autoconfig records for PerapMail business email.",
+    "description": "MX, SPF, DKIM, DMARC, autoconfig and SRV records for PerapMail business email.",
     "variableDescription": "rsaselector/rsakey: RSA DKIM selector and public key; edselector/edkey: Ed25519 DKIM selector and public key (both generated per domain by our mail server)",
     "syncBlock": false,
     "sharedProviderName": false,
@@ -42,6 +42,30 @@
             "groupId": "mail"
         },
         {
+            "type": "SRV",
+            "name": "@",
+            "service": "_imaps",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 993,
+            "target": "imap.perap.com",
+            "ttl": 3600,
+            "groupId": "apps"
+        },
+        {
+            "type": "SRV",
+            "name": "@",
+            "service": "_submissions",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 465,
+            "target": "smtp.perap.com",
+            "ttl": 3600,
+            "groupId": "apps"
+        },
+        {
             "type": "TXT",
             "host": "%rsaselector%._domainkey",
             "data": "v=DKIM1; k=rsa; h=sha256; p=%rsakey%",
@@ -60,7 +84,7 @@
         {
             "type": "TXT",
             "host": "_dmarc",
-            "data": "v=DMARC1; p=none; rua=mailto:postmaster@%domain%",
+            "data": "v=DMARC1; p=none; rua=mailto:dmarc@perap.com",
             "ttl": 3600,
             "txtConflictMatchingMode": "All",
             "essential": "OnApply",

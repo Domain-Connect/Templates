@@ -1,0 +1,23 @@
+{
+	"providerId": "netgeo.ferdiunal.tr",
+	"providerName": "NetGeo",
+	"serviceId": "site-verification",
+	"serviceName": "Site ownership verification",
+	"version": 1,
+	"logoUrl": "https://netgeo.ferdiunal.tr/brand/netgeo-mark.svg",
+	"description": "Adds the TXT record that proves site ownership for NetGeo AI search audits.",
+	"variableDescription": "token: the site's verification token (64 lowercase hex characters).",
+	"syncBlock": false,
+	"syncPubKeyDomain": "netgeo.ferdiunal.tr",
+	"syncRedirectDomain": "netgeo.ferdiunal.tr",
+	"records": [
+		{
+			"type": "TXT",
+			"host": "_aeo-verify",
+			"data": "aeo-site-verification=%token%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "aeo-site-verification="
+		}
+	]
+}

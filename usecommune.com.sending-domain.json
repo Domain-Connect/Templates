@@ -1,0 +1,58 @@
+{
+    "providerId": "usecommune.com",
+    "providerName": "Commune",
+    "serviceId": "sending-domain",
+    "serviceName": "Newsletter emails from your own domain",
+    "version": 1,
+    "logoUrl": "https://usecommune.com/logo/commune-mark.svg",
+    "description": "Lets a creator send their Commune newsletter from an address on a domain they own, such as hello@news.example.com. Commune delivers through Resend, so these are Resend's records for the domain: the DKIM key that signs the emails, the return-path MX record and SPF rule for bounces, the CNAME for Resend's own sending servers, and the CNAME and CAA record for open and click tracking at link.<domain>. Only the per-domain values are variables. The SPF rule is merged into an SPF record already there.",
+    "variableDescription": "%dkim%: the DKIM public key Resend issued for this domain (base64, without the p= in front), written at resend._domainkey; %region%: the AWS region the domain sends from, such as eu-west-1, in the return-path MX target; %tracking%: the first label of the tracking host Resend assigned the domain, such as links1, in the CNAME at link",
+    "syncPubKeyDomain": "domainconnect.usecommune.com",
+    "syncRedirectDomain": "usecommune.com",
+    "records": [
+        {
+            "groupId": "dkim",
+            "type": "TXT",
+            "host": "resend._domainkey",
+            "data": "p=%dkim%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "return-path",
+            "type": "MX",
+            "host": "send",
+            "pointsTo": "feedback-smtp.%region%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "return-path",
+            "type": "SPFM",
+            "host": "send",
+            "spfRules": "include:amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mta",
+            "type": "CNAME",
+            "host": "rsend",
+            "pointsTo": "send.forge.rmta.net",
+            "ttl": 3600
+        },
+        {
+            "groupId": "tracking",
+            "type": "CNAME",
+            "host": "link",
+            "pointsTo": "%tracking%.resend-dns.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "tracking-caa",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"amazon.com\"",
+            "ttl": 3600
+        }
+    ]
+}

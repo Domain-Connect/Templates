@@ -1,0 +1,26 @@
+{
+    "providerId": "spherion.cloud",
+    "providerName": "Spherion",
+    "serviceId": "mail",
+    "serviceName": "Mail",
+    "version": 2,
+    "logoUrl": "https://spherion.cloud/branding/orbs/orb-violet.svg",
+    "description": "Points a domain name's mail (MX) at the Spherion mail gateway and authorizes Spherion to send its mail (SPF).",
+    "variableDescription": "%mailhost%: host name of the Spherion mail gateway; %mailpriority%: MX priority.",
+    "syncPubKeyDomain": "spherion.cloud",
+    "syncRedirectDomain": "spherion.cloud",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "%mailhost%",
+            "ttl": 3600,
+            "priority": "%mailpriority%"
+        },
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.spherion.cloud"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+  "providerId": "danilorusso.de",
+  "providerName": "Danilo Russo",
+  "serviceId": "jobs",
+  "serviceName": "Job pages",
+  "version": 1,
+  "logoUrl": "https://recruiting.danilorusso.de/domainconnect/logo.svg",
+  "description": "Points one subdomain (for example jobs.example.com) to the server that hosts the customer's job pages. Fixed target, no variables. Never touches the apex, www or mail records.",
+  "syncPubKeyDomain": "domainconnect.danilorusso.de",
+  "syncRedirectDomain": "recruiting.danilorusso.de",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "recruiting.danilorusso.de",
+      "ttl": 3600
+    }
+  ]
+}

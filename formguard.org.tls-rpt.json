@@ -1,0 +1,23 @@
+{
+    "providerId": "formguard.org",
+    "providerName": "FormGuard",
+    "serviceId": "tls-rpt",
+    "serviceName": "TLS reporting record",
+    "version": 1,
+    "logoUrl": "https://formguard.org/logo.svg",
+    "description": "Publishes the SMTP TLS reporting (TLS-RPT) record recommended by FormGuard's email setup checker, so other mail servers report to the domain owner when they cannot deliver securely.",
+    "variableDescription": "tlsrptaddress: the email address that receives the reports, e.g. 'tls-reports@example.com'",
+    "syncPubKeyDomain": "formguard.org",
+    "syncRedirectDomain": "formguard.org",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_smtp._tls",
+            "data": "v=TLSRPTv1; rua=mailto:%tlsrptaddress%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=TLSRPTv1",
+            "essential": "OnApply"
+        }
+    ]
+}

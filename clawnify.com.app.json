@@ -1,0 +1,28 @@
+{
+  "providerId": "clawnify.com",
+  "providerName": "Clawnify",
+  "serviceId": "app",
+  "serviceName": "Clawnify App",
+  "version": 1,
+  "logoUrl": "https://app.clawnify.com/logo.svg",
+  "description": "Connects a subdomain to a Clawnify-hosted app: a CNAME to the Clawnify app edge, plus a CNAME that delegates SSL certificate validation to Cloudflare so renewals need no further changes.",
+  "variableDescription": "dcv is the fully-qualified hostname being connected (e.g. app.example.com or www.example.com). Cloudflare publishes this hostname's ACME challenges under our zone's fixed delegation host, so only the leading labels vary.",
+  "syncRedirectDomain": "app.clawnify.com",
+  "syncPubKeyDomain": "dc.clawnify.com",
+  "syncBlock": false,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "origin.clawnify.app",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%dcv%.a02ce1c5f72cc8ad.dcv.cloudflare.com",
+      "ttl": 3600
+    }
+  ]
+}

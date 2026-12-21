@@ -1,0 +1,22 @@
+{
+  "providerId": "atlanticsellers.com",
+  "providerName": "Atlantic Sellers",
+  "serviceId": "website-subdomain",
+  "serviceName": "Your page on Atlantic Sellers, on a subdomain",
+  "version": 1,
+  "logoUrl": "https://atlanticsellers.com/domain-connect-logo.svg",
+  "description": "Shows a company's page on Atlantic Sellers at a subdomain of its domain (shop.example.com): that name points to the Atlantic Sellers connection host. Applied with a host. No variables.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "atlanticsellers.com",
+  "syncRedirectDomain": "atlanticsellers.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.atlanticsellers.com",
+      "ttl": 3600
+    }
+  ]
+}

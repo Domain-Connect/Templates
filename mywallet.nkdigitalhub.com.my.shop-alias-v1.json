@@ -1,0 +1,19 @@
+{
+  "providerId": "mywallet.nkdigitalhub.com.my",
+  "providerName": "Qiandai",
+  "serviceId": "shop-alias-v1",
+  "serviceName": "Qiandai shop address",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "shop-alias-v1.mywallet.nkdigitalhub.com.my",
+  "logoUrl": "https://mywallet.nkdigitalhub.com.my/brand/qiandai-c3.png",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "custom-domains.chatgpt.site",
+      "ttl": 300
+    }
+  ]
+}

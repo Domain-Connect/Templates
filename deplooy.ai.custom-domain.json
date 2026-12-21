@@ -1,0 +1,22 @@
+{
+    "providerId": "deplooy.ai",
+    "providerName": "Deplooy",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom subdomain",
+    "version": 1,
+    "logoUrl": "https://deplooy.ai/mark.svg",
+    "description": "Points a subdomain (for example app.example.com) at an app hosted on Deplooy. Deplooy issues the HTTPS certificate automatically. Use a name that is not already in use: records on it are replaced. Other records are not changed.",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "deplooy.ai",
+    "syncRedirectDomain": "deplooy.ai",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "edge.deplooy.dev",
+            "ttl": 3600
+        }
+    ]
+}

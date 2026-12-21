@@ -1,0 +1,23 @@
+{
+  "providerId": "internet.tools",
+  "providerName": "Internet.tools",
+  "serviceId": "verification",
+  "serviceName": "Domain ownership verification",
+  "version": 1,
+  "logoUrl": "https://internet.tools/favicon.ico",
+  "description": "Adds a TXT record proving you own this domain so you can list it for sale on Internet.tools.",
+  "variableDescription": "%code%: the exact verification code shown in your Internet.tools seller dashboard",
+  "syncBlock": false,
+  "syncRedirectDomain": "internet.tools,www.internet.tools",
+  "syncPubKeyDomain": "domainconnect.internet.tools",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_internet-tools-verification",
+      "data": "%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

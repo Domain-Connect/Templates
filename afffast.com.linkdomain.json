@@ -1,0 +1,29 @@
+{
+  "providerId": "afffast.com",
+  "providerName": "AffFast",
+  "serviceId": "linkdomain",
+  "serviceName": "AffFast link domain",
+  "version": 1,
+  "logoUrl": "https://www.afffast.com/brand/afffast-icon-512.png",
+  "description": "Points a subdomain to AffFast for short links and proves the ownership of the subdomain.",
+  "variableDescription": "token: the ownership token that the AffFast dashboard shows for the link domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "afffast.com",
+  "syncRedirectDomain": "app.afffast.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.afffast.link",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_afffast",
+      "data": "%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

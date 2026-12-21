@@ -1,0 +1,51 @@
+{
+  "providerId": "mailqore.com",
+  "providerName": "MailQore",
+  "serviceId": "sending-domain",
+  "serviceName": "MailQore sending domain",
+  "version": 1,
+  "logoUrl": "https://www.mailqore.com/assets/logo.png",
+  "description": "Publishes the MailQore sending records for a domain: a DKIM CNAME delegated to dkim.mqsend.com, a click-tracking CNAME to track.mqsend.com, a bounce CNAME to bounce.mqsend.com, a recommended DMARC TXT, and an SPF include of _spf.mqsend.com merged into the domain's existing SPF.",
+  "variableDescription": "%dkimSelector%: DKIM selector label (mq2048a unless this domain uses another). %dkimLabel%: per-domain label under dkim.mqsend.com. The TXT key lives on that name, so MailQore can rotate it without another customer DNS edit. %dmarcRua%: mailbox that receives aggregate DMARC reports, without the mailto: prefix.",
+  "syncPubKeyDomain": "domainconnect.mailqore.com",
+  "syncRedirectDomain": "app.mailqore.com,mailqore.com",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkimSelector%._domainkey",
+      "pointsTo": "%dkimSelector%.%dkimLabel%.dkim.mqsend.com",
+      "ttl": 600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "click",
+      "pointsTo": "track.mqsend.com",
+      "ttl": 600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "bounces",
+      "pointsTo": "bounce.mqsend.com",
+      "ttl": 600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:%dmarcRua%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.mqsend.com"
+    }
+  ]
+}

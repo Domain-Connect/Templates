@@ -1,0 +1,28 @@
+{
+  "providerId": "aurkan.com",
+  "providerName": "Aurkan",
+  "serviceId": "site",
+  "serviceName": "School website",
+  "version": 1,
+  "logoUrl": "https://aurkan.com/logo.svg",
+  "description": "Connects your domain to your school website on Aurkan.",
+  "variableDescription": "%proof%: code that shows the domain belongs to this school (32 hexadecimal characters)",
+  "syncPubKeyDomain": "domainconnect.aurkan.com",
+  "syncRedirectDomain": "aurkan.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_aurkan",
+      "data": "aurkan-verify=%proof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.aurkan.com",
+      "ttl": 3600
+    }
+  ]
+}

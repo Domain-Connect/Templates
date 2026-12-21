@@ -1,0 +1,20 @@
+{
+    "providerId": "springforth.co",
+    "providerName": "Springforth",
+    "serviceId": "website",
+    "serviceName": "Springforth website",
+    "version": 1,
+    "logoUrl": "https://springforth.ai/brand/springforth-logo-horizontal-on-light.svg",
+    "description": "Points www (or www under the host parameter) at a website hosted by Springforth: one CNAME to view.springforth.co. Fully fixed, no variables. Does not touch the apex. A CNAME cannot share its name, so any other record at www is replaced; Springforth applies it only after checking that www holds no mail records.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "springforth.co",
+    "syncRedirectDomain": "my.springforth.ai,springforth.ai",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "view.springforth.co",
+            "ttl": 300
+        }
+    ]
+}

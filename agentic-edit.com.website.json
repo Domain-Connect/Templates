@@ -1,0 +1,59 @@
+{
+  "providerId": "agentic-edit.com",
+  "providerName": "Agentic Edit",
+  "version": 2,
+  "logoUrl": "https://agentic-edit.com/agentic-edit-logo.svg",
+  "serviceId": "website",
+  "serviceName": "Website hosting",
+  "description": "Connects a subdomain such as www to a website hosted by Agentic Edit, one step at a time: a TXT record that proves the address is yours, the records Cloudflare uses to issue its HTTPS certificate, and the CNAME that serves the website.",
+  "variableDescription": "%claim%: the ownership value Agentic Edit shows for this address, after ae-verify=; %prevalidation%: the hostname pre-validation value Cloudflare issues; %acme1% and %acme2%: the certificate validation values Cloudflare issues",
+  "syncPubKeyDomain": "domainconnect.agentic-edit.com",
+  "syncRedirectDomain": "agentic-edit.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_agentic-edit",
+      "data": "ae-verify=%claim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ae-verify=",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "prevalidation",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%prevalidation%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "certificate",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%acme1%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "certificate2",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%acme2%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "traffic",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.agenticedit.site",
+      "ttl": 3600
+    }
+  ]
+}

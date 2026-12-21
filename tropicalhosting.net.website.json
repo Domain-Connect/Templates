@@ -1,0 +1,34 @@
+{
+  "providerId": "tropicalhosting.net",
+  "providerName": "Tropical Hosting",
+  "version": 1,
+  "logoUrl": "https://tropical-hosting-prod-uk.s3.eu-west-2.amazonaws.com/assets/logo-horizontal-dark.webp",
+  "syncBlock": false,
+  "syncPubKeyDomain": "tropicalhosting.net",
+  "syncRedirectDomain": "web.tropicalhosting.net",
+  "serviceId": "website",
+  "serviceName": "Website hosting",
+  "description": "Connects a domain to a Tropical Hosting website: ownership TXT record, A record for the domain and a www CNAME.",
+  "variableDescription": "verifytoken: ownership token from the Tropical web panel (without the th- prefix); ip: IPv4 address of the hosting server; target: the site's free subdomain label under sites.tropicalhosting.net",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_tropical-verify",
+      "data": "th-%verifytoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%.sites.tropicalhosting.net",
+      "ttl": 3600
+    }
+  ]
+}

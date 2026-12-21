@@ -1,0 +1,48 @@
+{
+  "providerId": "rafid-crm.app",
+  "providerName": "RAFID",
+  "serviceId": "mail",
+  "serviceName": "Business Email",
+  "version": 2,
+  "description": "Configure incoming mail and sender authentication for RAFID. Changing MX routes incoming mail to RAFID. Existing DMARC policies are kept by omitting the dmarc group.",
+  "variableDescription": "publicKey is the base64 RSA public key generated for the verified mail domain.",
+  "logoUrl": "https://rafid-crm.app/rafid-mark.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "rafid-crm.app",
+  "syncRedirectDomain": "rafid-crm.app",
+  "records": [
+    {
+      "type": "MX",
+      "groupId": "mx",
+      "host": "@",
+      "pointsTo": "mail.rafid-crm.app",
+      "priority": 10,
+      "ttl": 600
+    },
+    {
+      "type": "SPFM",
+      "groupId": "spf",
+      "host": "@",
+      "spfRules": "ip4:169.58.8.45",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "groupId": "dkim",
+      "host": "rafid._domainkey",
+      "data": "v=DKIM1; k=rsa; t=s; s=email; p=%publicKey%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "groupId": "dmarc",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
+      "ttl": 600
+    }
+  ]
+}

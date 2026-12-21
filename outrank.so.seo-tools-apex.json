@@ -1,0 +1,21 @@
+{
+  "providerId": "outrank.so",
+  "providerName": "Outrank",
+  "serviceId": "seo-tools-apex",
+  "serviceName": "Outrank Tools on a root domain",
+  "version": 1,
+  "logoUrl": "https://www.outrank.so/icon.svg",
+  "description": "Points a root domain to the free SEO tools Outrank hosts for the customer on Render. Render verifies the domain and issues its certificate once the A record resolves.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.outrank.so",
+  "syncRedirectDomain": "outrank.so,www.outrank.so",
+  "records": [
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "216.24.57.1",
+      "ttl": 600
+    }
+  ]
+}

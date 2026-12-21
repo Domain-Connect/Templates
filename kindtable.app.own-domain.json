@@ -1,0 +1,30 @@
+{
+  "providerId": "kindtable.app",
+  "providerName": "Kindtable",
+  "serviceId": "own-domain",
+  "serviceName": "App on your own domain",
+  "version": 1,
+  "logoUrl": "https://kindtable.app/brand/kindtable/icon-512.png",
+  "description": "Opens a Kindtable app at a subdomain of the customer's own domain: a CNAME to Kindtable and the TXT record Azure App Service checks to verify the domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kindtable.app",
+  "syncRedirectDomain": "kindtable.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "clients.kindtable.app",
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "type": "TXT",
+      "host": "asuid",
+      "data": "F106FBDA78D0E37F3211A46A8A30C84AEDCDCE14A7AAB4D0513869CAE8799AF7",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "Always"
+    }
+  ]
+}

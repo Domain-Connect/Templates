@@ -1,0 +1,28 @@
+{
+  "providerId": "schreibervs.com",
+  "providerName": "Schreiber Venture Studios",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://schreibervs.com/apple-icon.png",
+  "description": "Points the owner's address and its www version at the website Schreiber Venture Studios built for them, hosted on Vercel.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.schreibervs.com",
+  "syncRedirectDomain": "schreibervs.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

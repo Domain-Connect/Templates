@@ -1,0 +1,60 @@
+{
+  "providerId": "hajor.sa",
+  "providerName": "Hajor",
+  "serviceId": "full",
+  "serviceName": "Hajor website and full work mail (sending and receiving)",
+  "version": 1,
+  "logoUrl": "https://hajor.sa/icons/hajor-512.png",
+  "description": "Connects the domain website (root and www), work mail sending (DKIM + SPF + rsend return-path), and work mail receiving (MX at the root) to Hajor in a single step. Replaces any existing root MX records - Hajor asks for explicit confirmation before applying.",
+  "variableDescription": "dkim: base64 DKIM public key issued for this domain (the template adds the fixed p= prefix). sendregion: mail sending region assigned to this domain (e.g. eu-west-1), used only inside feedback-smtp.<sendregion>.amazonses.com. rxregion: mail receiving cluster code assigned to this domain (e.g. euw1), used only inside receive-<rxregion>.forge.rmta.net.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hajor.sa",
+  "syncRedirectDomain": "hajor.sa",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "144.24.208.139",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%sendregion%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "receive-%rxregion%.forge.rmta.net",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

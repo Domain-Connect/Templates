@@ -1,0 +1,23 @@
+{
+  "providerId": "scaleflo.ai",
+  "providerName": "Scaleflo AI",
+  "serviceId": "google-site-verification",
+  "serviceName": "Google Search Console verification",
+  "version": 1,
+  "logoUrl": "https://app.scaleflo.ai/icon-512.png",
+  "description": "Adds the TXT record Google Search Console uses to verify that you own this domain, so Scaleflo AI can read your search data and submit your sitemap.",
+  "variableDescription": "token: the verification value Google issued for this domain (the part after google-site-verification=)",
+  "syncBlock": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "domainconnect.scaleflo.ai",
+  "syncRedirectDomain": "app.scaleflo.ai",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "google-site-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

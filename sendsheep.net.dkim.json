@@ -1,0 +1,34 @@
+{
+  "description": "Adds the three signing records (DKIM CNAMEs) that let SendSheep send email from your domain. SendSheep is an email service for indie developers: send and receive for all your projects in one inbox.",
+  "hostRequired": false,
+  "logoUrl": "https://sendsheep.net/sendsheep-icon.png",
+  "providerId": "sendsheep.net",
+  "providerName": "SendSheep",
+  "records": [
+    {
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600,
+      "type": "CNAME"
+    },
+    {
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600,
+      "type": "CNAME"
+    },
+    {
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600,
+      "type": "CNAME"
+    }
+  ],
+  "serviceId": "dkim",
+  "serviceName": "Email sending setup",
+  "syncBlock": false,
+  "syncPubKeyDomain": "sendsheep.net",
+  "syncRedirectDomain": "app.sendsheep.net",
+  "variableDescription": "dkim1, dkim2, dkim3: the domain's three DKIM tokens, issued per domain when it is added to SendSheep.",
+  "version": 1
+}

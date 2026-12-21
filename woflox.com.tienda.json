@@ -1,0 +1,36 @@
+{
+  "providerId": "woflox.com",
+  "providerName": "Woflox",
+  "serviceId": "tienda",
+  "serviceName": "Woflox online store",
+  "version": 1,
+  "logoUrl": "https://woflox.com/woflox-iso.png",
+  "description": "Connects a merchant's own domain to their Woflox online store: www points to the store, and the bare domain (apex) points to Woflox's two redirect servers, which send visitors to www.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "woflox.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "connect.woflox.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "172.233.25.203",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "172.233.5.136",
+      "ttl": 3600
+    }
+  ]
+}

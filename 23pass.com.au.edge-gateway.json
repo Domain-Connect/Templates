@@ -1,0 +1,39 @@
+{
+    "providerId": "23pass.com.au",
+    "providerName": "23Pass Australian Edge Identity Gateway",
+    "serviceId": "edge-gateway",
+    "serviceName": "23Pass Edge Gateway",
+    "version": 1,
+    "logoUrl": "https://auth.23pass.com.au/favicon.svg",
+    "description": "Points a customer hostname to 23Pass Cloudflare for SaaS Edge Gateway with zero-downtime HTTPS validation.",
+    "variableDescription": "%cname_target%: 23Pass edge CNAME target; %dcv_value%: TLS certificate validation token; %ownership_value%: hostname ownership verification token",
+    "syncBlock": false,
+    "hostRequired": true,
+    "syncPubKeyDomain": "23pass.com.au",
+    "syncRedirectDomain": "app.23pass.com.au",
+    "records": [
+        {
+            "groupId": "routing",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%cname_target%",
+            "ttl": 300
+        },
+        {
+            "groupId": "dcv",
+            "type": "TXT",
+            "host": "_acme-challenge",
+            "data": "%dcv_value%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "ownership",
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%ownership_value%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

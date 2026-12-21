@@ -1,0 +1,22 @@
+{
+  "providerId": "backpr.com",
+  "providerName": "BackPR",
+  "serviceId": "customdomain",
+  "serviceName": "Registration site on your own subdomain",
+  "version": 1,
+  "logoUrl": "https://backpr.com/icon.svg",
+  "description": "Points one subdomain you choose, such as register.yourcamp.org, at BackPR, which then serves your organization's registration pages on it with a TLS certificate it issues and renews. Nothing else on the domain is touched.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "backpr.com",
+  "syncRedirectDomain": "app.backpr.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "app.backpr.com",
+      "ttl": 3600
+    }
+  ]
+}

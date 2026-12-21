@@ -1,0 +1,29 @@
+{
+    "providerId": "jaroha.com",
+    "providerName": "Jaroha",
+    "serviceId": "site",
+    "serviceName": "Jaroha website",
+    "version": 1,
+    "logoUrl": "https://jaroha.com/icon-512.png",
+    "description": "Proves that a domain belongs to its owner's account on Jaroha and shows their Jaroha website (jaroha.com/@handle) at the domain's www. One TXT record (the owner's proof code) and one CNAME record for www; Jaroha's Cloudflare for SaaS issues the certificate.",
+    "variableDescription": "code: the owner's proof code, made by Jaroha for this domain (24 hex characters). The CNAME record has no variables: it always points at sites.jaroha.com.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.jaroha.com",
+    "syncRedirectDomain": "jaroha.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_jaroha",
+            "data": "jaroha-site=%code%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "jaroha-site="
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "sites.jaroha.com",
+            "ttl": 3600
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+  "providerId": "onneta.com",
+  "providerName": "Onneta",
+  "serviceId": "site-cname",
+  "serviceName": "Onneta site (subdomain)",
+  "version": 1,
+  "logoUrl": "https://onneta.com/brand/icon-512.png",
+  "description": "Points a subdomain at a server-hosted site built on Onneta.",
+  "variableDescription": "cnametarget: the site's oni.build name; verify: the ownership token",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "onneta.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%cnametarget%",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_onneta",
+      "data": "onneta-verify=%verify%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
