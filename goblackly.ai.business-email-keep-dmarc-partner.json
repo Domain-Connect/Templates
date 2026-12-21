@@ -1,0 +1,104 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "shared": true,
+    "sharedProviderName": true,
+    "sharedServiceName": true,
+    "serviceId": "business-email-keep-dmarc-partner",
+    "serviceName": "GoBlackly Business Email (keeps your DMARC policy)",
+    "description": "Sets up a domain for GoBlackly Business Email mailboxes: receiving (MX), sender authorization (SPF, merged with any existing SPF), a DKIM signing key, a bounce subdomain (MX + SPF), and the records mail apps use to set themselves up (autoconfig, autodiscover, SRV). An existing DMARC policy is left as it is. Partner version: the agency or reseller that set up the service passes its own providerName and serviceName so the consent screen shows its name.",
+    "variableDescription": "region: the mail region (e.g. us-east-1). dkimselector: DKIM selector (e.g. gb1). dkimkey: the domain's DKIM public key (base64). mailhost: GoBlackly's IMAP/SMTP server host name. autoconfighost / autodiscoverhost: GoBlackly's mail app setup host names.",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.goblackly.com"
+        },
+        {
+            "type": "TXT",
+            "host": "%dkimselector%._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "MX",
+            "host": "bounce",
+            "pointsTo": "feedback-smtp.%region%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "bounce",
+            "spfRules": "include:_spf.goblackly.com"
+        },
+        {
+            "type": "CNAME",
+            "host": "autoconfig",
+            "pointsTo": "%autoconfighost%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "autodiscover",
+            "pointsTo": "%autodiscoverhost%",
+            "ttl": 3600
+        },
+        {
+            "type": "SRV",
+            "service": "_imaps",
+            "protocol": "_tcp",
+            "name": "@",
+            "priority": 0,
+            "weight": 1,
+            "port": 993,
+            "target": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "type": "SRV",
+            "service": "_submissions",
+            "protocol": "_tcp",
+            "name": "@",
+            "priority": 0,
+            "weight": 1,
+            "port": 465,
+            "target": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "type": "SRV",
+            "service": "_submission",
+            "protocol": "_tcp",
+            "name": "@",
+            "priority": 0,
+            "weight": 1,
+            "port": 587,
+            "target": "%mailhost%",
+            "ttl": 3600
+        },
+        {
+            "type": "SRV",
+            "service": "_autodiscover",
+            "protocol": "_tcp",
+            "name": "@",
+            "priority": 0,
+            "weight": 1,
+            "port": 443,
+            "target": "%autodiscoverhost%",
+            "ttl": 3600
+        }
+    ]
+}
