@@ -1,0 +1,38 @@
+{
+    "providerId": "xmit.co",
+    "providerName": "xmit",
+    "version": 1,
+    "logoUrl": "https://xmit.co/favicon.svg",
+    "syncPubKeyDomain": "domainconnect.xmit.co",
+    "syncRedirectDomain": "xmit.co",
+    "variableDescription": "%team% is the numeric xmit publishing team ID.",
+    "serviceId": "apex",
+    "serviceName": "xmit apex hosting (Cloudflare DNS)",
+    "description": "Connect the zone apex and www to a site hosted on xmit and verify the publishing team. Only for Cloudflare DNS, which flattens the apex CNAME and ignores hostRequired. The template schema requires hostRequired for a CNAME at @. xmit omits the host parameter when requesting this service.",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "apex",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%team%.xmit.co",
+            "ttl": 3600
+        },
+        {
+            "groupId": "site",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%team%.xmit.co",
+            "ttl": 3600
+        },
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "@",
+            "data": "xmit=%team%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "xmit=",
+            "ttl": 3600
+        }
+    ]
+}
