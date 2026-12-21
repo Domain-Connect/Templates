@@ -1,0 +1,43 @@
+{
+  "providerId": "yellow4.com",
+  "providerName": "Yellow4",
+  "serviceId": "storefront",
+  "serviceName": "Yellow4 Storefront Custom Domain",
+  "version": 1,
+  "logoUrl": "https://yellow4.com/images/yellow4/brand/organization-logo.png",
+  "description": "Connect your custom domain to your Yellow4 eShop storefront via Cloudflare for SaaS with automatic HTTPS.",
+  "syncPubKeyDomain": "yellow4.com",
+  "syncBlock": false,
+  "shared": true,
+  "syncRedirectDomain": "yellow4.com",
+  "records": [
+    {
+      "groupId": "routing",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 300
+    },
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "%ownershipHost%",
+      "data": "%ownershipValue%",
+      "ttl": 300
+    },
+    {
+      "groupId": "ssl_dcv",
+      "type": "TXT",
+      "host": "%dcvHost%",
+      "data": "%dcvValue1%",
+      "ttl": 300
+    },
+    {
+      "groupId": "ssl_dcv",
+      "type": "TXT",
+      "host": "%dcvHost%",
+      "data": "%dcvValue2%",
+      "ttl": 300
+    }
+  ]
+}
