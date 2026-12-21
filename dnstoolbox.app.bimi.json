@@ -1,0 +1,21 @@
+{
+    "providerId": "dnstoolbox.app",
+    "providerName": "DNS Toolbox",
+    "serviceId": "bimi",
+    "serviceName": "Hosted BIMI logo",
+    "version": 1,
+    "logoUrl": "https://dnstoolbox.app/wp-content/plugins/dns-toolbox/assets/public/brand/favicon.svg",
+    "description": "Points the domain's BIMI record at the one DNS Toolbox publishes for it, with the brand logo (and mark certificate, when there is one) that DNS Toolbox checks and serves, so that the logo can be replaced in DNS Toolbox without another DNS change. The CNAME replaces any TXT record at default._bimi.",
+    "variableDescription": "token: the domain's identifier at DNS Toolbox, e.g. 'q8m2kd71xw0pz3c5vb9n' (the CNAME points to q8m2kd71xw0pz3c5vb9n.bimi.dnstoolbox.app).",
+    "syncPubKeyDomain": "dnstoolbox.app",
+    "syncRedirectDomain": "dnstoolbox.app",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "default._bimi",
+            "pointsTo": "%token%.bimi.dnstoolbox.app",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}
