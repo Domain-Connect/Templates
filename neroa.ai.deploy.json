@@ -1,0 +1,68 @@
+{
+  "providerId": "neroa.ai",
+  "providerName": "Neroa",
+  "serviceId": "deploy",
+  "serviceName": "Neroa deployment and email",
+  "version": 1,
+  "logoUrl": "https://neroa.ai/neroa-logo.svg",
+  "description": "Points your domain at an app you deploy on Neroa, sets up Neroa transactional email for it, or both. The web group points the domain at the deployment's IPv4 and IPv6 addresses; the www group points www at the same app; the core group adds the DKIM and bounce CNAMEs for email Neroa signs and delivers; the optional dmarc group adds a monitoring DMARC record if you have none.",
+  "variableDescription": "ip4: the deployment's IPv4 address. ip6tail: the deployment's IPv6 address after Neroa's 2602:f334 prefix. label: Neroa's random per-domain email delegation label (d followed by 16 hexadecimal characters).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "neroa.ai",
+  "syncRedirectDomain": "neroa.io,neroa.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "web",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip4%",
+      "ttl": 600
+    },
+    {
+      "groupId": "web",
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "2602:f334:%ip6tail%",
+      "ttl": 600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 600
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "nt1._domainkey",
+      "pointsTo": "nt1.%label%.dkim.neroa.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "nt2._domainkey",
+      "pointsTo": "nt2.%label%.dkim.neroa.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "nb",
+      "pointsTo": "rp.%label%.dkim.neroa.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc-reports@neroa.ai",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
