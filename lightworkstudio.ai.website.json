@@ -1,0 +1,29 @@
+{
+  "providerId": "lightworkstudio.ai",
+  "providerName": "Lightwork",
+  "serviceId": "website",
+  "serviceName": "Lightwork website",
+  "version": 1,
+  "logoUrl": "https://www.lightworkstudio.ai/logomark_dark.png",
+  "description": "Points a subdomain such as www at a website published with Lightwork.",
+  "variableDescription": "project: the website's Lightwork project id. verification: the ownership value issued for this hostname.",
+  "syncPubKeyDomain": "domainconnect.lightworkstudio.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "cname",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%project%.totalum-project.com",
+      "ttl": 600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%verification%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
