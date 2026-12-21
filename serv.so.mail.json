@@ -1,0 +1,82 @@
+{
+	"providerId": "serv.so",
+	"providerName": "Serv",
+	"serviceId": "mail",
+	"serviceName": "Serv Mail",
+	"version": 2,
+	"logoUrl": "https://serv.so/favicon.svg",
+	"description": "Delivers this domain's mail to Serv, lets other mail servers trust the mail Serv sends for it, and lets mail apps find Serv from an address alone.",
+	"variableDescription": "rsaselector, edselector: names of the domain's DKIM keys; rsakey, edkey: their public keys",
+	"syncBlock": false,
+	"syncPubKeyDomain": "serv.so",
+	"hostRequired": false,
+	"records": [
+		{
+			"type": "MX",
+			"host": "@",
+			"pointsTo": "mx.serv.so",
+			"priority": 10,
+			"ttl": 3600
+		},
+		{
+			"type": "SPFM",
+			"host": "@",
+			"spfRules": "include:_spf.serv.so"
+		},
+		{
+			"type": "TXT",
+			"host": "%rsaselector%._domainkey",
+			"data": "v=DKIM1; k=rsa; h=sha256; p=%rsakey%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "All"
+		},
+		{
+			"type": "TXT",
+			"host": "%edselector%._domainkey",
+			"data": "v=DKIM1; k=ed25519; h=sha256; p=%edkey%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "All"
+		},
+		{
+			"type": "TXT",
+			"host": "_dmarc",
+			"data": "v=DMARC1; p=quarantine; rua=mailto:dmarc@serv.so",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "All",
+			"essential": "OnApply"
+		},
+		{
+			"type": "SRV",
+			"name": "@",
+			"service": "_autodiscover",
+			"protocol": "_tcp",
+			"priority": 0,
+			"weight": 1,
+			"port": 443,
+			"target": "autodiscover.serv.so",
+			"ttl": 3600
+		},
+		{
+			"type": "SRV",
+			"name": "@",
+			"service": "_imaps",
+			"protocol": "_tcp",
+			"priority": 0,
+			"weight": 1,
+			"port": 993,
+			"target": "imap.serv.so",
+			"ttl": 3600
+		},
+		{
+			"type": "SRV",
+			"name": "@",
+			"service": "_submissions",
+			"protocol": "_tcp",
+			"priority": 0,
+			"weight": 1,
+			"port": 465,
+			"target": "smtp.serv.so",
+			"ttl": 3600
+		}
+	]
+}
