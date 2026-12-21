@@ -5,8 +5,8 @@
   "serviceName": "Neroa deployment and email",
   "version": 1,
   "logoUrl": "https://neroa.ai/neroa-logo.svg",
-  "description": "Points your domain at an app you deploy on Neroa, sets up Neroa transactional email for it, or both. The web group points the domain at the deployment's IPv4 and IPv6 addresses; the www group points www at the same app; the core group adds the DKIM and bounce CNAMEs for email Neroa signs and delivers; the optional dmarc group adds a monitoring DMARC record if you have none.",
-  "variableDescription": "ip4: the deployment's IPv4 address. ip6tail: the deployment's IPv6 address after Neroa's 2602:f334 prefix. label: Neroa's random per-domain email delegation label (d followed by 16 hexadecimal characters).",
+  "description": "Points your domain at an app you deploy on Neroa, sets up Neroa transactional email for it, or both. The web group points the domain at the deployment's IPv6 address; the optional web4 group adds an IPv4 address where the deployment has one; the www group points www at the same app; the core group adds the DKIM and bounce CNAMEs for email Neroa signs and delivers; the optional dmarc group adds a monitoring DMARC record if you have none.",
+  "variableDescription": "ip6tail: the deployment's IPv6 address after Neroa's 2602:f334 prefix. ip4: the deployment's IPv4 address (web4 only). label: Neroa's random per-domain email delegation label (d followed by 16 hexadecimal characters).",
   "syncBlock": false,
   "syncPubKeyDomain": "neroa.ai",
   "syncRedirectDomain": "neroa.io,neroa.ai",
@@ -14,16 +14,16 @@
   "records": [
     {
       "groupId": "web",
-      "type": "A",
-      "host": "@",
-      "pointsTo": "%ip4%",
-      "ttl": 600
-    },
-    {
-      "groupId": "web",
       "type": "AAAA",
       "host": "@",
       "pointsTo": "2602:f334:%ip6tail%",
+      "ttl": 600
+    },
+    {
+      "groupId": "web4",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip4%",
       "ttl": 600
     },
     {
