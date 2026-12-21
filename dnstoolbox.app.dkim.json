@@ -1,0 +1,22 @@
+{
+    "providerId": "dnstoolbox.app",
+    "providerName": "DNS Toolbox",
+    "serviceId": "dkim",
+    "serviceName": "Hosted DKIM key",
+    "version": 1,
+    "logoUrl": "https://dnstoolbox.app/wp-content/plugins/dns-toolbox/assets/public/brand/favicon.svg",
+    "description": "Points one DKIM selector of the domain at the key DNS Toolbox publishes for it, so that a new signing key from the domain's email service can be published without another DNS change. The CNAME replaces the TXT record at that selector; DNS Toolbox publishes the same key first, so mail keeps passing DKIM.",
+    "variableDescription": "selector: the DKIM selector, e.g. 'google' (the record is created at google._domainkey). token: the key's identifier at DNS Toolbox, e.g. 'q8m2kd71xw0pz3c5vb9n' (the CNAME points to q8m2kd71xw0pz3c5vb9n.dkim.dnstoolbox.app).",
+    "syncPubKeyDomain": "dnstoolbox.app",
+    "syncRedirectDomain": "dnstoolbox.app",
+    "multiInstance": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "%selector%._domainkey",
+            "pointsTo": "%token%.dkim.dnstoolbox.app",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}
