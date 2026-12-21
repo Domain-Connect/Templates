@@ -1,0 +1,55 @@
+{
+  "providerId": "techuni.com",
+  "providerName": "TechUni",
+  "serviceId": "email-records",
+  "serviceName": "TechUni email sending name (records)",
+  "version": 1,
+  "logoUrl": "https://techuni.com/domain-connect/techuni-logo.svg",
+  "description": "Adds the lines that let TechUni send and receive your agency's CRM emails from one email name of your domain (for example mail.youragency.com). Every line is created under that email name. Nothing on your main domain, your website or your existing mail is changed.",
+  "variableDescription": "%returnpathid%: the number in the return-path label TechUni's email service issues for this name (for example 1234 in em1234). %sendaccount%: the account part of that email service's address for this name (for example u1234567.wl123). TechUni fills both in; the domain owner never types them. The template is applied with host set to the email name (for example mail), never at the domain apex.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "techuni.com",
+  "syncRedirectDomain": "techuni.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "em%returnpathid%",
+      "ttl": 3600,
+      "pointsTo": "%sendaccount%.sendgrid.net",
+      "groupId": "send"
+    },
+    {
+      "type": "CNAME",
+      "host": "s1._domainkey",
+      "ttl": 3600,
+      "pointsTo": "s1.domainkey.%sendaccount%.sendgrid.net",
+      "groupId": "send"
+    },
+    {
+      "type": "CNAME",
+      "host": "s2._domainkey",
+      "ttl": 3600,
+      "pointsTo": "s2.domainkey.%sendaccount%.sendgrid.net",
+      "groupId": "send"
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "ttl": 3600,
+      "pointsTo": "mx.sendgrid.net",
+      "priority": 10,
+      "groupId": "receive"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "data": "v=DMARC1; p=none;",
+      "groupId": "dmarc",
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}
