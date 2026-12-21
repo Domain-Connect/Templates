@@ -1,0 +1,41 @@
+{
+	"providerId": "inth.com",
+	"providerName": "Inth",
+	"serviceId": "connect",
+	"serviceName": "Inth Domain Setup",
+	"version": 1,
+	"syncPubKeyDomain": "inth.com",
+	"syncRedirectDomain": "inth.com",
+	"multiInstance": true,
+	"description": "Verify website ownership, connect your Privacy Center, or do both.",
+	"variableDescription": "%token%: Verification token for this organization and domain. %privacyToken%: Verification token for this project and subdomain.",
+	"records": [
+		{
+			"type": "TXT",
+			"host": "_inth-verify.%domain%.",
+			"data": "inth-verify=%token%",
+			"txtConflictMatchingMode": "None",
+			"ttl": 3600,
+			"groupId": "verification",
+			"essential": "OnApply"
+		},
+		{
+			"type": "TXT",
+			"host": "_inth-privacy",
+			"data": "inth-privacy=%privacyToken%",
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "inth-privacy=",
+			"ttl": 3600,
+			"groupId": "privacy-center",
+			"essential": "OnApply"
+		},
+		{
+			"type": "CNAME",
+			"host": "%fqdn%.",
+			"pointsTo": "cname.privacy-preview.inth.app",
+			"ttl": 3600,
+			"groupId": "privacy-center",
+			"essential": "OnApply"
+		}
+	]
+}
