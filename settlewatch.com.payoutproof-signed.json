@@ -1,0 +1,21 @@
+{
+  "providerId": "settlewatch.com",
+  "providerName": "Settle Watch",
+  "serviceId": "payoutproof-signed",
+  "serviceName": "x402 payout proof, signed by the wallet",
+  "version": 1,
+  "logoUrl": "https://settlewatch.com/seal.svg",
+  "description": "Publishes the wallet address this domain is paid at for x402 agent payments, with the wallet's own signature over it (the strongest proof level), so AI agents can check it before they pay (x402-foundation/x402#4524).",
+  "variableDescription": "address: the payout wallet address; issued: the date the wallet signed (YYYY-MM-DD); signature: the wallet's signature over the proof message",
+  "syncBlock": false,
+  "syncPubKeyDomain": "settlewatch.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_x402-payto",
+      "data": "v=x402payto1; a=%address%; d=%issued%; s=%signature%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}
