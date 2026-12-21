@@ -1,0 +1,20 @@
+{
+    "providerId": "xmit.co",
+    "providerName": "xmit",
+    "version": 1,
+    "logoUrl": "https://xmit.co/favicon.svg",
+    "syncPubKeyDomain": "domainconnect.xmit.co",
+    "syncRedirectDomain": "xmit.co",
+    "variableDescription": "%wildcardTeam% is the numeric xmit publishing team ID.",
+    "serviceId": "wildcard",
+    "serviceName": "xmit wildcard hosting",
+    "description": "Point unmatched subdomains of the selected domain or subdomain to one xmit team. This changes only the wildcard CNAME and leaves the parent name unchanged.",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "*",
+            "pointsTo": "%wildcardTeam%.xmit.co",
+            "ttl": 3600
+        }
+    ]
+}
