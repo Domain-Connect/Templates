@@ -1,0 +1,25 @@
+{
+  "providerId": "pdfabode.com",
+  "providerName": "PDFAbode",
+  "serviceId": "issuer-verification",
+  "serviceName": "PDFAbode verified issuer",
+  "version": 1,
+  "logoUrl": "https://pdfabode.com/brand/pdfabode-mark-2027.png",
+  "description": "Adds a TXT record proving you control this domain, so documents you seal with PDFAbode Forensic Sign show your organisation as a verified issuer.",
+  "variableDescription": "token: the random part of the verification value PDFAbode shows on your Company profile page (after pdfabode-verification=)",
+  "syncBlock": false,
+  "sharedProviderName": true,
+  "syncPubKeyDomain": "pdfabode.com",
+  "syncRedirectDomain": "pdfabode.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "pdfabode-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "pdfabode-verification="
+    }
+  ]
+}
