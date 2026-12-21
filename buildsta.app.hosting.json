@@ -1,0 +1,30 @@
+{
+  "providerId": "buildsta.app",
+  "providerName": "Buildsta",
+  "serviceId": "hosting",
+  "serviceName": "Buildsta website hosting",
+  "version": 1,
+  "description": "Connect your domain to your Buildsta website.",
+  "syncPubKeyDomain": "domainconnect.buildsta.app",
+  "syncRedirectDomain": "buildsta.app",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "92.205.111.98",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_buildsta-verify",
+      "data": "buildsta-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "buildsta-verification="
+    }
+  ],
+  "hostRequired": false,
+  "syncBlock": false,
+  "variableDescription": "token: Unique Buildsta domain ownership verification token.",
+  "logoUrl": "https://buildsta.app/buildsta-email-logo.png"
+}
