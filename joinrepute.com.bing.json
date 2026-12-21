@@ -1,0 +1,22 @@
+{
+  "providerId": "joinrepute.com",
+  "providerName": "Repute",
+  "serviceId": "bing",
+  "serviceName": "Bing Webmaster Tools",
+  "version": 1,
+  "logoUrl": "https://joinrepute.com/icon-192.png",
+  "description": "Adds the CNAME record that verifies this domain in Bing Webmaster Tools for Repute. Nothing else on the domain changes.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "joinrepute.com",
+  "syncRedirectDomain": "joinrepute.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "verify.bing.com",
+      "ttl": 3600
+    }
+  ]
+}
