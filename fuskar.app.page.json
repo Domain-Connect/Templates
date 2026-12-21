@@ -1,0 +1,20 @@
+{
+  "providerId": "fuskar.app",
+  "providerName": "Fuskar",
+  "serviceId": "page",
+  "serviceName": "Fuskar page",
+  "version": 1,
+  "logoUrl": "https://event.fuskar.app/logo.svg",
+  "description": "Points a name at a Fuskar page",
+  "hostRequired": true,
+  "syncPubKeyDomain": "fuskar.app",
+  "syncRedirectDomain": "event.fuskar.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "pages.fuskar.app",
+      "ttl": 3600
+    }
+  ]
+}
