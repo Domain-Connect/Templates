@@ -1,0 +1,38 @@
+{
+    "providerId": "xmit.co",
+    "providerName": "xmit",
+    "version": 1,
+    "logoUrl": "https://xmit.co/favicon.svg",
+    "syncPubKeyDomain": "domainconnect.xmit.co",
+    "syncRedirectDomain": "xmit.co",
+    "variableDescription": "%team% is the numeric xmit publishing team ID.",
+    "serviceId": "apex",
+    "serviceName": "xmit apex hosting",
+    "description": "Connect the root domain and www to a site hosted on xmit and verify the publishing team. Requires a DNS provider that converts the root CNAME to an alias and accepts a request without a host.",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "site",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%team%.xmit.co",
+            "ttl": 3600
+        },
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%team%.xmit.co",
+            "ttl": 3600
+        },
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "@",
+            "data": "xmit=%team%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "xmit=",
+            "ttl": 3600
+        }
+    ]
+}
