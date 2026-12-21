@@ -1,0 +1,20 @@
+{
+  "providerId": "pagehaul.com",
+  "providerName": "PageHaul",
+  "serviceId": "own-address",
+  "serviceName": "Your own address",
+  "version": 1,
+  "logoUrl": "https://pagehaul.com/icon-512.png",
+  "description": "Opens your PageHaul page at an address on your own domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "pagehaul.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cards.relaxedagent.com",
+      "ttl": 3600
+    }
+  ]
+}
