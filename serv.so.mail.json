@@ -3,7 +3,7 @@
 	"providerName": "Serv",
 	"serviceId": "mail",
 	"serviceName": "Serv Mail",
-	"version": 2,
+	"version": 3,
 	"logoUrl": "https://serv.so/favicon.svg",
 	"description": "Delivers this domain's mail to Serv, lets other mail servers trust the mail Serv sends for it, and lets mail apps find Serv from an address alone.",
 	"variableDescription": "rsaselector, edselector: names of the domain's DKIM keys; rsakey, edkey: their public keys",
@@ -13,6 +13,7 @@
 	"records": [
 		{
 			"type": "MX",
+			"groupId": "mail",
 			"host": "@",
 			"pointsTo": "mx.serv.so",
 			"priority": 10,
@@ -20,11 +21,13 @@
 		},
 		{
 			"type": "SPFM",
+			"groupId": "mail",
 			"host": "@",
 			"spfRules": "include:_spf.serv.so"
 		},
 		{
 			"type": "TXT",
+			"groupId": "mail",
 			"host": "%rsaselector%._domainkey",
 			"data": "v=DKIM1; k=rsa; h=sha256; p=%rsakey%",
 			"ttl": 3600,
@@ -32,6 +35,7 @@
 		},
 		{
 			"type": "TXT",
+			"groupId": "mail",
 			"host": "%edselector%._domainkey",
 			"data": "v=DKIM1; k=ed25519; h=sha256; p=%edkey%",
 			"ttl": 3600,
@@ -39,6 +43,7 @@
 		},
 		{
 			"type": "TXT",
+			"groupId": "mail",
 			"host": "_dmarc",
 			"data": "v=DMARC1; p=quarantine; rua=mailto:dmarc@serv.so",
 			"ttl": 3600,
@@ -47,6 +52,7 @@
 		},
 		{
 			"type": "SRV",
+			"groupId": "apps",
 			"name": "@",
 			"service": "_autodiscover",
 			"protocol": "_tcp",
@@ -58,6 +64,7 @@
 		},
 		{
 			"type": "SRV",
+			"groupId": "apps",
 			"name": "@",
 			"service": "_imaps",
 			"protocol": "_tcp",
@@ -69,6 +76,7 @@
 		},
 		{
 			"type": "SRV",
+			"groupId": "apps",
 			"name": "@",
 			"service": "_submissions",
 			"protocol": "_tcp",
