@@ -1,0 +1,30 @@
+{
+  "providerId": "techuni.com",
+  "providerName": "TechUni",
+  "serviceId": "crm-address",
+  "serviceName": "TechUni CRM sign-in address",
+  "version": 1,
+  "logoUrl": "https://techuni.com/domain-connect/techuni-logo.svg",
+  "description": "Points your CRM sign-in address (crm, app or portal on your domain, for example crm.youragency.com) to TechUni, and adds one line that proves the domain is yours. Nothing else on your domain is changed.",
+  "variableDescription": "%routingid%: the first part of the TechUni content network address (Amazon CloudFront) your sign-in address points to. %ownershiptoken%: the proof-of-ownership code for your agency. TechUni fills both in; the domain owner never types them. The template is applied with host set to crm, app or portal.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "techuni.com",
+  "syncRedirectDomain": "techuni.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "ttl": 3600,
+      "pointsTo": "%routingid%.cloudfront.net"
+    },
+    {
+      "type": "TXT",
+      "host": "_techuni",
+      "ttl": 3600,
+      "data": "techuni-verify=%ownershiptoken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "techuni-verify="
+    }
+  ]
+}
