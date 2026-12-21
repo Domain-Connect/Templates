@@ -1,0 +1,33 @@
+{
+  "providerId": "repliv.co",
+  "providerName": "Repliv Marketing",
+  "serviceId": "sending-domain",
+  "serviceName": "Email sending domain",
+  "version": 1,
+  "logoUrl": "https://mail.repliv.co/favicon.svg",
+  "description": "Sets up a sending domain ([host.]domain) for Repliv Marketing emails: two DKIM CNAMEs (rp1 is the active key, rp2 is reserved for key rotation) and the custom MAIL FROM (return path) CNAME rpb. All three point to records Repliv publishes under dkim.replivmail.co; the MAIL FROM target holds the MX and SPF records, so no SPF change is needed on the domain. The CNAMEs must not be proxied. Used when the domain or its organizational domain already has a DMARC record.",
+  "variableDescription": "%dkimid%: the 12-character hex key label Repliv Marketing gives the sending domain. It only fills the middle of fixed targets under dkim.replivmail.co.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.repliv.co",
+  "syncRedirectDomain": "mail.repliv.co",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "rp1._domainkey",
+      "pointsTo": "rp1-%dkimid%.dkim.replivmail.co",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rp2._domainkey",
+      "pointsTo": "rp2-%dkimid%.dkim.replivmail.co",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rpb",
+      "pointsTo": "rpb-%dkimid%.dkim.replivmail.co",
+      "ttl": 3600
+    }
+  ]
+}
