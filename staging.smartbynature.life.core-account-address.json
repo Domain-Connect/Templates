@@ -1,0 +1,29 @@
+{
+  "providerId": "staging.smartbynature.life",
+  "providerName": "Smart by Nature",
+  "serviceId": "core-account-address",
+  "serviceName": "SBN Core staging",
+  "version": 1,
+  "description": "Connect a dedicated subdomain to Smart by Nature staging and verify control of that subdomain.",
+  "variableDescription": "%challenge%: one-time verification challenge issued by Smart by Nature for this account address.",
+  "syncRedirectDomain": "staging.smartbynature.life",
+  "syncPubKeyDomain": "domainconnect.staging.smartbynature.life",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "staging.smartbynature.life",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_sbn-verify",
+      "data": "sbn-verification=%challenge%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sbn-verification="
+    }
+  ],
+  "logoUrl": "https://staging.smartbynature.life/core-public/images/SBN_logo_def.svg"
+}
