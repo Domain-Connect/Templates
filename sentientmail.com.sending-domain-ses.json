@@ -1,0 +1,66 @@
+{
+    "providerId": "sentientmail.com",
+    "providerName": "SentientMail",
+    "version": 1,
+    "logoUrl": "https://app.sentientmail.com/icon-512.png",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.sentientmail.com",
+    "syncRedirectDomain": "app.sentientmail.com",
+    "serviceId": "sending-domain-ses",
+    "serviceName": "Email sending domain (Amazon SES DKIM)",
+    "description": "Authorizes SentientMail to send email from your domain using Amazon SES managed DKIM keys: SPF, three DKIM CNAMEs, DMARC and the bounce (MAIL FROM) subdomain.",
+    "variableDescription": "%dkimtoken1%, %dkimtoken2%, %dkimtoken3%: Amazon SES DKIM tokens; %dmarcpolicy%: DMARC policy (none, quarantine or reject); %dmarcrua%: mailbox for DMARC aggregate reports; %sesregion%: AWS region of the bounce feedback endpoint (e.g. us-east-1). Groups: spf, dkim, dmarc, mailfrom; the service applies only the groups the domain still needs.",
+    "records": [
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:spf.sentientmail.com",
+            "groupId": "spf"
+        },
+        {
+            "type": "CNAME",
+            "host": "%dkimtoken1%._domainkey",
+            "pointsTo": "%dkimtoken1%.dkim.amazonses.com",
+            "ttl": 3600,
+            "groupId": "dkim"
+        },
+        {
+            "type": "CNAME",
+            "host": "%dkimtoken2%._domainkey",
+            "pointsTo": "%dkimtoken2%.dkim.amazonses.com",
+            "ttl": 3600,
+            "groupId": "dkim"
+        },
+        {
+            "type": "CNAME",
+            "host": "%dkimtoken3%._domainkey",
+            "pointsTo": "%dkimtoken3%.dkim.amazonses.com",
+            "ttl": 3600,
+            "groupId": "dkim"
+        },
+        {
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=%dmarcpolicy%; rua=mailto:%dmarcrua%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply",
+            "groupId": "dmarc"
+        },
+        {
+            "type": "MX",
+            "host": "bounce",
+            "pointsTo": "feedback-smtp.%sesregion%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600,
+            "groupId": "mailfrom"
+        },
+        {
+            "type": "SPFM",
+            "host": "bounce",
+            "spfRules": "include:amazonses.com",
+            "groupId": "mailfrom"
+        }
+    ]
+}
