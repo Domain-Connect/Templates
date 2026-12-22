@@ -1,0 +1,30 @@
+{
+  "providerId": "hospedaia.com.br",
+  "providerName": "HospedaIA",
+  "serviceId": "site",
+  "serviceName": "HospedaIA site",
+  "version": 1,
+  "logoUrl": "https://hospedaia.com.br/favicon.svg",
+  "description": "Points a domain (or a subdomain passed in host) at a website or app hosted on HospedaIA. Group site sets the A record; group www adds the A record for www when a root domain is connected. Mail and other records are never written.",
+  "variableDescription": "ip is the public IP address of the HospedaIA web front end.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.hospedaia.com.br",
+  "syncRedirectDomain": "painel.hospedaia.com.br",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "A",
+      "host": "www",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    }
+  ]
+}
