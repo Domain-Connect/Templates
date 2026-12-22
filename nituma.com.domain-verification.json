@@ -1,0 +1,20 @@
+{
+  "providerId": "nituma.com",
+  "providerName": "Nituma",
+  "serviceId": "domain-verification",
+  "serviceName": "Nituma domain verification",
+  "version": 1,
+  "description": "Add a single TXT record to confirm control of the selected hostname in Nituma.",
+  "variableDescription": "verification is the unique identifier for the current Nituma verification attempt, without the nituma= prefix.",
+  "logoUrl": "https://nituma.com/nituma-icone.svg",
+  "syncPubKeyDomain": "domainconnect.nituma.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_nituma",
+      "data": "nituma=%verification%",
+      "ttl": 300
+    }
+  ]
+}
