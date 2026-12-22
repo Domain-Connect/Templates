@@ -1,0 +1,43 @@
+{
+  "providerId": "sasick.com",
+  "providerName": "Sasick",
+  "serviceId": "ecocoach-email",
+  "serviceName": "EcoCoach email sending",
+  "version": 1,
+  "logoUrl": "https://app.sasick.com/assets/assets/sasick-logo.svg",
+  "description": "Connect a domain to send EcoCoach email through Resend.",
+  "variableDescription": "%dkimHost%: Resend DKIM TXT record name; %dkimValue%: Resend DKIM TXT value; %returnPathHost%: Resend return-path CNAME name; %returnPathTarget%: Resend return-path CNAME target; %mxHost%: Resend SPF MX and TXT record name; %mxTarget%: Resend SPF MX target; %mxPriority%: Resend SPF MX priority; %spfRules%: SPF mechanisms to merge, without v=spf1 or the final all mechanism",
+  "syncBlock": false,
+  "syncPubKeyDomain": "sasick.com",
+  "syncRedirectDomain": "int.app.sasick.com,app.sasick.com",
+  "records": [
+    {
+      "type": "TXT",
+      "groupId": "dkim",
+      "host": "%dkimHost%",
+      "data": "%dkimValue%",
+      "ttl": "3600"
+    },
+    {
+      "type": "CNAME",
+      "groupId": "return-path",
+      "host": "%returnPathHost%",
+      "pointsTo": "%returnPathTarget%",
+      "ttl": "3600"
+    },
+    {
+      "type": "MX",
+      "groupId": "spf",
+      "host": "%mxHost%",
+      "pointsTo": "%mxTarget%",
+      "priority": "%mxPriority%",
+      "ttl": "3600"
+    },
+    {
+      "type": "SPFM",
+      "groupId": "spf",
+      "host": "%mxHost%",
+      "spfRules": "%spfRules%"
+    }
+  ]
+}
