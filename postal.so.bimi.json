@@ -1,0 +1,37 @@
+{
+  "providerId": "postal.so",
+  "providerName": "Postal",
+  "serviceId": "bimi",
+  "serviceName": "Postal inbox logo (BIMI)",
+  "version": 1,
+  "logoUrl": "https://postal.so/assets/domainconnect-logo.svg",
+  "description": "Shows the brand logo next to the domain's emails in inboxes that support BIMI: publishes the BIMI record that points to the logo and, when there is one, to its mark certificate. Email delivery is not changed.",
+  "variableDescription": "logo: address of the SVG logo, without https://; certificate: address of the VMC or CMC mark certificate, without https:// (group certified only)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "postal.so",
+  "syncRedirectDomain": "app.postal.so",
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "logo",
+      "type": "TXT",
+      "host": "default._bimi",
+      "data": "v=BIMI1; l=https://%logo%; a=;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=BIMI1"
+    },
+    {
+      "groupId": "certified",
+      "type": "TXT",
+      "host": "default._bimi",
+      "data": "v=BIMI1; l=https://%logo%; a=https://%certificate%;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=BIMI1"
+    }
+  ]
+}
