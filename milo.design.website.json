@@ -1,0 +1,33 @@
+{
+  "providerId": "milo.design",
+  "providerName": "Milo",
+  "serviceId": "website",
+  "serviceName": "Milo website",
+  "version": 1,
+  "logoUrl": "https://milo.design/logo.png",
+  "description": "Points a domain at a website built with Milo and proves the owner set it up.",
+  "variableDescription": "verifyCode: the ownership code Milo shows for this domain",
+  "syncPubKeyDomain": "milo.design",
+  "syncRedirectDomain": "milo.design",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "213.188.213.166",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "domains.milo.site",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_milo-verify",
+      "data": "milo-verify=%verifyCode%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
