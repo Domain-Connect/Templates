@@ -2,11 +2,11 @@
   "providerId": "getdailyagent.com",
   "providerName": "Daily Agent",
   "serviceId": "email",
-  "serviceName": "Daily Agent Email Sending",
+  "serviceName": "Daily Agent Email",
   "version": 1,
   "logoUrl": "https://getdailyagent.com/landing-ad.png",
-  "description": "Connect a domain to Daily Agent so it sends email from that domain through Resend (Amazon SES): the DKIM TXT record on resend._domainkey, the sending MX and SPF on the send host, and the rsend return-path CNAME. The optional receiving group adds the root MX (receive.forge.rmta.net) so replies arrive at Daily Agent; apply it only when the domain has no existing mailbox because it replaces the root MX.",
-  "variableDescription": "dkim: the base64 DKIM public key Resend issues for this domain, supplied without the fixed p= prefix. It is unique per domain.",
+  "description": "Connect a domain to Daily Agent so it sends and receives email through Resend: sending adds the DKIM record on resend._domainkey plus the sending MX, SPF and rsend return-path on the send/rsend hosts; receiving adds a DKIM record on resend._domainkey.reply and a receiving MX on the reply subdomain so replies arrive at Daily Agent. The domain's root MX is not changed.",
+  "variableDescription": "dkim: the base64 DKIM public key Resend issues for the sending domain, without the fixed p= prefix. rdkim: the base64 DKIM public key Resend issues for the reply subdomain, without the fixed p= prefix.",
   "syncBlock": false,
   "syncPubKeyDomain": "getdailyagent.com",
   "syncRedirectDomain": "getdailyagent.com",
@@ -43,8 +43,16 @@
     },
     {
       "groupId": "receiving",
+      "type": "TXT",
+      "host": "resend._domainkey.reply",
+      "data": "p=%rdkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "receiving",
       "type": "MX",
-      "host": "@",
+      "host": "reply",
       "pointsTo": "receive.forge.rmta.net",
       "priority": 10,
       "ttl": 3600
