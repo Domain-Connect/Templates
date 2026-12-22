@@ -1,0 +1,22 @@
+{
+    "providerId": "duomera.com",
+    "providerName": "Duomera",
+    "serviceId": "customdomain",
+    "serviceName": "Duomera",
+    "version": 1,
+    "logoUrl": "https://duomera.com/favicon.svg",
+    "description": "Points a subdomain, such as erp.example.com, at the production of a project on Duomera (Odoo hosting): one CNAME record to the project's own Duomera address.",
+    "variableDescription": "project: the Duomera project's slug (lower-case letters, digits and hyphens); its production answers at <project>.dev.duomera.com.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "duomera.com",
+    "syncRedirectDomain": "paas.duomera.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%project%.dev.duomera.com",
+            "ttl": 3600
+        }
+    ]
+}
