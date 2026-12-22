@@ -1,0 +1,30 @@
+{
+    "providerId": "fmdojo.com",
+    "providerName": "FMDojo",
+    "serviceId": "studio",
+    "serviceName": "FMDojo Studio Custom Domain",
+    "version": 1,
+    "logoUrl": "https://fmdojo.com/images/fmdojo-app-icon.svg",
+    "description": "Connect an owned custom domain to a configured FMDojo Studio site hosted on Railway.",
+    "variableDescription": "targetLabel is the single DNS label of the Railway CNAME endpoint provided for this saved Studio hostname. verification is the Railway-issued ownership token without its fixed railway-verify= prefix.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.fmdojo.com",
+    "syncRedirectDomain": "fmdojo.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%targetLabel%.up.railway.app",
+            "ttl": "3600"
+        },
+        {
+            "type": "TXT",
+            "host": "_railway-verify",
+            "data": "railway-verify=%verification%",
+            "ttl": "3600",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "railway-verify="
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+  "providerId": "cmagicwork.com",
+  "providerName": "Customer Magic",
+  "serviceId": "website-apex",
+  "serviceName": "Website on Customer Magic",
+  "version": 2,
+  "description": "Points a whole domain (example.com) and its www address at the business's Customer Magic website.",
+  "variableDescription": "ip: the IPv4 address Customer Magic's web host gives for the domain; wwwTarget: the host name Customer Magic's web host gives for www.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "cmagicwork.com",
+  "syncRedirectDomain": "build.cmagicwork.com",
+  "hostRequired": false,
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "%wwwTarget%", "ttl": 600 }
+  ]
+}

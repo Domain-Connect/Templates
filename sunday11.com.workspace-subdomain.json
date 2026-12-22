@@ -1,0 +1,29 @@
+{
+  "providerId": "sunday11.com",
+  "providerName": "Sunday",
+  "serviceId": "workspace-subdomain",
+  "serviceName": "Sunday workspace subdomain",
+  "version": 1,
+  "syncPubKeyDomain": "sunday11.com",
+  "syncRedirectDomain": "sunday11.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "9e4495e0eb8e1818.vercel-dns-017.com",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_sunday-verify",
+      "data": "sunday-workspace=%proof%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sunday-workspace=",
+      "essential": "OnApply"
+    }
+  ],
+  "hostRequired": true,
+  "description": "Connect a DNS hostname to a Sunday workspace and prove that workspace controls the name.",
+  "logoUrl": "https://sunday11.app/icons/forma-192.png"
+}

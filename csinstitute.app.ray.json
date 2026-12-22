@@ -1,0 +1,33 @@
+{
+  "providerId": "csinstitute.app",
+  "providerName": "Stella Ray",
+  "serviceId": "ray",
+  "serviceName": "Stella Ray custom domain",
+  "version": 1,
+  "description": "Connects a subdomain to Stella Ray short links: traffic CNAME, certificate (ACME) delegation CNAME and ownership TXT.",
+  "variableDescription": "acmetarget: DCV delegation target (<host>.dcv.csinstitute.app). token: per-request ownership token.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "csinstitute.app",
+  "syncRedirectDomain": "app.stl.ax",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "ray.csinstitute.app",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%acmetarget%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_ray-verify",
+      "data": "ray-verify=%token%",
+      "ttl": 3600
+    }
+  ]
+}

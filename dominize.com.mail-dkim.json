@@ -1,0 +1,29 @@
+{
+  "providerId": "dominize.com",
+  "providerName": "Dominize",
+  "serviceId": "mail-dkim",
+  "serviceName": "Dominize Mail DKIM",
+  "version": 1,
+  "description": "Authenticate outgoing mail with three Easy DKIM records.",
+  "syncPubKeyDomain": "domainconnect.dominize.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%selector1%._domainkey",
+      "pointsTo": "%selector1%.dkim.amazonses.com",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "%selector2%._domainkey",
+      "pointsTo": "%selector2%.dkim.amazonses.com",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "%selector3%._domainkey",
+      "pointsTo": "%selector3%.dkim.amazonses.com",
+      "ttl": 300
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "providerId": "smtpfa.st",
+  "providerName": "SMTPfast",
+  "serviceId": "dkim",
+  "serviceName": "SMTPfast DKIM key",
+  "version": 1,
+  "logoUrl": "https://smtpfa.st/logo.png",
+  "description": "Adds SMTPfast's DKIM signing key for a domain that already sends through SMTPfast, as one TXT record. The domain's existing records stay as they are.",
+  "variableDescription": "dkimPublicKey: the base64 public key of the domain's DKIM key pair, without the p= prefix.",
+  "syncPubKeyDomain": "smtpfa.st",
+  "syncRedirectDomain": "smtpfa.st",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "smtpfast._domainkey",
+      "data": "p=%dkimPublicKey%",
+      "ttl": 3600
+    }
+  ]
+}

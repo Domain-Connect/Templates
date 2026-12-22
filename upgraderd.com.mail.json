@@ -1,0 +1,62 @@
+{
+  "providerId": "upgraderd.com",
+  "providerName": "UpgradeRD",
+  "serviceId": "mail",
+  "serviceName": "UpgradeRD Workspace Mail",
+  "version": 1,
+  "logoUrl": "https://workspace.upgraderd.com/upgrade-icon.svg",
+  "description": "Connects the domain to UpgradeRD Workspace business email: MX, SPF, DKIM, DMARC and mail client autoconfiguration.",
+  "variableDescription": "dkimkey: base64 public key (p= value) of the DKIM key generated for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "upgraderd.com",
+  "syncRedirectDomain": "workspace.upgraderd.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.upgraderd.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx a:mail.upgraderd.com"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "dkim._domainkey",
+      "data": "v=DKIM1;k=rsa;t=s;s=email;p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "mail",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.upgraderd.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mail.upgraderd.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine; rua=mailto:dmarc@upgraderd.com",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

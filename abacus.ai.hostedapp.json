@@ -3,7 +3,7 @@
   "providerName": "Abacus.AI",
   "serviceId": "hostedapp",
   "serviceName": "Abacus.AI Apps",
-  "version": 3,
+  "version": 4,
   "logoUrl": "https://static.abacus.ai/app/imgs/logoDark.svg",
   "description": "Connects a domain to a web app hosted on Abacus.AI.",
   "variableDescription": "ip: the Abacus.AI edge address serving the app",
@@ -18,6 +18,7 @@
       "host": "@",
       "pointsTo": "%ip%",
       "ttl": 300,
+      "groupId": "site",
       "essential": "Always"
     },
     {
@@ -25,6 +26,7 @@
       "host": "www",
       "pointsTo": "%ip%",
       "ttl": 300,
+      "groupId": "www",
       "essential": "Always"
     }
   ]

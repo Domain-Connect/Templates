@@ -1,0 +1,28 @@
+{
+  "providerId": "masterofmailing.com",
+  "providerName": "Master of Mailing",
+  "serviceId": "sending-domain",
+  "serviceName": "Master of Mailing sending domain",
+  "version": 1,
+  "logoUrl": "https://masterofmailing.com/img/favicon.svg",
+  "description": "Lets Master of Mailing send e-mails from your domain: adds a DKIM key and adds us to your SPF record. MX records are not changed, your mailbox stays where it is.",
+  "variableDescription": "selector: DKIM selector of the domain, e.g. mom202612. dkim: base64 RSA public key published in the DKIM record.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "masterofmailing.com",
+  "syncRedirectDomain": "app.masterofmailing.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.masterofmailing.com"
+    },
+    {
+      "type": "TXT",
+      "host": "%selector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

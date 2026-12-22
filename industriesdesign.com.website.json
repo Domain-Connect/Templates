@@ -1,0 +1,24 @@
+{
+  "providerId": "industriesdesign.com",
+  "providerName": "Industries Design",
+  "serviceId": "website",
+  "serviceName": "Industries Design Website",
+  "version": 1,
+  "logoUrl": "https://industriesdesign.com/logo.png",
+  "description": "Connects your domain to your Industries Design website.",
+  "syncPubKeyDomain": "industriesdesign.com",
+  "syncRedirectDomain": "idpreview.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "uplink.industriesdesign.com",
+      "ttl": 3600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

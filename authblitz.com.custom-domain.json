@@ -1,0 +1,21 @@
+{
+    "providerId": "authblitz.com",
+    "providerName": "AuthBlitz",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom domain of the sign-in page",
+    "version": 1,
+    "logoUrl": "https://cdn.veiwa.re/assets/authblitz/v1/icon.svg",
+    "description": "Points a subdomain of the customer to AuthBlitz, so their sign-in page runs on their own domain",
+    "syncBlock": false,
+    "syncPubKeyDomain": "authblitz.com",
+    "syncRedirectDomain": "dashboard.authblitz.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "authblitz.me",
+            "ttl": 3600
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+  "providerId": "panthr.shop",
+  "providerName": "Panthr",
+  "serviceId": "storefront",
+  "serviceName": "Panthr Online Store",
+  "version": 1,
+  "logoUrl": "https://panthr.shop/icons/icon-192.png",
+  "description": "Points a subdomain to your Panthr online store with automatic HTTPS.",
+  "syncPubKeyDomain": "panthr.shop",
+  "syncRedirectDomain": "panthr.shop",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "shops.panthr.shop",
+      "ttl": 3600
+    }
+  ]
+}

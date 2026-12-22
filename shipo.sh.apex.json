@@ -1,0 +1,27 @@
+{
+    "providerId": "shipo.sh",
+    "providerName": "Shipo",
+    "serviceId": "apex",
+    "serviceName": "Shipo app on a root domain",
+    "version": 1,
+    "logoUrl": "https://shipo.sh/favicon.svg",
+    "description": "Serve a Shipo app at your root domain (example.com), with HTTPS.",
+    "variableDescription": "ip1 to ip3 are Shipo's entry addresses (A records; groups ip1, ip2, ip3 apply only those given). verify is the domain's id at Shipo, proving the owner asked for it.",
+    "syncPubKeyDomain": "domainconnect.shipo.sh",
+    "syncRedirectDomain": "api.shipo.sh",
+    "hostRequired": false,
+    "records": [
+        {"type": "A", "groupId": "ip1", "host": "@", "pointsTo": "%ip1%", "ttl": "3600"},
+        {"type": "A", "groupId": "ip2", "host": "@", "pointsTo": "%ip2%", "ttl": "3600"},
+        {"type": "A", "groupId": "ip3", "host": "@", "pointsTo": "%ip3%", "ttl": "3600"},
+        {
+            "type": "TXT",
+            "groupId": "verify",
+            "host": "_shipo",
+            "ttl": "3600",
+            "data": "shipo-verify=%verify%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "shipo-verify="
+        }
+    ]
+}

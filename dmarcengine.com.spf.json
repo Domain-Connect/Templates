@@ -1,0 +1,22 @@
+{
+  "providerId": "dmarcengine.com",
+  "providerName": "DMARC Engine",
+  "serviceId": "spf",
+  "serviceName": "SPF include",
+  "version": 1,
+  "logoUrl": "https://app.dmarcengine.com/icon.svg",
+  "description": "Adds the DMARC Engine include to the domain's SPF record. SPFM is used so any SPF record the domain already publishes is merged, never replaced.",
+  "variableDescription": "slug: the account's hosting slug, which selects the served record inside dmarcengine.com. Issued by DMARC Engine, never chosen by the user.",
+  "syncPubKeyDomain": "dmarcengine.com",
+  "syncRedirectDomain": "app.dmarcengine.com,dmarcengine.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "multiInstance": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:%slug%.spf.dmarcengine.com"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "providerId": "hiresnappy.com",
+  "providerName": "Snappy",
+  "serviceId": "page",
+  "serviceName": "Your Snappy page on a sub-address",
+  "version": 1,
+  "logoUrl": "https://www.hiresnappy.com/brand/snappy/app-icon-512.png",
+  "description": "Points one sub-address (like hello.yourstudio.com) at your Snappy page. Your main website, email and every other record stay as they are.",
+  "variableDescription": "target: the Vercel name the sub-address points to",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hiresnappy.com",
+  "syncRedirectDomain": "www.hiresnappy.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}

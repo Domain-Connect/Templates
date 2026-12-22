@@ -1,0 +1,26 @@
+{
+    "providerId": "prowna.com",
+    "providerName": "Prowna",
+    "serviceId": "hosting",
+    "serviceName": "Prowna Website on your hosting",
+    "version": 1,
+    "logoUrl": "https://prowna.com/marke/prowna-logo.svg",
+    "description": "Points the domain to the domain owner's own web hosting, where Prowna has uploaded the website it built for them",
+    "variableDescription": "ip: IPv4 address of the domain owner's web hosting server; Prowna offers the link only after that server answered for the domain with the uploaded website",
+    "syncPubKeyDomain": "domainconnect.prowna.com",
+    "syncRedirectDomain": "prowna.com",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "@",
+            "ttl": 3600
+        }
+    ]
+}

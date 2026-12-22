@@ -1,0 +1,29 @@
+{
+  "providerId": "halfday.help",
+  "providerName": "Halfday",
+  "serviceId": "website",
+  "serviceName": "Halfday website on your domain",
+  "version": 1,
+  "logoUrl": "https://halfday.help/icon-512.png",
+  "description": "Makes Halfday your website: www points to your Halfday site and the bare domain redirects to www. Email records (MX, SPF, DKIM, DMARC) are not changed.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "halfday.help",
+  "syncRedirectDomain": "halfday.help",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.halfday.help",
+      "ttl": 3600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "137.66.59.43",
+      "ttl": 3600
+    }
+  ]
+}

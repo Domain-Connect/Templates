@@ -1,0 +1,45 @@
+{
+  "providerId": "ardovia.com",
+  "providerName": "Ardovia",
+  "serviceId": "websiteapex",
+  "serviceName": "Ardovia website (bare domain)",
+  "version": 1,
+  "logoUrl": "https://ardovia.com/images/logo/Ardovia-Logo-Light.png",
+  "description": "The bare domain (example.com) for a website hosted on Ardovia whose www is connected with the ardovia.com/website template. Group alias points the bare domain at the Ardovia edge (APEXCNAME, where the DNS host can flatten it), with groups aliascfverify / aliasssl for its hostname ownership and SSL certificate TXT records; group forward instead sends it to https://www.<domain> with a permanent redirect. Applied at the zone apex, without host.",
+  "variableDescription": "apexCfToken (group aliascfverify): the hostname ownership token issued by our CDN for the bare domain (a UUID), TXT at _cf-custom-hostname. apexSslToken (group aliasssl): the DV certificate validation token for the bare domain (about 43 base64url characters), TXT at _acme-challenge. Groups are applied only when their value exists; unused variables are sent as 'unused'.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.ardovia.com",
+  "syncRedirectDomain": "ardovia.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "alias",
+      "type": "APEXCNAME",
+      "host": "@",
+      "pointsTo": "customers.ardoviasites.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "aliascfverify",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%apexCfToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "aliasssl",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%apexSslToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "forward",
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

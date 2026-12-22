@@ -1,0 +1,35 @@
+{
+  "providerId": "theplenio.com",
+  "providerName": "Plenio",
+  "serviceId": "refillo-email",
+  "serviceName": "Refillo email sending",
+  "version": 1,
+  "logoUrl": "https://raw.githubusercontent.com/licensinghu-boop/plenio-assets/main/refillo-logo.png",
+  "description": "Lets the Refillo Shopify app send back-in-stock emails from the store's own domain: a DKIM key and an SPF and bounce record on the send subdomain.",
+  "variableDescription": "dkimpub: the DKIM public key Resend issued for this domain, without the p= prefix (it differs per domain, so it can't be fixed in the template). region: the email region for bounce handling, for example us-east-1.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "theplenio.com",
+  "syncRedirectDomain": "restock-alerts-xs66.onrender.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimpub%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "providerId": "castend.com",
+  "providerName": "Castend",
+  "serviceId": "website",
+  "serviceName": "Studio website",
+  "version": 1,
+  "logoUrl": "https://castend.com/favicon.svg",
+  "description": "Shows a studio's Castend site at a subdomain it owns, such as www.",
+  "variableDescription": "code: the studio's own 12-character address under sites.castend.com",
+  "syncPubKeyDomain": "castend.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%code%.sites.castend.com",
+      "ttl": 3600
+    }
+  ]
+}

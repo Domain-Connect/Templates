@@ -1,0 +1,18 @@
+{
+  "providerId": "fencecloser.com",
+  "providerName": "FenceCloser",
+  "serviceId": "quote-subdomain",
+  "serviceName": "FenceCloser instant fence quotes on your subdomain",
+  "version": 1,
+  "logoUrl": "https://fencecloser.com/icon.svg",
+  "description": "Points a subdomain such as quote.example.com at FenceCloser and publishes the ownership token that proves the domain is yours.",
+  "variableDescription": "token: one-time ownership token FenceCloser issued for this hostname",
+  "syncBlock": false,
+  "syncPubKeyDomain": "fencecloser.com",
+  "syncRedirectDomain": "fencecloser.com,fence-quote.fly.dev",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "fence-quote.fly.dev", "ttl": 3600 },
+    { "type": "TXT", "host": "_fencecloser-verify", "data": "%token%", "ttl": 3600, "txtConflictMatchingMode": "All" }
+  ]
+}

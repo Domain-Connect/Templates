@@ -1,0 +1,17 @@
+{
+  "providerId": "getkickstand.app",
+  "providerName": "Kickstand",
+  "serviceId": "website",
+  "serviceName": "Kickstand chapter website",
+  "version": 1,
+  "hostRequired": true,
+  "logoUrl": "https://www.getkickstand.app/icon.svg",
+  "description": "Points your domain at your Kickstand chapter website and adds the record that shows the domain is yours.",
+  "variableDescription": "verify is the ownership value Kickstand shows for your domain.",
+  "syncPubKeyDomain": "getkickstand.app",
+  "syncRedirectDomain": "ride.getkickstand.app",
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "domains.getkickstand.app", "ttl": 3600 },
+    { "type": "TXT", "host": "_kickstand", "data": "%verify%", "ttl": 3600 }
+  ]
+}

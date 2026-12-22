@@ -1,0 +1,21 @@
+{
+  "providerId": "urcalab.com",
+  "providerName": "Urcalab",
+  "serviceId": "wave-frontend",
+  "serviceName": "Wave Custom Domain",
+  "version": 1,
+  "logoUrl": "https://urcalab-com.pages.dev/urcalab/favicon.ico",
+  "description": "Connects your custom domain to your Wave frontend without touching your email records or permanent subdomain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "urcalab.com",
+  "syncRedirectDomain": "urcalab.com,urcafit.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.urcalab.com",
+      "ttl": 300
+    }
+  ]
+}

@@ -3,12 +3,13 @@
   "providerName": "Zinq Mail",
   "serviceId": "mail",
   "serviceName": "Zinq Mail email hosting",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://zinqmail.com/icon-512.png",
-  "description": "Receive email for your domain at Zinq Mail and send it signed (SPF, DKIM, DMARC), and let mail apps set themselves up (SRV).",
-  "variableDescription": "dkimsel/dkimkey: Zinq DKIM selector and public key. mgsel/mgkey: sending DKIM TXT key. mgcsel1/mgctarget1, mgcsel2/mgctarget2: sending DKIM CNAMEs.",
+  "description": "Receive email for your domain at Zinq Mail and send it signed (SPF, DKIM, DMARC), confirm the domain for your Zinq account, and let mail apps set themselves up (autoconfig, autodiscover, SRV).",
+  "variableDescription": "dkimsel/dkimkey: Zinq DKIM selector and public key. verify: Zinq domain verification token. mgsel/mgkey: sending DKIM TXT key. mgcsel1/mgctarget1, mgcsel2/mgctarget2: sending DKIM CNAMEs.",
   "syncBlock": false,
   "syncPubKeyDomain": "zinqmail.com",
+  "syncRedirectDomain": "zinqmail.com",
   "hostRequired": false,
   "records": [
     {
@@ -37,10 +38,19 @@
       "groupId": "mail",
       "type": "TXT",
       "host": "_dmarc",
-      "data": "v=DMARC1; p=quarantine; rua=mailto:postmaster@%fqdn%",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc-reports@zinqmail.com",
       "ttl": 3600,
       "txtConflictMatchingMode": "All",
       "essential": "OnApply"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "@",
+      "data": "zinq-verification=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "zinq-verification="
     },
     {
       "groupId": "mgtxt",
@@ -98,6 +108,32 @@
       "weight": 1,
       "port": 587,
       "target": "mail.zinqmail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apps",
+      "type": "SRV",
+      "name": "@",
+      "service": "_submissions",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 465,
+      "target": "mail.zinqmail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apps",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.zinqmail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apps",
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mail.zinqmail.com",
       "ttl": 3600
     }
   ]

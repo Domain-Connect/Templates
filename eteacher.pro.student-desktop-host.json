@@ -1,0 +1,17 @@
+{
+  "providerId": "eteacher.pro",
+  "providerName": "eTeacher PRO",
+  "serviceId": "student-desktop-host",
+  "serviceName": "Student Desktop",
+  "version": 1,
+  "logoUrl": "https://eteacher.pro/Portals/87/SingleLine_200.jpg",
+  "description": "eTeacher PRO Student Desktop on the customer's own domain: one CNAME at the chosen host pointing at the Student Desktop service, and the Azure ownership TXT that lets the service answer for that host. Two records, both constant.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eteacher.pro",
+  "syncRedirectDomain": "ecomms.eteacher.pro",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "etp-sd-prod.azurewebsites.net", "ttl": 3600 },
+    { "type": "TXT", "host": "asuid", "data": "BE788E8EFE79731833998AF0A9A391FE1F31563A96634B05183BC5A26EE51FA0", "ttl": 3600 }
+  ]
+}

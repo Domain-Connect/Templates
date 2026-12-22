@@ -1,0 +1,24 @@
+{
+  "providerId": "joinrepute.com",
+  "providerName": "Repute",
+  "serviceId": "verify",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://joinrepute.com/icon-192.png",
+  "description": "Adds the TXT record that proves to Repute that you own this domain.",
+  "variableDescription": "code: the verification code Repute issued for this domain",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "joinrepute.com",
+  "syncRedirectDomain": "joinrepute.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_repute",
+      "data": "repute-verify=%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

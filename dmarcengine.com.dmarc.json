@@ -1,0 +1,23 @@
+{
+  "providerId": "dmarcengine.com",
+  "providerName": "DMARC Engine",
+  "serviceId": "dmarc",
+  "serviceName": "DMARC record",
+  "version": 1,
+  "logoUrl": "https://app.dmarcengine.com/icon.svg",
+  "description": "Delegates the domain's DMARC record to DMARC Engine, so the policy and the aggregate report addresses are kept correct without further DNS edits.",
+  "variableDescription": "slug: the account's hosting slug, which selects the served record inside dmarcengine.com. Issued by DMARC Engine, never chosen by the user.",
+  "syncPubKeyDomain": "dmarcengine.com",
+  "syncRedirectDomain": "app.dmarcengine.com,dmarcengine.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "multiInstance": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "_dmarc",
+      "pointsTo": "%slug%._dmarc.dmarcengine.com",
+      "ttl": 300
+    }
+  ]
+}

@@ -3,11 +3,19 @@
     "providerName": "RemapGrid",
     "serviceId": "portal",
     "serviceName": "RemapGrid Cloud",
-    "version": 1,
+    "version": 2,
     "description": "Connect your portal address and outgoing email.",
     "syncPubKeyDomain": "domainconnect.remapgrid.com",
+    "syncRedirectDomain": "cloud.remapgrid.com",
     "logoUrl": "https://cloud.remapgrid.com/images/logo-remapgrid-mark-color.svg",
     "records": [
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%canonical%.",
+            "ttl": 3600
+        },
         {
             "groupId": "ipv4",
             "type": "A",

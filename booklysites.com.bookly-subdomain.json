@@ -1,0 +1,19 @@
+{
+    "providerId": "booklysites.com",
+    "providerName": "Bookly Sites",
+    "serviceId": "bookly-subdomain",
+    "serviceName": "Bookly Sites (custom subdomain)",
+    "version": 1,
+    "logoUrl": "https://app.booklysites.com/bookly-mark.svg",
+    "description": "Points a custom subdomain (such as book.yourdomain.com) to Bookly Sites while leaving www untouched.",
+    "syncPubKeyDomain": "dc.booklysites.com",
+    "syncRedirectDomain": "app.booklysites.com",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%IP%",
+            "ttl": 300
+        }
+    ]
+}

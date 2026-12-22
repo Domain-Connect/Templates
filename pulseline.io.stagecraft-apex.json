@@ -3,20 +3,22 @@
   "providerName": "Pulse Ventures",
   "serviceId": "stagecraft-apex",
   "serviceName": "Stagecraft conference site on your main domain",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://stagecraft.pulseline.io/images/icons/icon-192.png",
   "description": "Points your main domain at your Stagecraft conference site, and adds the two records that prove you own it.",
-  "variableDescription": "%address%: the address Stagecraft asks your main domain to point at; %ownershiptoken%: the token that proves you own the domain; %vercelproof%: the proof the hosting platform asks for, written as the domain, a comma and a code",
+  "variableDescription": "%address%: the address Stagecraft asks your main domain to point at; %ownershiptoken%: the token that proves you own the domain; %vercelproof%: the proof the hosting platform asks for when the domain is already used elsewhere (group c, optional), written as the domain, a comma and a code",
   "syncPubKeyDomain": "pulseline.io",
   "syncRedirectDomain": "stagecraft.pulseline.io",
   "records": [
     {
+      "groupId": "a",
       "type": "A",
       "host": "@",
       "pointsTo": "%address%",
       "ttl": 3600
     },
     {
+      "groupId": "b",
       "type": "TXT",
       "host": "_stagecraft-verify",
       "data": "stagecraft-verify=%ownershiptoken%",
@@ -24,6 +26,7 @@
       "txtConflictMatchingMode": "All"
     },
     {
+      "groupId": "c",
       "type": "TXT",
       "host": "_vercel",
       "data": "vc-domain-verify=%vercelproof%",

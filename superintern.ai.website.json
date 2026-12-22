@@ -3,7 +3,7 @@
   "providerName": "SuperIntern",
   "serviceId": "website",
   "serviceName": "SuperIntern website",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://www.superintern.ai/apple-touch-icon.png",
   "description": "Connects a name under your domain (such as www) to your SuperIntern website. Only the website record, its ownership check and its certificate record are touched; mail and other records are left alone.",
   "variableDescription": "verify is the ownership-verification value SuperIntern receives from Cloudflare for SaaS for this hostname.",
@@ -27,7 +27,7 @@
     {
       "type": "CNAME",
       "host": "_acme-challenge",
-      "pointsTo": "%fqdn%.e8ee7774abad87d8e50066e157b151c2.dcv.cloudflare.com",
+      "pointsTo": "%fqdn%.2711e8428800b81c.dcv.cloudflare.com",
       "ttl": 3600
     }
   ]

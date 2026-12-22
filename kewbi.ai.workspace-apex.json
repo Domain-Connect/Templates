@@ -1,0 +1,33 @@
+{
+  "providerId": "kewbi.ai",
+  "providerName": "Kewbi",
+  "serviceId": "workspace-apex",
+  "serviceName": "Kewbi cube (root domain)",
+  "version": 1,
+  "logoUrl": "https://app.kewbi.ai/favicon.svg",
+  "description": "Points your domain and its www at your Kewbi cube, so the sites you run there answer on it. The domain's current A and AAAA records and its www record are replaced, so a website already on the domain stops answering there. Email (MX) and other records are not changed.",
+  "variableDescription": "ipv4/ipv6: the cube's public addresses; vmid: the cube's id, whose name under vm.kewbi.ai www points at",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kewbi.ai",
+  "syncRedirectDomain": "app.kewbi.ai",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ipv4%",
+      "ttl": 300
+    },
+    {
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "%ipv6%",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%vmid%.vm.kewbi.ai",
+      "ttl": 300
+    }
+  ]
+}

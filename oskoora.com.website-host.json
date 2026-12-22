@@ -1,0 +1,30 @@
+{
+  "providerId": "oskoora.com",
+  "providerName": "OSKOORA",
+  "serviceId": "website-host",
+  "serviceName": "Office website and client portal (sub-domain, e.g. www)",
+  "version": 1,
+  "logoUrl": "https://app.oskoora.com/brand/oskora-icon-512.png",
+  "description": "Connects a sub-domain (e.g. www) to an accounting office's website and client portal hosted on OSKOORA: an ownership TXT record and a CNAME to the hosting.",
+  "variableDescription": "%token%: the 32-character ownership token OSKOORA issued for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "oskoora.com",
+  "syncRedirectDomain": "app.oskoora.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_oskora",
+      "data": "oskora-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "oskora-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

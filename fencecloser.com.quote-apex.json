@@ -1,0 +1,18 @@
+{
+  "providerId": "fencecloser.com",
+  "providerName": "FenceCloser",
+  "serviceId": "quote-apex",
+  "serviceName": "FenceCloser website on your root domain",
+  "version": 1,
+  "logoUrl": "https://fencecloser.com/icon.svg",
+  "description": "Points your root domain such as example.com at FenceCloser and publishes the ownership token that proves the domain is yours.",
+  "variableDescription": "token: one-time ownership token FenceCloser issued for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "fencecloser.com",
+  "syncRedirectDomain": "fencecloser.com,fence-quote.fly.dev",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "66.241.125.140", "ttl": 3600 },
+    { "type": "AAAA", "host": "@", "pointsTo": "2a09:8280:1::205:ab8f:0", "ttl": 3600 },
+    { "type": "TXT", "host": "_fencecloser-verify", "data": "%token%", "ttl": 3600, "txtConflictMatchingMode": "All" }
+  ]
+}

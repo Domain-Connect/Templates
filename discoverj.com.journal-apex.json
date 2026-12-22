@@ -1,0 +1,20 @@
+{
+    "providerId": "discoverj.com",
+    "providerName": "DiscoverJ",
+    "serviceId": "journal-apex",
+    "serviceName": "Journal website: bare domain to www",
+    "version": 1,
+    "logoUrl": "https://discoverj.com/favicon.svg",
+    "description": "Sends visitors of your bare domain (example.org) on to the www address where your journal on DiscoverJ is served, with a permanent redirect.",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "discoverj.com",
+    "syncRedirectDomain": "discoverj.com",
+    "records": [
+        {
+            "type": "REDIR301",
+            "host": "@",
+            "target": "https://www.%domain%"
+        }
+    ]
+}

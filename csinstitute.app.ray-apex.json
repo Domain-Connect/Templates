@@ -1,0 +1,26 @@
+{
+  "providerId": "csinstitute.app",
+  "providerName": "Stella Ray",
+  "serviceId": "ray-apex",
+  "serviceName": "Stella Ray custom root domain (verification records)",
+  "version": 1,
+  "description": "For a root domain: adds the certificate (ACME) delegation CNAME and ownership TXT only. The root CNAME (flattening) is added by the domain owner.",
+  "variableDescription": "acmetarget: DCV delegation target (<domain>.dcv.csinstitute.app). token: per-request ownership token.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "csinstitute.app",
+  "syncRedirectDomain": "app.stl.ax",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%acmetarget%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_ray-verify",
+      "data": "ray-verify=%token%",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+    "providerId": "webtech-bd.com",
+    "providerName": "WebTech BD",
+    "serviceId": "emailapi",
+    "serviceName": "Email API sending domain",
+    "version": 1,
+    "logoUrl": "https://webtech-bd.com/images/brand/logo-horizontal.png",
+    "description": "Adds the DKIM key and ownership-proof TXT records that let this domain send mail through the WebTech BD Email API.",
+    "variableDescription": "%dkimselector%: DKIM selector label assigned to the sending domain; %dkimkey%: base64 RSA public key (the p= value of the DKIM record); %verifytoken%: random alphanumeric token proving the domain belongs to the WebTech BD Email API account",
+    "syncPubKeyDomain": "webtech-bd.com",
+    "syncRedirectDomain": "webtech-bd.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "%dkimselector%._domainkey",
+            "data": "v=DKIM1;k=rsa;t=s;s=email;p=%dkimkey%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_email-api-verify",
+            "data": "email-api-verify=%verifytoken%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "email-api-verify="
+        }
+    ]
+}

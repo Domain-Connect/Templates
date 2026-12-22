@@ -1,0 +1,50 @@
+{
+  "providerId": "isdiak.cloud",
+  "providerName": "IsDiak Cloud",
+  "serviceId": "envoi",
+  "serviceName": "Transactional email",
+  "version": 1,
+  "logoUrl": "https://www.isdiak.cloud/logos/isdiak-cloud-logo-courriel-128px.png",
+  "description": "Sets up the DNS records IsDiak transactional email needs for this domain.",
+  "variableDescription": "dkimkey: the DKIM public key (base64) issued by IsDiak for this sending domain, selector isdiak1. dmarcrua: the address chosen by the domain owner to receive DMARC aggregate reports (group dmarc only).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "isdiak.cloud",
+  "syncRedirectDomain": "console.isdiak.cloud",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:mail.isdiak.cloud"
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "isdiak1._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:%dmarcrua%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dmarcsansrapports",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

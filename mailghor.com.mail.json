@@ -1,0 +1,83 @@
+{
+  "providerId": "mailghor.com",
+  "providerName": "Mailghor",
+  "serviceId": "mail",
+  "serviceName": "Business email",
+  "version": 1,
+  "logoUrl": "https://mailghor.com/favicon.svg",
+  "description": "Sets up a domain for email hosted by Mailghor: ownership, mail delivery (MX), SPF, DKIM, DMARC, MTA-STS, TLS reporting and mail app autoconfiguration.",
+  "variableDescription": "verifytoken: ownership token; dkimselector: the domain's DKIM selector; dkimkey: the DKIM key tags after v=DKIM1 (k=, p=); dmarc: the DMARC policy tags after v=DMARC1; mtasts: the MTA-STS tags after v=STSv1 (id=); tlsrpt: the TLS reporting tags after v=TLSRPTv1 (rua=).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mailghor.com",
+  "syncRedirectDomain": "mailghor.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_mailghor",
+      "data": "mailghor-verification=%verifytoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.mailghor.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx"
+    },
+    {
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; %dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; %dmarc%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "type": "TXT",
+      "host": "_mta-sts",
+      "data": "v=STSv1; %mtasts%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
+      "host": "_smtp._tls",
+      "data": "v=TLSRPTv1; %tlsrpt%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "mta-sts",
+      "pointsTo": "mail.mailghor.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.mailghor.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mail.mailghor.com",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "providerId": "cubehosting.com.br",
+  "providerName": "Cube Hosting",
+  "serviceId": "email",
+  "serviceName": "E-mail",
+  "version": 1,
+  "logoUrl": "https://cubehosting.com.br/marca/logo.svg",
+  "description": "Lets a project hosted on Cube Hosting send transactional email from the customer's own domain: the DKIM public key and, when the domain has none, a starter DMARC policy.",
+  "variableDescription": "%dkim%: the base64 RSA public key that Cube Hosting generates for this domain. The optional group 'dmarc' is applied only when the domain has no DMARC record.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.cubehosting.com.br",
+  "syncRedirectDomain": "app.cubehosting.com.br",
+  "records": [
+    {
+      "groupId": "signature",
+      "type": "TXT",
+      "host": "cube._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

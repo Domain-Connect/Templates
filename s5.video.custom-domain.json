@@ -3,7 +3,7 @@
   "providerName": "S5",
   "serviceId": "custom-domain",
   "serviceName": "S5 custom domain",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://s5.video/favicon.svg",
   "description": "Points a subdomain at an S5 video site and proves ownership of it to Cloudflare, which serves the site on it with its own certificate.",
   "variableDescription": "target: the site's s5.video hostname, e.g. acme.s5.video. token: the ownership value Cloudflare issued for this hostname.",
@@ -20,7 +20,7 @@
     {
       "type": "TXT",
       "host": "_cf-custom-hostname",
-      "data": "%token%",
+      "data": "%onership%",
       "ttl": 3600,
       "txtConflictMatchingMode": "All"
     }

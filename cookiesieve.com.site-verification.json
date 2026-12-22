@@ -1,0 +1,21 @@
+{
+  "providerId": "cookiesieve.com",
+  "providerName": "CookieSieve",
+  "serviceId": "site-verification",
+  "serviceName": "CookieSieve Site Verification",
+  "version": 1,
+  "logoUrl": "https://cookiesieve.com/assets/logo.png",
+  "description": "Verify you own this domain so CookieSieve can run its site resource and storage scanner against it.",
+  "variableDescription": "token: the per-site verification token CookieSieve generates",
+  "syncPubKeyDomain": "cookiesieve.com",
+  "syncRedirectDomain": "cookiesieve.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_cookiesieve-verify",
+      "data": "%token%",
+      "ttl": 3600
+    }
+  ]
+}

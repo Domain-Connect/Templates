@@ -1,0 +1,57 @@
+{
+  "providerId": "alli.es",
+  "providerName": "Allí",
+  "serviceId": "email",
+  "serviceName": "Email addresses on your own domain",
+  "version": 1,
+  "logoUrl": "https://alli.es/correo.svg",
+  "description": "Receives and sends the email of a domain with Allí: MX, SPF and DKIM, and a DMARC policy when the domain has none.",
+  "variableDescription": "%dkim%: public DKIM key that Allí generated for this domain, in base64",
+  "syncBlock": false,
+  "syncPubKeyDomain": "alli.es",
+  "syncRedirectDomain": "alli.es",
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.alli.es",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "geo1._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine; adkim=s; aspf=s",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dmarc-mild",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

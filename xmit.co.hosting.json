@@ -1,0 +1,29 @@
+{
+    "providerId": "xmit.co",
+    "providerName": "xmit",
+    "version": 1,
+    "logoUrl": "https://xmit.co/favicon.svg",
+    "syncPubKeyDomain": "domainconnect.xmit.co",
+    "syncRedirectDomain": "xmit.co",
+    "variableDescription": "%team% is the numeric xmit publishing team ID.",
+    "serviceId": "hosting",
+    "serviceName": "xmit subdomain hosting",
+    "description": "Connect a subdomain to a site hosted on xmit.",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%team%.xmit.co",
+            "ttl": 3600,
+            "groupId": "site"
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%team%.xmit.co",
+            "ttl": 3600,
+            "groupId": "www"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+  "providerId": "jobkith.com",
+  "providerName": "JobKith",
+  "serviceId": "custom-domain",
+  "serviceName": "JobKith Custom Domain",
+  "version": 1,
+  "logoUrl": "https://jobkith.com/brand/jobkith-miter-joint-pwa-icon-512px.png",
+  "description": "Connects a custom subdomain to a JobKith workspace with CNAME routing and TXT ownership verification.",
+  "variableDescription": "%verifyToken%: hexadecimal ownership verification digest generated for the workspace custom domain",
+  "syncPubKeyDomain": "dc.jobkith.com",
+  "syncRedirectDomain": "jobkith.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.jobkith.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_jobkith",
+      "data": "jobkith-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "jobkith-verify=",
+      "essential": "OnApply"
+    }
+  ]
+}

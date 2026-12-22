@@ -1,0 +1,31 @@
+{
+  "providerId": "getblogfast.com",
+  "providerName": "BlogFast",
+  "serviceId": "blog",
+  "serviceName": "BlogFast blog on your subdomain",
+  "version": 1,
+  "logoUrl": "https://getblogfast.com/favicon.svg",
+  "description": "Points a subdomain such as blog.example.com at a BlogFast blog with a CNAME record, plus the Cloudflare for SaaS ownership TXT record when the blog uses TXT validation.",
+  "variableDescription": "%target%: the CNAME target, cname. plus the BlogFast hosted domain, for example cname.blogfast.blog; %ownership%: the per-hostname ownership token Cloudflare for SaaS issues, published at _cf-custom-hostname under the host",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "getblogfast.com",
+  "syncRedirectDomain": "app.getblogfast.com",
+  "records": [
+    {
+      "groupId": "cname",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

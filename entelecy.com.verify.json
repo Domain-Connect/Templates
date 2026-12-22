@@ -1,0 +1,24 @@
+{
+  "providerId": "entelecy.com",
+  "providerName": "Entelecy",
+  "serviceId": "verify",
+  "serviceName": "Entelecy Domain Verification",
+  "version": 1,
+  "logoUrl": "https://id.entelecy.com/brand/entelecy-mark-color.svg",
+  "description": "Verifies domain ownership for Entelecy One.",
+  "variableDescription": "verificationToken is the unique domain ownership token generated for the organization.",
+  "syncBlock": false,
+  "shared": false,
+  "syncPubKeyDomain": "dc.entelecy.com",
+  "syncRedirectDomain": "admin.entelecy.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "entelecy-verification=%verificationToken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "entelecy-verification=",
+      "ttl": 3600
+    }
+  ]
+}

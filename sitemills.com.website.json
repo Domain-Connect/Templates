@@ -3,10 +3,10 @@
   "providerName": "SiteMills",
   "serviceId": "website",
   "serviceName": "SiteMills website",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://sitemills.com/assets/images/brand/sitemills-logo-full-light.svg",
   "description": "Points a hostname of your domain (such as www) at your SiteMills website and adds the record SiteMills uses to confirm you own it.",
-  "variableDescription": "token: the SiteMills ownership verification code for this hostname",
+  "variableDescription": "verifycode: the SiteMills ownership verification code for this hostname",
   "syncBlock": false,
   "syncPubKeyDomain": "sitemills.com",
   "syncRedirectDomain": "sitemills.com",
@@ -21,7 +21,7 @@
     {
       "type": "TXT",
       "host": "_sitemills-challenge",
-      "data": "sitemills-verify=%token%",
+      "data": "sitemills-verify=%verifycode%",
       "ttl": 3600,
       "txtConflictMatchingMode": "All"
     }

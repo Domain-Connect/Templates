@@ -1,0 +1,38 @@
+{
+  "providerId": "corpocontact.com",
+  "providerName": "Corpo Contact",
+  "serviceId": "branded-email",
+  "serviceName": "Corpo Contact branded email",
+  "version": 1,
+  "description": "Authenticate a workspace sending domain with Amazon SES DKIM records and a workspace verification record.",
+  "syncPubKeyDomain": "domainconnect.corpocontact.com",
+  "syncRedirectDomain": "app.corpocontact.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_corpocontact",
+      "data": "cc-%proof%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None"
+    }
+  ],
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: SES-issued DKIM selectors. %proof%: workspace verification identifier."
+}

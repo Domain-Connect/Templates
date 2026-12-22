@@ -1,0 +1,40 @@
+{
+  "providerId": "techuni.com",
+  "providerName": "TechUni",
+  "serviceId": "email-delegation",
+  "serviceName": "TechUni email sending name",
+  "version": 1,
+  "logoUrl": "https://techuni.com/domain-connect/techuni-logo.svg",
+  "description": "Hands one email name of your domain (for example mail.youragency.com) over to TechUni, so TechUni can send and receive your agency's CRM emails from it. Nothing else on your domain is changed.",
+  "variableDescription": "The four nameservers TechUni's DNS service (Amazon Route 53) assigns to this email name, one in each of .com, .net, .org and .co.uk. %nscom%, %nsnet%, %nsorg% and %nsuk% are the server numbers (for example 944) and %setcom%, %setnet%, %setorg% and %setuk% the set numbers (for example 54). TechUni fills them in; the domain owner never types them. The template is applied with host set to the email name (for example mail), never at the domain apex.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "techuni.com",
+  "syncRedirectDomain": "techuni.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "NS",
+      "host": "@",
+      "ttl": 3600,
+      "pointsTo": "ns-%nscom%.awsdns-%setcom%.com"
+    },
+    {
+      "type": "NS",
+      "host": "@",
+      "ttl": 3600,
+      "pointsTo": "ns-%nsnet%.awsdns-%setnet%.net"
+    },
+    {
+      "type": "NS",
+      "host": "@",
+      "ttl": 3600,
+      "pointsTo": "ns-%nsorg%.awsdns-%setorg%.org"
+    },
+    {
+      "type": "NS",
+      "host": "@",
+      "ttl": 3600,
+      "pointsTo": "ns-%nsuk%.awsdns-%setuk%.co.uk"
+    }
+  ]
+}

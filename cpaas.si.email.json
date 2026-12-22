@@ -1,0 +1,68 @@
+{
+  "providerId": "cpaas.si",
+  "providerName": "Cpaas",
+  "serviceId": "email",
+  "serviceName": "Transactional email",
+  "version": 1,
+  "description": "Verifies a sending domain for Cpaas transactional email: an ownership record, DKIM signing keys, a bounce subdomain and an optional DMARC record.",
+  "variableDescription": "token: ownership token shown in Cpaas; dkim1, dkim2, dkim3: DKIM selectors issued for the domain; region: sending region, e.g. eu-north-1.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cpaas.si",
+  "syncRedirectDomain": "cpaas.si,app.cpaas.si",
+  "records": [
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_cpaas-verification",
+      "data": "cpaas-verification=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "cpaas-verification="
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 300
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 300
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 300
+    },
+    {
+      "groupId": "bounce",
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 300
+    },
+    {
+      "groupId": "bounce",
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "providerId": "onemailstack.com",
+  "providerName": "OneMailStack",
+  "serviceId": "ownership-txt-serverpod",
+  "serviceName": "Verify domain ownership for OneMailStack Serverpod",
+  "logoUrl": "https://app.onemailstack.com/assets/icon.svg",
+  "description": "Adds the TXT value used by OneMailStack Serverpod to verify domain ownership. Mail routing and sender records are configured separately.",
+  "variableDescription": "token: the random Serverpod domain ownership challenge.",
+  "version": 1,
+  "syncPubKeyDomain": "onemailstack.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_onemailstack",
+      "data": "onemailstack-verification=%token%",
+      "ttl": 300
+    }
+  ]
+}

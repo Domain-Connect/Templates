@@ -1,0 +1,42 @@
+{
+  "providerId": "adalev.com",
+  "providerName": "Adalev",
+  "serviceId": "publish-apex",
+  "serviceName": "Adalev published app on the root domain",
+  "version": 1,
+  "logoUrl": "https://adalev.com/icon.png",
+  "description": "Points your root domain at the app you published on Adalev and adds the HTTPS certificate check record.",
+  "variableDescription": "ipv4 and ipv6 are the app addresses Adalev allocates. app is the Adalev app name (the label before .fly.dev). acmeTarget is the certificate CNAME target Adalev returns for the root domain.",
+  "syncPubKeyDomain": "adalev.com",
+  "syncRedirectDomain": "adalev.com",
+  "records": [
+    {
+      "groupId": "apex4",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ipv4%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "apex6",
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "%ipv6%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%app%.fly.dev",
+      "ttl": 3600
+    },
+    {
+      "groupId": "acme",
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%acmeTarget%",
+      "ttl": 3600
+    }
+  ]
+}

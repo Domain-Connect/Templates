@@ -1,0 +1,35 @@
+{
+  "providerId": "rxreport.com",
+  "providerName": "RxReport",
+  "serviceId": "pharmacy-email",
+  "serviceName": "RxReport pharmacy email",
+  "version": 1,
+  "logoUrl": "https://www.rxreport.com/brand/lockup-horizontal.png",
+  "description": "Authorizes RxReport (Amazon SES) to send email for the pharmacy's domain: adds the three DKIM records Amazon checks. Nothing else in the domain is changed.",
+  "variableDescription": "dkim1, dkim2, dkim3: the Amazon SES DKIM tokens for this domain",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "rxreport.com",
+  "syncRedirectDomain": "auth.rxreport.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}

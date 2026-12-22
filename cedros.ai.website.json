@@ -1,0 +1,34 @@
+{
+  "providerId": "cedros.ai",
+  "providerName": "Cedros",
+  "serviceId": "website",
+  "serviceName": "Cedros Website",
+  "version": 1,
+  "logoUrl": "https://cedros.ai/media/objects/9a4c293de52c5e9b0ad52744c10a01d94ccb5b4ecc04a5ec618315f30dc56742/retained/318a7dc7-5bd5-4e55-84a9-6cf654c02c3d/assets/6d465451-41a4-489f-bbc2-f8d08bd2a4de/generations/318a7dc7-5bd5-4e55-84a9-6cf654c02c3d/original.svg",
+  "description": "Connect a domain to a Cedros website (website and domain ownership verification records only; preserves mail and unrelated records).",
+  "variableDescription": "%apexIp%: IPv4 address for the domain apex A record; %wwwTarget%: CNAME target hostname for www; %verificationToken%: Cedros domain ownership verification token for _cedros-verification TXT",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.cedros.ai",
+  "syncRedirectDomain": "cedros.ai",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%apexIp%",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%wwwTarget%",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_cedros-verification",
+      "data": "%verificationToken%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

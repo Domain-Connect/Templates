@@ -1,0 +1,29 @@
+{
+  "providerId": "wayer.co",
+  "providerName": "Wayer",
+  "serviceId": "sites",
+  "serviceName": "Wayer Sites",
+  "version": 1,
+  "logoUrl": "https://attribution.wayer.co/icons/icon-512.png",
+  "description": "Points a domain or subdomain at a Wayer site and adds the TXT record that proves the owner connected it.",
+  "variableDescription": "verify: the code Wayer shows for this domain, after wayer-verify=",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "wayer.co",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.wayer.co",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_wayer",
+      "data": "wayer-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

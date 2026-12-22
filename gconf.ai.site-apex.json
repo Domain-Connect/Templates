@@ -1,0 +1,29 @@
+{
+  "providerId": "gconf.ai",
+  "providerName": "GConf.ai",
+  "serviceId": "site-apex",
+  "serviceName": "GConf.ai site on a root domain",
+  "version": 1,
+  "logoUrl": "https://gconf.ai/gconf-favicon.svg",
+  "description": "Points a root domain (example.com) at a GConf.ai event site and adds the ownership TXT record. Leaves www untouched.",
+  "variableDescription": "token: the site's ownership challenge token issued by GConf.ai",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.gconf.ai",
+  "syncRedirectDomain": "dash.gconf.ai,develop.dash.gconf.ai",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "216.150.1.1",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_gconf-verify",
+      "data": "gconf-site-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "gconf-site-verification="
+    }
+  ]
+}

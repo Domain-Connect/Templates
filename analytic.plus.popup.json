@@ -1,0 +1,22 @@
+{
+    "providerId": "analytic.plus",
+    "providerName": "AnalyticPlus",
+    "serviceId": "popup",
+    "serviceName": "AnalyticPlus Popups",
+    "version": 1,
+    "logoUrl": "https://analytic.plus/assets/images/logo.svg",
+    "description": "Points a subdomain of the customer's site (e.g. a.example.com) to the AnalyticPlus edge server, which serves the site's popup script from its own domain.",
+    "variableDescription": "IP: address of the AnalyticPlus edge server. The subdomain comes from the host parameter.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "analytic.plus",
+    "syncRedirectDomain": "analytic.plus",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%IP%",
+            "ttl": 3600
+        }
+    ]
+}
