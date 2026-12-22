@@ -1,0 +1,60 @@
+{
+	"providerId": "goformi.com",
+	"providerName": "Formi",
+	"serviceId": "rapport-mailing",
+	"serviceName": "Email campaigns",
+	"version": 1,
+	"logoUrl": "https://goformi.com/favicon.svg",
+	"description": "Lets the company send its email campaigns from its own domain with Formi",
+	"variableDescription": "dkim1, dkim2 and dkim3 are the signing keys of the sending address; region is the Amazon SES region whose server receives the bounces (for example us-east-2)",
+	"syncPubKeyDomain": "goformi.com",
+	"syncRedirectDomain": "app.oformi.com.br,app.goformi.com",
+	"hostRequired": true,
+	"records": [
+		{
+			"groupId": "mail",
+			"type": "CNAME",
+			"host": "%dkim1%._domainkey",
+			"pointsTo": "%dkim1%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "mail",
+			"type": "CNAME",
+			"host": "%dkim2%._domainkey",
+			"pointsTo": "%dkim2%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "mail",
+			"type": "CNAME",
+			"host": "%dkim3%._domainkey",
+			"pointsTo": "%dkim3%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "mail",
+			"type": "MX",
+			"host": "bounce",
+			"pointsTo": "feedback-smtp.%region%.amazonses.com",
+			"priority": 10,
+			"ttl": 3600
+		},
+		{
+			"groupId": "mail",
+			"type": "SPFM",
+			"host": "bounce",
+			"spfRules": "include:amazonses.com"
+		},
+		{
+			"groupId": "policy",
+			"type": "TXT",
+			"host": "_dmarc",
+			"data": "v=DMARC1; p=none;",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "v=DMARC1",
+			"essential": "OnApply"
+		}
+	]
+}
