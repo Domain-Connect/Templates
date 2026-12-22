@@ -1,0 +1,26 @@
+{
+  "providerId": "catalyst-ai-workspace.com",
+  "providerName": "Catalyst AI Workspace",
+  "serviceId": "hosting",
+  "serviceName": "Published apps",
+  "version": 1,
+  "description": "Route this address to your Catalyst app and confirm domain ownership.",
+  "syncPubKeyDomain": "catalyst-ai-workspace.com",
+  "sharedProviderName": true,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "75.130.44.217",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_catalyst",
+      "data": "catalyst=%proof%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "catalyst=",
+      "ttl": 600
+    }
+  ]
+}
