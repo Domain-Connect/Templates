@@ -1,0 +1,24 @@
+{
+  "providerId": "floot.com",
+  "providerName": "Floot",
+  "serviceId": "subdomain",
+  "serviceName": "Floot app on a subdomain",
+  "version": 1,
+  "logoUrl": "https://floot.com/images/logo.png",
+  "description": "Points a subdomain at a Floot app and proves the domain's ownership for the HTTPS certificate. The certificate names the root domain and its wildcard, so its validation record sits at the root, not under the subdomain.",
+  "variableDescription": "certname: name of the AWS Certificate Manager validation record, without its leading underscore. certvalue: the validation target, without its leading underscore and the acm-validations.aws suffix.",
+  "syncPubKeyDomain": "floot.com",
+  "records": [
+    { "groupId": "site", "type": "A", "host": "@", "pointsTo": "3.173.23.154", "ttl": 300 },
+    { "groupId": "site", "type": "A", "host": "@", "pointsTo": "3.173.22.154", "ttl": 300 },
+    { "groupId": "site", "type": "A", "host": "@", "pointsTo": "3.173.21.154", "ttl": 300 },
+    {
+      "groupId": "certificate",
+      "type": "CNAME",
+      "host": "_%certname%.%domain%.",
+      "pointsTo": "_%certvalue%.acm-validations.aws",
+      "ttl": 300,
+      "essential": "OnApply"
+    }
+  ]
+}
