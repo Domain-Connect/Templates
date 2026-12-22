@@ -1,0 +1,81 @@
+{
+  "providerId": "maticmail.com",
+  "providerName": "maticmail",
+  "serviceId": "mail",
+  "serviceName": "maticmail email",
+  "version": 1,
+  "logoUrl": "https://panel.maticmail.com/app/icon.svg",
+  "description": "Sets up a verified domain for email hosted on maticmail: MX, SPF, DKIM, DMARC and mail client discovery.",
+  "variableDescription": "edselector and rsaselector: DKIM selectors made by the mail server, e.g. v1-rsa-20261222. edkey and rsakey: the matching public keys in base64.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "maticmail.com",
+  "syncRedirectDomain": "panel.maticmail.com",
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.maticmail.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "%edselector%._domainkey",
+      "data": "v=DKIM1; k=ed25519; h=sha256; p=%edkey%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "%rsaselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%rsakey%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=reject; rua=mailto:postmaster@%fqdn%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "discovery",
+      "type": "SRV",
+      "name": "@",
+      "service": "_imaps",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 993,
+      "target": "mx.maticmail.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "discovery",
+      "type": "SRV",
+      "name": "@",
+      "service": "_submissions",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 465,
+      "target": "mx.maticmail.com",
+      "ttl": 3600
+    }
+  ]
+}
