@@ -1,0 +1,29 @@
+{
+  "providerId": "squareonesites.com",
+  "providerName": "Square One Sites",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://squareonesites.com/logo.png",
+  "description": "Points your domain at the website Square One Sites built and hosts for you. Only the website records change; email (MX) records are not touched.",
+  "variableDescription": "site: the site's Netlify name, the part before .netlify.app, e.g. sq1-acme-roofing",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "squareonesites.com",
+  "syncRedirectDomain": "squareonesites.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "75.2.60.5",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%site%.netlify.app",
+      "ttl": 3600
+    }
+  ]
+}
