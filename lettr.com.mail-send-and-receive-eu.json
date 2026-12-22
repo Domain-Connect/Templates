@@ -34,7 +34,7 @@
             "type": "TXT",
             "groupId": "dmarc",
             "essential": "OnApply",
-            "host": "%dmarcDomain%",
+            "host": "_dmarc",
             "ttl": "3600",
             "data": "%dmarcTxtValue%",
             "txtConflictMatchingMode": "All"
