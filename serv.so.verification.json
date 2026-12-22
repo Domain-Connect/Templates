@@ -1,0 +1,22 @@
+{
+	"providerId": "serv.so",
+	"providerName": "Serv",
+	"serviceId": "verification",
+	"serviceName": "Domain verification",
+	"version": 1,
+	"logoUrl": "https://serv.so/favicon.svg",
+	"description": "Proves to Serv that your organisation owns this domain.",
+	"variableDescription": "token: the verification value Serv shows for this domain",
+	"syncBlock": false,
+	"syncPubKeyDomain": "serv.so",
+	"hostRequired": false,
+	"records": [
+		{
+			"type": "TXT",
+			"host": "@",
+			"data": "serv-verification=%token%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "None"
+		}
+	]
+}
