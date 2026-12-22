@@ -3,15 +3,16 @@
     "providerName": "Modulify",
     "serviceId": "connect-v2-cname",
     "serviceName": "Connect a subdomain to Modulify",
-    "description": "Points a subdomain to your Modulify-hosted site. The SSL certificate is issued automatically once the record is in place.",
-    "variableDescription": "The target hostname is supplied by Modulify for your specific site.",
-    "version": 1,
-    "logoUrl": "https://modulify.ai/logo.svg",
+    "description": "Points a subdomain to your Modulify-hosted site and adds the TXT record that proves you own it. The SSL certificate is issued automatically once the records are in place.",
+    "variableDescription": "%target%: the target hostname of your site. %token%: the ownership code Modulify issued for this subdomain. Both are supplied by Modulify.",
+    "version": 2,
+    "logoUrl": "https://modulify.ai/images/Modulify.svg",
     "syncPubKeyDomain": "modulify.ai",
     "syncRedirectDomain": "app.modulify.ai",
     "syncBlock": false,
     "hostRequired": true,
     "records": [
-        { "type": "CNAME", "host": "@", "pointsTo": "%target%", "ttl": 300 }
+        { "groupId": "address", "type": "CNAME", "host": "@", "pointsTo": "%target%", "ttl": 300 },
+        { "groupId": "ownership", "type": "TXT", "host": "_modulify-verification", "data": "modulify-verify=%token%", "ttl": 300, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "modulify-verify=", "essential": "OnApply" }
     ]
 }
