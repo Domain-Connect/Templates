@@ -1,0 +1,16 @@
+{
+  "providerId": "websettled.com",
+  "providerName": "WebSettled",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://websettled.com/favicon.svg",
+  "description": "Shows your WebSettled website on www and sends visitors of the bare domain there. Email records are not touched.",
+  "variableDescription": "No variables.",
+  "syncPubKeyDomain": "websettled.com",
+  "syncRedirectDomain": "websettled.com",
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "connect.websettled.com", "ttl": 3600 },
+    { "type": "REDIR301", "host": "@", "target": "https://www.%fqdn%" }
+  ]
+}
