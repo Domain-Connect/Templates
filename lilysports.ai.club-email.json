@@ -1,0 +1,17 @@
+{
+  "providerId": "lilysports.ai",
+  "providerName": "Lily Sports",
+  "serviceId": "club-email",
+  "serviceName": "Lily Sports club email",
+  "version": 1,
+  "logoUrl": "https://lilysports.ai/favicon.svg",
+  "description": "Lets Lily Sports send the club's email. Adds one SPF rule to the domain; changes nothing else.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "lilysports.ai",
+  "syncRedirectDomain": "operator.lilysports.ai,operator.percorner.ai,dash.lilysports.ai,dev-dash.lilysports.ai,dev.lilysports.ai,lilysports.ai",
+  "shared": true,
+  "sharedProviderName": true,
+  "records": [
+    { "type": "SPFM", "host": "@", "spfRules": "include:spf.brevo.com" }
+  ]
+}
