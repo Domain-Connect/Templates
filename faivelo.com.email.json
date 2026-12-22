@@ -3,10 +3,10 @@
   "providerName": "Faivelo",
   "serviceId": "email",
   "serviceName": "Faivelo Email",
-  "version": 4,
+  "version": 5,
   "logoUrl": "https://faivelo.com/logo.png",
   "description": "Point this domain's email at Faivelo — MX, SPF, DKIM, DMARC, autoconfig and mail-app discovery (SRV), all at once.",
-  "variableDescription": "SES verification token and the three Easy-DKIM selectors, generated per-domain when the domain is added.",
+  "variableDescription": "SES verification token, the three Easy-DKIM selectors and the SES region the domain sends from (sesregion, e.g. us-east-1 or eu-central-1, used in the bounce MX); all generated per domain when it is added.",
   "syncPubKeyDomain": "domainconnect.faivelo.com",
   "syncRedirectDomain": "faivelo.com",
   "shared": false,
@@ -80,7 +80,7 @@
     {
       "type": "MX",
       "host": "bounce",
-      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "pointsTo": "feedback-smtp.%sesregion%.amazonses.com",
       "priority": 10,
       "ttl": 3600,
       "groupId": "mail"
