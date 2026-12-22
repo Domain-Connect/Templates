@@ -1,0 +1,94 @@
+{
+    "providerId": "gigareach.app",
+    "providerName": "GigaReach",
+    "serviceId": "mail-records",
+    "serviceName": "Email records",
+    "version": 1,
+    "logoUrl": "https://gigareach.app/brand/gigareach-mark-plum.svg",
+    "description": "Email records for a domain used with GigaReach: proof of ownership, and the MX, SPF, DKIM, DMARC and TLS reporting records of a Google Workspace or Microsoft 365 mailbox. The caller names only the groups whose records are missing.",
+    "variableDescription": "%verify%: 32 character token that proves the domain belongs to the GigaReach workspace; %msdomain%: the domain with dots written as dashes, as Microsoft 365 names it; %mstenant%: the Microsoft 365 DKIM zone of the tenant, for example contoso.n-v1.dkim.mail.microsoft or contoso.onmicrosoft.com; %googledkim%: the public DKIM key made in Google Admin",
+    "syncBlock": false,
+    "syncPubKeyDomain": "gigareach.app",
+    "syncRedirectDomain": "my.gigareach.app",
+    "records": [
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "_gigareach-verify",
+            "data": "gigareach-verify=%verify%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "gigareach-verify="
+        },
+        {
+            "groupId": "google-mx",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "smtp.google.com",
+            "priority": 1,
+            "ttl": 3600
+        },
+        {
+            "groupId": "microsoft-mx",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "%msdomain%.mail.protection.outlook.com",
+            "priority": 0,
+            "ttl": 3600
+        },
+        {
+            "groupId": "google-spf",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.google.com"
+        },
+        {
+            "groupId": "microsoft-spf",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:spf.protection.outlook.com"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; adkim=r; aspf=r",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        },
+        {
+            "groupId": "tls-reporting",
+            "type": "TXT",
+            "host": "_smtp._tls",
+            "data": "v=TLSRPTv1; rua=mailto:tlsrpt@%fqdn%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=TLSRPTv1"
+        },
+        {
+            "groupId": "google-dkim",
+            "type": "TXT",
+            "host": "google._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%googledkim%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "microsoft-dkim",
+            "type": "CNAME",
+            "host": "selector1._domainkey",
+            "pointsTo": "selector1-%msdomain%._domainkey.%mstenant%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "microsoft-dkim",
+            "type": "CNAME",
+            "host": "selector2._domainkey",
+            "pointsTo": "selector2-%msdomain%._domainkey.%mstenant%",
+            "ttl": 3600
+        }
+    ]
+}
