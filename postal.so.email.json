@@ -1,0 +1,54 @@
+{
+  "providerId": "postal.so",
+  "providerName": "Postal",
+  "serviceId": "email",
+  "serviceName": "Postal email sending",
+  "version": 1,
+  "logoUrl": "https://postal.so/assets/domainconnect-logo.svg",
+  "description": "Lets Postal send and receive email for the domain: DKIM signature, custom MAIL FROM (bounce) subdomain with SPF, optional click and open tracking subdomain, and optional inbound MX.",
+  "variableDescription": "selector: DKIM selector; dkimkey: DKIM public key; mailfrom: MAIL FROM subdomain; region: Amazon SES region; tracking: tracking subdomain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "postal.so",
+  "syncRedirectDomain": "app.postal.so",
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "%selector%._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "sending",
+      "type": "MX",
+      "host": "%mailfrom%",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "SPFM",
+      "host": "%mailfrom%",
+      "spfRules": "include:_spf.postal.so"
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "%tracking%",
+      "pointsTo": "r.%region%.awstrack.me",
+      "ttl": 3600
+    },
+    {
+      "groupId": "receiving",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.postal.so",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}
