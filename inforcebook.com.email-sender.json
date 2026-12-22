@@ -6,7 +6,7 @@
   "version": 1,
   "logoUrl": "https://inforcebook.com/logo.svg",
   "description": "Lets InForceBook send client email from the agency's own domain through SendGrid: a sending subdomain, two DKIM keys, and a starter DMARC record when the domain has none.",
-  "variableDescription": "mailhost, dkim1host, dkim2host: record names relative to the domain. mailtarget, dkim1target, dkim2target: the SendGrid targets for those names.",
+  "variableDescription": "mailhost: the sending subdomain the agency picks (one label, such as mail). sgid: the SendGrid account and domain part of the targets (such as u1234567.wl123).",
   "syncBlock": false,
   "syncPubKeyDomain": "inforcebook.com",
   "syncRedirectDomain": "app.inforcebook.com",
@@ -16,21 +16,21 @@
       "groupId": "sendgrid",
       "type": "CNAME",
       "host": "%mailhost%",
-      "pointsTo": "%mailtarget%",
+      "pointsTo": "%sgid%.sendgrid.net",
       "ttl": 3600
     },
     {
       "groupId": "sendgrid",
       "type": "CNAME",
-      "host": "%dkim1host%",
-      "pointsTo": "%dkim1target%",
+      "host": "s1._domainkey",
+      "pointsTo": "s1.domainkey.%sgid%.sendgrid.net",
       "ttl": 3600
     },
     {
       "groupId": "sendgrid",
       "type": "CNAME",
-      "host": "%dkim2host%",
-      "pointsTo": "%dkim2target%",
+      "host": "s2._domainkey",
+      "pointsTo": "s2.domainkey.%sgid%.sendgrid.net",
       "ttl": 3600
     },
     {
