@@ -1,0 +1,22 @@
+{
+  "providerId": "wanday.app",
+  "providerName": "Wanday",
+  "serviceId": "subdomain",
+  "serviceName": "Website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://wanday.app/brand/icon.svg",
+  "description": "Shows your Wanday website on this subdomain.",
+  "variableDescription": "target: the business's own address at Wanday",
+  "syncBlock": false,
+  "syncPubKeyDomain": "wanday.app",
+  "syncRedirectDomain": "admin.wanday.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.domains.wanday.site",
+      "ttl": 3600
+    }
+  ]
+}
