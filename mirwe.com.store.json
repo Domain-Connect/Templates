@@ -1,0 +1,19 @@
+{
+  "providerId": "mirwe.com",
+  "providerName": "Mirwe",
+  "serviceId": "store",
+  "serviceName": "Mirwe online store",
+  "version": 2,
+  "logoUrl": "https://mirwe.com/favicon.svg",
+  "description": "Points www and the bare domain at your Mirwe online store and proves the domain is yours. Email records are never changed.",
+  "variableDescription": "verify: the ownership value Mirwe shows on the Domains screen (mirwe-verify=...). bareIp: Mirwe's fixed address for the bare domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mirwe.com",
+  "syncRedirectDomain": "app.mirwe.com",
+  "hostRequired": false,
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "stores.mirwe.co.za", "ttl": 3600 },
+    { "type": "TXT", "host": "_mirwe.www", "data": "%verify%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "mirwe-verify=" },
+    { "type": "A", "host": "@", "pointsTo": "%bareIp%", "ttl": 3600 }
+  ]
+}
