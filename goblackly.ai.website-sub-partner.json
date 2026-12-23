@@ -1,0 +1,24 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "shared": true,
+    "sharedProviderName": true,
+    "sharedServiceName": true,
+    "serviceId": "website-sub-partner",
+    "serviceName": "GoBlackly Website",
+    "description": "Points a subdomain (for example shop.yourdomain.com) at a website hosted by GoBlackly. Applied with the host parameter. Partner version: the agency or reseller that set up the service passes its own providerName and serviceName so the consent screen shows its name.",
+    "variableDescription": "target: the hosting host name.",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        }
+    ],
+    "hostRequired": true
+}
