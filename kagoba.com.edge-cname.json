@@ -8,7 +8,7 @@
   "description": "Connect a first-party subdomain to Kagoba edge collection via a DNS-only CNAME record.",
   "variableDescription": "target is the Kagoba edge CNAME target hostname (for example edge.kagoba.com).",
   "syncBlock": false,
-  "syncPubKeyDomain": "_dckey.kagoba.com",
+  "syncPubKeyDomain": "kagoba.com",
   "syncRedirectDomain": "app.kagoba.com,kagoba.com",
   "hostRequired": true,
   "records": [
