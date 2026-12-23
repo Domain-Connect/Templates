@@ -1,0 +1,38 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "shared": true,
+    "sharedProviderName": true,
+    "sharedServiceName": true,
+    "serviceId": "site-sub-verify-ssl-partner",
+    "serviceName": "GoBlackly Website",
+    "description": "Points a subdomain (for example shop.yourdomain.com) at a website hosted by GoBlackly, adds the hosting ownership check record (_cf-custom-hostname) and the certificate validation record (_acme-challenge) used when the certificate can't be validated over HTTP. Applied with the host parameter. Partner version: the agency or reseller that set up the service passes its own providerName and serviceName so the consent screen shows its name.",
+    "variableDescription": "target: the hosting host name. ownertxt: the ownership check value given by the hosting. ssltxt: the certificate validation value given by the hosting.",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%ownertxt%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "TXT",
+            "host": "_acme-challenge",
+            "data": "%ssltxt%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "None"
+        }
+    ],
+    "hostRequired": true
+}

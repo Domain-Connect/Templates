@@ -3,10 +3,10 @@
   "providerName": "Customer Magic",
   "serviceId": "email-sub",
   "serviceName": "Email from Customer Magic",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://build.cmagicwork.com/logo.svg",
-  "description": "Lets Customer Magic send and receive the business's email on a subdomain (for example mail.example.com), with SPF, DKIM and a reply mailbox.",
-  "variableDescription": "%sendMx%: bounce host of the sending region; %dkimSelector%: DKIM selector issued for this subdomain; %dkimValue%: DKIM public key; %inboundMx%: mail host that receives replies.",
+  "description": "Lets Customer Magic send and receive the business's email on a subdomain (for example cm.example.com), with SPF, DKIM, DMARC and a reply mailbox.",
+  "variableDescription": "%sendMx%: bounce host of the sending region; %rsendTarget%: target of the rsend return-path name; %dkimSelector%: DKIM selector issued for this subdomain; %dkimValue%: DKIM public key; %inboundMx%: mail host that receives replies.",
   "syncBlock": false,
   "sharedProviderName": false,
   "syncPubKeyDomain": "cmagicwork.com",
@@ -15,7 +15,9 @@
   "records": [
     { "type": "MX", "host": "send", "pointsTo": "%sendMx%", "priority": 10, "ttl": 3600 },
     { "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "rsend", "pointsTo": "%rsendTarget%", "ttl": 3600 },
     { "type": "TXT", "host": "%dkimSelector%._domainkey", "data": "%dkimValue%", "ttl": 3600, "txtConflictMatchingMode": "All" },
-    { "type": "MX", "host": "@", "pointsTo": "%inboundMx%", "priority": 10, "ttl": 3600 }
+    { "type": "MX", "host": "@", "pointsTo": "%inboundMx%", "priority": 10, "ttl": 3600 },
+    { "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none;", "ttl": 3600, "essential": "OnApply", "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1" }
   ]
 }
