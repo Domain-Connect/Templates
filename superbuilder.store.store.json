@@ -1,0 +1,39 @@
+{
+  "providerId": "superbuilder.store",
+  "providerName": "SuperBuilder",
+  "serviceId": "store",
+  "serviceName": "SuperBuilder store",
+  "version": 1,
+  "logoUrl": "https://superbuilder.club/superbuilder-logo.svg",
+  "description": "Points a domain at the creator’s SuperBuilder store (hosted on Vercel) and, when needed, adds Vercel’s ownership TXT record.",
+  "variableDescription": "vercelVerify: the token after vc-domain-verify= that Vercel returns when the domain is in another Vercel account",
+  "syncBlock": false,
+  "syncPubKeyDomain": "superbuilder.store",
+  "syncRedirectDomain": "superbuilder.club",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    },
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%vercelVerify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "vc-domain-verify="
+    }
+  ]
+}
