@@ -1,0 +1,41 @@
+{
+  "providerId": "getdailyagent.com",
+  "providerName": "Daily Agent",
+  "serviceId": "email",
+  "serviceName": "Daily Agent Email Sending",
+  "version": 1,
+  "logoUrl": "https://getdailyagent.com/landing-ad.png",
+  "description": "Connect a domain to Daily Agent so it sends email through Resend (Amazon SES): the DKIM record on resend._domainkey, the sending MX and SPF on send, and the rsend return-path CNAME. It never touches the domain's root MX or existing mailboxes.",
+  "variableDescription": "dkim: the base64 DKIM public key Resend issues for this domain, supplied without the fixed p= prefix. It is unique per domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "getdailyagent.com",
+  "syncRedirectDomain": "getdailyagent.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}
