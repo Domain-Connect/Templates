@@ -1,0 +1,22 @@
+{
+  "providerId": "abehaus.com",
+  "providerName": "ABE HAUS",
+  "serviceId": "website",
+  "serviceName": "Builder website",
+  "description": "Verify this website address and point it to your ABE HAUS site.",
+  "variableDescription": "%verification% is the unique website ownership code from ABE HAUS.",
+  "version": 1,
+  "hostRequired": true,
+  "syncPubKeyDomain": "abehaus.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_abehaus-verification",
+      "data": "abehaus-verification=%verification%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "abehaus-verification=",
+      "ttl": 3600
+    },
+    { "type": "CNAME", "host": "@", "pointsTo": "customers.abehaus.com", "ttl": 3600 }
+  ]
+}
