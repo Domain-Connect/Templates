@@ -1,0 +1,39 @@
+{
+  "providerId": "sosei.site",
+  "providerName": "SOSEI",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://sosei.site/brand-mark.svg",
+  "description": "Points a domain and its www address to a website hosted by SOSEI",
+  "syncPubKeyDomain": "sosei.site",
+  "syncRedirectDomain": "sosei.site",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "162.159.140.98",
+      "ttl": 3600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "172.66.0.96",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "proxy.sosei.site",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_sosei-verify",
+      "data": "sosei-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sosei-verify="
+    }
+  ]
+}
