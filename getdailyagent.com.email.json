@@ -2,18 +2,17 @@
   "providerId": "getdailyagent.com",
   "providerName": "Daily Agent",
   "serviceId": "email",
-  "serviceName": "Daily Agent Email",
+  "serviceName": "Daily Agent Email Sending",
   "version": 1,
   "logoUrl": "https://getdailyagent.com/landing-ad.png",
-  "description": "Connect a domain to Daily Agent so it sends and receives email through Resend: sending adds the DKIM record on resend._domainkey plus the sending MX, SPF and rsend return-path on the send/rsend hosts; receiving adds a DKIM record on resend._domainkey.reply and a receiving MX on the reply subdomain so replies arrive at Daily Agent. The domain's root MX is not changed.",
-  "variableDescription": "dkim: the base64 DKIM public key Resend issues for the sending domain, without the fixed p= prefix. rdkim: the base64 DKIM public key Resend issues for the reply subdomain, without the fixed p= prefix.",
+  "description": "Connect a domain to Daily Agent so it sends email through Resend (Amazon SES): the DKIM record on resend._domainkey, the sending MX and SPF on send, and the rsend return-path CNAME. It never touches the domain's root MX or existing mailboxes.",
+  "variableDescription": "dkim: the base64 DKIM public key Resend issues for this domain, supplied without the fixed p= prefix. It is unique per domain.",
   "syncBlock": false,
   "syncPubKeyDomain": "getdailyagent.com",
   "syncRedirectDomain": "getdailyagent.com",
   "hostRequired": false,
   "records": [
     {
-      "groupId": "sending",
       "type": "TXT",
       "host": "resend._domainkey",
       "data": "p=%dkim%",
@@ -21,7 +20,6 @@
       "txtConflictMatchingMode": "All"
     },
     {
-      "groupId": "sending",
       "type": "MX",
       "host": "send",
       "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
@@ -29,32 +27,14 @@
       "ttl": 3600
     },
     {
-      "groupId": "sending",
       "type": "SPFM",
       "host": "send",
       "spfRules": "include:amazonses.com"
     },
     {
-      "groupId": "sending",
       "type": "CNAME",
       "host": "rsend",
       "pointsTo": "send.forge.rmta.net",
-      "ttl": 3600
-    },
-    {
-      "groupId": "receiving",
-      "type": "TXT",
-      "host": "resend._domainkey.reply",
-      "data": "p=%rdkim%",
-      "ttl": 3600,
-      "txtConflictMatchingMode": "All"
-    },
-    {
-      "groupId": "receiving",
-      "type": "MX",
-      "host": "reply",
-      "pointsTo": "receive.forge.rmta.net",
-      "priority": 10,
       "ttl": 3600
     }
   ]
