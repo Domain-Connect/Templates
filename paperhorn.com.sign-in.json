@@ -2,11 +2,11 @@
     "providerId": "paperhorn.com",
     "providerName": "Paperhorn",
     "serviceId": "sign-in",
-    "serviceName": "Sign-in and its emails",
+    "serviceName": "Sign-in",
     "version": 1,
     "logoUrl": "https://paperhorn.com/favicon.svg",
-    "description": "Puts the sign-in pages of a website on its own domain (auth, and auth-dev for testing) and lets the sign-in codes and notices come from that domain. It adds records only and changes no other record.",
-    "variableDescription": "signin and signintest: the name Paperhorn made for this application's two sides; dkimkey: the public key of the email signature (the part after p=); region: the region of the sending service, such as eu-west-1; returnhost and routehost: the name of the sending service's return address, such as send.forge",
+    "description": "Puts the sign-in pages of a website on its own domain: auth, and auth-dev for testing. It adds these two records only and changes no other record.",
+    "variableDescription": "signin and signintest: the name Paperhorn made for this application's two sides",
     "syncBlock": false,
     "syncPubKeyDomain": "paperhorn.com",
     "syncRedirectDomain": "dash.paperhorn.com",
@@ -23,42 +23,6 @@
             "type": "CNAME",
             "host": "auth-dev",
             "pointsTo": "%signintest%.sign-in.paperhorn.com",
-            "ttl": 3600
-        },
-        {
-            "groupId": "email-signature",
-            "type": "TXT",
-            "host": "resend._domainkey",
-            "data": "p=%dkimkey%",
-            "ttl": 3600,
-            "txtConflictMatchingMode": "All"
-        },
-        {
-            "groupId": "email-return",
-            "type": "MX",
-            "host": "send",
-            "pointsTo": "feedback-smtp.%region%.amazonses.com",
-            "priority": 10,
-            "ttl": 3600
-        },
-        {
-            "groupId": "email-return",
-            "type": "SPFM",
-            "host": "send",
-            "spfRules": "include:amazonses.com"
-        },
-        {
-            "groupId": "email-return-name",
-            "type": "CNAME",
-            "host": "send",
-            "pointsTo": "%returnhost%.rmta.net",
-            "ttl": 3600
-        },
-        {
-            "groupId": "email-route",
-            "type": "CNAME",
-            "host": "rsend",
-            "pointsTo": "%routehost%.rmta.net",
             "ttl": 3600
         }
     ]
