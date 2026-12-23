@@ -1,0 +1,16 @@
+{
+  "providerId": "websettled.com",
+  "providerName": "WebSettled",
+  "serviceId": "subdomain",
+  "serviceName": "Website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://websettled.com/favicon.svg",
+  "description": "Shows your WebSettled website on a subdomain, such as shop.example.com. No other records are touched.",
+  "variableDescription": "No variables.",
+  "hostRequired": true,
+  "syncPubKeyDomain": "websettled.com",
+  "syncRedirectDomain": "websettled.com",
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "connect.websettled.com", "ttl": 3600 }
+  ]
+}

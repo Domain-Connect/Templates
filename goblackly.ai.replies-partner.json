@@ -1,0 +1,25 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "shared": true,
+    "sharedProviderName": true,
+    "sharedServiceName": true,
+    "serviceId": "replies-partner",
+    "serviceName": "GoBlackly Email Replies",
+    "description": "Lets a reply subdomain (for example reply.yourdomain.com) receive replies to email sent through GoBlackly: one MX record on that subdomain. The domain's own MX records are not touched. Applied with the host parameter. Partner version: the agency or reseller that set up the service passes its own providerName and serviceName so the consent screen shows its name.",
+    "variableDescription": "region: the mail region (e.g. us-east-1).",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ],
+    "hostRequired": true
+}

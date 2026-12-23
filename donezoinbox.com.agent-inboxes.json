@@ -1,0 +1,92 @@
+{
+  "providerId": "donezoinbox.com",
+  "providerName": "Donezo Inbox",
+  "serviceId": "agent-inboxes",
+  "serviceName": "Agent inboxes",
+  "version": 1,
+  "syncPubKeyDomain": "donezoinbox.com",
+  "syncRedirectDomain": "donezoinbox.com",
+  "logoUrl": "https://donezoinbox.com/icon.svg",
+  "description": "Lets AI agent inboxes in Donezo Inbox send and receive email on your domain: ownership, DKIM, bounce handling, SPF and, if you choose it, receiving.",
+  "variableDescription": "%token%: ownership token; %dkim1%, %dkim2%, %dkim3%: Amazon SES DKIM tokens for the domain",
+  "records": [
+    {
+      "groupId": "base",
+      "type": "TXT",
+      "host": "_donezo-agents",
+      "data": "donezo-agents=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "donezo-agents="
+    },
+    {
+      "groupId": "base",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "base",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "base",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "base",
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.us-east-2.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "base",
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "receive-mail",
+      "type": "MX",
+      "host": "mail",
+      "pointsTo": "inbound-smtp.us-east-2.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "receive-domain",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.us-east-2.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "wildcard",
+      "type": "MX",
+      "host": "*",
+      "pointsTo": "inbound-smtp.us-east-2.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

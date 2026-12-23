@@ -3,7 +3,7 @@
   "providerName": "PageHaul",
   "serviceId": "own-address",
   "serviceName": "Your own address",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://pagehaul.com/icon-512.png",
   "description": "Opens your PageHaul page at an address on your own domain.",
   "syncBlock": false,
@@ -13,7 +13,7 @@
     {
       "type": "CNAME",
       "host": "@",
-      "pointsTo": "cards.relaxedagent.com",
+      "pointsTo": "link.pagehaul.com",
       "ttl": 3600
     }
   ]

@@ -1,0 +1,46 @@
+{
+    "providerId": "updogcrm.com",
+    "providerName": "Updog",
+    "serviceId": "email",
+    "serviceName": "Updog email sending",
+    "version": 1,
+    "logoUrl": "https://www.updogcrm.com/icon.svg",
+    "description": "Lets Updog send email from an address at this domain. Adds the three CNAME records that authenticate the domain (a return path and two DKIM keys), and a DMARC record when the domain has none. Website and mailbox records are not changed.",
+    "variableDescription": "%account%: the digits of the SendGrid account label the records point to (u1234567 gives 1234567); %shard%: the digits of the SendGrid label after it (wl123 gives 123). Both are issued by SendGrid's domain authentication API for this domain.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "updogcrm.com",
+    "syncRedirectDomain": "whats.updogcrm.com",
+    "records": [
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "updog",
+            "pointsTo": "u%account%.wl%shard%.sendgrid.net",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "upd._domainkey",
+            "pointsTo": "upd.domainkey.u%account%.wl%shard%.sendgrid.net",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "upd2._domainkey",
+            "pointsTo": "upd2.domainkey.u%account%.wl%shard%.sendgrid.net",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

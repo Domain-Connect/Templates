@@ -1,0 +1,22 @@
+{
+    "providerId": "enviomail.app",
+    "providerName": "Envio",
+    "serviceId": "receiving",
+    "serviceName": "Envio Email Receiving",
+    "version": 1,
+    "logoUrl": "https://app.enviomail.app/app/favicon.svg",
+    "description": "Delivers all mail for this domain to Envio inboxes. It replaces any mail service the domain uses now. Continue only if you started this setup in Envio yourself.",
+    "variableDescription": "%region%: Amazon SES region that receives the domain's mail",
+    "syncBlock": false,
+    "syncPubKeyDomain": "enviomail.app",
+    "syncRedirectDomain": "app.enviomail.app",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}
