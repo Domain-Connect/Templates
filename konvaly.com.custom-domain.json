@@ -1,0 +1,29 @@
+{
+    "providerId": "konvaly.com",
+    "providerName": "Konvaly",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom domain",
+    "version": 1,
+    "logoUrl": "https://app.konvaly.com/konvaly-logo.svg",
+    "description": "Connects a subdomain to the public pages of a Konvaly workspace and proves that the domain belongs to it.",
+    "variableDescription": "%code%: ownership code that Konvaly generates for this domain",
+    "syncPubKeyDomain": "konvaly.com",
+    "syncRedirectDomain": "app.konvaly.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "cname.konvaly.app",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_konvaly-verify",
+            "data": "konvaly-verify=%code%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All",
+            "essential": "OnApply"
+        }
+    ]
+}
