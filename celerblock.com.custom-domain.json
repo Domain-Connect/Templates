@@ -1,0 +1,29 @@
+{
+  "providerId": "celerblock.com",
+  "providerName": "Celerblock",
+  "serviceId": "custom-domain",
+  "serviceName": "Celerblock Custom Domain",
+  "version": 1,
+  "logoUrl": "https://app.celerblock.com/logo.svg",
+  "description": "Connect a custom domain to a Celerblock site.",
+  "variableDescription": "verification is the code that proves which Celerblock project the domain belongs to.",
+  "syncPubKeyDomain": "domainconnect.celerblock.com",
+  "syncRedirectDomain": "celerblock.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.celerblock.app",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_celerblock",
+      "data": "celerblock-verify=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "celerblock-verify="
+    }
+  ]
+}
