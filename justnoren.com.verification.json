@@ -1,0 +1,24 @@
+{
+  "providerId": "justnoren.com",
+  "providerName": "NOREN",
+  "serviceId": "verification",
+  "serviceName": "NOREN store verification",
+  "version": 1,
+  "logoUrl": "https://justnoren.com/icon.svg",
+  "description": "Proves to NOREN that you control this domain, so NOREN can answer AI shopping assistants for your store.",
+  "variableDescription": "verification: the store's NOREN verification token",
+  "syncBlock": false,
+  "syncPubKeyDomain": "justnoren.com",
+  "syncRedirectDomain": "app.justnoren.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_noren-verification",
+      "data": "noren-verification=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "noren-verification="
+    }
+  ]
+}
