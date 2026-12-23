@@ -3,9 +3,9 @@
   "providerName": "Digital Departments",
   "serviceId": "website-redirect",
   "serviceName": "Website with redirect",
-  "version": 1,
+  "version": 2,
   "description": "Opens a Digital Departments website at www.yourdomain, proves the domain belongs to the client, and sends visitors who leave out www to the same site. Email (MX) and other records are not touched.",
-  "variableDescription": "token: the code that shows the domain belongs to this client (letters and digits, made by Digital Departments).",
+  "variableDescription": "verification: the code that shows the domain belongs to this client (letters and digits, made by Digital Departments).",
   "syncPubKeyDomain": "digitaldepartments.com",
   "syncRedirectDomain": "app.digitaldepartments.com",
   "records": [
@@ -18,7 +18,7 @@
     {
       "type": "TXT",
       "host": "_sme-verify.www",
-      "data": "sme-verify=%token%",
+      "data": "sme-verify=%verification%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "sme-verify="
