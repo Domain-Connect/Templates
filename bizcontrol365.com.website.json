@@ -1,0 +1,21 @@
+{
+    "providerId": "bizcontrol365.com",
+    "providerName": "BizControl365",
+    "serviceId": "website",
+    "serviceName": "BizControl365 website and online store",
+    "version": 1,
+    "logoUrl": "https://bizcontrol365.com/assets/icon.svg",
+    "description": "Points www to your BizControl365 website. Your site is served through Cloudflare with a secure connection.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "bizcontrol365.com",
+    "sharedProviderName": false,
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "sites.bizcontrol365.com",
+            "ttl": 3600
+        }
+    ]
+}
