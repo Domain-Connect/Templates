@@ -1,0 +1,24 @@
+{
+  "providerId": "kagoba.com",
+  "providerName": "Kagoba",
+  "serviceId": "hostname-verify",
+  "serviceName": "Kagoba Hostname Verification",
+  "version": 1,
+  "logoUrl": "https://kagoba.com/icon.svg",
+  "description": "Verify ownership of your website domain for Kagoba bot and fraud protection.",
+  "variableDescription": "token is the random verification token generated for your Kagoba project hostname.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "_dckey.kagoba.com",
+  "syncRedirectDomain": "app.kagoba.com,kagoba.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_kagoba-verify",
+      "data": "kagoba-verify=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "kagoba-verify="
+    }
+  ]
+}
