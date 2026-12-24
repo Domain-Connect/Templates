@@ -1,0 +1,17 @@
+{
+  "providerId": "buildaos.com",
+  "providerName": "Builda",
+  "serviceId": "custom-domain",
+  "serviceName": "Builda Custom Domain",
+  "version": 1,
+  "logoUrl": "https://app.buildaos.com/domain-connect/logo.svg",
+  "description": "Connects a subdomain to a Builda workspace. Adds the AWS Certificate Manager validation CNAME for the HTTPS certificate and the CNAME that routes the subdomain to its CloudFront distribution.",
+  "variableDescription": "acmName: the AWS validation label, without its leading underscore. acmValue: the AWS validation target, without its leading underscore and without .acm-validations.aws. distribution: the CloudFront distribution label before .cloudfront.net.",
+  "syncPubKeyDomain": "domainconnect.buildaos.com",
+  "syncRedirectDomain": "buildaos.com",
+  "hostRequired": true,
+  "records": [
+    { "groupId": "certificate", "type": "CNAME", "host": "_%acmName%", "pointsTo": "_%acmValue%.acm-validations.aws", "ttl": 3600 },
+    { "groupId": "routing", "type": "CNAME", "host": "@", "pointsTo": "%distribution%.cloudfront.net", "ttl": 3600 }
+  ]
+}
