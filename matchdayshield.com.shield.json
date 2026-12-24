@@ -1,0 +1,49 @@
+{
+  "providerId": "matchdayshield.com",
+  "providerName": "Matchday shield",
+  "serviceId": "shield",
+  "serviceName": "Matchday shield",
+  "version": 1,
+  "logoUrl": "https://matchdayshield.com/favicon.svg",
+  "description": "Keeps a site reachable during match-day blocks. Points the site at Matchday shield and lets it renew the site's certificates. Email records aren't touched.",
+  "variableDescription": "siteid: the site's random id at Matchday shield; ip1, ip2: the shield's addresses for the bare domain",
+  "syncPubKeyDomain": "matchdayshield.com",
+  "syncRedirectDomain": "matchdayshield.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "groupId": "certificate",
+      "host": "_acme-challenge",
+      "pointsTo": "%siteid%.certkeeper.fyi",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "groupId": "certificate-www",
+      "host": "_acme-challenge.www",
+      "pointsTo": "%siteid%-www.certkeeper.fyi",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "groupId": "www",
+      "host": "www",
+      "pointsTo": "%siteid%.geo.matchdayshield.com",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "groupId": "bare",
+      "host": "@",
+      "pointsTo": "%ip1%",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "groupId": "bare2",
+      "host": "@",
+      "pointsTo": "%ip2%",
+      "ttl": 300
+    }
+  ]
+}
