@@ -1,0 +1,24 @@
+{
+  "providerId": "officegen.in",
+  "providerName": "OfficeGen",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "logoUrl": "https://officegen.in/icons/icon-512x512.png",
+  "description": "Connects a web address on your domain to your OfficeGen workspace.",
+  "variableDescription": "token: the value that proves you own this domain",
+  "syncPubKeyDomain": "officegen.in",
+  "syncRedirectDomain": "officegen.in",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "proxy.officegen.in", "ttl": 3600 },
+    {
+      "type": "TXT",
+      "host": "_officegen-challenge",
+      "data": "officegen-domain-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "officegen-domain-verification="
+    }
+  ]
+}
