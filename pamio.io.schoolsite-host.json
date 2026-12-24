@@ -1,0 +1,21 @@
+{
+  "providerId": "pamio.io",
+  "providerName": "Pamio",
+  "serviceId": "schoolsite-host",
+  "serviceName": "School website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://pamio.io/favicon.svg",
+  "description": "Points one subdomain at your driving school's Pamio website. Nothing else in your domain changes.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "pamio.io",
+  "syncRedirectDomain": "pamio.io",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "d1o2nhtzntrkhz.cloudfront.net",
+      "ttl": 3600
+    }
+  ]
+}
