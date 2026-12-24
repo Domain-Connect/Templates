@@ -1,0 +1,88 @@
+{
+  "providerId": "collisioncenter.ai",
+  "providerName": "Collision Center",
+  "serviceId": "ready",
+  "serviceName": "Domain setup",
+  "version": 1,
+  "logoUrl": "https://app.collisioncenter.ai/icon.svg",
+  "description": "Prepares a repair shop's domain for Collision Center without changing its website or its email: signing for emails we send for the shop, a name for its links, domain verification at Google, OpenAI and Apple, and a sign-in check. Groups are left out when they aren't needed or the domain already has its own.",
+  "variableDescription": "%ccid%: our own id for this shop on this domain, 12 lowercase letters and digits, never used again for another; %google%: Google Search Console's verification token for the domain; %openai%: OpenAI's domain verification token; %apple%: Apple's domain verification token; %check%: a one-time value, 32 hex characters, that shows the sign-in worked",
+  "syncPubKeyDomain": "collisioncenter.ai",
+  "syncRedirectDomain": "app.collisioncenter.ai",
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "CNAME",
+      "host": "lmc._domainkey",
+      "pointsTo": "dkim1.%ccid%.dns.collisioncenter.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "CNAME",
+      "host": "lmc2._domainkey",
+      "pointsTo": "dkim2.%ccid%.dns.collisioncenter.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "CNAME",
+      "host": "ccmail",
+      "pointsTo": "mail.%ccid%.dns.collisioncenter.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "web",
+      "type": "CNAME",
+      "host": "cc",
+      "pointsTo": "web.%ccid%.dns.collisioncenter.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "google",
+      "type": "TXT",
+      "host": "@",
+      "data": "google-site-verification=%google%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "openai",
+      "type": "TXT",
+      "host": "@",
+      "data": "openai-domain-verification=%openai%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "apple",
+      "type": "TXT",
+      "host": "@",
+      "data": "apple-domain-verification=%apple%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "proof",
+      "type": "TXT",
+      "host": "_collisioncenter",
+      "data": "collision-center-check-%check%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}
