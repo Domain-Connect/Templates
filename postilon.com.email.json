@@ -1,0 +1,39 @@
+{
+  "providerId": "postilon.com",
+  "providerName": "Postilon",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://postilon.com/icon.png",
+  "description": "Verifies the domain and signs the email it sends with Postilon",
+  "variableDescription": "%dkimKey% is the domain's DKIM public key, %returnPath% the subdomain bounces come back to, %reports% the mailbox that receives the domain's DMARC reports",
+  "syncPubKeyDomain": "postilon.com",
+  "syncRedirectDomain": "app.postilon.com",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "ps._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "return-path",
+      "type": "CNAME",
+      "host": "%returnPath%",
+      "pointsTo": "feedback.postilon.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:%reports%@dmarc.postilon.com;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
