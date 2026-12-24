@@ -1,0 +1,23 @@
+{
+    "providerId": "energy-suite.de",
+    "providerName": "Energy Suite",
+    "serviceId": "email-empfang",
+    "serviceName": "E-Mail-Empfang über eine Subdomain",
+    "version": 1,
+    "logoUrl": "https://app.energy-suite.de/brand/energy-suite-logo-horizontal-transparent-fuer-hell.svg",
+    "description": "Lets Energy Suite receive replies on a dedicated subdomain of the customer's domain (e.g. mail.example.com): adds one MX record pointing to the Amazon SES inbound endpoint in eu-central-1. Always applied with host set to that subdomain, never to the apex, so the domain's own mail is not touched.",
+    "variableDescription": "No variables. The subdomain is passed with the standard host parameter.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "energy-suite.de",
+    "syncRedirectDomain": "app.energy-suite.de",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "inbound-smtp.eu-central-1.amazonaws.com",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}
