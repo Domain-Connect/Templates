@@ -1,0 +1,22 @@
+{
+    "providerId": "camoseo.com",
+    "providerName": "Camo SEO",
+    "serviceId": "blog-address",
+    "serviceName": "Blog address",
+    "version": 1,
+    "logoUrl": "https://camoseo.com/mascot/hue-logo.png",
+    "description": "Gives the customer's blog its own address, such as blog.example.com, by pointing that one name at Camo SEO. The website and email don't change.",
+    "variableDescription": "%code%: the letter b and 12 characters that identify this customer's blog in Camo SEO",
+    "syncBlock": false,
+    "hostRequired": true,
+    "syncPubKeyDomain": "camoseo.com",
+    "syncRedirectDomain": "camoseo.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%code%.blogs.camoseo.com",
+            "ttl": 3600
+        }
+    ]
+}
