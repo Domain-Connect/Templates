@@ -1,0 +1,26 @@
+{
+    "providerId": "storage-network.app",
+    "providerName": "Storage Network",
+    "serviceId": "booking-site-main",
+    "serviceName": "Booking site",
+    "version": 1,
+    "logoUrl": "https://storage-network.app/logo-storage-network.png",
+    "description": "Puts a rental business's Storage Network booking site on its main address: www points at the site, and the domain itself forwards to www",
+    "variableDescription": "%site%: the business's name on storage-network.app",
+    "syncBlock": false,
+    "syncPubKeyDomain": "storage-network.app",
+    "syncRedirectDomain": "storage-network.app",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%site%.storage-network.app",
+            "ttl": 3600
+        },
+        {
+            "type": "REDIR301",
+            "host": "@",
+            "target": "https://www.%fqdn%/"
+        }
+    ]
+}
