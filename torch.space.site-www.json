@@ -1,0 +1,25 @@
+{
+    "providerId": "torch.space",
+    "providerName": "Torch",
+    "serviceId": "site-www",
+    "serviceName": "Your Torch site, with and without www",
+    "version": 1,
+    "logoUrl": "https://torch.space/favicon.svg",
+    "description": "Points www at your site on Torch and forwards the bare domain to it. Torch sends people here only when the bare domain shows nothing. Its email doesn't change.",
+    "variableDescription": "site: the 16 letters and digits Torch gave this site, the same for its life",
+    "syncPubKeyDomain": "torch.space",
+    "syncRedirectDomain": "torch-done.torch.space",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "to-%site%.torch.space",
+            "ttl": 3600
+        },
+        {
+            "type": "REDIR301",
+            "host": "@",
+            "target": "https://www.%fqdn%"
+        }
+    ]
+}
