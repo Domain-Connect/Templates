@@ -1,0 +1,30 @@
+{
+  "providerId": "meralife.app",
+  "providerName": "Mera Life",
+  "serviceId": "blog",
+  "serviceName": "Mera Life Blog",
+  "version": 1,
+  "description": "메라 라이프 공개 블로그 주소 연결",
+  "variableDescription": "%target%: 연결 대상, %verification%: 도메인 소유 확인값",
+  "syncPubKeyDomain": "domainconnect.meralife.app",
+  "hostRequired": true,
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_meralife",
+      "data": "%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "meralife="
+    }
+  ],
+  "syncRedirectDomain": "meralife.app",
+  "logoUrl": "https://meralife.app/_life/immutable/assets/app_icon_64.r-Cxl5P3.png"
+}
