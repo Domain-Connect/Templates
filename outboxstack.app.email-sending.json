@@ -3,12 +3,12 @@
   "providerName": "Outbox Stack",
   "serviceId": "email-sending",
   "serviceName": "Outbox Stack Email Sending",
-  "version": 3,
-  "description": "Configures DKIM signing, domain ownership verification, a custom bounce domain and a starter DMARC policy for sending email through Outbox Stack.",
+  "version": 4,
+  "description": "Configures DKIM signing, domain ownership verification, a custom bounce domain, a starter DMARC policy and an optional reply-receiving MX record for email through Outbox Stack.",
   "syncBlock": false,
   "syncPubKeyDomain": "domainconnect.outboxstack.app",
   "syncRedirectDomain": "outboxstack.app",
-  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: SES Easy DKIM selectors; %selector%, %dkimkey%: DKIM selector and base64 RSA public key for a managed domain; %verification%: Outbox Stack domain ownership token; %region%: SES region.",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: SES Easy DKIM selectors; %selector%, %dkimkey%: DKIM selector and base64 RSA public key for a managed domain; %verification%: Outbox Stack domain ownership token; %region%: SES region. The inbound group is applied with host set to the receiving name (for example reply), so its MX sits at that name only.",
   "records": [
     {
       "groupId": "dkim",
@@ -71,6 +71,15 @@
       "host": "bounce",
       "spfRules": "include:amazonses.com",
       "ttl": 3600
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600,
+      "essential": "OnApply"
     }
   ],
   "logoUrl": "https://outboxstack.app/logo.svg"

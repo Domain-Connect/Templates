@@ -3,15 +3,16 @@
   "providerName": "Genitor",
   "serviceId": "web",
   "serviceName": "Genitor Website",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://genitor.net/logo.svg",
-  "description": "Connect your domain to a Genitor website. Adds the Cloudflare-for-SaaS apex A records, the www CNAME, and the per-cert SSL ownership validation CNAME issued for this hostname.",
+  "description": "Connects a domain to a website built on Genitor. Points the host and its www name at Genitor with CNAME records and adds the certificate validation CNAME for each of the two names.",
   "syncPubKeyDomain": "genitor.net",
   "syncRedirectDomain": "genitor.net",
+  "hostRequired": true,
   "records": [
-    { "type": "A",     "host": "@",               "pointsTo": "188.114.96.3",         "ttl": 300 },
-    { "type": "A",     "host": "@",               "pointsTo": "188.114.97.3",         "ttl": 300 },
-    { "type": "CNAME", "host": "www",             "pointsTo": "fallback.genitor.net", "ttl": 300 },
-    { "type": "CNAME", "host": "_acme-challenge", "pointsTo": "%DCV_TARGET%",         "ttl": 300 }
+    { "type": "CNAME", "host": "@",                   "pointsTo": "fallback.genitor.net",                             "ttl": 300, "groupId": "site" },
+    { "type": "CNAME", "host": "_acme-challenge",     "pointsTo": "%fqdn%.bf66bf8ce21f487e.dcv.cloudflare.com",     "ttl": 300, "groupId": "site" },
+    { "type": "CNAME", "host": "www",                 "pointsTo": "fallback.genitor.net",                             "ttl": 300, "groupId": "www" },
+    { "type": "CNAME", "host": "_acme-challenge.www", "pointsTo": "www.%fqdn%.bf66bf8ce21f487e.dcv.cloudflare.com", "ttl": 300, "groupId": "www" }
   ]
 }

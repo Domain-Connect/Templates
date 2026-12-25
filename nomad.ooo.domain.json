@@ -1,0 +1,173 @@
+{
+    "providerId": "nomad.ooo",
+    "providerName": "Nömad",
+    "version": 1,
+    "logoUrl": "https://app.nomad.ooo/icon.svg",
+    "syncPubKeyDomain": "nomad.ooo",
+    "syncRedirectDomain": "app.nomad.ooo",
+    "serviceId": "domain",
+    "serviceName": "Domain",
+    "description": "Connects a domain to Nömad: proof of ownership, website and mailbox.",
+    "variableDescription": "%token%: ownership token; %a1%-%a4%, %aaaa1%-%aaaa4%: addresses of the website; %www%: host the website is served from; %gverify%, %gselector%, %gdkim%: Google Workspace verification and DKIM; %msverify%, %msmx%, %msdkim1%, %msdkim2%: Microsoft 365 verification, mail host and DKIM",
+    "records": [
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "_nomad-verify",
+            "data": "nomad-verify=%token%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "a-1",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%a1%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "a-2",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%a2%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "a-3",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%a3%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "a-4",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%a4%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "aaaa-1",
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%aaaa1%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "aaaa-2",
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%aaaa2%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "aaaa-3",
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%aaaa3%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "aaaa-4",
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%aaaa4%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%www%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "google",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "smtp.google.com",
+            "priority": 1,
+            "ttl": 3600
+        },
+        {
+            "groupId": "google-spf",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.google.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "google-verify",
+            "type": "TXT",
+            "host": "@",
+            "data": "google-site-verification=%gverify%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "None"
+        },
+        {
+            "groupId": "google-dkim",
+            "type": "TXT",
+            "host": "%gselector%._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%gdkim%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "microsoft",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "%msmx%.mail.protection.outlook.com",
+            "priority": 0,
+            "ttl": 3600
+        },
+        {
+            "groupId": "microsoft-spf",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:spf.protection.outlook.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "microsoft-discover",
+            "type": "CNAME",
+            "host": "autodiscover",
+            "pointsTo": "autodiscover.outlook.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "microsoft-verify",
+            "type": "TXT",
+            "host": "@",
+            "data": "MS=%msverify%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "None"
+        },
+        {
+            "groupId": "microsoft-dkim",
+            "type": "CNAME",
+            "host": "selector1._domainkey",
+            "pointsTo": "selector1-%msdkim1%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "microsoft-dkim",
+            "type": "CNAME",
+            "host": "selector2._domainkey",
+            "pointsTo": "selector2-%msdkim2%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        }
+    ]
+}

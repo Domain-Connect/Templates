@@ -1,0 +1,23 @@
+{
+  "providerId": "donecast.com",
+  "providerName": "DoneCast",
+  "serviceId": "website",
+  "serviceName": "DoneCast show website",
+  "version": 1,
+  "logoUrl": "https://app.donecast.com/assets/branding/logo-square.png",
+  "description": "Points a name on your domain (usually www) at your DoneCast show website.",
+  "variableDescription": "site: the show website's own name at DoneCast (garden-talk for garden-talk.sites.donecast.com)",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "donecast.com",
+  "syncRedirectDomain": "donecast.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%site%.sites.donecast.com",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "providerId": "roadtodeal.com",
+  "providerName": "RoadToDeal",
+  "serviceId": "spf-google",
+  "serviceName": "Send your email with Google",
+  "version": 1,
+  "description": "Authorizes Google to send email for this domain, by merging its include into the existing SPF record.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "roadtodeal.com",
+  "syncRedirectDomain": "app.roadtodeal.com",
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.google.com"
+    }
+  ]
+}

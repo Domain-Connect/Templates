@@ -1,0 +1,21 @@
+{
+  "providerId": "athlonaut.com",
+  "providerName": "Athlonaut LLC",
+  "serviceId": "bibbit-runner-pages",
+  "serviceName": "Bibbit runner pages",
+  "version": 1,
+  "logoUrl": "https://bibbit.io/favicons/android-chrome-512x512.png",
+  "description": "Points a subdomain at Bibbit so a race photographer's selfie check-in and photo search pages appear on their own domain.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "athlonaut.com",
+  "syncRedirectDomain": "bibbit.io",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.bibbit.io",
+      "ttl": 3600
+    }
+  ]
+}

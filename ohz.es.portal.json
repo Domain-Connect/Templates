@@ -1,0 +1,21 @@
+{
+  "providerId": "ohz.es",
+  "providerName": "OHZ",
+  "serviceId": "portal",
+  "serviceName": "Portal y tienda de operador",
+  "version": 1,
+  "logoUrl": "https://admin.ohz.es/assets/img/logo/ohz-logo.svg",
+  "description": "Configura automáticamente el CNAME de tu subdominio de área de clientes o tienda online en OHZ.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.ohz.es",
+  "syncRedirectDomain": "admin.ohz.es",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}

@@ -3,9 +3,9 @@
     "providerName": "tynk",
     "serviceId": "connect",
     "serviceName": "domínio próprio",
-    "version": 1,
+    "version": 2,
     "description": "Points the apex or a subdomain (passed as the standard host parameter) at the Tynk edge target of their organization, and adds the Tynk ownership TXT at _tynk-verificacao of the registrable domain, written as an absolute name so the host parameter does not move it. On Cloudflare the apex CNAME is flattened and hostRequired is ignored. Touches no other name. DNS only (not proxied).",
-    "variableDescription": "target: the edgeTarget hostname returned by the Tynk hub for the organization. token: the value after tynk-verificacao= in the ownership record returned by the Tynk hub.",
+    "variableDescription": "target: the edgeTarget hostname returned by the Tynk hub for the organization. verification: the value after tynk-verificacao= in the ownership record returned by the Tynk hub.",
     "syncBlock": false,
     "syncPubKeyDomain": "domainconnect.tynk.ai",
     "syncRedirectDomain": "chat.tynk.ai",
@@ -14,7 +14,7 @@
         {
             "type": "TXT",
             "host": "_tynk-verificacao.%domain%.",
-            "data": "tynk-verificacao=%token%",
+            "data": "tynk-verificacao=%verification%",
             "ttl": 300,
             "txtConflictMatchingMode": "Prefix",
             "txtConflictMatchingPrefix": "tynk-verificacao="

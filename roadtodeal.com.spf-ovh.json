@@ -1,0 +1,18 @@
+{
+  "providerId": "roadtodeal.com",
+  "providerName": "RoadToDeal",
+  "serviceId": "spf-ovh",
+  "serviceName": "Send your email with OVH",
+  "version": 1,
+  "description": "Authorizes OVH to send email for this domain, by merging its include into the existing SPF record.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "roadtodeal.com",
+  "syncRedirectDomain": "app.roadtodeal.com",
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:mx.ovh.com"
+    }
+  ]
+}

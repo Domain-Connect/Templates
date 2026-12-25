@@ -1,0 +1,29 @@
+{
+    "providerId": "gomailbox.net",
+    "providerName": "GoMailbox",
+    "serviceId": "sending",
+    "serviceName": "GoMailbox email sending",
+    "version": 1,
+    "logoUrl": "https://gomailbox.in/wp-content/uploads/2026/10/logo-header.png",
+    "description": "Adds the two records GoMailbox needs to send email from your domain: proof of ownership and the DKIM signing key.",
+    "variableDescription": "%token%: ownership token GoMailbox issues for this domain; %dkim%: base64 DKIM public key of this domain",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.gomailbox.in",
+    "syncRedirectDomain": "app.gomailbox.net",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "emarketing",
+            "data": "gomailbox-verification=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "TXT",
+            "host": "mailer._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkim%;",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

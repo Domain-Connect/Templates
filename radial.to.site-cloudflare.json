@@ -1,0 +1,17 @@
+{
+	"providerId": "radial.to",
+	"providerName": "Radial",
+	"serviceId": "site-cloudflare",
+	"serviceName": "Your site on your domain (Cloudflare DNS)",
+	"version": 1,
+	"logoUrl": "https://app.radial.to/radial-icon.svg",
+	"description": "Points a domain and its www at the customer's site on Radial. For Cloudflare DNS only, which flattens a CNAME on the bare domain and takes no APEXCNAME: Radial asks for this service there alone, and without a host. hostRequired is set only because a CNAME at @ needs it in this repository; Cloudflare ignores it. DNS only, never proxied. It asks for no change to mail or to any other record.",
+	"variableDescription": "site: the 12 letters and digits that name the customer's site at radialsites.com",
+	"syncPubKeyDomain": "radial.to",
+	"syncRedirectDomain": "app.radial.to",
+	"hostRequired": true,
+	"records": [
+		{ "type": "CNAME", "groupId": "www", "host": "www", "pointsTo": "%site%.radialsites.com", "ttl": 600 },
+		{ "type": "CNAME", "groupId": "bare", "host": "@", "pointsTo": "%site%.radialsites.com", "ttl": 600 }
+	]
+}

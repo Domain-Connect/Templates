@@ -1,0 +1,47 @@
+{
+  "providerId": "olynxai.com",
+  "providerName": "Olynx",
+  "serviceId": "website",
+  "serviceName": "Olynx Website",
+  "version": 1,
+  "logoUrl": "https://olynxai.com/olynx-logo.png",
+  "description": "Points a domain and its www at the owner's Olynx website. Email, nameservers and every other record stay as they are.",
+  "variableDescription": "proof: one-time code that ties the domain to one Olynx website; ip and target: the address and host name Vercel gives for that website's project; claim: value after vc-domain-verify=, only when Vercel asks for it",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.olynxai.com",
+  "syncRedirectDomain": "olynxai.com,app.olynxai.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "proof",
+      "type": "TXT",
+      "host": "_olynx",
+      "data": "olynx-verify=%proof%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "olynx-verify="
+    },
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 600
+    },
+    {
+      "groupId": "claim",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%claim%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
