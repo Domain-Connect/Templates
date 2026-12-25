@@ -1,0 +1,21 @@
+{
+  "providerId": "athlonaut.com",
+  "providerName": "Athlonaut LLC",
+  "serviceId": "groupies-domain",
+  "serviceName": "Groupies",
+  "version": 1,
+  "logoUrl": "https://groupi.es/favicons/android-chrome-512x512.png",
+  "description": "Points a subdomain at Groupies so a group's public calendars appear on its own domain.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "athlonaut.com",
+  "syncRedirectDomain": "groupi.es",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.groupi.es",
+      "ttl": 3600
+    }
+  ]
+}
