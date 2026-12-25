@@ -1,0 +1,16 @@
+{
+  "providerId": "braand.com.bd",
+  "providerName": "Braand",
+  "serviceId": "shop",
+  "serviceName": "Online Store",
+  "version": 1,
+  "logoUrl": "https://orders.braand.com.bd/api/branding/app-icon",
+  "description": "Connects your domain to your online store",
+  "syncBlock": false,
+  "syncPubKeyDomain": "braand.com.bd",
+  "syncRedirectDomain": "orders.braand.com.bd",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "shops.braand.com.bd", "ttl": 3600 }
+  ]
+}
