@@ -1,0 +1,30 @@
+{
+    "providerId": "adbird.co",
+    "providerName": "AdBird",
+    "serviceId": "whitelabel",
+    "serviceName": "AdBird whitelabel storefront on your own domain (Cloudflare DNS)",
+    "version": 1,
+    "logoUrl": "https://adbird.co/favicon.svg",
+    "description": "Points a partner's own domain, and optionally its www name, at their AdBird whitelabel storefront. For Cloudflare DNS only: Cloudflare flattens a CNAME at the root and does not support APEXCNAME. AdBird requests this service only when discovery returns Cloudflare, without host. hostRequired is set only because a CNAME at @ requires it (DCTL1012); Cloudflare ignores it.",
+    "variableDescription": "%target%: the identifier of the partner's storefront, shown in the AdBird partner panel (32 hexadecimal characters)",
+    "syncBlock": false,
+    "syncPubKeyDomain": "adbirdwl.com",
+    "syncRedirectDomain": "adbird.co",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "root",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%.adbirdwl.com",
+            "ttl": 300
+        },
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%target%.adbirdwl.com",
+            "ttl": 300
+        }
+    ]
+}
