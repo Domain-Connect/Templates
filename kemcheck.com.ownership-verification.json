@@ -1,0 +1,23 @@
+{
+  "providerId": "kemcheck.com",
+  "providerName": "KemCheck",
+  "serviceId": "ownership-verification",
+  "serviceName": "KemCheck ownership verification",
+  "version": 1,
+  "logoUrl": "",
+  "description": "Adds a single TXT record proving domain ownership to KemCheck. Changes no other records.",
+  "variableDescription": "token: per-domain verification token issued by KemCheck",
+  "syncBlock": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "kemcheck.com",
+  "syncRedirectDomain": "kemcheck.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_kemcheck-verification",
+      "data": "kemcheck-verify=%token%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
