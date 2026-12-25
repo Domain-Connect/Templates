@@ -1,0 +1,20 @@
+{
+  "providerId": "asicentral.com",
+  "providerName": "ASI",
+  "serviceId": "espplus-site-apex",
+  "serviceName": "ESP+ Websites and Stores (domain apex)",
+  "version": 1,
+  "logoUrl": "https://asicentral.com/wp-content/themes/asitheme/images/logo.svg",
+  "description": "Points a bare domain at an ESP+ Website or Store with an A record to the ESP+ storefront IP",
+  "variableDescription": "ip: the ESP+ storefront IP address",
+  "syncBlock": false,
+  "syncPubKeyDomain": "asicentral.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    }
+  ]
+}
