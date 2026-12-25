@@ -3,10 +3,10 @@
   "providerName": "Mailghor",
   "serviceId": "mail",
   "serviceName": "Business email",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://mailghor.com/favicon.svg",
-  "description": "Sets up a domain for email hosted by Mailghor: ownership, mail delivery (MX), SPF, DKIM, DMARC, MTA-STS, TLS reporting and mail app autoconfiguration.",
-  "variableDescription": "verifytoken: ownership token; dkimselector: the domain's DKIM selector; dkimkey: the DKIM key tags after v=DKIM1 (k=, p=); dmarc: the DMARC policy tags after v=DMARC1; mtasts: the MTA-STS tags after v=STSv1 (id=); tlsrpt: the TLS reporting tags after v=TLSRPTv1 (rua=).",
+  "description": "Sets up a domain for email hosted by Mailghor: ownership, mail delivery (MX), SPF, DKIM (RSA and Ed25519), DMARC, MTA-STS, TLS reporting and mail app autoconfiguration (service records included).",
+  "variableDescription": "verifytoken: ownership token; dkimselector: the domain's RSA DKIM selector; dkimkey: the RSA DKIM key tags after v=DKIM1 (k=, h=, p=); dkimselector2: the domain's Ed25519 DKIM selector; dkimkey2: the Ed25519 DKIM key tags after v=DKIM1 (k=, h=, p=); dmarc: the DMARC policy tags after v=DMARC1; mtasts: the MTA-STS tags after v=STSv1 (id=); tlsrpt: the TLS reporting tags after v=TLSRPTv1 (rua=); uaac: the mail app autoconfiguration digest (d=).",
   "syncBlock": false,
   "syncPubKeyDomain": "mailghor.com",
   "syncRedirectDomain": "mailghor.com",
@@ -40,11 +40,84 @@
     },
     {
       "type": "TXT",
+      "host": "%dkimselector2%._domainkey",
+      "data": "v=DKIM1; %dkimkey2%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
       "host": "_dmarc",
       "data": "v=DMARC1; %dmarc%",
       "ttl": 3600,
       "txtConflictMatchingMode": "All",
       "essential": "OnApply"
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_caldavs",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "target": "mail.mailghor.com",
+      "ttl": 3600
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_carddavs",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "target": "mail.mailghor.com",
+      "ttl": 3600
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_imaps",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 993,
+      "target": "mail.mailghor.com",
+      "ttl": 3600
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_jmap",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "target": "mail.mailghor.com",
+      "ttl": 3600
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_pop3s",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 995,
+      "target": "mail.mailghor.com",
+      "ttl": 3600
+    },
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_submissions",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 465,
+      "target": "mail.mailghor.com",
+      "ttl": 3600
     },
     {
       "type": "TXT",
@@ -78,6 +151,19 @@
       "host": "autodiscover",
       "pointsTo": "mail.mailghor.com",
       "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "ua-auto-config",
+      "pointsTo": "mail.mailghor.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_ua-auto-config",
+      "data": "v=UAAC1; a=sha256; d=%uaac%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
     }
   ]
 }
