@@ -1,0 +1,30 @@
+{
+  "providerId": "fredrin.com",
+  "providerName": "Fredrin",
+  "serviceId": "hostedapp",
+  "serviceName": "Fredrin hosted app",
+  "version": 1,
+  "logoUrl": "https://www.fredrin.com/logo.png",
+  "description": "Puts an app hosted on Fredrin on a subdomain you own: a CNAME sends visitors to Fredrin's edge and a TXT record proves you own the domain.",
+  "variableDescription": "token: Fredrin's ownership challenge for this address",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "fredrin.com",
+  "syncRedirectDomain": "fredrin.com,www.fredrin.com,app.fredrin.com,staging.fredrin.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.fredrin.dev",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_fredrin-verify",
+      "data": "fredrin-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
