@@ -3,7 +3,7 @@
     "providerName": "KidoPad",
     "serviceId": "okul-sitesi",
     "serviceName": "KidoPad okul sitesi",
-    "version": 1,
+    "version": 2,
     "logoUrl": "https://kidopad.com/icon-512.png",
     "description": "Okul sitenizi kendi alan adınızda yayınlar.",
     "syncPubKeyDomain": "dc.kidopad.com",
@@ -12,7 +12,7 @@
         {
             "type": "CNAME",
             "host": "www",
-            "pointsTo": "alanadi.kidopad.site",
+            "pointsTo": "okul.kidopad.site",
             "ttl": 3600
         },
         {
