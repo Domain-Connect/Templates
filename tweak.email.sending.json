@@ -1,0 +1,38 @@
+{
+  "providerId": "tweak.email",
+  "providerName": "tweak.email",
+  "serviceId": "sending",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://tweak.email/images/brand/tweak-email-logo-light.svg",
+  "description": "Authenticates email that tweak.email sends for the domain: a DKIM key, an SPF rule merged into the existing SPF record, and a DMARC record when the domain has none.",
+  "variableDescription": "dkimselector: the DKIM selector, unique to the domain. dkimkey: the domain's public DKIM key (base64).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "tweak.email",
+  "syncRedirectDomain": "tweak.email",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "sending",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.launch.email"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@%fqdn%; fo=1",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}
