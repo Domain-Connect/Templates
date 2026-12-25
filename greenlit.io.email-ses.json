@@ -1,0 +1,77 @@
+{
+    "providerId": "greenlit.io",
+    "providerName": "Greenlit",
+    "serviceId": "email-ses",
+    "serviceName": "Greenlit email sending through Amazon SES",
+    "version": 1,
+    "logoUrl": "https://app.greenlit.io/logo/logoG.svg",
+    "description": "Send Greenlit email from your domain through Amazon SES: three DKIM records (group dkim) and the bounce return path with its SPF rule on one MAIL FROM label (group mailfrom-mail, mailfrom-bounce or mailfrom-glmail; Greenlit applies exactly one). Apply with the host parameter set to the sending subdomain, or without it to send from the domain itself. SPF on the sending domain itself is never changed and DMARC is left to the domain owner.",
+    "variableDescription": "dkimToken1, dkimToken2, dkimToken3: the DKIM selectors Amazon SES issues for the sending domain. sesRegion: the AWS region that receives bounces, such as us-east-2.",
+    "syncPubKeyDomain": "greenlit.io",
+    "syncRedirectDomain": "app.greenlit.io,app7.greenlit.io",
+    "records": [
+        {
+            "type": "CNAME",
+            "groupId": "dkim",
+            "host": "%dkimToken1%._domainkey",
+            "pointsTo": "%dkimToken1%.dkim.amazonses.com",
+            "ttl": 300
+        },
+        {
+            "type": "CNAME",
+            "groupId": "dkim",
+            "host": "%dkimToken2%._domainkey",
+            "pointsTo": "%dkimToken2%.dkim.amazonses.com",
+            "ttl": 300
+        },
+        {
+            "type": "CNAME",
+            "groupId": "dkim",
+            "host": "%dkimToken3%._domainkey",
+            "pointsTo": "%dkimToken3%.dkim.amazonses.com",
+            "ttl": 300
+        },
+        {
+            "type": "MX",
+            "groupId": "mailfrom-mail",
+            "host": "mail",
+            "pointsTo": "feedback-smtp.%sesRegion%.amazonses.com",
+            "priority": 10,
+            "ttl": 300
+        },
+        {
+            "type": "SPFM",
+            "groupId": "mailfrom-mail",
+            "host": "mail",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "type": "MX",
+            "groupId": "mailfrom-bounce",
+            "host": "bounce",
+            "pointsTo": "feedback-smtp.%sesRegion%.amazonses.com",
+            "priority": 10,
+            "ttl": 300
+        },
+        {
+            "type": "SPFM",
+            "groupId": "mailfrom-bounce",
+            "host": "bounce",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "type": "MX",
+            "groupId": "mailfrom-glmail",
+            "host": "glmail",
+            "pointsTo": "feedback-smtp.%sesRegion%.amazonses.com",
+            "priority": 10,
+            "ttl": 300
+        },
+        {
+            "type": "SPFM",
+            "groupId": "mailfrom-glmail",
+            "host": "glmail",
+            "spfRules": "include:amazonses.com"
+        }
+    ]
+}
