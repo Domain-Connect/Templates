@@ -1,0 +1,20 @@
+{
+  "providerId": "mukiconnect.com",
+  "providerName": "Muki Connect",
+  "serviceId": "business",
+  "serviceName": "Business custom domain",
+  "version": 1,
+  "description": "Connect a business hostname to Muki Connect.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.mukiconnect.com",
+  "syncRedirectDomain": "mukiconnect.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.mukiconnect.com",
+      "ttl": 300
+    }
+  ]
+}
