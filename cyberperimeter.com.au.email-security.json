@@ -1,0 +1,65 @@
+{
+  "providerId": "cyberperimeter.com.au",
+  "providerName": "Cyber Perimeter",
+  "serviceId": "email-security",
+  "serviceName": "Email security records",
+  "description": "Adds the DMARC, TLS-RPT, MTA-STS and SPF records Cyber Perimeter needs to report on your email authentication, protect mail in transit and protect your domain from spoofing.",
+  "version": 3,
+  "logoUrl": "https://www.cyberperimeter.com.au/pwa-icons/manifest-icon-512.maskable.png",
+  "syncPubKeyDomain": "dc.cpsvc.net",
+  "syncRedirectDomain": "www.cyberperimeter.com.au",
+  "syncBlock": false,
+  "records": [
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "essential": "OnApply",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%dmarcpolicy%; sp=%dmarcsubpolicy%; rua=mailto:%dmarcrua%; ruf=mailto:%dmarcruf%; fo=1; adkim=%dmarcadkim%; aspf=%dmarcaspf%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "groupId": "tlsrpt",
+      "type": "TXT",
+      "essential": "OnApply",
+      "host": "_smtp._tls",
+      "data": "v=TLSRPTv1; rua=mailto:%tlsrptrua%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=TLSRPTv1"
+    },
+    {
+      "groupId": "spf-null",
+      "type": "TXT",
+      "essential": "OnApply",
+      "host": "@",
+      "data": "v=spf1 -all",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=spf1"
+    },
+    {
+      "groupId": "dmarc-hosted",
+      "type": "CNAME",
+      "host": "_dmarc",
+      "pointsTo": "%dmarctoken%.dmrec.cpsvc.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mta-sts",
+      "type": "CNAME",
+      "host": "_mta-sts",
+      "pointsTo": "%mtaststoken%.msrec.cpsvc.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mta-sts",
+      "type": "CNAME",
+      "host": "mta-sts",
+      "pointsTo": "%mtastshost%",
+      "ttl": 3600
+    }
+  ]
+}
