@@ -1,0 +1,28 @@
+{
+  "providerId": "voemilhas.app",
+  "providerName": "VoeMilhas",
+  "serviceId": "website",
+  "serviceName": "Custom Domain Website",
+  "version": 1,
+  "description": "Configures A and CNAME DNS records to connect a custom domain to a VoeMilhas agency website.",
+  "logoUrl": "https://voemilhas.app/favicon.png",
+  "syncBlock": false,
+  "syncPubKeyDomain": "voemilhas.app",
+  "syncRedirectDomain": "voemilhas.app",
+  "records": [
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}
