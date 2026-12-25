@@ -4,23 +4,26 @@
   "serviceId": "postal-mail",
   "serviceName": "Postal Email Delivery",
   "version": 1,
-  "syncPubKeyDomain": "_dckey.aeoral.com",
+  "syncPubKeyDomain": "aeoral.com",
   "syncRedirectDomain": "postal.aeoral.com",
   "logoUrl": "https://postal.aeoral.com/icon.svg",
   "description": "Configure SPF, DKIM, Return-Path, DMARC, and verification records for Postal email delivery.",
   "sharedProviderName": false,
+  "hostRequired": false,
   "records": [
     {
       "groupId": "verification",
       "type": "TXT",
-      "host": "%host%",
+      "host": "@",
       "data": "postal-verification=%verificationToken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "postal-verification=",
       "ttl": 300
     },
     {
       "groupId": "spf",
       "type": "SPFM",
-      "host": "%host%",
+      "host": "@",
       "spfRules": "include:spf.smtp.aeoral.com",
       "ttl": 300
     },
@@ -43,12 +46,15 @@
       "type": "TXT",
       "host": "_dmarc",
       "data": "v=DMARC1; p=none; rua=mailto:dmarc@aeoral.com;",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
       "ttl": 300
     },
     {
       "groupId": "inbound-mx",
       "type": "MX",
-      "host": "%host%",
+      "host": "@",
       "pointsTo": "mx.smtp.aeoral.com",
       "priority": 10,
       "ttl": 300
