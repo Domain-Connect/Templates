@@ -1,0 +1,21 @@
+{
+    "providerId": "menfis.ai",
+    "providerName": "Menfis",
+    "serviceId": "verificacion-google",
+    "serviceName": "Google Search Console verification",
+    "version": 1,
+    "logoUrl": "https://menfis.ai/menfis-icono-512.png",
+    "description": "Adds the TXT record that verifies the domain in Google Search Console, so Menfis can submit the sitemap of the blog and check that its articles are indexed.",
+    "variableDescription": "token: the Google site verification token for this domain",
+    "syncPubKeyDomain": "menfis.ai",
+    "syncRedirectDomain": "menfis.ai",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "@",
+            "data": "google-site-verification=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "None"
+        }
+    ]
+}
