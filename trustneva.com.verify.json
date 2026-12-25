@@ -6,12 +6,11 @@
   "version": 1,
   "logoUrl": "https://trustneva.com/trustneva-favicon.png",
   "description": "Adds one TXT record that proves you control this domain to TrustNeva. Nothing else in your DNS is changed.",
-  "variableDescription": "TOKEN is the verification value TrustNeva shows for your domain.",
-  "syncPubKeyDomain": "_dck1.trustneva.com",
-  "syncRedirectDomain": "trustneva.com,trustneva.ie,trustneva.co.uk,trustneva.cz,trustneva.sk",
+  "variableDescription": "TOKEN: the verification code TrustNeva shows for your domain, without its tn-verify= prefix.",
   "syncBlock": false,
-  "warnPhishing": false,
+  "syncPubKeyDomain": "trustneva.com",
+  "syncRedirectDomain": "trustneva.com,trustneva.ie,trustneva.co.uk,trustneva.cz,trustneva.sk",
   "records": [
-    { "type": "TXT", "host": "_trustneva-verify", "data": "%TOKEN%", "ttl": 3600 }
+    { "type": "TXT", "host": "_trustneva-verify", "data": "tn-verify=%TOKEN%", "ttl": 3600 }
   ]
 }
