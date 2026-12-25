@@ -1,0 +1,30 @@
+{
+    "providerId": "upwind.cloud",
+    "providerName": "Upwind",
+    "serviceId": "customdomain",
+    "serviceName": "Custom domain",
+    "version": 1,
+    "logoUrl": "https://console.upwind.cloud/icon.svg",
+    "description": "Points a subdomain at an app hosted on Upwind and proves you own it.",
+    "variableDescription": "token: ownership token; target: the CNAME target",
+    "syncPubKeyDomain": "upwind.cloud",
+    "syncRedirectDomain": "console.upwind.cloud",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "TXT",
+            "groupId": "verify",
+            "host": "_devland",
+            "ttl": "300",
+            "data": "%token%",
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "CNAME",
+            "groupId": "cname",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": "300"
+        }
+    ]
+}
