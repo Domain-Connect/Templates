@@ -1,0 +1,21 @@
+{
+  "providerId": "harvyit.com",
+  "providerName": "Harvy",
+  "serviceId": "m365dmarc",
+  "serviceName": "Email protection policy (DMARC)",
+  "version": 1,
+  "description": "Adds a starter DMARC record for this domain. It blocks none of this domain's email and sends no reports. It is a first step that you can make stricter later. Harvy only offers it when your domain has no DMARC record yet.",
+  "syncPubKeyDomain": "domainconnect.harvyit.com",
+  "syncRedirectDomain": "portal.harvyit.com,harvyit-wip-cdbqdzb2bmggepa8.westus-01.azurewebsites.net",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

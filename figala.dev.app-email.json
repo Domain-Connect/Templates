@@ -1,0 +1,27 @@
+{
+    "providerId": "figala.dev",
+    "providerName": "Figala",
+    "serviceId": "app-email",
+    "serviceName": "App email (sending domain)",
+    "version": 1,
+    "logoUrl": "https://figala.dev/icon.svg",
+    "description": "Lets an app hosted on Figala send email from the domain: two DKIM CNAMEs, the bounce CNAME and, if there is none yet, a DMARC policy.",
+    "variableDescription": "%keyref%: the random DKIM reference of the sending domain",
+    "syncPubKeyDomain": "domainconnect.figala.dev",
+    "syncRedirectDomain": "figala.dev",
+    "records": [
+        { "type": "CNAME", "groupId": "sending", "host": "ahasend._domainkey", "pointsTo": "%keyref%-1.dk.figala.app", "ttl": 3600 },
+        { "type": "CNAME", "groupId": "sending", "host": "ahasend2._domainkey", "pointsTo": "%keyref%-2.dk.figala.app", "ttl": 3600 },
+        { "type": "CNAME", "groupId": "sending", "host": "fgl", "pointsTo": "mail.figala.app", "ttl": 3600 },
+        {
+            "type": "TXT",
+            "groupId": "dmarc",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        }
+    ]
+}

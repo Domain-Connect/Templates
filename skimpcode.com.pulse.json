@@ -1,0 +1,20 @@
+{
+	"providerId": "skimpcode.com",
+	"providerName": "SkimpCode",
+	"serviceId": "pulse",
+	"serviceName": "Pulse",
+	"version": 1,
+	"syncPubKeyDomain": "skimpcode.com",
+	"description": "Shows that this domain is yours, so Pulse can count its visits.",
+	"variableDescription": "site: the Pulse site ID, 32 hexadecimal characters",
+	"records": [
+		{
+			"type": "TXT",
+			"host": "_pulse",
+			"data": "pulse-site=%site%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "pulse-site="
+		}
+	]
+}

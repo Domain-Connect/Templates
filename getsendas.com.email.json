@@ -3,9 +3,9 @@
   "providerName": "Send As",
   "serviceId": "email",
   "serviceName": "Send As email sending",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://getsendas.com/favicon.svg",
-  "description": "Lets Send As send email from your domain: adds the SPF, bounce (MX) and DKIM records.",
+  "description": "Sets up Send As email sending. The sending group adds SPF, bounce (MX) and DKIM records. The forge group adds the rsend return-path CNAME, which must be DNS only (unproxied).",
   "variableDescription": "region is the sending region shown in your Send As account (like us-east-1); dkim is the public DKIM key, the part after p=.",
   "syncPubKeyDomain": "getsendas.com",
   "syncBlock": false,
@@ -13,6 +13,7 @@
   "records": [
     {
       "type": "MX",
+      "groupId": "sending",
       "host": "send",
       "pointsTo": "feedback-smtp.%region%.amazonses.com",
       "priority": "10",
@@ -20,16 +21,25 @@
     },
     {
       "type": "SPFM",
+      "groupId": "sending",
       "host": "send",
       "spfRules": "include:amazonses.com"
     },
     {
       "type": "TXT",
+      "groupId": "sending",
       "host": "resend._domainkey",
       "data": "p=%dkim%",
       "ttl": "3600",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "p="
+    },
+    {
+      "type": "CNAME",
+      "groupId": "forge",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": "3600"
     }
   ]
 }

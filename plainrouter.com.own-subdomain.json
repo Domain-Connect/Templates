@@ -1,0 +1,16 @@
+{
+  "providerId": "plainrouter.com",
+  "providerName": "Plainrouter",
+  "serviceId": "own-subdomain",
+  "serviceName": "Your own subdomain",
+  "version": 1,
+  "logoUrl": "https://plainrouter.com/brand/plainrouter-logo.svg",
+  "description": "Points a subdomain of your website to Plainrouter, so it can measure visits and sales from your own domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "plainrouter.com",
+  "syncRedirectDomain": "plainrouter.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "cname.plainrouter.app", "ttl": 3600 }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "providerId": "htsend.com",
+  "providerName": "HTsend",
+  "serviceId": "email-sending",
+  "serviceName": "HTsend email sending",
+  "version": 1,
+  "logoUrl": "https://htsend.com/apple-touch-icon.png",
+  "description": "Authorises HTsend to send email for your domain: adds HTsend's mail servers to your SPF record, publishes your domain's DKIM signing key and, if you have none, a monitoring-only DMARC record.",
+  "variableDescription": "dkimselector: the DKIM selector issued for this domain (for example k1); dkimkey: the base64 RSA public key for that selector",
+  "syncBlock": false,
+  "syncPubKeyDomain": "htsend.com",
+  "syncRedirectDomain": "htsend.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:mailgun.org"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@reports.htsend.com",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

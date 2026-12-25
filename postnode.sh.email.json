@@ -1,0 +1,54 @@
+{
+  "providerId": "postnode.sh",
+  "providerName": "Postnode",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://postnode.sh/logo.svg",
+  "description": "Lets Postnode send signed email from this domain. Your existing records, website and inbox stay as they are.",
+  "variableDescription": "verify: the id that proves who added the domain; dkim1, dkim2, dkim3: the names of the three DKIM keys",
+  "syncBlock": false,
+  "syncPubKeyDomain": "postnode.sh",
+  "syncRedirectDomain": "app.postnode.sh",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_postnode",
+      "data": "postnode-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "postnode-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.eu-central-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}

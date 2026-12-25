@@ -1,0 +1,29 @@
+{
+    "providerId": "stockman.pro",
+    "providerName": "Stockman",
+    "serviceId": "storefront",
+    "serviceName": "Storefront",
+    "version": 1,
+    "logoUrl": "https://stockman.pro/assets/screenshots/stockman_official_mascot_logo_1771205543077.png",
+    "description": "Connects a domain to a Stockman storefront",
+    "hostRequired": false,
+    "syncPubKeyDomain": "stockman.pro",
+    "syncRedirectDomain": "app.stockman.pro",
+    "syncBlock": false,
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "76.76.21.21",
+            "ttl": 3600,
+            "essential": "Always"
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "cname.vercel-dns.com",
+            "ttl": 3600,
+            "essential": "Always"
+        }
+    ]
+}
