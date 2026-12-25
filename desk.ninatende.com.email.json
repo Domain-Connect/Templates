@@ -1,0 +1,39 @@
+{
+  "providerId": "desk.ninatende.com",
+  "providerName": "Ninadesk",
+  "serviceId": "email",
+  "serviceName": "E-mail sending",
+  "version": 1,
+  "logoUrl": "https://desk.ninatende.com/email/logo.png",
+  "description": "Proves domain ownership and enables DKIM signing, so support replies are sent from your own address.",
+  "variableDescription": "org: Ninadesk organization id; dkim1, dkim2, dkim3: Amazon SES DKIM selectors",
+  "syncPubKeyDomain": "desk.ninatende.com",
+  "syncRedirectDomain": "desk.ninatende.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_ninadesk",
+      "data": "ninadesk-org=%org%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}
