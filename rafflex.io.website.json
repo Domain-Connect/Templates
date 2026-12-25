@@ -4,7 +4,7 @@
     "serviceId": "website",
     "serviceName": "RaffleX site",
     "version": 1,
-    "logoUrl": "https://rafflex.io/img/central/rafflex-logo.png",
+    "logoUrl": "https://rafflex.io/img/central/rafflex-sq-2.png",
     "description": "Connects a domain to its RaffleX site: the records Cloudflare checks before it serves the site with a padlock, the records that let the site send email from the domain, and the record that points the domain at the site.",
     "variableDescription": "%ownership%: the ownership value Cloudflare for SaaS issues for the domain; %padlock%, %padlock2%: the certificate (ACME) values Cloudflare for SaaS issues; %dcvid%: the Delegated DCV id of the RaffleX zone; %dkim1%, %dkim2%, %dkim3%: the Amazon SES DKIM tokens for the domain",
     "syncBlock": false,
