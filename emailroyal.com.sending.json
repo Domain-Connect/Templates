@@ -1,0 +1,26 @@
+{
+	"providerId": "emailroyal.com",
+	"providerName": "EmailRoyal",
+	"serviceId": "sending",
+	"serviceName": "Email sending",
+	"version": 1,
+	"syncPubKeyDomain": "emailroyal.com",
+	"syncRedirectDomain": "app.emailroyal.com",
+	"description": "Lets EmailRoyal send email from your domain. It adds the key that signs your emails and the address that receives bounces.",
+	"variableDescription": "selector: name of the signing key of this domain. dkim: its public key.",
+	"logoUrl": "https://emailroyal.com/wordmark.svg",
+	"records": [
+		{
+			"type": "TXT",
+			"host": "%selector%._domainkey",
+			"data": "v=DKIM1; k=rsa; p=%dkim%",
+			"ttl": 3600
+		},
+		{
+			"type": "CNAME",
+			"host": "er-bounces",
+			"pointsTo": "return.emailroyal.com",
+			"ttl": 3600
+		}
+	]
+}
