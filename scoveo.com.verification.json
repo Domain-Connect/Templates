@@ -1,0 +1,21 @@
+{
+  "providerId": "scoveo.com",
+  "providerName": "SCOVEO",
+  "serviceId": "verification",
+  "serviceName": "Domain ownership verification",
+  "version": 1,
+  "logoUrl": "https://scoveo.com/assets/scoveo-symbole-sombre.svg",
+  "description": "Adds one TXT record proving to SCOVEO that you control this domain. It does not change your website or your e-mail.",
+  "variableDescription": "%verification%: verification code shown in your SCOVEO account",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.scoveo.com",
+  "syncRedirectDomain": "app.scoveo.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_scoveo",
+      "data": "scoveo-verification=%verification%",
+      "ttl": 3600
+    }
+  ]
+}
