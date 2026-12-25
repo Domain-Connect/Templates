@@ -1,0 +1,21 @@
+{
+    "providerId": "torch.space",
+    "providerName": "Torch",
+    "serviceId": "site",
+    "serviceName": "Your Torch site",
+    "version": 1,
+    "logoUrl": "https://torch.space/favicon.svg",
+    "description": "Points the one name you choose, such as www or shop, at your site on Torch. Nothing else on the domain changes, its email included.",
+    "variableDescription": "site: the 16 letters and digits Torch gave this site, the same for its life",
+    "syncPubKeyDomain": "torch.space",
+    "syncRedirectDomain": "torch-done.torch.space",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "to-%site%.torch.space",
+            "ttl": 3600
+        }
+    ]
+}
