@@ -1,0 +1,32 @@
+{
+    "providerId": "masterdaweb.com",
+    "providerName": "Master da Web",
+    "serviceId": "email-sending",
+    "serviceName": "E-mail & SMTP",
+    "version": 1,
+    "logoUrl": "https://masterdaweb.com/logo-full.png",
+    "description": "Authenticates the domain to send e-mail through Master da Web: its DKIM signing keys and its bounce (Return-Path) name.",
+    "variableDescription": "dkim1, dkim2: the selector and the key id of the DKIM keys made for this domain, inside our own DKIM zone.",
+    "syncPubKeyDomain": "domainconnect.masterdaweb.com",
+    "syncRedirectDomain": "panelv2.masterdaweb.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "mw1._domainkey",
+            "pointsTo": "%dkim1%.dkim.masterdaweb.info",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "mw2._domainkey",
+            "pointsTo": "%dkim2%.dkim.masterdaweb.info",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "bnc",
+            "pointsTo": "rp.masterdaweb.info",
+            "ttl": 3600
+        }
+    ]
+}
