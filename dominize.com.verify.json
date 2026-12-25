@@ -1,0 +1,19 @@
+{
+  "providerId": "dominize.com",
+  "providerName": "Dominize",
+  "serviceId": "verify",
+  "serviceName": "Dominize Domain Verification",
+  "version": 1,
+  "description": "Prove domain ownership in Dominize Settings with one TXT record.",
+  "variableDescription": "token is the 64-character hexadecimal ownership challenge issued by Dominize.",
+  "syncPubKeyDomain": "domainconnect.dominize.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dominize-verification",
+      "data": "dominize-verification=%token%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
