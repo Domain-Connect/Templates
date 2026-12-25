@@ -17,33 +17,38 @@
       "host": "_mailghor",
       "data": "mailghor-verification=%verifytoken%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "txtConflictMatchingMode": "All",
+      "groupId": "mail"
     },
     {
       "type": "MX",
       "host": "@",
       "pointsTo": "mail.mailghor.com",
       "priority": 10,
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "SPFM",
       "host": "@",
-      "spfRules": "mx"
+      "spfRules": "mx",
+      "groupId": "mail"
     },
     {
       "type": "TXT",
       "host": "%dkimselector%._domainkey",
       "data": "v=DKIM1; %dkimkey%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "txtConflictMatchingMode": "All",
+      "groupId": "mail"
     },
     {
       "type": "TXT",
       "host": "%dkimselector2%._domainkey",
       "data": "v=DKIM1; %dkimkey2%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "txtConflictMatchingMode": "All",
+      "groupId": "mail"
     },
     {
       "type": "TXT",
@@ -51,7 +56,8 @@
       "data": "v=DMARC1; %dmarc%",
       "ttl": 3600,
       "txtConflictMatchingMode": "All",
-      "essential": "OnApply"
+      "essential": "OnApply",
+      "groupId": "mail"
     },
     {
       "type": "SRV",
@@ -62,7 +68,8 @@
       "weight": 1,
       "port": 443,
       "target": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "apps"
     },
     {
       "type": "SRV",
@@ -73,7 +80,8 @@
       "weight": 1,
       "port": 443,
       "target": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "apps"
     },
     {
       "type": "SRV",
@@ -84,7 +92,8 @@
       "weight": 1,
       "port": 993,
       "target": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "apps"
     },
     {
       "type": "SRV",
@@ -95,7 +104,8 @@
       "weight": 1,
       "port": 443,
       "target": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "apps"
     },
     {
       "type": "SRV",
@@ -106,7 +116,8 @@
       "weight": 1,
       "port": 995,
       "target": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "apps"
     },
     {
       "type": "SRV",
@@ -117,14 +128,16 @@
       "weight": 1,
       "port": 465,
       "target": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "apps"
     },
     {
       "type": "TXT",
       "host": "_mta-sts",
       "data": "v=STSv1; %mtasts%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "txtConflictMatchingMode": "All",
+      "groupId": "mail"
     },
     {
       "type": "TXT",
@@ -132,38 +145,44 @@
       "data": "v=TLSRPTv1; %tlsrpt%",
       "ttl": 3600,
       "txtConflictMatchingMode": "All",
-      "essential": "OnApply"
+      "essential": "OnApply",
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "mta-sts",
       "pointsTo": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "autoconfig",
       "pointsTo": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "autodiscover",
       "pointsTo": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "CNAME",
       "host": "ua-auto-config",
       "pointsTo": "mail.mailghor.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "mail"
     },
     {
       "type": "TXT",
       "host": "_ua-auto-config",
       "data": "v=UAAC1; a=sha256; d=%uaac%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "txtConflictMatchingMode": "All",
+      "groupId": "mail"
     }
   ]
 }
