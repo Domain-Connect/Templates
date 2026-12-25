@@ -3,10 +3,10 @@
   "providerName": "Fotelie",
   "serviceId": "gallery",
   "serviceName": "Fotelie client galleries",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://fotelie.com/brand/lockup-ink.svg",
   "description": "Connect a chosen gallery subdomain to Fotelie. Existing website and email records are not modified by the template.",
-  "variableDescription": "ownership: the exact per-hostname Cloudflare ownership verification TXT value provided for the current Fotelie gallery-domain registration. The caller must pass a nonempty gallery subdomain through the standard host parameter.",
+  "variableDescription": "ownership: the exact per-hostname Cloudflare ownership verification TXT value provided for the current Fotelie gallery-domain registration. claim: the exact per-registration Fotelie ownership verification TXT value for the same gallery subdomain. The caller must pass a nonempty gallery subdomain through the standard host parameter.",
   "syncBlock": false,
   "syncPubKeyDomain": "domainconnect.fotelie.com",
   "syncRedirectDomain": "app.fotelie.com",
@@ -22,6 +22,13 @@
       "type": "TXT",
       "host": "_cf-custom-hostname",
       "data": "%ownership%",
+      "txtConflictMatchingMode": "None",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_fotelie-verify",
+      "data": "%claim%",
       "txtConflictMatchingMode": "None",
       "ttl": 3600
     }
