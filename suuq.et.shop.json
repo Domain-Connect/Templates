@@ -1,0 +1,28 @@
+{
+    "providerId": "suuq.et",
+    "providerName": "Suq",
+    "serviceId": "shop",
+    "serviceName": "Shop website",
+    "version": 1,
+    "logoUrl": "https://suuq.et/favicon.svg",
+    "description": "Opens a Suq shop's website at the shop's own domain, and proves that the domain belongs to that shop.",
+    "variableDescription": "%token%: random value that proves the domain belongs to this shop",
+    "syncPubKeyDomain": "suuq.et",
+    "syncRedirectDomain": "app.suuq.et",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "sites.suuq.et",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_suuq",
+            "data": "suuq-site=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}
