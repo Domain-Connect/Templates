@@ -1,0 +1,22 @@
+{
+  "providerId": "seedsite.net",
+  "providerName": "Seed",
+  "serviceId": "hosting",
+  "serviceName": "Seed hosting",
+  "version": 1,
+  "description": "Connect a domain or subdomain to a website hosted on Seed.",
+  "variableDescription": "%ip%: Seed hosting IPv4 address, %verification%: Seed domain verification token",
+  "syncPubKeyDomain": "seedsite.net",
+  "syncRedirectDomain": "seedsite.net",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 300 },
+    {
+      "type": "TXT",
+      "host": "_seed-verification",
+      "data": "seed-verification=%verification%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "seed-verification="
+    }
+  ]
+}
