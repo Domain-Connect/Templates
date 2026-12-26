@@ -1,0 +1,49 @@
+{
+  "providerId": "mailatrium.com",
+  "providerName": "MailAtrium",
+  "serviceId": "email",
+  "serviceName": "MailAtrium Email",
+  "version": 1,
+  "logoUrl": "https://mailatrium.com/favicon.svg",
+  "description": "Sets up MX, SPF, DKIM, and DMARC records to send and receive custom domain email with MailAtrium.",
+  "variableDescription": "dkimselector: the per-domain DKIM selector prefix (for example v1-ed25519-20261226). dkimkey: the base64 Ed25519 DKIM public key payload without the v=DKIM1; k=ed25519; h=sha256; p= prefix.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.mailatrium.com",
+  "syncRedirectDomain": "app.mailatrium.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.exitglass.app",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "ip4:139.99.89.207"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; k=ed25519; h=sha256; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:postmaster@%fqdn%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
