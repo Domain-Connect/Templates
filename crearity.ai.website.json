@@ -1,0 +1,39 @@
+{
+  "providerId": "crearity.ai",
+  "providerName": "Crearity",
+  "serviceId": "website",
+  "serviceName": "Crearity website",
+  "version": 1,
+  "logoUrl": "https://crearity.ai/crearity-logo.png",
+  "description": "Connects your domain to the website you built on Crearity: points the domain at Crearity hosting and adds a one-time ownership check record.",
+  "variableDescription": "%ip% is the IP address of Crearity's hosting server (72.167.33.51). %verifytxt% is the one-time ownership token Crearity generates for this domain (the part after crearity-verify=).",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "crearity.ai",
+  "syncRedirectDomain": "crearity.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "core",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "groupId": "core",
+      "type": "TXT",
+      "host": "_crearity-verify",
+      "data": "crearity-verify=%verifytxt%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "crearity.ai",
+      "ttl": 3600
+    }
+  ]
+}
