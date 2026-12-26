@@ -1,0 +1,38 @@
+{
+  "providerId": "runlite.in",
+  "providerName": "RunLite",
+  "serviceId": "website",
+  "serviceName": "RunLite website",
+  "version": 1,
+  "logoUrl": "https://runlite.in/icon.png",
+  "description": "Connects a domain's www address to a website hosted on RunLite: proves ownership for its HTTPS certificate, points www at RunLite's CDN, and sends the bare domain to www.",
+  "variableDescription": "acmToken/acmTarget: the variable parts of the AWS Certificate Manager ownership CNAME for www (_<acmToken>.www -> _<acmTarget>.acm-validations.aws). cfTarget: the site's CloudFront distribution label (<cfTarget>.cloudfront.net).",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "runlite.in",
+  "syncRedirectDomain": "app.runlite.in",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "validate",
+      "type": "CNAME",
+      "host": "_%acmToken%.www",
+      "pointsTo": "_%acmTarget%.acm-validations.aws",
+      "ttl": 3600
+    },
+    {
+      "groupId": "point",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cfTarget%.cloudfront.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "forward",
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%",
+      "essential": "OnApply"
+    }
+  ]
+}
