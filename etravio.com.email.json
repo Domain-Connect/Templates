@@ -1,0 +1,28 @@
+{
+  "providerId": "etravio.com",
+  "providerName": "Etravio",
+  "serviceId": "email",
+  "serviceName": "Email dal tuo dominio con Etravio",
+  "version": 2,
+  "logoUrl": "https://app.etravio.com/assets/logo.png",
+  "description": "Autorizza Etravio a inviare le email ai tuoi ospiti dal tuo dominio: aggiunge i record SPF e DKIM.",
+  "variableDescription": "spfRules: regole SPF da aggiungere (per esempio include:mailgun.org). dkimSelector: selettore DKIM, senza ._domainkey (per esempio smtp). dkimKey: chiave pubblica DKIM.",
+  "syncPubKeyDomain": "etravio.com",
+  "syncRedirectDomain": "app.etravio.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "%spfRules%"
+    },
+    {
+      "type": "TXT",
+      "host": "%dkimSelector%._domainkey",
+      "data": "k=rsa; p=%dkimKey%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
