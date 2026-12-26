@@ -1,0 +1,46 @@
+{
+  "providerId": "yourfronts.com",
+  "providerName": "YourFronts",
+  "serviceId": "store",
+  "serviceName": "YourFronts store",
+  "version": 1,
+  "logoUrl": "https://yourfronts.com/brand/domain-connect.svg",
+  "description": "Points a root domain and its www at an online store made with YourFronts: the root at our hosting's IPv4 address, www at cname.yourfronts.store, and our hosting's ownership TXT only when it asks for one.",
+  "variableDescription": "ip: the IPv4 address our hosting (Vercel) gives for root domains, read from its API for each request. verify / verifywww: the part after vc-domain-verify= of the ownership value Vercel asks for, only when it asks (root / www).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "yourfronts.com",
+  "syncRedirectDomain": "yourfronts.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "root",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.yourfronts.store",
+      "ttl": 600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%verify%",
+      "ttl": 600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "verifywww",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%verifywww%",
+      "ttl": 600,
+      "essential": "OnApply"
+    }
+  ]
+}
