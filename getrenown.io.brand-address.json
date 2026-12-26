@@ -1,0 +1,23 @@
+{
+  "providerId": "getrenown.io",
+  "providerName": "Renown",
+  "serviceId": "brand-address",
+  "serviceName": "Your own domain",
+  "version": 1,
+  "logoUrl": "https://app.getrenown.io/renown-logo-ink.svg",
+  "description": "Opens your sign-in page on your own address and sends your emails from it.",
+  "variableDescription": "target: where the address points; owner: the hosting service's proof that the domain is yours; proof: Renown's proof that the address is yours; region: where your emails are sent from; dkim: the public key that signs them; relay: which of the email service's machines send them",
+  "syncBlock": false,
+  "syncPubKeyDomain": "getrenown.io",
+  "syncRedirectDomain": "getrenown.io",
+  "hostRequired": true,
+  "records": [
+    { "groupId": "address", "type": "CNAME", "host": "@", "pointsTo": "%target%", "ttl": 3600 },
+    { "groupId": "owner", "type": "TXT", "host": "_vercel.%domain%.", "data": "vc-domain-verify=%owner%", "ttl": 3600, "txtConflictMatchingMode": "None" },
+    { "groupId": "proof", "type": "TXT", "host": "_renown", "data": "renown-address=%proof%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "renown-address=" },
+    { "groupId": "mail", "type": "MX", "host": "send", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "mail", "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com" },
+    { "groupId": "mail", "type": "TXT", "host": "resend._domainkey", "data": "p=%dkim%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "groupId": "relay", "type": "CNAME", "host": "rsend", "pointsTo": "send.%relay%.rmta.net", "ttl": 3600 }
+  ]
+}
