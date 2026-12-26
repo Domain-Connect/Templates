@@ -1,0 +1,21 @@
+{
+  "providerId": "sendified.com",
+  "providerName": "Sendified",
+  "serviceId": "email",
+  "serviceName": "Transactional Email (DKIM & Return-Path)",
+  "version": 1,
+  "logoUrl": "https://www.sendified.com/site/favicon.svg",
+  "description": "Configures a domain to send transactional email through Sendified with Amazon SES DKIM CNAME records and a custom MAIL FROM bounce subdomain (MX and SPF).",
+  "variableDescription": "dkim1, dkim2, and dkim3 are the three Amazon SES Easy DKIM token labels; dkimZone is the DKIM target zone (for example, dkim.amazonses.com); region is the AWS SES region (for example, us-east-2).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "sendified.com",
+  "syncRedirectDomain": "sendified.com",
+  "hostRequired": false,
+  "records": [
+    { "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.%dkimZone%", "ttl": 300 },
+    { "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.%dkimZone%", "ttl": 300 },
+    { "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.%dkimZone%", "ttl": 300 },
+    { "type": "MX", "host": "bounce", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 300 },
+    { "type": "SPFM", "host": "bounce", "spfRules": "include:amazonses.com" }
+  ]
+}
