@@ -1,0 +1,63 @@
+{
+    "providerId": "imail.pk",
+    "providerName": "iMail",
+    "serviceId": "mail",
+    "serviceName": "iMail business email",
+    "version": 1,
+    "logoUrl": "https://imail.pk/assets/imail-mark.svg",
+    "description": "Lets iMail receive and send email for your domain.",
+    "variableDescription": "%dkim% is the public half of the key iMail signs this domain's mail with.",
+    "syncPubKeyDomain": "imail.pk",
+    "syncRedirectDomain": "imail.pk",
+    "records": [
+        {
+            "groupId": "mx",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx.imail.pk",
+            "priority": 10,
+            "ttl": 600
+        },
+        {
+            "groupId": "spf",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.imail.pk"
+        },
+        {
+            "groupId": "dkim",
+            "type": "TXT",
+            "host": "dkim._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkim%",
+            "ttl": 600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DKIM1"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=reject; rua=mailto:mailadmin@imail.pk; ruf=mailto:mailadmin@imail.pk; adkim=s; aspf=s",
+            "ttl": 600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        },
+        {
+            "groupId": "apps",
+            "type": "CNAME",
+            "host": "autoconfig",
+            "pointsTo": "autoconfig.imail.pk",
+            "ttl": 600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "apps",
+            "type": "CNAME",
+            "host": "autodiscover",
+            "pointsTo": "autodiscover.imail.pk",
+            "ttl": 600,
+            "essential": "OnApply"
+        }
+    ]
+}
