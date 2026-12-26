@@ -1,0 +1,40 @@
+{
+  "providerId": "parcelportal.net",
+  "providerName": "ParcelPortal",
+  "serviceId": "website",
+  "serviceName": "Custom Courier Website & Portal",
+  "version": 1,
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "parcelportal.net",
+  "syncRedirectDomain": "parcelportal.net",
+  "logoUrl": "https://parcelportal.net/images/parcelportal-logo.jpeg",
+  "description": "Connect your root domain and www subdomain to your ParcelPortal branded courier website and customer portal.",
+  "variableDescription": "verificationToken: unique domain verification token issued by ParcelPortal (without the parcelportal-verify= prefix)",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "routing",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "163.192.140.27",
+      "ttl": 300
+    },
+    {
+      "groupId": "routing",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.parcelportal.net",
+      "ttl": 300
+    },
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_parcelportal-verify",
+      "data": "parcelportal-verify=%verificationToken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "parcelportal-verify=",
+      "ttl": 300
+    }
+  ]
+}
