@@ -1,0 +1,28 @@
+{
+    "providerId": "lucernanoetica.com",
+    "providerName": "Lucerna Noetica",
+    "serviceId": "website",
+    "serviceName": "Website",
+    "version": 1,
+    "logoUrl": "https://lucernanoetica.com/apple-touch-icon.png",
+    "description": "Points a domain, and www in front of it, at the owner's website on Lucerna Noetica. Group site is the name itself. Group www is www in front of it, and is left out when a subdomain is connected. Email records are not touched.",
+    "syncPubKeyDomain": "lucernanoetica.com",
+    "syncRedirectDomain": "lucernanoetica.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "site",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.lucernanoetica.com",
+            "ttl": 300
+        },
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "customers.lucernanoetica.com",
+            "ttl": 300
+        }
+    ]
+}
