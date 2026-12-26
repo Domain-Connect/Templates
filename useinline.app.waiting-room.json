@@ -1,0 +1,46 @@
+{
+  "providerId": "useinline.app",
+  "providerName": "Inline",
+  "serviceId": "waiting-room",
+  "serviceName": "Inline waiting room",
+  "version": 1,
+  "logoUrl": "https://useinline.app/favicon.svg",
+  "description": "Sends visitors of one address, such as www.example.com, through an Inline waiting room. The group 'prove' shows who owns the address and allows a certificate, without changing where it points. The group 'switch' then points it at Inline.",
+  "variableDescription": "room: the ID of the waiting room. ownership: a code that shows Inline's network that the address may be served. target: the name of the waiting room's address at Inline.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "useinline.app",
+  "syncRedirectDomain": "useinline.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "prove",
+      "type": "TXT",
+      "host": "_inline",
+      "data": "inline-verify=%room%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 300
+    },
+    {
+      "groupId": "prove",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 300
+    },
+    {
+      "groupId": "prove",
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%fqdn%.394d41af0649a803.dcv.cloudflare.com",
+      "ttl": 300
+    },
+    {
+      "groupId": "switch",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.edge.useinline.app",
+      "ttl": 300
+    }
+  ]
+}
