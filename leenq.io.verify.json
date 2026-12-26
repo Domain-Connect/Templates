@@ -1,0 +1,22 @@
+{
+  "providerId": "leenq.io",
+  "providerName": "Leenq",
+  "serviceId": "verify",
+  "serviceName": "Leenq domain verification",
+  "version": 1,
+  "logoUrl": "https://leenq.io/icon.png",
+  "description": "Verify ownership of a domain for a Leenq page without changing the website.",
+  "variableDescription": "%verification%: Leenq domain verification code",
+  "syncPubKeyDomain": "leenq.io",
+  "syncRedirectDomain": "leenq.io",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_leenq",
+      "data": "leenq-verification=%verification%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "leenq-verification=",
+      "ttl": 1800
+    }
+  ]
+}
