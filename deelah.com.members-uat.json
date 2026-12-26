@@ -1,0 +1,21 @@
+{
+  "providerId": "deelah.com",
+  "providerName": "Deelah",
+  "serviceId": "members-uat",
+  "serviceName": "Member page (test)",
+  "version": 1,
+  "description": "Opens a business's Deelah member page at an address on its own domain, such as members.example.com. Adds one CNAME record. The website on the domain stays as it is.",
+  "variableDescription": "%label%: site-verify- followed by 48 characters (0-9, a-f), made by Deelah for one business and one address.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "deelah.com",
+  "syncRedirectDomain": "uat.deelah.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%label%.domains.uat.deelah.com",
+      "ttl": 3600
+    }
+  ]
+}
