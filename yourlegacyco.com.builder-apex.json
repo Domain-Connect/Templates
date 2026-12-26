@@ -1,0 +1,21 @@
+{
+  "providerId": "yourlegacyco.com",
+  "providerName": "Your Legacy Builder",
+  "serviceId": "builder-apex",
+  "serviceName": "Connect your main website",
+  "version": 1,
+  "logoUrl": "https://builder.yourlegacyco.com/brand/your-legacy-favicon.png",
+  "syncPubKeyDomain": "domainconnect.yourlegacyco.com",
+  "syncRedirectDomain": "yourlegacyco.com",
+  "hostRequired": false,
+  "description": "Points the root domain to your published website. The www address is managed separately.",
+  "variableDescription": "ip is the IPv4 address assigned to this website by Vercel.",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    }
+  ]
+}
