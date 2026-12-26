@@ -1,0 +1,27 @@
+{
+    "providerId": "naizk.sa",
+    "providerName": "Naizk",
+    "serviceId": "website",
+    "serviceName": "Website",
+    "sharedServiceName": true,
+    "version": 1,
+    "logoUrl": "https://naizk.sa/uploads/naizk-logo.png",
+    "description": "Connects a domain to its website",
+    "variableDescription": "ip: the address of the web server",
+    "syncPubKeyDomain": "naizk.sa",
+    "syncRedirectDomain": "naizk.sa",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "host": "www",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        }
+    ]
+}
