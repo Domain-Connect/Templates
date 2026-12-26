@@ -1,0 +1,22 @@
+{
+    "providerId": "vigella.com",
+    "providerName": "Vigella",
+    "serviceId": "own-domain",
+    "serviceName": "Your own domain",
+    "version": 1,
+    "logoUrl": "https://vigella.com/icon.svg",
+    "description": "Points one name on your domain, such as www.example.com, at the app you run with Vigella. No other name changes.",
+    "variableDescription": "%label%: the random name Vigella gave this domain under edge.vigella.app",
+    "syncBlock": false,
+    "syncPubKeyDomain": "vigella.com",
+    "syncRedirectDomain": "vigella.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%label%.edge.vigella.app",
+            "ttl": 3600
+        }
+    ]
+}
