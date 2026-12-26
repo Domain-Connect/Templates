@@ -1,0 +1,28 @@
+{
+  "providerId": "petroappliedintelligence.com",
+  "providerName": "Petro Applied Intelligence (pAI)",
+  "serviceId": "talking-website",
+  "serviceName": "pAI Talking Website",
+  "version": 1,
+  "logoUrl": "https://petroappliedintelligence.com/icon-512.png",
+  "description": "Connects a subdomain (such as book.yourdomain.com or www.yourdomain.com) to your pAI talking website without touching your current website or email records.",
+  "variableDescription": "TXT_VALUE is the optional Cloudflare custom-hostname ownership verification token (applied when groupId includes verify).",
+  "syncRedirectDomain": "petroappliedintelligence.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "cname",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.petroappliedintelligence.com",
+      "ttl": "300"
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%TXT_VALUE%",
+      "ttl": "300"
+    }
+  ]
+}
