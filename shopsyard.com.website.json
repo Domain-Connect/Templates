@@ -1,0 +1,47 @@
+{
+  "providerId": "shopsyard.com",
+  "providerName": "ShopsYard",
+  "serviceId": "website",
+  "serviceName": "ShopsYard store",
+  "version": 1,
+  "description": "Connects your domain to your ShopsYard online store, with www.",
+  "variableDescription": "%ip%: the ShopsYard server's IPv4 address; %target%: the ShopsYard host for www (stores.shopsyard.com); %verify%: the store's domain verification token. Groups: site (A and www), verify-apex (when the store uses example.com), verify-www (when it uses www.example.com)",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "sharedServiceName": false,
+  "syncPubKeyDomain": "shopsyard.com",
+  "syncRedirectDomain": "shopsyard.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify-apex",
+      "type": "TXT",
+      "host": "_shopsyard-verify",
+      "data": "shopsyard-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "verify-www",
+      "type": "TXT",
+      "host": "_shopsyard-verify.www",
+      "data": "shopsyard-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
