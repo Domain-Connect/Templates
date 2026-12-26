@@ -1,0 +1,36 @@
+{
+  "providerId": "fotelie.com",
+  "providerName": "Fotelie",
+  "serviceId": "website",
+  "serviceName": "Fotelie photography websites",
+  "version": 2,
+  "logoUrl": "https://fotelie.com/brand/lockup-ink.svg",
+  "description": "Connect one chosen website subdomain (such as www) to Fotelie. This template does not connect the root domain.",
+  "variableDescription": "ownership: the exact per-hostname Cloudflare ownership verification TXT value provided for the current Fotelie website-domain registration. claim: the exact per-registration Fotelie ownership verification TXT value for the same website subdomain. The caller must pass a nonempty website subdomain through the standard host parameter.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.fotelie.com",
+  "syncRedirectDomain": "app.fotelie.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.fotelie.site",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "txtConflictMatchingMode": "None",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_fotelie-verify",
+      "data": "%claim%",
+      "txtConflictMatchingMode": "None",
+      "ttl": 3600
+    }
+  ]
+}
