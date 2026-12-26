@@ -1,0 +1,47 @@
+{
+  "providerId": "inforcebook.com",
+  "providerName": "InForceBook",
+  "serviceId": "email-sender",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://inforcebook.com/logo.svg",
+  "description": "Lets InForceBook send client email from the agency's own domain through SendGrid: a sending subdomain, two DKIM keys, and a starter DMARC record when the domain has none.",
+  "variableDescription": "mailhost: the sending subdomain the agency picks (one label, such as mail). sgid: the SendGrid account and domain part of the targets (such as u1234567.wl123).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "inforcebook.com",
+  "syncRedirectDomain": "app.inforcebook.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "sendgrid",
+      "type": "CNAME",
+      "host": "%mailhost%",
+      "pointsTo": "%sgid%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sendgrid",
+      "type": "CNAME",
+      "host": "s1._domainkey",
+      "pointsTo": "s1.domainkey.%sgid%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sendgrid",
+      "type": "CNAME",
+      "host": "s2._domainkey",
+      "pointsTo": "s2.domainkey.%sgid%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
