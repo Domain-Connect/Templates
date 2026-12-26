@@ -1,0 +1,35 @@
+{
+  "providerId": "mailghor.com",
+  "providerName": "Mailghor",
+  "serviceId": "sending",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://mailghor.com/favicon.svg",
+  "description": "Lets Mailghor send email for a domain whose mailboxes are hosted elsewhere (transactional email API and email marketing): ownership, SPF and DKIM. It adds no MX record, so the domain's existing mail keeps working, and leaves its DMARC policy as it is.",
+  "variableDescription": "verifytoken: ownership token; dkimselector: the domain's RSA DKIM selector; dkimkey: the RSA DKIM key tags after v=DKIM1 (k=, h=, p=).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mailghor.com",
+  "syncRedirectDomain": "mailghor.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_mailghor",
+      "data": "mailghor-verification=%verifytoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "a:mail.mailghor.com"
+    },
+    {
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; %dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
