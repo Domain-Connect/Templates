@@ -1,0 +1,62 @@
+{
+    "providerId": "globalhostia.com",
+    "providerName": "GlobalHostia",
+    "serviceId": "workspace-mail-prep",
+    "serviceName": "GlobalHostia Workspace email: trust records",
+    "version": 1,
+    "logoUrl": "https://globalhostia.com/assets/img/logo.svg",
+    "description": "Lets GlobalHostia Workspace send and sign email for the domain (SPF, DKIM, DMARC) and helps email apps set themselves up. It does not change where email arrives and does not touch the website.",
+    "variableDescription": "%rsaselector%: DKIM selector of the RSA key; %rsakey%: RSA public key (base64); %edselector%: DKIM selector of the Ed25519 key; %edkey%: Ed25519 public key (base64)",
+    "syncPubKeyDomain": "globalhostia.com",
+    "syncRedirectDomain": "app.globalhostia.com",
+    "records": [
+        {
+            "type": "SPFM",
+            "groupId": "spf",
+            "host": "@",
+            "spfRules": "a:mx.globalhostia.com"
+        },
+        {
+            "type": "TXT",
+            "groupId": "dkim-rsa",
+            "host": "%rsaselector%._domainkey",
+            "data": "v=DKIM1; k=rsa; h=sha256; p=%rsakey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DKIM1"
+        },
+        {
+            "type": "TXT",
+            "groupId": "dkim-ed25519",
+            "host": "%edselector%._domainkey",
+            "data": "v=DKIM1; k=ed25519; h=sha256; p=%edkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DKIM1"
+        },
+        {
+            "type": "TXT",
+            "groupId": "dmarc",
+            "essential": "OnApply",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; rua=mailto:postmaster@%fqdn%; fo=1",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        },
+        {
+            "type": "CNAME",
+            "groupId": "autoconfig",
+            "host": "autoconfig",
+            "pointsTo": "mx.globalhostia.com",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "autodiscover",
+            "host": "autodiscover",
+            "pointsTo": "mx.globalhostia.com",
+            "ttl": 3600
+        }
+    ]
+}

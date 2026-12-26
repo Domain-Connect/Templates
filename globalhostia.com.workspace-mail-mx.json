@@ -1,0 +1,20 @@
+{
+    "providerId": "globalhostia.com",
+    "providerName": "GlobalHostia",
+    "serviceId": "workspace-mail-mx",
+    "serviceName": "GlobalHostia Workspace email: receive email",
+    "version": 1,
+    "logoUrl": "https://globalhostia.com/assets/img/logo.svg",
+    "description": "Delivers the domain's email to GlobalHostia Workspace. It replaces the current MX records and does not touch the website.",
+    "syncPubKeyDomain": "globalhostia.com",
+    "syncRedirectDomain": "app.globalhostia.com",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx.globalhostia.com",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}
