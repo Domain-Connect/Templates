@@ -1,0 +1,17 @@
+{
+  "providerId": "chatnorris.ai",
+  "providerName": "ChatNorris",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "logoUrl": "https://chatnorris.ai/brand/chatnorris-text-light.png",
+  "description": "Points a subdomain to the customer's ChatNorris AI agent (chat widget and links).",
+  "variableDescription": "token: identifier of the custom domain in ChatNorris, 8 lowercase letters or digits",
+  "syncBlock": false,
+  "syncPubKeyDomain": "chatnorris.ai",
+  "syncRedirectDomain": "app.chatnorris.ai",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%token%.dom.chatnorris.ai", "ttl": 3600 }
+  ]
+}

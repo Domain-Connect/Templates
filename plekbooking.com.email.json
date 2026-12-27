@@ -1,0 +1,40 @@
+{
+  "providerId": "plekbooking.com",
+  "providerName": "Plek",
+  "serviceId": "email",
+  "serviceName": "Plek email sending",
+  "version": 1,
+  "logoUrl": "https://plekbooking.com/assets/icon-512.png",
+  "description": "Lets Plek send your booking emails from your own domain: a DKIM key and a return path for Oracle Cloud Email Delivery, and an optional DMARC record. Your own SPF record is not changed.",
+  "variableDescription": "dkimselector: the DKIM selector Plek made for the domain at Oracle Cloud Email Delivery, e.g. example-be-ams-20261226",
+  "syncBlock": false,
+  "syncPubKeyDomain": "plekbooking.com",
+  "syncRedirectDomain": "app.plekbooking.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "email",
+      "type": "CNAME",
+      "host": "%dkimselector%._domainkey",
+      "pointsTo": "%dkimselector%.%fqdn%.dkim.ams1.oracleemaildelivery.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "email",
+      "type": "CNAME",
+      "host": "ams.rp",
+      "pointsTo": "ams1.rp.oracleemaildelivery.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

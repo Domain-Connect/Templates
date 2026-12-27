@@ -1,0 +1,21 @@
+{
+  "providerId": "vertisk.com",
+  "providerName": "Vertisk",
+  "serviceId": "website",
+  "serviceName": "Vertisk website",
+  "version": 1,
+  "logoUrl": "https://www.vertisk.com/vertisk-app-icon-512.png",
+  "description": "Connects your web address to the website you made with Vertisk. Your email and other records are not changed.",
+  "syncPubKeyDomain": "domainconnect.vertisk.fi",
+  "syncBlock": false,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.vertisk.fi",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

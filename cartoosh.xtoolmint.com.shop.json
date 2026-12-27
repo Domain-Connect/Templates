@@ -1,0 +1,28 @@
+{
+    "providerId": "cartoosh.xtoolmint.com",
+    "providerName": "Cartoosh",
+    "serviceId": "shop",
+    "serviceName": "Online shop",
+    "version": 1,
+    "logoUrl": "https://cartoosh.xtoolmint.com/site/icon.svg",
+    "description": "Opens an online shop of Cartoosh at this domain",
+    "variableDescription": "%ip%: IPv4 address of the servers of Cartoosh",
+    "syncPubKeyDomain": "cartoosh.xtoolmint.com",
+    "syncRedirectDomain": "cartoosh.xtoolmint.com",
+    "records": [
+        {
+            "type": "A",
+            "groupId": "shop",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "www",
+            "host": "www",
+            "pointsTo": "@",
+            "ttl": 3600
+        }
+    ]
+}

@@ -1,0 +1,48 @@
+{
+    "description": "Sets up a domain for mail: ownership, sender protection and delivery.",
+    "logoUrl": "https://workspace.devheal.ai/icon.svg",
+    "providerId": "devheal.ai",
+    "providerName": "DevHeal Workspace",
+    "records": [
+        {
+            "data": "workspace-verify=%token%",
+            "groupId": "verify",
+            "host": "_workspace-verify",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "workspace-verify=",
+            "type": "TXT"
+        },
+        {
+            "data": "v=DKIM1; %k1%",
+            "groupId": "mail",
+            "host": "%s1%._domainkey",
+            "ttl": 3600,
+            "type": "TXT"
+        },
+        {
+            "data": "v=DKIM1; %k2%",
+            "groupId": "mail2",
+            "host": "%s2%._domainkey",
+            "ttl": 3600,
+            "type": "TXT"
+        },
+        {
+            "data": "v=DMARC1; p=quarantine; adkim=r; aspf=r",
+            "essential": "OnApply",
+            "groupId": "dmarc",
+            "host": "_dmarc",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "type": "TXT"
+        }
+    ],
+    "serviceId": "mail",
+    "serviceName": "Mail",
+    "syncBlock": false,
+    "syncPubKeyDomain": "devheal.ai",
+    "syncRedirectDomain": "devheal.ai",
+    "variableDescription": "token: proof of ownership; s1, k1, s2, k2: names and values of the signing keys",
+    "version": 1
+}
