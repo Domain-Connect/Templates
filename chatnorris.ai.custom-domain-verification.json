@@ -1,0 +1,16 @@
+{
+  "providerId": "chatnorris.ai",
+  "providerName": "ChatNorris",
+  "serviceId": "custom-domain-verification",
+  "serviceName": "Custom domain verification",
+  "version": 1,
+  "logoUrl": "https://chatnorris.ai/brand/chatnorris-text-light.png",
+  "description": "Proves ownership of a subdomain when its root domain is already in use in another Vercel account.",
+  "variableDescription": "hostname: subdomain being verified; code: verification code issued by Vercel",
+  "syncBlock": false,
+  "syncPubKeyDomain": "chatnorris.ai",
+  "syncRedirectDomain": "app.chatnorris.ai",
+  "records": [
+    { "type": "TXT", "host": "_vercel", "data": "vc-domain-verify=%hostname%,%code%", "ttl": 3600, "txtConflictMatchingMode": "None" }
+  ]
+}
