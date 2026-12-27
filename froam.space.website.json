@@ -1,0 +1,19 @@
+{
+  "providerId": "froam.space",
+  "providerName": "Froam",
+  "serviceId": "website",
+  "serviceName": "Froam Website",
+  "version": 1,
+  "description": "Connect a subdomain to a website published with Froam.",
+  "syncPubKeyDomain": "froam.space",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "froam-%claim%.froam.space",
+      "ttl": 300
+    }
+  ]
+}
+
