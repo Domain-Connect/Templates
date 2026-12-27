@@ -1,0 +1,39 @@
+{
+  "providerId": "trevy.io",
+  "providerName": "Trevy",
+  "serviceId": "email",
+  "serviceName": "Email from your own address",
+  "version": 1,
+  "logoUrl": "https://www.trevy.io/icon.svg",
+  "description": "Lets a real estate team's emails go out from its agents' own addresses: a signing key (DKIM), where bounces go, where replies are also heard, and the team's own name on links.",
+  "variableDescription": "%team%: the team's own code, a label under dkim.send.trevy.io, where its signing key is published.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "send.trevy.io",
+  "syncRedirectDomain": "trevy.io",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "trevy1._domainkey",
+      "pointsTo": "%team%.dkim.send.trevy.io",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "bounces",
+      "pointsTo": "bounce.send.trevy.io",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "replies",
+      "pointsTo": "replies.send.trevy.io",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "view",
+      "pointsTo": "view.send.trevy.io",
+      "ttl": 3600
+    }
+  ]
+}
