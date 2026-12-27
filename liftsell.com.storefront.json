@@ -1,0 +1,29 @@
+{
+  "providerId": "liftsell.com",
+  "providerName": "Liftsell",
+  "serviceId": "storefront",
+  "serviceName": "Liftsell storefront",
+  "version": 1,
+  "description": "Connect a subdomain to a Liftsell store and verify ownership.",
+  "hostRequired": true,
+  "syncBlock": false,
+  "syncPubKeyDomain": "liftsell.com",
+  "logoUrl": "https://liftsell.com/liftsell/icon.svg",
+  "variableDescription": "%challenge% is the verification ID for this store address.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "edge.liftsell.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_liftsell",
+      "data": "liftsell=%challenge%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "liftsell="
+    }
+  ]
+}
