@@ -1,0 +1,33 @@
+{
+  "providerId": "framewise.web.id",
+  "providerName": "Framewise",
+  "serviceId": "site",
+  "serviceName": "Published site",
+  "version": 1,
+  "logoUrl": "https://framewise.web.id/framewise.svg",
+  "description": "Serves a site published with Framewise at your domain, and at www in front of it.",
+  "variableDescription": "%ip%: address of the server the site is on; %token%: code that proves the domain belongs to the owner of the project",
+  "syncBlock": false,
+  "syncPubKeyDomain": "framewise.web.id",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.fwise.ai.id",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_framewise",
+      "data": "framewise-%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
