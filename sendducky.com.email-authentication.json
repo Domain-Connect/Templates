@@ -3,9 +3,9 @@
   "providerName": "SendDucky",
   "serviceId": "email-authentication",
   "serviceName": "Sender domain authentication",
-  "description": "Verify a SendDucky sender domain and enable Amazon SES Easy DKIM signing.",
-  "variableDescription": "verification: SendDucky ownership token; dkim1selector, dkim2selector, dkim3selector: Easy DKIM selectors; dkimZone: the SES signing zone before .amazonses.com.",
-  "version": 1,
+  "description": "Verify a SendDucky sender domain, enable DKIM, and optionally configure a dedicated return path.",
+  "variableDescription": "verification: SendDucky ownership token; dkim1selector, dkim2selector, dkim3selector: Easy DKIM selectors; dkimZone: the SES signing zone before .amazonses.com. returnPathRegion: SES region for the optional returnPath group.",
+  "version": 2,
   "syncPubKeyDomain": "keys.sendducky.com",
   "syncRedirectDomain": "sendducky.com",
   "syncBlock": false,
@@ -16,10 +16,43 @@
       "data": "sendducky-verification=%verification%",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "sendducky-verification=",
+      "ttl": 3600,
+      "groupId": "identity"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1selector%._domainkey",
+      "pointsTo": "%dkim1selector%.%dkimZone%.amazonses.com.",
+      "ttl": 3600,
+      "groupId": "identity"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2selector%._domainkey",
+      "pointsTo": "%dkim2selector%.%dkimZone%.amazonses.com.",
+      "ttl": 3600,
+      "groupId": "identity"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3selector%._domainkey",
+      "pointsTo": "%dkim3selector%.%dkimZone%.amazonses.com.",
+      "ttl": 3600,
+      "groupId": "identity"
+    },
+    {
+      "groupId": "returnPath",
+      "type": "MX",
+      "host": "sendducky",
+      "pointsTo": "feedback-smtp.%returnPathRegion%.amazonses.com.",
+      "priority": 10,
       "ttl": 3600
     },
-    { "type": "CNAME", "host": "%dkim1selector%._domainkey", "pointsTo": "%dkim1selector%.%dkimZone%.amazonses.com.", "ttl": 3600 },
-    { "type": "CNAME", "host": "%dkim2selector%._domainkey", "pointsTo": "%dkim2selector%.%dkimZone%.amazonses.com.", "ttl": 3600 },
-    { "type": "CNAME", "host": "%dkim3selector%._domainkey", "pointsTo": "%dkim3selector%.%dkimZone%.amazonses.com.", "ttl": 3600 }
+    {
+      "groupId": "returnPath",
+      "type": "SPFM",
+      "host": "sendducky",
+      "spfRules": "include:amazonses.com"
+    }
   ]
 }
