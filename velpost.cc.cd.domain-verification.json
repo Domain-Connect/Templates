@@ -1,0 +1,22 @@
+
+{
+  "providerId": "velpost.cc.cd",
+  "providerName": "Velpost",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain Verification",
+  "version": 1,
+  "syncPubKeyDomain": "velpost.cc.cd",
+  "syncRedirectDomain": "velpost.cc.cd",
+  "syncBlock": false,
+  "description": "Verify domain ownership for Velpost email services.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_velpost",
+      "ttl": 3600,
+      "data": "velpost-%verificationToken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "velpost-"
+    }
+  ]
+}
