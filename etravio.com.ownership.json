@@ -1,0 +1,23 @@
+{
+  "providerId": "etravio.com",
+  "providerName": "Etravio",
+  "serviceId": "ownership",
+  "serviceName": "Verifica del dominio per Etravio",
+  "version": 2,
+  "logoUrl": "https://app.etravio.com/assets/logo.png",
+  "description": "Verifica che il dominio è tuo per collegarlo al sito web creato con Etravio. L'indirizzo del sito (ALIAS) si imposta a mano.",
+  "variableDescription": "verifyToken: identificativo del sito, accodato al prefisso etravio-app= del record di verifica.",
+  "syncPubKeyDomain": "etravio.com",
+  "syncRedirectDomain": "app.etravio.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_etravio-verify",
+      "data": "etravio-app=%verifyToken%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
