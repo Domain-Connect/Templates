@@ -1,0 +1,60 @@
+{
+    "providerId": "naizk.sa",
+    "providerName": "Naizk",
+    "serviceId": "website-email",
+    "serviceName": "Website and email",
+    "sharedServiceName": true,
+    "version": 1,
+    "logoUrl": "https://naizk.sa/uploads/naizk-logo.png",
+    "description": "Connects a domain to its website and its mailboxes",
+    "variableDescription": "ip: the address of the web and mail server; sender: the server that sends; selector and dkim: the key of the emails; policy: none, quarantine or reject",
+    "syncPubKeyDomain": "naizk.sa",
+    "syncRedirectDomain": "naizk.sa",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "host": "www",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "host": "mail",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mail.%fqdn%",
+            "priority": 0,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "a mx a:%sender%"
+        },
+        {
+            "type": "TXT",
+            "host": "%selector%._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkim%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=%policy%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All",
+            "essential": "OnApply"
+        }
+    ]
+}
