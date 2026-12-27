@@ -1,0 +1,26 @@
+{
+  "providerId": "machinence.io",
+  "providerName": "Machinence",
+  "serviceId": "website-email",
+  "serviceName": "Machinence website and business email",
+  "version": 1,
+  "logoUrl": "https://machinence.io/apple-touch-icon.png",
+  "description": "Connects a domain to a website built with Machinence (hosted on Vercel) and, optionally, its business email forwarding (ImprovMX). Group 'website' sets the website records; group 'email' sets the mail records.",
+  "variableDescription": "ip: the website's A record value and cname: its CNAME target, both from the customer's own Vercel project (for example 76.76.21.21 and a project-specific vercel-dns-017.com name); vercelverify: Vercel's ownership token (the part after vc-domain-verify=), only when Vercel asks for one.",
+  "syncBlock": false,
+  "sharedProviderName": true,
+  "syncPubKeyDomain": "domainconnect.machinence.io",
+  "syncRedirectDomain": "panel.machinence.io",
+  "hostRequired": false,
+  "records": [
+    { "groupId": "website", "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    { "groupId": "website", "type": "CNAME", "host": "www", "pointsTo": "%cname%", "ttl": 3600 },
+    { "groupId": "website", "type": "TXT", "host": "_vercel", "data": "vc-domain-verify=%vercelverify%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "vc-domain-verify=", "essential": "OnApply" },
+    { "groupId": "email", "type": "MX", "host": "@", "pointsTo": "mx1.improvmx.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "email", "type": "MX", "host": "@", "pointsTo": "mx2.improvmx.com", "priority": 20, "ttl": 3600 },
+    { "groupId": "email", "type": "SPFM", "host": "@", "spfRules": "include:spf.improvmx.com" },
+    { "groupId": "email", "type": "CNAME", "host": "dkimprovmx1._domainkey", "pointsTo": "dkimprovmx1.improvmx.com", "ttl": 3600 },
+    { "groupId": "email", "type": "CNAME", "host": "dkimprovmx2._domainkey", "pointsTo": "dkimprovmx2.improvmx.com", "ttl": 3600 },
+    { "groupId": "email", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none;", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" }
+  ]
+}
