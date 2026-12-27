@@ -1,0 +1,22 @@
+{
+    "providerId": "kamileon.io",
+    "providerName": "Kamileon",
+    "serviceId": "room",
+    "serviceName": "Meeting room",
+    "version": 1,
+    "logoUrl": "https://kamileon.io/img/brand/logo.svg",
+    "description": "Opens a Kamileon meeting room on a subdomain of your own domain",
+    "variableDescription": "%client%: the name of the client's address at kamileon.io",
+    "syncBlock": false,
+    "syncPubKeyDomain": "kamileon.io",
+    "syncRedirectDomain": "kamileon.io",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%client%.kamileon.io",
+            "ttl": 3600
+        }
+    ]
+}
