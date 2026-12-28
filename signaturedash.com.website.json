@@ -1,0 +1,26 @@
+{
+  "providerId": "signaturedash.com",
+  "providerName": "Signature Dash",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://app.signaturedash.com/signaturedash-assets/brand/logo-light.svg",
+  "description": "Opens a Signature Dash website at the main address.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "signaturedash.com",
+  "syncRedirectDomain": "app.signaturedash.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "providerId": "signaturedash.com",
+  "providerName": "Signature Dash",
+  "serviceId": "setup",
+  "serviceName": "Domain setup",
+  "version": 1,
+  "logoUrl": "https://app.signaturedash.com/signaturedash-assets/brand/logo-light.svg",
+  "description": "Connects links, pages and email sending to a domain.",
+  "variableDescription": "verify: ownership code; dkim: end of the signing key's name; dkimkey: public half of the email signing key",
+  "syncBlock": false,
+  "syncPubKeyDomain": "signaturedash.com",
+  "syncRedirectDomain": "app.signaturedash.com",
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "@",
+      "data": "signaturedash-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "signaturedash-verify=",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "pages",
+      "type": "CNAME",
+      "host": "go",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "sd%dkim%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "sending",
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.ap-southeast-2.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "mailapps",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "mailapps",
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mail.signaturedash.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailapps",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.signaturedash.com",
+      "ttl": 3600
+    }
+  ]
+}
