@@ -1,0 +1,30 @@
+{
+  "providerId": "amplent.app",
+  "providerName": "Amplent",
+  "serviceId": "custom-domain",
+  "serviceName": "Amplent Custom Domain",
+  "version": 1,
+  "description": "Points a domain at a website or application made with Amplent",
+  "variableDescription": "target: the host that serves the domain; verification: proves who holds the domain",
+  "syncPubKeyDomain": "domainconnect.amplent.app",
+  "syncRedirectDomain": "console.amplent.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "groupId": "routing",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "groupId": "ownership",
+      "host": "_amplent",
+      "data": "amplent-verify=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "amplent-verify="
+    }
+  ]
+}
