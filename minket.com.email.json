@@ -1,0 +1,48 @@
+{
+  "providerId": "minket.com",
+  "providerName": "Minket",
+  "serviceId": "email",
+  "serviceName": "Email",
+  "version": 1,
+  "logoUrl": "https://minket.com/brand/mark.png",
+  "description": "Sends (and, when the owner turns it on, receives) email for the domain: one DKIM key, one CNAME for the bounce address, whose MX and SPF are on Minket's own host, and a DMARC record. Minket applies the dmarc group only when the domain has no DMARC record yet, and the inbound group only when receiving is on and no other MX is in place.",
+  "variableDescription": "dkim is the domain's public DKIM key in base64. bounce is the label of the bounce address (bounce by default). target is the label of Minket's bounce host for the sending region (bounces by default), always under minket.com. dmarc is the DMARC record's tags after v=DMARC1 that Minket proposes, such as p=none. region is the receiving region, such as us-east-1.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "minket.com",
+  "syncRedirectDomain": "minket.com",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "minket._domainkey",
+      "data": "p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "bounce",
+      "type": "CNAME",
+      "host": "%bounce%",
+      "pointsTo": "%target%.minket.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; %dmarc%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}
