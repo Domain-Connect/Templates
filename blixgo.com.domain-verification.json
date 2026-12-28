@@ -1,0 +1,21 @@
+{
+  "providerId": "blixgo.com",
+  "providerName": "Blixgo",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://blixgo.com/brand/symbol.svg",
+  "description": "Adds the TXT record that proves a domain belongs to a Blixgo account.",
+  "variableDescription": "token is the verification code shown in the Blixgo dashboard.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.blixgo.com",
+  "syncRedirectDomain": "app.blixgo.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_blixgo-verify",
+      "data": "blixgo-verify=%token%",
+      "ttl": 300
+    }
+  ]
+}
