@@ -1,0 +1,37 @@
+{
+  "providerId": "clickscloud.tech",
+  "providerName": "Clicks",
+  "serviceId": "orgdomain-io",
+  "serviceName": "Clicks apps on your domain (clickscloud.io edge)",
+  "version": 1,
+  "logoUrl": "https://clickscloud.tech/favicon.ico",
+  "description": "Proves you own the domain, sends every subdomain to your Clicks apps and lets Clicks issue one HTTPS certificate for all of them.",
+  "variableDescription": "verify: ownership token (hex); edge: your organization's edge label under clickscloud.io; acme: the certificate challenge label under clickscloud.io",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "clickscloud.tech",
+  "syncRedirectDomain": "console.clickscloud.tech,dev.clickscloud.tech",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_clicks-verify",
+      "data": "clicks-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "clicks-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "*",
+      "pointsTo": "%edge%.clickscloud.io",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%acme%.clickscloud.io",
+      "ttl": 3600
+    }
+  ]
+}
