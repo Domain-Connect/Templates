@@ -1,0 +1,29 @@
+{
+  "providerId": "linkchemy.com",
+  "providerName": "Linkchemy",
+  "serviceId": "custom-domain",
+  "serviceName": "Linkchemy custom domain",
+  "version": 1,
+  "logoUrl": "https://linkchemy.com/icon.svg",
+  "description": "Points a subdomain (for example go.yourbrand.com) at Linkchemy so your short links use it, and adds the TXT record that proves your organization owns it. Records already on that subdomain are replaced; your main domain, website and email are not changed.",
+  "variableDescription": "target: the Linkchemy hostname the subdomain points to (a CNAME target). ownership: the organization's ownership token; the record value is linkchemy-verify= followed by it.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "linkchemy.com",
+  "syncRedirectDomain": "dashboard.linkchemy.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_linkchemy",
+      "data": "linkchemy-verify=%ownership%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
