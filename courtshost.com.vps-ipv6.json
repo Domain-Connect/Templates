@@ -1,0 +1,20 @@
+{
+    "description": "Adds one AAAA record pointing the chosen host at the IPv6 address allocated to the user's VPS by the VPS Installer bot, so Nginx on that VPS can proxy the domain to the allocated Pterodactyl port. The IPv6 address is unique per VPS and passed as the ipv6 variable; the host is the apply URL host parameter (omitted at the apex).",
+    "logoUrl": "https://data.courtshost.com/logo.svg",
+    "providerId": "courtshost.com",
+    "providerName": "Courts",
+    "records": [
+        {
+            "host": "@",
+            "pointsTo": "%ipv6%",
+            "ttl": 3600,
+            "type": "AAAA"
+        }
+    ],
+    "serviceId": "vps-ipv6",
+    "serviceName": "VPS Installer IPv6 domain",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.courtshost.com",
+    "variableDescription": "%ipv6%: global IPv6 address allocated from the user's own VPS IPv6 prefix by the VPS Installer bot (e.g. 2a02:1234:5678:9abc::a1b2). It is the address Nginx listens on for this domain.",
+    "version": 1
+}
