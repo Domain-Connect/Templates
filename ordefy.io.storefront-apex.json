@@ -1,0 +1,28 @@
+{
+  "providerId": "ordefy.io",
+  "providerName": "Ordefy",
+  "version": 1,
+  "logoUrl": "https://www.ordefy.io/favicon.svg",
+  "syncPubKeyDomain": "domainconnect.ordefy.io",
+  "syncRedirectDomain": "ordefy.io",
+  "syncBlock": false,
+  "serviceId": "storefront-apex",
+  "serviceName": "Online store (root domain and www)",
+  "description": "Connects a root domain and its www alias to an Ordefy online store hosted on Vercel. Ordefy redirects www to the root domain. Other DNS services such as email are not configured by this template.",
+  "variableDescription": "%ipv4%: recommended IPv4 address returned by Vercel for the Ordefy hosting project and the root domain. %cname%: fully qualified recommended CNAME destination returned by Vercel for www on the same project. Values are resolved by Ordefy on the server, not supplied by merchants.",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ipv4%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cname%",
+      "ttl": 600
+    }
+  ]
+}
