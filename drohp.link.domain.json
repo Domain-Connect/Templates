@@ -1,0 +1,41 @@
+{
+  "providerId": "drohp.link",
+  "providerName": "Drohp",
+  "version": 1,
+  "logoUrl": "https://drohp.link/favicon.svg",
+  "syncPubKeyDomain": "drohp.link",
+  "syncRedirectDomain": "drohp.link",
+  "serviceId": "domain",
+  "serviceName": "Drohp website on your domain",
+  "description": "Points your domain and its www address to your Drohp app and proves the domain is yours. Mail records are left alone.",
+  "variableDescription": "verify: your Drohp workspace's ownership value (drohp-verify=…)",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_drohp",
+      "data": "drohp-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "drohp-verify="
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "149.248.211.176",
+      "ttl": 3600
+    },
+    {
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "2a09:8280:1::273:fc26:0",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.drohp.link",
+      "ttl": 3600
+    }
+  ]
+}
