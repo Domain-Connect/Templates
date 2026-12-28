@@ -1,0 +1,34 @@
+{
+  "providerId": "sendwithwink.com",
+  "providerName": "Wink",
+  "serviceId": "email-forge",
+  "serviceName": "Wink email sending (return path)",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "sendwithwink.com",
+  "syncRedirectDomain": "app.sendwithwink.com",
+  "logoUrl": "https://sendwithwink.com/primary.svg",
+  "description": "Authorizes Wink (sendwithwink.com) to send transactional email from the domain or subdomain given as host, for domains whose bounce and SPF records are delegated by CNAME: the DKIM key and the send and rsend return-path aliases. No DMARC, website or inbound mail records.",
+  "variableDescription": "dkimkey: the base64 DKIM public key issued for this domain, without its leading p=. send: the label before .rmta.net in the send alias (send.forge today). rsend: the label before .rmta.net in the rsend alias (rsend.forge today).",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "send",
+      "pointsTo": "%send%.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%rsend%.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}
