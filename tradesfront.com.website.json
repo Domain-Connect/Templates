@@ -1,0 +1,26 @@
+{
+    "providerId": "tradesfront.com",
+    "providerName": "Tradesfront",
+    "serviceId": "website",
+    "serviceName": "Tradesfront website",
+    "version": 1,
+    "logoUrl": "https://tradesfront.com/images/logo-espresso-mark.png",
+    "description": "Points your domain at the website Tradesfront built for you. Your email is not touched.",
+    "syncPubKeyDomain": "tradesfront.com",
+    "syncRedirectDomain": "app.tradesfront.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "sites.tradesfrontmarketing.com",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "sites.tradesfrontmarketing.com",
+            "ttl": 3600
+        }
+    ]
+}
