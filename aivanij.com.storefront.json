@@ -1,0 +1,24 @@
+{
+  "providerId": "aivanij.com",
+  "providerName": "AiVanij",
+  "serviceId": "storefront",
+  "serviceName": "AiVanij Online Storefront",
+  "version": 1,
+  "logoUrl": "https://aivanij.com/favicon.ico",
+  "description": "Connects your custom domain to your AiVanij online store.",
+  "syncPubKeyDomain": "aivanij.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "shops.aivanij.com",
+      "ttl": 600
+    }
+  ]
+}
