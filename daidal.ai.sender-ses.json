@@ -1,0 +1,44 @@
+{
+  "providerId": "daidal.ai",
+  "providerName": "Daidal",
+  "serviceId": "sender-ses",
+  "serviceName": "Daidal email sending",
+  "version": 1,
+  "logoUrl": "https://daidal.ai/logo.svg",
+  "description": "Lets a Daidal workspace send email from the applied domain or host through Amazon SES in eu-north-1: three DKIM records, and the MX and SPF of the return path at the bounce subdomain. The MX and SPF of the applied domain itself are never touched. Daidal offers this template only when no other service holds an MX or a CNAME at the bounce subdomain.",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: the DKIM tokens Amazon SES issued for this domain. %zone%: the Amazon SES signing zone without its amazonses.com suffix, dkim or dkim.eu-north-1.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "daidal.ai",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.%zone%.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.%zone%.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.%zone%.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.eu-north-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}
