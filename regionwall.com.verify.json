@@ -1,0 +1,19 @@
+{
+  "providerId": "regionwall.com",
+  "providerName": "Regionwall",
+  "serviceId": "verify",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "description": "Verifies domain ownership for Regionwall. Your website is not affected.",
+  "variableDescription": "%token%: the verification code Regionwall issued for this domain",
+  "logoUrl": "https://regionwall.com/icon.svg",
+  "syncPubKeyDomain": "regionwall.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_regionwall",
+      "data": "regionwall-verify=%token%",
+      "ttl": 3600
+    }
+  ]
+}
