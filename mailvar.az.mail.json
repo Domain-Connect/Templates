@@ -1,0 +1,56 @@
+{
+  "providerId": "mailvar.az",
+  "providerName": "Mailvar",
+  "serviceId": "mail",
+  "serviceName": "Mailvar corporate email",
+  "version": 1,
+  "logoUrl": "https://mailvar.az/mailvar.svg",
+  "description": "Configure mail routing, sender authentication and email app discovery for a new domain using Mailvar.",
+  "variableDescription": "%selector% is the DKIM selector issued by Mailvar for this domain. %dkim% contains only the Base64-encoded RSA public key for that selector.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect-keys.mailvar.az",
+  "syncRedirectDomain": "console.mailvar.az",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.mailvar.az",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx"
+    },
+    {
+      "type": "TXT",
+      "host": "%selector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1;"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "essential": "OnApply",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1;"
+    },
+    {
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.mailvar.az",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mail.mailvar.az",
+      "ttl": 3600
+    }
+  ]
+}
