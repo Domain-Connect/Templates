@@ -1,0 +1,42 @@
+{
+  "providerId": "sendez.app",
+  "providerName": "Sendez",
+  "serviceId": "email-dmarc",
+  "serviceName": "Envío de correo con DMARC",
+  "version": 1,
+  "logoUrl": "https://sendez.app/logo.svg",
+  "description": "Registros para enviar correo con Sendez, con DMARC",
+  "variableDescription": "token: codigo que identifica la cuenta. dkim: selector y dominio de la firma.",
+  "syncPubKeyDomain": "sendez.app",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_sendez",
+      "data": "sendez-verify=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sendez-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "sendez1._domainkey",
+      "pointsTo": "%dkim%.dkim.iad1.oracleemaildelivery.com",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "iad1.rp",
+      "pointsTo": "iad1.rp.oracleemaildelivery.com",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
