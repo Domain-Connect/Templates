@@ -1,0 +1,20 @@
+{
+  "providerId": "laivy.co",
+  "providerName": "Laivy",
+  "serviceId": "agent-site-hosting",
+  "serviceName": "Laivy Agent Site",
+  "version": 1,
+  "description": "Connect a dedicated subdomain to your Laivy Agent Site for business information and customer actions.",
+  "logoUrl": "https://www.laivy.co/laivy-favicon.png",
+  "syncPubKeyDomain": "laivy.co",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%site%.web.app",
+      "ttl": 600
+    }
+  ],
+  "variableDescription": "%site% is the single Firebase Hosting site label assigned by Laivy. Laivy signs this value and the requested business hostname."
+}
