@@ -3,10 +3,10 @@
   "providerName": "Fanzava",
   "serviceId": "hub-domain",
   "serviceName": "Fanzava hub website",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://www.fanzava.com/favicon.svg",
-  "description": "Points a subdomain at a Fanzava hub: a CNAME to the hub's host, and the certificate validation TXT when Cloudflare asks for one.",
-  "variableDescription": "hubslug: the hub's subdomain on fanzava.com. dcvtoken: Cloudflare certificate validation value. Groups: route always; dcv only while the certificate is validated by TXT.",
+  "description": "Points a subdomain at a Fanzava hub with a CNAME to the hub's host.",
+  "variableDescription": "hubslug: the hub's subdomain on fanzava.com. Group: route.",
   "syncPubKeyDomain": "fanzava.com",
   "hostRequired": true,
   "records": [
@@ -16,14 +16,6 @@
       "pointsTo": "%hubslug%.fanzava.com",
       "ttl": 300,
       "groupId": "route"
-    },
-    {
-      "type": "TXT",
-      "host": "_acme-challenge",
-      "data": "%dcvtoken%",
-      "ttl": 300,
-      "groupId": "dcv",
-      "txtConflictMatchingMode": "All"
     }
   ]
 }
