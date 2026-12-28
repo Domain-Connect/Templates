@@ -3,7 +3,7 @@
   "providerName": "OSKOORA",
   "serviceId": "website",
   "serviceName": "Office website and client portal",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://app.oskoora.com/brand/oskora-icon-512.png",
   "description": "Connects a domain to an accounting office's website and client portal hosted on OSKOORA: an ownership TXT record and an A record to the hosting.",
   "variableDescription": "%token%: the 32-character ownership token OSKOORA issued for this domain",
@@ -23,7 +23,7 @@
     {
       "type": "A",
       "host": "@",
-      "pointsTo": "76.76.21.21",
+      "pointsTo": "159.69.222.214",
       "ttl": 3600
     }
   ]
