@@ -1,0 +1,18 @@
+{
+  "providerId": "slipnook.app",
+  "providerName": "Slipnook",
+  "serviceId": "customdomain",
+  "serviceName": "Your company's Slipnook address",
+  "version": 1,
+  "logoUrl": "https://slipnook.app/icon-192.png",
+  "description": "Opens Slipnook at your company's own web address and proves the domain is yours.",
+  "variableDescription": "token: the proof code Slipnook shows the company's admin",
+  "syncBlock": false,
+  "syncPubKeyDomain": "slipnook.app",
+  "syncRedirectDomain": "app.slipnook.app",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "receipt-scanner-bae41.web.app", "ttl": 3600 },
+    { "type": "TXT", "host": "_slipnook", "data": "slipnook=%token%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "slipnook=" }
+  ]
+}
