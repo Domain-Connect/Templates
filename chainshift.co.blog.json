@@ -1,0 +1,32 @@
+{
+  "providerId": "chainshift.co",
+  "providerName": "Chainshift",
+  "serviceId": "blog",
+  "serviceName": "Chainshift Blog",
+  "version": 1,
+  "description": "Connects a subdomain to a Chainshift blog",
+  "variableDescription": "workspace: blog workspace host label, token: domain ownership token, dcv: certificate validation delegation ID",
+  "syncPubKeyDomain": "chainshift.co",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%workspace%.chainshift.co",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_chainshift-verify",
+      "data": "%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%fqdn%.%dcv%.dcv.cloudflare.com",
+      "ttl": 3600
+    }
+  ]
+}
