@@ -1,0 +1,30 @@
+{
+    "providerId": "hostingless.net",
+    "providerName": "HostingLess",
+    "serviceId": "website",
+    "serviceName": "HostingLess Websites",
+    "version": 1,
+    "logoUrl": "https://hostingless.net/favicon.svg",
+    "description": "Connect a custom domain to a HostingLess website and verify domain ownership.",
+    "variableDescription": "%token% is the 64-character hexadecimal ownership token issued by HostingLess for this hostname.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.hostingless.net",
+    "syncRedirectDomain": "panel.hostingless.net",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "dns.hostingless.site",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_hl-verify",
+            "data": "hl-verify=%token%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "hl-verify=",
+            "ttl": 3600
+        }
+    ]
+}
