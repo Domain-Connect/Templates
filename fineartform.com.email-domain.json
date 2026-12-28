@@ -1,0 +1,29 @@
+{
+  "providerId": "fineartform.com",
+  "providerName": "Fine Art Form",
+  "serviceId": "email-domain",
+  "serviceName": "Send from your own domain",
+  "version": 1,
+  "logoUrl": "https://www.fineartform.com/static/images/brand/icon-faf.png",
+  "description": "Lets Fine Art Form send your newsletters from an address at your domain. Adds two records. Your website and your email stay as they are.",
+  "variableDescription": "faflabel: the first part of the name that this domain's first record points to.",
+  "syncPubKeyDomain": "fineartform.com",
+  "syncRedirectDomain": "fineartform.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "sharedServiceName": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "fineartform._domainkey",
+      "pointsTo": "%faflabel%.dkim.fineart.studio",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "fineartform",
+      "pointsTo": "bounce.fineart.studio",
+      "ttl": 3600
+    }
+  ]
+}
