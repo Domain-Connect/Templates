@@ -1,0 +1,33 @@
+{
+  "providerId": "jeshstack.com",
+  "providerName": "JeShStack",
+  "serviceId": "store",
+  "serviceName": "JeShStack Online Store",
+  "version": 1,
+  "logoUrl": "https://jeshstack.com/icons/icon-192.png",
+  "description": "Connect your custom domain to your JeShStack online store with automatic SSL.",
+  "variableDescription": "%verifyToken%: Unique domain ownership verification token",
+  "syncPubKeyDomain": "jeshstack.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_jeshstack-verify",
+      "data": "jeshstack-verify=%verifyToken%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "195.35.6.253",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 300
+    }
+  ]
+}
