@@ -3,7 +3,7 @@
   "providerName": "OSKOORA",
   "serviceId": "website-host",
   "serviceName": "Office website and client portal (sub-domain, e.g. www)",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://app.oskoora.com/brand/oskora-icon-512.png",
   "description": "Connects a sub-domain (e.g. www) to an accounting office's website and client portal hosted on OSKOORA: an ownership TXT record and a CNAME to the hosting.",
   "variableDescription": "%token%: the 32-character ownership token OSKOORA issued for this domain",
@@ -23,7 +23,7 @@
     {
       "type": "CNAME",
       "host": "@",
-      "pointsTo": "cname.vercel-dns.com",
+      "pointsTo": "entry.oskoora.com",
       "ttl": 3600
     }
   ]
