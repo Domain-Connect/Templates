@@ -1,0 +1,29 @@
+{
+  "providerId": "webyak.app",
+  "providerName": "Webyak",
+  "serviceId": "subdomain",
+  "serviceName": "Website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://dash.webyak.app/icon.svg",
+  "description": "Opens a site made in Webyak at one name of a domain and shows that the name belongs to its owner",
+  "variableDescription": "slug: the name of the site at webyak.app. site: the id of the site.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "webyak.app",
+  "syncRedirectDomain": "dash.webyak.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_webyak",
+      "data": "webyak-site=%site%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%slug%.webyak.app",
+      "ttl": 3600
+    }
+  ]
+}
