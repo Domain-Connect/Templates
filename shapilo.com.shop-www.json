@@ -3,9 +3,9 @@
     "providerName": "Shapilo",
     "serviceId": "shop-www",
     "serviceName": "Shapilo e-shop",
-    "version": 1,
+    "version": 2,
     "logoUrl": "https://shapilo.com/assets/shapilo/logo-shapilo.svg",
-    "description": "Connects a domain to a Shapilo e-shop: the shop runs on the www address, the bare domain is redirected to it by the DNS provider, and HTTPS is issued automatically.",
+    "description": "Connects a domain to a Shapilo e-shop: the shop runs on the www address, the bare domain is redirected to it by Shapilo, and HTTPS is issued automatically.",
     "variableDescription": "dcv: the Cloudflare DCV delegation id of the e-shop's zone",
     "syncBlock": false,
     "syncPubKeyDomain": "shapilo.com",
@@ -25,9 +25,10 @@
             "ttl": 3600
         },
         {
-            "type": "REDIR301",
+            "type": "A",
             "host": "@",
-            "target": "https://www.%fqdn%"
+            "pointsTo": "193.182.128.43",
+            "ttl": 3600
         }
     ]
 }
