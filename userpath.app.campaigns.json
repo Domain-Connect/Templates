@@ -3,34 +3,40 @@
     "providerName": "UserPath",
     "serviceId": "campaigns",
     "serviceName": "Campaign email",
-    "version": 1,
+    "version": 2,
     "logoUrl": "https://userpath.app/assets/favicon.svg",
-    "description": "Sets up two subdomains of the customer's domain for UserPath email campaigns: news.<domain> sends them (a DKIM key, and a CNAME that makes it its own bounce domain) and link.<domain> carries their links (a CNAME to the click-tracking host, which serves it over HTTPS). Apply it at the domain the subdomains go under. Both CNAMEs must not be proxied.",
-    "variableDescription": "dkimselector: the DKIM selector UserPath's mail (SparkPost) generated for this domain (letters and digits, like scph1026); dkimkey: that selector's 2048-bit RSA public key, base64 (the p= of the DKIM record)",
+    "description": "Sets up two subdomains of the customer's domain for UserPath email campaigns: news.<domain> sends them (two DKIM CNAMEs and a bounce CNAME at mail.news.<domain>, all to UserPath's mail service) and link.<domain> carries their links (a CNAME to the mail service's link host, which serves it over HTTPS). Apply it at the domain the subdomains go under. No CNAME may be proxied.",
+    "variableDescription": "domainlabel: the label UserPath's mail service gave this sending domain (lowercase letters, digits and dashes); its DKIM and bounce names sit under <domainlabel>.….mailset.cloud",
     "syncBlock": false,
     "syncPubKeyDomain": "userpath.app",
     "syncRedirectDomain": "userpath.app",
     "records": [
         {
             "groupId": "dkim",
-            "type": "TXT",
-            "host": "%dkimselector%._domainkey.news",
-            "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimkey%",
-            "ttl": 3600,
-            "txtConflictMatchingMode": "All"
-        },
-        {
             "type": "CNAME",
-            "groupId": "bounce",
-            "host": "news",
-            "pointsTo": "sparkpostmail.com",
+            "host": "ms1._domainkey.news",
+            "pointsTo": "%domainlabel%.ms1.dkim.mailset.cloud",
             "ttl": 3600
         },
         {
+            "groupId": "dkim",
             "type": "CNAME",
+            "host": "ms2._domainkey.news",
+            "pointsTo": "%domainlabel%.ms2.dkim.mailset.cloud",
+            "ttl": 3600
+        },
+        {
+            "groupId": "bounce",
+            "type": "CNAME",
+            "host": "mail.news",
+            "pointsTo": "%domainlabel%.bounces.mailset.cloud",
+            "ttl": 3600
+        },
+        {
             "groupId": "tracking",
+            "type": "CNAME",
             "host": "link",
-            "pointsTo": "v2.spgo.io",
+            "pointsTo": "links.mailset.cloud",
             "ttl": 3600
         }
     ]
