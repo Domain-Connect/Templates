@@ -1,0 +1,28 @@
+{
+  "providerId": "webx97.com",
+  "providerName": "WebX97",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://webx97.com/brand/2026/webx97-symbol.svg",
+  "description": "Points www to a WebX97 website and adds one ownership record. Email records are not changed.",
+  "variableDescription": "proof: the ownership code of this business for this domain",
+  "syncPubKeyDomain": "webx97.com",
+  "syncRedirectDomain": "app.webx97.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.webx97.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_webx97",
+      "data": "webx97-verify=%proof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "webx97-verify="
+    }
+  ]
+}
