@@ -1,0 +1,27 @@
+{
+  "providerId": "tuticketsite.com",
+  "providerName": "TuTicketSite",
+  "serviceId": "sitio",
+  "serviceName": "Sitio y entradas",
+  "version": 1,
+  "logoUrl": "https://tuticketsite.com/favicon.svg",
+  "description": "Connects the domain to the TuTicketSite website: www points to TuTicketSite and the bare domain redirects to www.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "tuticketsite.com",
+  "syncRedirectDomain": "app.tuticketsite.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "dominios.tuticketsite.com",
+      "ttl": 3600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}
