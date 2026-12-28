@@ -1,0 +1,48 @@
+{
+  "providerId": "hostcube.online",
+  "providerName": "HostCube",
+  "version": 1,
+  "logoUrl": "https://app.hostcube.online/logo.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "keys.hostcube.online",
+  "syncRedirectDomain": "app.hostcube.online",
+  "serviceId": "mail",
+  "serviceName": "HostCube Mail",
+  "description": "Route mail to HostCube and configure authenticated sending. Review existing MX changes before approval.",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.hostcube.online",
+      "priority": 10,
+      "ttl": 600,
+      "groupId": "mail"
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "ip4:153.79.230.131",
+      "groupId": "mail"
+    },
+    {
+      "type": "TXT",
+      "host": "hostcube._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimKey%",
+      "ttl": 600,
+      "groupId": "mail",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 600,
+      "groupId": "dmarc",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ],
+  "hostRequired": false,
+  "variableDescription": "dkimKey: Base64-encoded RSA public key generated for this domain by HostCube."
+}
