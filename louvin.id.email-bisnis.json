@@ -1,0 +1,50 @@
+{
+  "description": "Sets up Louvin business email on the customer's domain: inbound mail to Louvin, SPF authorisation for the Louvin mail server, the per-domain DKIM signing key, and an optional DMARC monitoring record. Applying the email group replaces existing MX records, so inbound mail moves to Louvin.",
+  "logoUrl": "https://louvin.id/logo-domain-connect.svg",
+  "providerId": "louvin.id",
+  "providerName": "Louvin.id",
+  "records": [
+    {
+      "essential": "Always",
+      "groupId": "email",
+      "host": "@",
+      "pointsTo": "mail.louvin.id",
+      "priority": 10,
+      "ttl": 3600,
+      "type": "MX"
+    },
+    {
+      "essential": "Always",
+      "groupId": "email",
+      "host": "@",
+      "spfRules": "ip4:217.216.146.252",
+      "ttl": 3600,
+      "type": "SPFM"
+    },
+    {
+      "data": "v=DKIM1; k=rsa; p=%dkimpublickey%",
+      "essential": "Always",
+      "groupId": "email",
+      "host": "%dkimselector%._domainkey",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "type": "TXT"
+    },
+    {
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@louvin.id",
+      "essential": "OnApply",
+      "groupId": "dmarc",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "type": "TXT"
+    }
+  ],
+  "serviceId": "email-bisnis",
+  "serviceName": "Louvin Email Bisnis",
+  "syncPubKeyDomain": "domainconnect.louvin.id",
+  "syncRedirectDomain": "my.louvin.id",
+  "variableDescription": "%dkimselector%: the per-domain DKIM selector minted by Louvin for this domain (for example louvinabc123). %dkimpublickey%: the base64 RSA public key for that selector, without the v=DKIM1 prefix. Both are minted per domain by Louvin and cannot be pre-filled.",
+  "version": 1
+}
