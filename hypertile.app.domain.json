@@ -1,0 +1,29 @@
+{
+  "providerId": "hypertile.app",
+  "providerName": "Hypertile",
+  "serviceId": "domain",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "logoUrl": "https://hypertile.app/icon.svg",
+  "description": "Opens your Hypertile app from a subdomain of your own.",
+  "variableDescription": "instance: the name of your app on hypertile.app; token: the code that proves the domain is yours",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hypertile.app",
+  "syncRedirectDomain": "hypertile.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%instance%.hypertile.app",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_hypertile",
+      "data": "hypertile=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
