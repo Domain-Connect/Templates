@@ -1,0 +1,20 @@
+{
+  "providerId": "bukkii.ai",
+  "providerName": "Bukkii",
+  "serviceId": "booking-subdomain",
+  "serviceName": "Bukkii booking page",
+  "version": 1,
+  "logoUrl": "https://www.bukkii.ai/assets/bukkii-logo.svg",
+  "description": "Points a subdomain (for example book.yoursalon.com) at your Bukkii online booking page.",
+  "syncPubKeyDomain": "bukkii.ai",
+  "syncRedirectDomain": "bukkii.ai,bukkii.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}
