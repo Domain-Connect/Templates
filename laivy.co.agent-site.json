@@ -1,0 +1,14 @@
+{
+  "providerId": "laivy.co",
+  "providerName": "Laivy",
+  "serviceId": "agent-site",
+  "serviceName": "Laivy Agent Site",
+  "version": 1,
+  "description": "Connect a dedicated subdomain to your Laivy Agent Site for business information and customer actions.",
+  "logoUrl": "https://www.laivy.co/laivy-favicon.png",
+  "syncPubKeyDomain": "laivy.co",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "ghs.googlehosted.com", "ttl": 600 }
+  ]
+}
