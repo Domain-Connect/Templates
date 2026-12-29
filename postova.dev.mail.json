@@ -1,0 +1,19 @@
+{
+  "providerId": "postova.dev",
+  "providerName": "Postova",
+  "serviceId": "mail",
+  "serviceName": "Sending domain",
+  "version": 1,
+  "logoUrl": "https://postova.dev/icon.svg",
+  "description": "Lets a domain send email through Postova: DKIM signing, a bounce (MAIL FROM) subdomain with its MX and SPF records, and a starting DMARC policy.",
+  "variableDescription": "selector is the name of the DKIM key Postova signs the domain's mail with, for example pv1; region is the sending region, for example us-east-1.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "postova.dev",
+  "syncRedirectDomain": "postova.dev",
+  "records": [
+    { "groupId": "dkim", "type": "CNAME", "host": "%selector%._domainkey", "pointsTo": "%selector%.dkim.postova.dev", "ttl": 3600 },
+    { "groupId": "mailfrom", "type": "MX", "host": "send", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "mailfrom", "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com", "ttl": 3600 },
+    { "groupId": "dmarc", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none;", "ttl": 3600, "essential": "OnApply", "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1" }
+  ]
+}
