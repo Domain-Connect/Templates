@@ -1,0 +1,30 @@
+{
+  "providerId": "thestacc.com",
+  "providerName": "theStacc",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://thestacc.com/favicon.svg",
+  "description": "Points a subdomain such as www at the customer's theStacc website and lets its certificate be issued and renewed. No other record is changed.",
+  "variableDescription": "No custom variables. host is the subdomain to connect, such as www. The bare domain is not supported (hostRequired).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.thestacc.com",
+  "syncRedirectDomain": "app.thestacc.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "certificate",
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%fqdn%.e06bf6aad33ed988.dcv.cloudflare.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "website",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.thestaccsites.com",
+      "ttl": 3600
+    }
+  ]
+}
