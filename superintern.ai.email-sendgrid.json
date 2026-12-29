@@ -1,0 +1,40 @@
+{
+  "providerId": "superintern.ai",
+  "providerName": "SuperIntern",
+  "serviceId": "email-sendgrid",
+  "serviceName": "SuperIntern email through SendGrid",
+  "version": 1,
+  "logoUrl": "https://www.superintern.ai/apple-touch-icon.png",
+  "description": "Lets a business's SuperIntern account send its emails from this domain through the business's own SendGrid account. Only approve it if you started it in SuperIntern yourself. One TXT record, _superintern on the domain the emails come from, shows that the domain was added in this account. Three CNAME records let SendGrid send and sign. The domain's own mailboxes, MX, SPF and DMARC records are left alone.",
+  "variableDescription": "token: random value showing the domain was added in this SuperIntern account. selector: the three letters or digits this domain's DKIM names start with. account and cluster: the numbers in SendGrid's targets for the account (1234567 and 123 in u1234567.wl123.sendgrid.net).",
+  "syncPubKeyDomain": "superintern.ai",
+  "syncRedirectDomain": "app.superintern.ai,test-app.superintern.ai",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_superintern",
+      "data": "superintern-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "si-mail",
+      "pointsTo": "u%account%.wl%cluster%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%selector%._domainkey",
+      "pointsTo": "%selector%.domainkey.u%account%.wl%cluster%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%selector%2._domainkey",
+      "pointsTo": "%selector%2.domainkey.u%account%.wl%cluster%.sendgrid.net",
+      "ttl": 3600
+    }
+  ]
+}

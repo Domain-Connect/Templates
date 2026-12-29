@@ -1,0 +1,90 @@
+{
+  "providerId": "superintern.ai",
+  "providerName": "SuperIntern",
+  "serviceId": "email-mailgun",
+  "serviceName": "SuperIntern email through Mailgun",
+  "version": 1,
+  "logoUrl": "https://www.superintern.ai/apple-touch-icon.png",
+  "description": "Lets a business's SuperIntern account send its emails from this domain through Mailgun. Only approve it if you started it in SuperIntern yourself. One TXT record, _superintern on the domain the emails come from, shows that the domain was added in this account. The other records go on a name kept for sending (such as mail); the domain's own mailboxes, MX, SPF and DMARC records are left alone.",
+  "variableDescription": "token: random value showing the domain was added in this SuperIntern account. account and pool: the parts of Mailgun's DKIM target that differ per account (1a2b3c and 4 in 1a2b3c.dkim4). Groups: base always, plus us or eu for the region the Mailgun account is in.",
+  "syncPubKeyDomain": "superintern.ai",
+  "syncRedirectDomain": "app.superintern.ai,test-app.superintern.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "base",
+      "type": "TXT",
+      "host": "_superintern.%domain%.",
+      "data": "superintern-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "base",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:mailgun.org"
+    },
+    {
+      "groupId": "us",
+      "type": "CNAME",
+      "host": "pdk1._domainkey",
+      "pointsTo": "pdk1._domainkey.%account%.dkim%pool%.us.mgsend.org",
+      "ttl": 3600
+    },
+    {
+      "groupId": "us",
+      "type": "CNAME",
+      "host": "pdk2._domainkey",
+      "pointsTo": "pdk2._domainkey.%account%.dkim%pool%.us.mgsend.org",
+      "ttl": 3600
+    },
+    {
+      "groupId": "us",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mxa.mailgun.org",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "us",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mxb.mailgun.org",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "eu",
+      "type": "CNAME",
+      "host": "pdk1._domainkey",
+      "pointsTo": "pdk1._domainkey.%account%.dkim%pool%.eu.mgsend.org",
+      "ttl": 3600
+    },
+    {
+      "groupId": "eu",
+      "type": "CNAME",
+      "host": "pdk2._domainkey",
+      "pointsTo": "pdk2._domainkey.%account%.dkim%pool%.eu.mgsend.org",
+      "ttl": 3600
+    },
+    {
+      "groupId": "eu",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mxa.eu.mailgun.org",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "eu",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mxb.eu.mailgun.org",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}
