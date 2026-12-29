@@ -1,0 +1,24 @@
+{
+  "providerId": "gugab.com",
+  "providerName": "Gugab",
+  "serviceId": "quotes",
+  "serviceName": "Branded quote links",
+  "version": 1,
+  "syncPubKeyDomain": "gugab.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "quotes",
+      "pointsTo": "quote-edge.gugab.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_quote-verify.quotes",
+      "data": "quote-verify=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "quote-verify="
+    }
+  ]
+}

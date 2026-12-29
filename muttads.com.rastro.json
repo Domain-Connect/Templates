@@ -1,0 +1,20 @@
+{
+  "providerId": "muttads.com",
+  "providerName": "MuttAds",
+  "serviceId": "rastro",
+  "serviceName": "MuttAds tracking subdomain",
+  "version": 1,
+  "logoUrl": "https://muttads.com/img/app-512.png",
+  "description": "Points a subdomain of your domain to MuttAds, so the tracking pixel is served from your own address.",
+  "syncPubKeyDomain": "muttads.com",
+  "syncRedirectDomain": "muttads.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "rastro.muttads.com",
+      "ttl": 3600
+    }
+  ]
+}

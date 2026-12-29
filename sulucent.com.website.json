@@ -1,0 +1,38 @@
+{
+  "providerId": "sulucent.com",
+  "providerName": "Sulucent",
+  "serviceId": "website",
+  "serviceName": "Your Sulucent website",
+  "version": 1,
+  "logoUrl": "https://sulucent.com/brand/sulucent-mark.svg",
+  "description": "Points a domain and its www at the owner's website on Sulucent. It adds no email records.",
+  "variableDescription": "ip: the address for the domain itself (each site has its own); target: the name www points to; verify: the ownership value after vc-domain-verify=, only when the domain was used in another hosting account",
+  "syncBlock": false,
+  "syncPubKeyDomain": "sulucent.com",
+  "syncRedirectDomain": "sulucent.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

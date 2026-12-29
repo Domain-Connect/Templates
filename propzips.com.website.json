@@ -1,0 +1,14 @@
+{
+  "providerId": "propzips.com",
+  "providerName": "PropZips",
+  "serviceId": "website",
+  "serviceName": "Your brokerage website",
+  "version": 1,
+  "syncPubKeyDomain": "domainconnect.sites.propzips.com",
+  "syncRedirectDomain": "sites.propzips.com",
+  "description": "Points www at your hosted website and sends the bare domain to it",
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "%target%", "ttl": 3600 },
+    { "type": "REDIR301", "host": "@", "target": "https://www.%domain%" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "providerId": "cubixhosts.com",
+  "providerName": "Cubix Hosts",
+  "serviceId": "minecraft-server",
+  "serviceName": "Minecraft server address",
+  "version": 1,
+  "logoUrl": "https://cubixhosts.com/icon.svg",
+  "description": "Lets players join a Minecraft server hosted at Cubix Hosts with the customer's own domain, for example play.example.com. One CNAME record points _minecraft._tcp at the SRV record that Cubix keeps for the server, so the customer never has to change a node or a port.",
+  "variableDescription": "%server%: the address name of the server at Cubix Hosts, always one label under bycubix.com (e.g. friday-tradition)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cubixhosts.com",
+  "syncRedirectDomain": "cubixhosts.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "_minecraft._tcp",
+      "pointsTo": "_minecraft._tcp.%server%.bycubix.com",
+      "ttl": 3600
+    }
+  ]
+}
