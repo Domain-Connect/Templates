@@ -1,0 +1,19 @@
+{
+  "providerId": "maremma.io",
+  "providerName": "maremma",
+  "serviceId": "domain-verification",
+  "serviceName": "Email domain check",
+  "version": 1,
+  "description": "Adds one TXT record that proves your company owns this domain. It does not change your email or website.",
+  "variableDescription": "%token%: the check code maremma made for this company and domain",
+  "syncPubKeyDomain": "maremma.io",
+  "syncRedirectDomain": "maremma.io",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_maremma",
+      "data": "maremma-verify=%token%",
+      "ttl": 3600
+    }
+  ]
+}
