@@ -1,0 +1,32 @@
+{
+  "providerId": "aleenweb.com",
+  "providerName": "Aleen Link",
+  "serviceId": "custom-domain",
+  "serviceName": "Aleen Link custom domain",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "aleenweb.com",
+  "syncRedirectDomain": "link.aleenweb.com",
+  "description": "Connect the root and www names to an Aleen Link page. Existing website destinations at these two names may change.",
+  "variableDescription": "%token%: unique, server-generated ownership challenge for this binding attempt.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "connect.aleenweb.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "connect.aleenweb.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_aleen-link-verify",
+      "data": "aleen-link=%token%",
+      "ttl": 600
+    }
+  ]
+}
