@@ -1,0 +1,93 @@
+{
+  "providerId": "businessdash.us",
+  "providerName": "Business Dash",
+  "serviceId": "workspace",
+  "serviceName": "Website and email",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "businessdash.us",
+  "syncRedirectDomain": "businessdash.us",
+  "description": "Connects a domain's website and email to Business Dash.",
+  "variableDescription": "dkim1, dkim2, dkim3: email signing keys. mailfrom: subdomain for bounced mail. region: mail server region. sitetoken, wwwtoken: proof the domain is yours. sitetarget: where the website is served.",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "bounce",
+      "type": "MX",
+      "host": "%mailfrom%",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "%mailfrom%",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "siteproof",
+      "type": "TXT",
+      "host": "bd-site-verification",
+      "data": "bd-verify=%sitetoken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "bd-verify=",
+      "ttl": 3600
+    },
+    {
+      "groupId": "wwwproof",
+      "type": "TXT",
+      "host": "bd-site-verification.www",
+      "data": "bd-verify=%wwwtoken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "bd-verify=",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%sitetarget%",
+      "ttl": 3600
+    }
+  ]
+}
