@@ -1,0 +1,44 @@
+{
+  "providerId": "hostinstay.in",
+  "providerName": "HostInStay",
+  "serviceId": "email",
+  "serviceName": "HostInStay Email Delivery",
+  "version": 1,
+  "logoUrl": "https://hostinstay.in/logo.png",
+  "description": "Configure SPF, DKIM, MX and CNAME records to send transactional emails via HostInStay.",
+  "variableDescription": "dkimValue is the DKIM public key TXT value; mxHost is the regional SES feedback host.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dckey.hostinstay.in",
+  "syncRedirectDomain": "hostinstay.in",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "pointsTo": "%dkimValue%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "%mxHost%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "TXT",
+      "host": "send",
+      "pointsTo": "v=spf1 include:amazonses.com ~all",
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}
