@@ -1,0 +1,47 @@
+{
+    "providerId": "yousendit.io",
+    "providerName": "YouSendIt",
+    "serviceId": "sending-domain-managed",
+    "serviceName": "Email sending domain",
+    "version": 1,
+    "logoUrl": "https://yousendit.io/logo.svg",
+    "description": "Lets YouSendIt send email from your domain: DKIM signing keys, a custom MAIL FROM (bounce) address and, when the domain has none, a DMARC policy.",
+    "variableDescription": "label: the random name YouSendIt gave this domain in its own zone, dns.yousendit.io.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.yousendit.io",
+    "syncRedirectDomain": "yousendit.io",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "ysi._domainkey",
+            "pointsTo": "ysi.%label%.dns.yousendit.io",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "ysi2._domainkey",
+            "pointsTo": "ysi2.%label%.dns.yousendit.io",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mailfrom",
+            "type": "CNAME",
+            "host": "send",
+            "pointsTo": "send.%label%.dns.yousendit.io",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}
