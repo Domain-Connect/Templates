@@ -1,0 +1,19 @@
+{
+    "providerId": "sapt.ai",
+    "providerName": "Sapt",
+    "serviceId": "apex",
+    "serviceName": "Sapt root domain forwarding",
+    "version": 1,
+    "logoUrl": "https://sapt.ai/icon-512.png",
+    "description": "Send visitors from the bare domain to the shop's live www website over HTTPS. Preserve the page path and query string. This replaces the root web address and leaves www and mail records in place.",
+    "syncPubKeyDomain": "sapt.ai",
+    "syncRedirectDomain": "app.sapt.ai",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "15.204.153.36",
+            "ttl": 300
+        }
+    ]
+}
