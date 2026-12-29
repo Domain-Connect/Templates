@@ -58,7 +58,7 @@
       "groupId": "dmarc",
       "type": "TXT",
       "host": "_dmarc",
-      "data": "v=DMARC1; p=%dmarcpolicy%",
+      "data": "v=DMARC1; p=%dmarcpolicy%; sp=none",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1",
