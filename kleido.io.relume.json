@@ -1,0 +1,210 @@
+{
+    "providerId": "kleido.io",
+    "providerName": "Relume",
+    "serviceId": "relume",
+    "serviceName": "Relume",
+    "version": 1,
+    "logoUrl": "https://cdn.prod.website-files.com/6177739448baa66404ce1d9c/6a59a399fb4e8948af38850d_relume-logo.svg",
+    "description": "Connects a domain to Relume. Records are chosen per request from numbered groups, so one template fits whatever the service needs.",
+    "variableDescription": "Each group is one record: <group>host is its name relative to the domain (@ for the domain itself), then <group>ip (A, AAAA), <group>target (CNAME, MX), <group>value (TXT) or <group>rules (SPF). An MX group's priority is mpriority and its number as a letter: mprioritya for m1, mpriorityb for m2.",
+    "shared": true,
+    "sharedProviderName": true,
+    "sharedServiceName": true,
+    "syncPubKeyDomain": "kleido.io",
+    "syncRedirectDomain": "api.kleido.io",
+    "multiInstance": true,
+    "records": [
+        {
+            "type": "A",
+            "groupId": "a1",
+            "host": "%a1host%",
+            "pointsTo": "%a1ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "groupId": "a2",
+            "host": "%a2host%",
+            "pointsTo": "%a2ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "groupId": "a3",
+            "host": "%a3host%",
+            "pointsTo": "%a3ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "groupId": "a4",
+            "host": "%a4host%",
+            "pointsTo": "%a4ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "groupId": "a5",
+            "host": "%a5host%",
+            "pointsTo": "%a5ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "AAAA",
+            "groupId": "x1",
+            "host": "%x1host%",
+            "pointsTo": "%x1ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "AAAA",
+            "groupId": "x2",
+            "host": "%x2host%",
+            "pointsTo": "%x2ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "AAAA",
+            "groupId": "x3",
+            "host": "%x3host%",
+            "pointsTo": "%x3ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "AAAA",
+            "groupId": "x4",
+            "host": "%x4host%",
+            "pointsTo": "%x4ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "AAAA",
+            "groupId": "x5",
+            "host": "%x5host%",
+            "pointsTo": "%x5ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "c1",
+            "host": "%c1host%",
+            "pointsTo": "%c1target%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "c2",
+            "host": "%c2host%",
+            "pointsTo": "%c2target%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "c3",
+            "host": "%c3host%",
+            "pointsTo": "%c3target%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "c4",
+            "host": "%c4host%",
+            "pointsTo": "%c4target%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "c5",
+            "host": "%c5host%",
+            "pointsTo": "%c5target%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "groupId": "t1",
+            "host": "%t1host%",
+            "data": "%t1value%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "groupId": "t2",
+            "host": "%t2host%",
+            "data": "%t2value%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "groupId": "t3",
+            "host": "%t3host%",
+            "data": "%t3value%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "groupId": "t4",
+            "host": "%t4host%",
+            "data": "%t4value%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "groupId": "t5",
+            "host": "%t5host%",
+            "data": "%t5value%",
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "groupId": "m1",
+            "host": "%m1host%",
+            "pointsTo": "%m1target%",
+            "priority": "%mprioritya%",
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "groupId": "m2",
+            "host": "%m2host%",
+            "pointsTo": "%m2target%",
+            "priority": "%mpriorityb%",
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "groupId": "m3",
+            "host": "%m3host%",
+            "pointsTo": "%m3target%",
+            "priority": "%mpriorityc%",
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "groupId": "m4",
+            "host": "%m4host%",
+            "pointsTo": "%m4target%",
+            "priority": "%mpriorityd%",
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "groupId": "m5",
+            "host": "%m5host%",
+            "pointsTo": "%m5target%",
+            "priority": "%mprioritye%",
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "groupId": "s1",
+            "host": "%s1host%",
+            "spfRules": "%s1rules%"
+        },
+        {
+            "type": "SPFM",
+            "groupId": "s2",
+            "host": "%s2host%",
+            "spfRules": "%s2rules%"
+        }
+    ]
+}
