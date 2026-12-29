@@ -4,6 +4,7 @@
   "serviceId": "monitor-verification",
   "serviceName": "Domain ownership verification",
   "version": 1,
+  "logoUrl": "https://hidemyad.com/hma-full.png",
   "description": "Verify control of a domain for website availability monitoring. Adds only a verification TXT record; does not change traffic routing.",
   "variableDescription": "VERIFICATION_TOKEN: the random hexadecimal verification challenge issued by HideMyAd, excluding the fixed hidemyad-monitor-verification= prefix.",
   "syncBlock": false,
