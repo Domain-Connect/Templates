@@ -1,0 +1,35 @@
+{
+  "providerId": "flannelcrm.com",
+  "providerName": "FlannelCRM",
+  "serviceId": "website",
+  "serviceName": "Business website",
+  "version": 1,
+  "logoUrl": "https://app.flannelcrm.com/flannel-mark.svg",
+  "description": "Shows your FlannelCRM website at your own domain.",
+  "variableDescription": "code: proves which FlannelCRM business owns the domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "flannelcrm.com",
+  "syncRedirectDomain": "app.flannelcrm.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "216.24.57.1",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "handydesk-production.onrender.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_flannelcrm",
+      "data": "flannelcrm-site=%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "flannelcrm-site="
+    }
+  ]
+}
