@@ -1,0 +1,45 @@
+{
+  "providerId": "useinline.app",
+  "providerName": "Inline",
+  "serviceId": "main-domain",
+  "serviceName": "Inline for your main domain",
+  "version": 1,
+  "logoUrl": "https://useinline.app/favicon.svg",
+  "description": "Points a main domain, such as example.com, at Inline. The group 'prove' shows who owns the domain and allows a certificate, without changing where it points. The group 'switch' then points it at Inline. Only 'switch' is used for a domain that Inline forwards to its www address.",
+  "variableDescription": "room: the ID of the waiting room. ownership: a code that shows Inline's network that the domain may be served.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "useinline.app",
+  "syncRedirectDomain": "useinline.app",
+  "records": [
+    {
+      "groupId": "prove",
+      "type": "TXT",
+      "host": "_inline",
+      "data": "inline-verify=%room%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 300
+    },
+    {
+      "groupId": "prove",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 300
+    },
+    {
+      "groupId": "prove",
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%domain%.394d41af0649a803.dcv.cloudflare.com",
+      "ttl": 300
+    },
+    {
+      "groupId": "switch",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "169.155.54.243",
+      "ttl": 300
+    }
+  ]
+}
