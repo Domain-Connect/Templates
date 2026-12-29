@@ -6,7 +6,7 @@
   "version": 1,
   "logoUrl": "https://hub.365ui.com/favicon.svg",
   "description": "Publishes the DNS records a domain needs to send email with 365UI Mail: DKIM, a custom MAIL FROM with SPF, the ownership record and a DMARC policy.",
-  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: Amazon SES Easy DKIM tokens; %region%: Amazon SES region of the MAIL FROM feedback server; %verificationtoken%: proof that a 365UI workspace may send for the domain",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: Amazon SES Easy DKIM tokens; %region%: Amazon SES region of the MAIL FROM feedback server; %verificationtoken%: proof that a 365UI workspace may send for the domain; %dmarcpolicy%: none, or quarantine for a domain that sends no other mail",
   "syncPubKeyDomain": "domainconnect.365ui.com",
   "syncRedirectDomain": "hub.365ui.com",
   "records": [
@@ -58,7 +58,7 @@
       "groupId": "dmarc",
       "type": "TXT",
       "host": "_dmarc",
-      "data": "v=DMARC1; p=none",
+      "data": "v=DMARC1; p=%dmarcpolicy%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1",
