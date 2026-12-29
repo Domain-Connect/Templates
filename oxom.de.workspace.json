@@ -1,0 +1,36 @@
+{
+  "providerId": "oxom.de",
+  "providerName": "OXOM",
+  "serviceId": "workspace",
+  "serviceName": "Workspace Domain",
+  "version": 1,
+  "logoUrl": "https://app.oxom.de/oxom-wordmark-dark.svg",
+  "description": "Runs an OXOM workspace on a subdomain, including sign-in",
+  "variableDescription": "code: 32 hex characters identifying the OXOM workspace that owns the domain",
+  "syncPubKeyDomain": "domainconnect.oxom.de",
+  "syncRedirectDomain": "app.oxom.de",
+  "hostRequired": true,
+  "multiInstance": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "apps.oxom.de",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "clerk",
+      "pointsTo": "frontend-api.clerk.services",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_oxom",
+      "data": "oxom-verify=%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "oxom-verify="
+    }
+  ]
+}
