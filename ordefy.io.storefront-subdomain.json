@@ -1,15 +1,15 @@
 {
   "providerId": "ordefy.io",
   "providerName": "Ordefy",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://www.ordefy.io/favicon.svg",
   "syncPubKeyDomain": "domainconnect.ordefy.io",
   "syncRedirectDomain": "ordefy.io",
   "syncBlock": false,
   "serviceId": "storefront-subdomain",
   "serviceName": "Online store (subdomain)",
-  "description": "Connects a chosen subdomain to an Ordefy online store hosted on Vercel, preserving the existing root website. The host parameter selects the subdomain; other records such as email are not configured by this template.",
-  "variableDescription": "%cname%: fully qualified recommended CNAME destination returned by Vercel for the Ordefy hosting project and the requested subdomain. Resolved by Ordefy on the server, not supplied by merchants.",
+  "description": "Connects a chosen subdomain to an Ordefy online store hosted on Vercel, preserving the existing root website. The host parameter selects the subdomain; a scoped ownership verification TXT record is added beneath it. Other DNS services such as email are not configured by this template.",
+  "variableDescription": "%cname%: fully qualified recommended CNAME destination returned by Vercel for the Ordefy hosting project and the requested subdomain. %ownership%: a unique 64-character lowercase hexadecimal ownership challenge issued by Ordefy for this connection attempt. Values are resolved by Ordefy on the server, not supplied by merchants.",
   "hostRequired": true,
   "records": [
     {
@@ -17,6 +17,15 @@
       "host": "@",
       "pointsTo": "%cname%",
       "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_ordefy-verify",
+      "data": "ordefy-verification=%ownership%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ordefy-verification=",
+      "essential": "OnApply"
     }
   ]
 }
