@@ -1,15 +1,15 @@
 {
   "providerId": "ordefy.io",
   "providerName": "Ordefy",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://www.ordefy.io/favicon.svg",
   "syncPubKeyDomain": "domainconnect.ordefy.io",
   "syncRedirectDomain": "ordefy.io",
   "syncBlock": false,
   "serviceId": "storefront-apex",
   "serviceName": "Online store (root domain and www)",
-  "description": "Connects a root domain and its www alias to an Ordefy online store hosted on Vercel. Ordefy redirects www to the root domain. Other DNS services such as email are not configured by this template.",
-  "variableDescription": "%ipv4%: recommended IPv4 address returned by Vercel for the Ordefy hosting project and the root domain. %cname%: fully qualified recommended CNAME destination returned by Vercel for www on the same project. Values are resolved by Ordefy on the server, not supplied by merchants.",
+  "description": "Connects a root domain and its www alias to an Ordefy online store hosted on Vercel and adds a scoped ownership verification TXT record. Ordefy redirects www to the root domain. Other DNS services such as email are not configured by this template.",
+  "variableDescription": "%ipv4%: recommended IPv4 address returned by Vercel for the Ordefy hosting project and the root domain. %cname%: fully qualified recommended CNAME destination returned by Vercel for www on the same project. %ownership%: a unique 64-character lowercase hexadecimal ownership challenge issued by Ordefy for this connection attempt. Values are resolved by Ordefy on the server, not supplied by merchants.",
   "hostRequired": false,
   "records": [
     {
@@ -23,6 +23,15 @@
       "host": "www",
       "pointsTo": "%cname%",
       "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_ordefy-verify",
+      "data": "ordefy-verification=%ownership%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ordefy-verification=",
+      "essential": "OnApply"
     }
   ]
 }
