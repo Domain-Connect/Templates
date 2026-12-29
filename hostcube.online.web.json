@@ -1,0 +1,30 @@
+{
+  "providerId": "hostcube.online",
+  "providerName": "HostCube",
+  "version": 1,
+  "logoUrl": "https://app.hostcube.online/logo.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "keys.hostcube.online",
+  "syncRedirectDomain": "app.hostcube.online",
+  "serviceId": "web",
+  "serviceName": "Connect a project",
+  "description": "Point a website to HostCube and verify ownership.",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "153.79.230.131",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_hostcube",
+      "data": "hostcube-verification=%verification%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hostcube-verification="
+    }
+  ],
+  "hostRequired": false,
+  "variableDescription": "verification: HostCube-generated random domain ownership challenge."
+}

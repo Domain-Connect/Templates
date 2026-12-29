@@ -1,0 +1,18 @@
+{
+  "providerId": "lamsabook.com",
+  "providerName": "Lamsa",
+  "serviceId": "apex",
+  "serviceName": "Connect a website domain",
+  "description": "Points the root domain at your Lamsa salon page. This replaces the existing website at this address.",
+  "version": 1,
+  "logoUrl": "https://lamsabook.com/brand/lamsa-mark.png",
+  "syncPubKeyDomain": "lamsabook.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%value%",
+      "ttl": 600
+    }
+  ]
+}

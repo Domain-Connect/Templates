@@ -1,0 +1,49 @@
+{
+  "providerId": "runmail.pro",
+  "providerName": "RunMail Pro",
+  "serviceId": "mail",
+  "serviceName": "Mail",
+  "version": 1,
+  "logoUrl": "https://app.runmail.pro/branding/logo.svg",
+  "description": "Set up RunMail Pro email sending for a domain: domain verification token, DKIM signing key, SPF authorisation and (when no DMARC record exists yet) a DMARC monitoring record.",
+  "variableDescription": "%verifyToken%: domain verification token; %dkimDate%: DKIM selector date (YYYYMMDD); %dkimKey%: DKIM public key (base64)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.runmail.pro",
+  "syncRedirectDomain": "app.runmail.pro",
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_runmail-verify",
+      "data": "rm-verify-%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "rm-verify-"
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "v1-rsa-%dkimDate%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "ip4:185.176.231.125 ip6:2a02:c207:2388:0538::1",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:postmaster@runmail.pro",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

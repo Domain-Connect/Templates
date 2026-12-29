@@ -3,50 +3,40 @@
     "providerName": "UserPath",
     "serviceId": "outreach",
     "serviceName": "Outreach email",
-    "version": 1,
+    "version": 2,
     "logoUrl": "https://userpath.app/assets/favicon.svg",
-    "description": "Sets up a subdomain of the customer's domain (applied with host, like host=team) to send and receive UserPath outreach email: a DKIM key, a bounce (return-path) CNAME at mail.<host> and MX records that bring replies back to UserPath. Apply it only with host set: the MX records take over the mail of whatever name it is applied to.",
-    "variableDescription": "dkimselector: the DKIM selector UserPath's mail (SparkPost) generated for this domain (letters and digits, like scph1026); dkimkey: that selector's 2048-bit RSA public key, base64 (the p= of the DKIM record)",
+    "description": "Sets up a subdomain of the customer's domain (applied with host, like host=hello) to send and receive UserPath outreach email: two DKIM CNAMEs and a bounce (return-path) CNAME at mail.<host> into UserPath's mail service, and an MX record that brings replies back to UserPath. Apply it only with host set: the MX record takes over the mail of whatever name it is applied to.",
+    "variableDescription": "domainlabel: the label UserPath's mail service gave this subdomain, the first label of its DKIM and bounce names under mailset.cloud (lowercase letters, digits and hyphens)",
     "syncBlock": false,
     "syncPubKeyDomain": "userpath.app",
     "syncRedirectDomain": "userpath.app",
     "records": [
         {
             "groupId": "dkim",
-            "type": "TXT",
-            "host": "%dkimselector%._domainkey",
-            "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimkey%",
-            "ttl": 3600,
-            "txtConflictMatchingMode": "All"
-        },
-        {
             "type": "CNAME",
+            "host": "ms1._domainkey",
+            "pointsTo": "%domainlabel%.ms1.dkim.mailset.cloud",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "ms2._domainkey",
+            "pointsTo": "%domainlabel%.ms2.dkim.mailset.cloud",
+            "ttl": 3600
+        },
+        {
             "groupId": "bounce",
+            "type": "CNAME",
             "host": "mail",
-            "pointsTo": "sparkpostmail.com",
+            "pointsTo": "%domainlabel%.bounces.mailset.cloud",
             "ttl": 3600
         },
         {
-            "type": "MX",
             "groupId": "inbound",
-            "host": "@",
-            "pointsTo": "rx1.sparkpostmail.com",
-            "priority": 10,
-            "ttl": 3600
-        },
-        {
             "type": "MX",
-            "groupId": "inbound",
             "host": "@",
-            "pointsTo": "rx2.sparkpostmail.com",
-            "priority": 10,
-            "ttl": 3600
-        },
-        {
-            "type": "MX",
-            "groupId": "inbound",
-            "host": "@",
-            "pointsTo": "rx3.sparkpostmail.com",
+            "pointsTo": "mx1.mailset.cloud",
             "priority": 10,
             "ttl": 3600
         }

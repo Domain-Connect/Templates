@@ -1,0 +1,19 @@
+{
+  "providerId": "bukkii.ai",
+  "providerName": "Bukkii",
+  "serviceId": "booking-apex",
+  "serviceName": "Bukkii booking page",
+  "version": 1,
+  "logoUrl": "https://www.bukkii.ai/assets/bukkii-logo.svg",
+  "description": "Points your domain (for example yoursalon.com) at your Bukkii online booking page.",
+  "syncPubKeyDomain": "bukkii.ai",
+  "syncRedirectDomain": "bukkii.ai,bukkii.app",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    }
+  ]
+}

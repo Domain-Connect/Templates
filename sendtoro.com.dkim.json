@@ -1,0 +1,22 @@
+{
+  "providerId": "sendtoro.com",
+  "providerName": "SendToro",
+  "serviceId": "dkim",
+  "serviceName": "Dominio de envío",
+  "version": 1,
+  "logoUrl": "https://sendtoro.com/assets/logo.svg",
+  "description": "Delega la firma DKIM del dominio en SendToro, para que las respuestas a las consultas salgan desde el dominio del cliente.",
+  "variableDescription": "token: identificador de la clave DKIM del dominio en SendToro.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "sendtoro.com",
+  "syncRedirectDomain": "app.sendtoro.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "sendtoro._domainkey",
+      "pointsTo": "%token%.dkim.sendtoro.com",
+      "ttl": 3600
+    }
+  ]
+}

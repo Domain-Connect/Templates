@@ -3,10 +3,10 @@
     "providerName": "Bravo",
     "serviceId": "storedomainapex",
     "serviceName": "Bravo online store (bare domain)",
-    "logoUrl": "https://usebravo.app/assets/bravo/logo/bravo-kite-horizontal.svg",
-    "version": 1,
-    "description": "For a merchant who enters their bare domain (for example brand.com): points www at their Bravo online store, adds the TXT record that proves www is theirs, and forwards the bare domain to https://www with a permanent redirect. Applied at the zone apex, without a host.",
-    "variableDescription": "token: the store's verification token for the www host, 32 hexadecimal characters, made by Bravo when the merchant adds the domain. Apply without host.",
+    "logoUrl": "https://usebravo.app/bravo-kite-horizontal.svg",
+    "version": 2,
+    "description": "For a merchant who enters their bare domain (for example brand.com), where the DNS provider can redirect: sets the same records as storedomain with host=shop, and forwards the bare domain to https://shop with a permanent redirect. Applied at the zone apex, without a host.",
+    "variableDescription": "token: the store's verification token for the shop host, 32 hexadecimal characters, made by Bravo when the merchant adds the domain. stores: the domain of Bravo's stores without .app, mybravo for live stores or mybravotest for our test stages. Apply without host. Groups: shop for the store, checkout for the checkout and the verification token, redirect for the bare domain.",
     "syncBlock": false,
     "syncPubKeyDomain": "domainconnect.usebravo.app",
     "syncRedirectDomain": "merchant.usebravo.app,merchant.dev.usebravo.app,merchant.stg.usebravo.app",
@@ -14,21 +14,31 @@
     "records": [
         {
             "type": "CNAME",
-            "host": "www",
-            "pointsTo": "stores.mybravo.app",
+            "groupId": "shop",
+            "host": "shop",
+            "pointsTo": "shops.%stores%.app",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "checkout",
+            "host": "bravo.shop",
+            "pointsTo": "shops.%stores%.app",
             "ttl": 3600
         },
         {
             "type": "TXT",
-            "host": "_bravo.www",
+            "groupId": "checkout",
+            "host": "_bravo.shop",
             "data": "bravo-verify=%token%",
             "txtConflictMatchingMode": "All",
             "ttl": 3600
         },
         {
             "type": "REDIR301",
+            "groupId": "redirect",
             "host": "@",
-            "target": "https://www.%fqdn%"
+            "target": "https://shop.%fqdn%"
         }
     ]
 }

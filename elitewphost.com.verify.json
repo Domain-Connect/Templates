@@ -1,0 +1,22 @@
+{
+  "providerId": "elitewphost.com",
+  "providerName": "EliteWPHost",
+  "serviceId": "verify",
+  "serviceName": "Website ownership verification",
+  "version": 1,
+  "logoUrl": "https://elitewphost.com/favicon.svg",
+  "description": "Verify the exact website hostname before connecting it to EliteWPHost. Website routing and mail records stay unchanged.",
+  "variableDescription": "token is the unique verification token for this site.",
+  "syncPubKeyDomain": "elitewphost.com",
+  "syncRedirectDomain": "app.elitewphost.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_elitewp",
+      "data": "elitewp-%token%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "elitewp-"
+    }
+  ]
+}

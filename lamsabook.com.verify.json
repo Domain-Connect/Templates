@@ -1,0 +1,20 @@
+{
+  "providerId": "lamsabook.com",
+  "providerName": "Lamsa",
+  "serviceId": "verify",
+  "serviceName": "Verify domain ownership",
+  "description": "Adds an ownership TXT record. Your website stays where it is.",
+  "version": 1,
+  "logoUrl": "https://lamsabook.com/brand/lamsa-mark.png",
+  "syncPubKeyDomain": "lamsabook.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_lamsa",
+      "data": "lamsa-verification=%value%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "lamsa-verification=",
+      "ttl": 600
+    }
+  ]
+}

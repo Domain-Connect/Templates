@@ -1,0 +1,19 @@
+{
+  "providerId": "lamsabook.com",
+  "providerName": "Lamsa",
+  "serviceId": "booking",
+  "serviceName": "Connect a subdomain",
+  "description": "Points this subdomain at your Lamsa salon page.",
+  "version": 1,
+  "hostRequired": true,
+  "logoUrl": "https://lamsabook.com/brand/lamsa-mark.png",
+  "syncPubKeyDomain": "lamsabook.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%value%",
+      "ttl": 600
+    }
+  ]
+}

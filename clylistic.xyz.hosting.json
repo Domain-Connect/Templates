@@ -3,11 +3,13 @@
   "providerName": "Synthient Cloud",
   "serviceId": "hosting",
   "serviceName": "Synthient Custom Domain",
-  "version": 1,
+  "version": 2,
+  "logoUrl": "https://cdn.antonyz.dev/synx-cloud/assets/logo.svg",
   "description": "Connects a custom domain or subdomain to a Synthient Cloud hosted container with CNAME routing and TXT ownership verification.",
   "variableDescription": "target: the container tunnel subdomain label (before .clylistic.xyz); verify: the hex ownership verification token",
   "syncBlock": false,
   "syncPubKeyDomain": "clylistic.xyz",
+  "syncRedirectDomain": "console.synxcloud.net",
   "hostRequired": true,
   "records": [
     {

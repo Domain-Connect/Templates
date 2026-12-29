@@ -1,0 +1,22 @@
+{
+    "providerId": "luckylanding.io",
+    "providerName": "Lucky Landing",
+    "serviceId": "checkout-domain",
+    "serviceName": "Checkout domain",
+    "version": 1,
+    "logoUrl": "https://luckylanding.io/email/blossom.png",
+    "description": "Opens a store's checkout on a subdomain of its own domain, such as checkout.example.com.",
+    "variableDescription": "target: the name that Lucky Landing gives to one store account for one subdomain. It is always below customers.luckylanding.io.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.luckylanding.io",
+    "syncRedirectDomain": "app.luckylanding.io",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%.customers.luckylanding.io",
+            "ttl": 3600
+        }
+    ]
+}

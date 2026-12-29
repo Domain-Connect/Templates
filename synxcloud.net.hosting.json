@@ -1,0 +1,29 @@
+{
+  "providerId": "synxcloud.net",
+  "providerName": "Synthient Cloud",
+  "serviceId": "hosting",
+  "serviceName": "Synthient Custom Domain",
+  "version": 1,
+  "logoUrl": "https://cdn.antonyz.dev/synx-cloud/assets/logo.svg",
+  "description": "Connects a custom domain or subdomain to a Synthient Cloud hosted container via synxcloud.net CNAME routing and TXT ownership verification.",
+  "variableDescription": "target: the synxcloud.net CNAME target label (e.g. cname for cname.synxcloud.net); verify: the hex ownership verification token",
+  "syncBlock": false,
+  "syncPubKeyDomain": "synxcloud.net",
+  "syncRedirectDomain": "console.synxcloud.net",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.synxcloud.net",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_synthient-verify",
+      "data": "synthient-verify=%verify%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 300
+    }
+  ]
+}

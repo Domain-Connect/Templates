@@ -1,0 +1,20 @@
+{
+  "providerId": "pomegranatesites.com",
+  "providerName": "Pomegranate Sites",
+  "serviceId": "website",
+  "serviceName": "Website hosting",
+  "version": 1,
+  "logoUrl": "https://www.pomegranatesites.com/mark.svg",
+  "description": "Connect the www address to a website hosted by Pomegranate Sites.",
+  "variableDescription": "%project% is the project name assigned by Pomegranate Sites.",
+  "syncPubKeyDomain": "pomegranatesites.com",
+  "syncRedirectDomain": "www.pomegranatesites.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%project%.connect.pomegranatesites.com",
+      "ttl": 300
+    }
+  ]
+}

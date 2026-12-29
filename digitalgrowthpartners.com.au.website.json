@@ -1,0 +1,24 @@
+{
+  "providerId": "digitalgrowthpartners.com.au",
+  "providerName": "Digital Growth Partners",
+  "serviceId": "website",
+  "serviceName": "DGP Website",
+  "version": 1,
+  "description": "Connect the website and its www address to Digital Growth Partners.",
+  "variableDescription": "ip is the website IPv4 address and target is the hosting destination for www.",
+  "syncPubKeyDomain": "digitalgrowthpartners.com.au",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}

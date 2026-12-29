@@ -1,0 +1,18 @@
+{
+  "providerId": "helium-seo.com",
+  "providerName": "Helium SEO",
+  "serviceId": "landing-pages",
+  "serviceName": "Helium Connect Landing Pages",
+  "version": 1,
+  "logoUrl": "https://helium-seo.com/wp-content/uploads/2024/05/Helium_Logo_Primary-Full-Light-BG.png",
+  "description": "Connect the go subdomain to HighLevel for Helium SEO.",
+  "syncPubKeyDomain": "dc.helium-seo.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "go",
+      "pointsTo": "sites.ludicrous.cloud",
+      "ttl": 3600
+    }
+  ]
+}

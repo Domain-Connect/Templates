@@ -1,0 +1,23 @@
+{
+  "providerId": "drohp.link",
+  "providerName": "Drohp",
+  "version": 1,
+  "logoUrl": "https://drohp.link/favicon.svg",
+  "syncPubKeyDomain": "drohp.link",
+  "syncRedirectDomain": "drohp.link",
+  "serviceId": "verify",
+  "serviceName": "Prove a domain is yours for Drohp",
+  "description": "Adds the record that proves to Drohp that the domain is yours. Nothing else changes.",
+  "variableDescription": "verify: your Drohp workspace's ownership value (drohp-verify=…)",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_drohp",
+      "data": "drohp-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "drohp-verify="
+    }
+  ]
+}
