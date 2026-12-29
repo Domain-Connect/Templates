@@ -1,0 +1,18 @@
+{
+  "providerId": "folkstats.com",
+  "providerName": "Folkstats",
+  "serviceId": "verify",
+  "serviceName": "Verify domain ownership",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "folkstats.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_folkstats",
+      "data": "folkstats=%proof%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
