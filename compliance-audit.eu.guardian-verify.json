@@ -1,0 +1,25 @@
+{
+  "providerId": "compliance-audit.eu",
+  "providerName": "Compliance Audit",
+  "serviceId": "guardian-verify",
+  "serviceName": "Domain Ownership Verification",
+  "version": 1,
+  "logoUrl": "https://app.compliance-audit.eu/icon-512.png",
+  "description": "Proves ownership of this domain to compliance-audit.eu by publishing a guardian-verify TXT record. The record contains only a verification token; it changes nothing about how your domain resolves or receives mail.",
+  "variableDescription": "txt=The guardian-verify ownership token issued to the account for this domain (full record value, prefixed guardian-verify=)",
+  "syncBlock": false,
+  "syncRedirectDomain": "app.compliance-audit.eu",
+  "syncPubKeyDomain": "compliance-audit.eu",
+  "hostRequired": false,
+  "multiInstance": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_guardian-verify",
+      "data": "%txt%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "guardian-verify="
+    }
+  ]
+}
