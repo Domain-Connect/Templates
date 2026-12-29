@@ -1,0 +1,19 @@
+{
+    "providerId": "hostbring.com",
+    "providerName": "HostBring",
+    "serviceId": "website",
+    "serviceName": "Website hosting",
+    "version": 1,
+    "logoUrl": "https://my.hostbring.com/brand/hostbring-icon.svg",
+    "description": "Connects a domain to website or WordPress hosting at HostBring.",
+    "variableDescription": "%ip%: IPv4 address of the hosting; %verify%: the ownership code from the HostBring client portal; %hostcode%: the hosting server's own signed ownership code (_simpledcver)",
+    "syncBlock": false,
+    "syncPubKeyDomain": "hostbring.com",
+    "syncRedirectDomain": "hostbring.com",
+    "records": [
+        { "groupId": "site", "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+        { "groupId": "www", "type": "CNAME", "host": "www", "pointsTo": "@", "ttl": 3600 },
+        { "groupId": "verify", "type": "TXT", "host": "_hostbring", "data": "hostbring-verify=%verify%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "hostbring-verify=" },
+        { "groupId": "hosting", "type": "TXT", "host": "_simpledcver", "data": "%hostcode%", "ttl": 3600, "txtConflictMatchingMode": "All" }
+    ]
+}
