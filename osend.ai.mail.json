@@ -1,0 +1,59 @@
+{
+  "providerId": "osend.ai",
+  "providerName": "Osend",
+  "serviceId": "mail",
+  "serviceName": "Osend business email",
+  "version": 1,
+  "logoUrl": "https://osend.ai/brand/icon-256.png",
+  "description": "Sets up business email on your domain with Osend: receiving (MX), sending (SPF and DKIM) and protection against forged mail (DMARC).",
+  "variableDescription": "verifyToken: one-time ownership token. dkimKey: DKIM public key (base64). dmarcPolicy: none, quarantine or reject.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "domainconnect.osend.ai",
+  "syncRedirectDomain": "osend.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_omail-verify",
+      "data": "omail-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "omail-verify=",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "send",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.crowland.ai"
+    },
+    {
+      "groupId": "send",
+      "type": "TXT",
+      "host": "crow1._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.crowland.ai",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%dmarcPolicy%;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
