@@ -1,0 +1,29 @@
+{
+  "providerId": "clickscloud.tech",
+  "providerName": "Clicks",
+  "serviceId": "orgdomain-apex",
+  "serviceName": "Clicks root domain",
+  "version": 1,
+  "logoUrl": "https://clickscloud.tech/favicon.ico",
+  "description": "Optional: points your root domain to Clicks with an A record, and www to your Clicks apps.",
+  "variableDescription": "edge: your organization's edge label under clickscloud.tech",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "clickscloud.tech",
+  "syncRedirectDomain": "console.clickscloud.tech,dev.clickscloud.tech",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "20.43.160.113",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%edge%.clickscloud.tech",
+      "ttl": 3600
+    }
+  ]
+}
