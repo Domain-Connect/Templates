@@ -1,0 +1,27 @@
+{
+    "providerId": "vovomailbox.com",
+    "providerName": "VoVo Mailbox",
+    "serviceId": "mail-servers",
+    "serviceName": "Move email to VoVo Mailbox",
+    "version": 1,
+    "logoUrl": "https://vovomailbox.com/logo.png",
+    "description": "Moves a domain's mail to VoVo Mailbox. Its two MX records take the place of every other one, so it is asked for on its own, once the domain's mailboxes are made and the mail-records list is in.",
+    "syncPubKeyDomain": "vovomailbox.com",
+    "syncRedirectDomain": "vovomailbox.com",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mail.vovomailbox.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx2.vovomailbox.com",
+            "priority": 20,
+            "ttl": 3600
+        }
+    ]
+}
