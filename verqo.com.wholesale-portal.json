@@ -1,0 +1,22 @@
+{
+  "providerId": "verqo.com",
+  "providerName": "Verqo",
+  "serviceId": "wholesale-portal",
+  "serviceName": "Verqo Wholesale Portal",
+  "version": 1,
+  "logoUrl": "https://verqo.com/branding/png/icon-square-dark__180px.png",
+  "description": "Connect your custom subdomain to your Verqo B2B wholesale portal so buyers shop on your own brand domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "verqo.com",
+  "syncRedirectDomain": "verqo.com,sellers.verqo.com",
+  "shared": false,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.verqo.com",
+      "ttl": 1800
+    }
+  ]
+}
