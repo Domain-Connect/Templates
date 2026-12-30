@@ -1,0 +1,70 @@
+{
+  "providerId": "myloyalcustomers.com",
+  "providerName": "My Loyal Customers",
+  "serviceId": "loyalty",
+  "serviceName": "Loyalty cards and referrals",
+  "version": 1,
+  "description": "Connect loyalty and www.loyalty to the same signup page, loyalty cards and referrals. The main website and email stay unchanged.",
+  "variableDescription": "proof and wwwproof verify the business. site, wwwsite, secure and wwwsecure verify each address with the existing host.",
+  "syncPubKeyDomain": "domain-attach.api.secureserver.net",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "loyalty",
+      "pointsTo": "custom-domains.chatgpt.site",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www.loyalty",
+      "pointsTo": "custom-domains.chatgpt.site",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_mlc.loyalty",
+      "ttl": 3600,
+      "data": "mlc=%proof%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "mlc="
+    },
+    {
+      "type": "TXT",
+      "host": "_openai-site-verification.loyalty",
+      "ttl": 3600,
+      "data": "openai-site-verification=%site%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "openai-site-verification="
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname.loyalty",
+      "ttl": 3600,
+      "data": "%secure%",
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "TXT",
+      "host": "_mlc.www.loyalty",
+      "ttl": 3600,
+      "data": "mlc=%wwwproof%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "mlc="
+    },
+    {
+      "type": "TXT",
+      "host": "_openai-site-verification.www.loyalty",
+      "ttl": 3600,
+      "data": "openai-site-verification=%wwwsite%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "openai-site-verification="
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www.loyalty",
+      "ttl": 3600,
+      "data": "%wwwsecure%",
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}
