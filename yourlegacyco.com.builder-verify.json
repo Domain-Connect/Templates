@@ -1,0 +1,23 @@
+{
+  "providerId": "yourlegacyco.com",
+  "providerName": "Your Legacy Builder",
+  "serviceId": "builder-verify",
+  "serviceName": "Verify your website address",
+  "version": 1,
+  "logoUrl": "https://builder.yourlegacyco.com/brand/your-legacy-favicon.png",
+  "syncPubKeyDomain": "domainconnect.yourlegacyco.com",
+  "syncRedirectDomain": "yourlegacyco.com",
+  "hostRequired": false,
+  "description": "Adds one TXT record under _ylu to verify ownership of the chosen website address.",
+  "variableDescription": "proof is the verification code for the selected website.",
+  "multiInstance": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_ylu",
+      "data": "ylu-verify=%proof%",
+      "txtConflictMatchingMode": "None",
+      "ttl": 600
+    }
+  ]
+}
