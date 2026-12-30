@@ -1,0 +1,45 @@
+{
+  "providerId": "avecruxportal.com",
+  "providerName": "Ave Crux",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://avecruxportal.com/connect-logo.png",
+  "description": "Puts your Ave Crux website on your domain. Your email is not changed.",
+  "variableDescription": "%verify%: check code from the web host for the domain, only needed when the domain is still linked to another account there; %verifywww%: the same for www",
+  "syncBlock": false,
+  "syncPubKeyDomain": "avecruxportal.com",
+  "syncRedirectDomain": "avecruxportal.com",
+  "records": [
+    {
+      "groupId": "site",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%verify%",
+      "txtConflictMatchingMode": "None",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verifywww",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%verifywww%",
+      "txtConflictMatchingMode": "None",
+      "ttl": 3600
+    }
+  ]
+}
