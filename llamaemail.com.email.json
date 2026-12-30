@@ -1,0 +1,63 @@
+{
+  "providerId": "llamaemail.com",
+  "providerName": "LlamaEmail",
+  "serviceId": "email",
+  "serviceName": "Email",
+  "version": 1,
+  "logoUrl": "https://llamaemail.com/favicon.svg",
+  "description": "Connects your domain to LlamaEmail, so you can send and receive email at your own address.",
+  "variableDescription": "token: proves the domain belongs to this LlamaEmail account. dkim1, dkim2, dkim3: the domain's email signing records.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "llamaemail.com",
+  "syncRedirectDomain": "app.llamaemail.com",
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_llamaemail",
+      "data": "llamaemail-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "llamaemail-verification="
+    },
+    {
+      "groupId": "signing",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "signing",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "signing",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "policy",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "groupId": "receiving",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "smtp.llamaemail.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}
