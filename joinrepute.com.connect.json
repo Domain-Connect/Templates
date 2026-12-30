@@ -2,11 +2,11 @@
   "providerId": "joinrepute.com",
   "providerName": "Repute",
   "serviceId": "connect",
-  "serviceName": "Domain verification and blog",
-  "version": 1,
+  "serviceName": "Domain verification and hosted site",
+  "version": 2,
   "logoUrl": "https://joinrepute.com/icon-192.png",
-  "description": "Adds the TXT record that proves to Repute that you own this domain, and points the blog subdomain at the blog Repute hosts for it. Nothing else on the domain changes.",
-  "variableDescription": "code: the verification code Repute issued for this domain; target: the address this domain's blog is served from, issued by Repute",
+  "description": "Adds the TXT record that proves to Repute that you own this domain, and points one subdomain (for example blog, writing, docs or agents) at the site Repute hosts for it. Nothing else on the domain changes.",
+  "variableDescription": "code: the verification code Repute issued for this domain; sub: the subdomain the domain's owner chose for the site, such as blog; target: the address the site is served from, issued by Repute",
   "syncBlock": false,
   "sharedProviderName": false,
   "hostRequired": false,
@@ -22,7 +22,7 @@
     },
     {
       "type": "CNAME",
-      "host": "blog",
+      "host": "%sub%",
       "pointsTo": "%target%",
       "ttl": 3600
     }
