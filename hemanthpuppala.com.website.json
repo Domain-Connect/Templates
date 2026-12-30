@@ -1,0 +1,28 @@
+{
+  "providerId": "hemanthpuppala.com",
+  "providerName": "Counter test",
+  "serviceId": "website",
+  "serviceName": "Restaurant website",
+  "version": 1,
+  "description": "Points www at a restaurant's website, and forwards the bare domain to www.",
+  "variableDescription": "%code%: the name of the business's own place at ours, 16 letters and digits.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hemanthpuppala.com",
+  "syncRedirectDomain": "counter.hemanthpuppala.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%code%.sites.hemanthpuppala.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "forward",
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}
