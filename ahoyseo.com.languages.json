@@ -1,0 +1,650 @@
+{
+	"providerId": "ahoyseo.com",
+	"providerName": "Ahoy SEO",
+	"serviceId": "languages",
+	"version": 1,
+	"logoUrl": "https://ahoyseo.com/mark.svg",
+	"variableDescription": "%token%: the site's ownership token from the Ahoy SEO dashboard",
+	"syncPubKeyDomain": "ahoyseo.com",
+	"syncRedirectDomain": "app.ahoyseo.com",
+	"serviceName": "Language subdomains",
+	"description": "Adds a subdomain per language (fr, de, ...) that points to Ahoy SEO, and the record that proves the site's owner.",
+	"records": [
+		{
+			"groupId": "owner",
+			"type": "TXT",
+			"host": "_ahoy",
+			"data": "ahoy-verify=%token%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "ahoy-verify=",
+			"essential": "OnApply"
+		},
+		{
+			"groupId": "owner-www",
+			"type": "TXT",
+			"host": "_ahoy.www",
+			"data": "ahoy-verify=%token%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "ahoy-verify=",
+			"essential": "OnApply"
+		},
+		{
+			"groupId": "af",
+			"type": "CNAME",
+			"host": "af",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "am",
+			"type": "CNAME",
+			"host": "am",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ar",
+			"type": "CNAME",
+			"host": "ar",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "as",
+			"type": "CNAME",
+			"host": "as",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "az",
+			"type": "CNAME",
+			"host": "az",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "bg",
+			"type": "CNAME",
+			"host": "bg",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "bho",
+			"type": "CNAME",
+			"host": "bho",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "bn",
+			"type": "CNAME",
+			"host": "bn",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "bs",
+			"type": "CNAME",
+			"host": "bs",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ca",
+			"type": "CNAME",
+			"host": "ca",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "cs",
+			"type": "CNAME",
+			"host": "cs",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "cy",
+			"type": "CNAME",
+			"host": "cy",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "da",
+			"type": "CNAME",
+			"host": "da",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "de",
+			"type": "CNAME",
+			"host": "de",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "de-at",
+			"type": "CNAME",
+			"host": "de-at",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "de-ch",
+			"type": "CNAME",
+			"host": "de-ch",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "el",
+			"type": "CNAME",
+			"host": "el",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "en",
+			"type": "CNAME",
+			"host": "en",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "en-gb",
+			"type": "CNAME",
+			"host": "en-gb",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "en-us",
+			"type": "CNAME",
+			"host": "en-us",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "eo",
+			"type": "CNAME",
+			"host": "eo",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "es",
+			"type": "CNAME",
+			"host": "es",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "es-mx",
+			"type": "CNAME",
+			"host": "es-mx",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "fa",
+			"type": "CNAME",
+			"host": "fa",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "fi",
+			"type": "CNAME",
+			"host": "fi",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "fil",
+			"type": "CNAME",
+			"host": "fil",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "fr",
+			"type": "CNAME",
+			"host": "fr",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "fr-be",
+			"type": "CNAME",
+			"host": "fr-be",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "fr-ca",
+			"type": "CNAME",
+			"host": "fr-ca",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "fr-ch",
+			"type": "CNAME",
+			"host": "fr-ch",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "gl",
+			"type": "CNAME",
+			"host": "gl",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "gu",
+			"type": "CNAME",
+			"host": "gu",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "he",
+			"type": "CNAME",
+			"host": "he",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "hi",
+			"type": "CNAME",
+			"host": "hi",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "hr",
+			"type": "CNAME",
+			"host": "hr",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "hu",
+			"type": "CNAME",
+			"host": "hu",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "id",
+			"type": "CNAME",
+			"host": "id",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "is",
+			"type": "CNAME",
+			"host": "is",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "it",
+			"type": "CNAME",
+			"host": "it",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ja",
+			"type": "CNAME",
+			"host": "ja",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "kk",
+			"type": "CNAME",
+			"host": "kk",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "km",
+			"type": "CNAME",
+			"host": "km",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "kn",
+			"type": "CNAME",
+			"host": "kn",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ko",
+			"type": "CNAME",
+			"host": "ko",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "kri",
+			"type": "CNAME",
+			"host": "kri",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ky",
+			"type": "CNAME",
+			"host": "ky",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "lb",
+			"type": "CNAME",
+			"host": "lb",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "lo",
+			"type": "CNAME",
+			"host": "lo",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "lt",
+			"type": "CNAME",
+			"host": "lt",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "lv",
+			"type": "CNAME",
+			"host": "lv",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "mai",
+			"type": "CNAME",
+			"host": "mai",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "mk",
+			"type": "CNAME",
+			"host": "mk",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ml",
+			"type": "CNAME",
+			"host": "ml",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "mn",
+			"type": "CNAME",
+			"host": "mn",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "mr",
+			"type": "CNAME",
+			"host": "mr",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ms",
+			"type": "CNAME",
+			"host": "ms",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "my",
+			"type": "CNAME",
+			"host": "my",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "nb",
+			"type": "CNAME",
+			"host": "nb",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ne",
+			"type": "CNAME",
+			"host": "ne",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "nl",
+			"type": "CNAME",
+			"host": "nl",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "nn",
+			"type": "CNAME",
+			"host": "nn",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "or",
+			"type": "CNAME",
+			"host": "or",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "pa",
+			"type": "CNAME",
+			"host": "pa",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "pl",
+			"type": "CNAME",
+			"host": "pl",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "pt-br",
+			"type": "CNAME",
+			"host": "pt-br",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "pt-pt",
+			"type": "CNAME",
+			"host": "pt-pt",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ro",
+			"type": "CNAME",
+			"host": "ro",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ru",
+			"type": "CNAME",
+			"host": "ru",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "sk",
+			"type": "CNAME",
+			"host": "sk",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "sl",
+			"type": "CNAME",
+			"host": "sl",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "sq",
+			"type": "CNAME",
+			"host": "sq",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "sr",
+			"type": "CNAME",
+			"host": "sr",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "sv",
+			"type": "CNAME",
+			"host": "sv",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "sw",
+			"type": "CNAME",
+			"host": "sw",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ta",
+			"type": "CNAME",
+			"host": "ta",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "te",
+			"type": "CNAME",
+			"host": "te",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "tg",
+			"type": "CNAME",
+			"host": "tg",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "th",
+			"type": "CNAME",
+			"host": "th",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "tr",
+			"type": "CNAME",
+			"host": "tr",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "tt",
+			"type": "CNAME",
+			"host": "tt",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "uk",
+			"type": "CNAME",
+			"host": "uk",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "ur",
+			"type": "CNAME",
+			"host": "ur",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "uz",
+			"type": "CNAME",
+			"host": "uz",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "vi",
+			"type": "CNAME",
+			"host": "vi",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "yo",
+			"type": "CNAME",
+			"host": "yo",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "zh-cn",
+			"type": "CNAME",
+			"host": "zh-cn",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "zh-hk",
+			"type": "CNAME",
+			"host": "zh-hk",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		},
+		{
+			"groupId": "zh-tw",
+			"type": "CNAME",
+			"host": "zh-tw",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"providerId": "ahoyseo.com",
+	"providerName": "Ahoy SEO",
+	"serviceId": "website",
+	"version": 1,
+	"logoUrl": "https://ahoyseo.com/mark.svg",
+	"variableDescription": "%token%: the site's ownership token from the Ahoy SEO dashboard",
+	"syncPubKeyDomain": "ahoyseo.com",
+	"syncRedirectDomain": "app.ahoyseo.com",
+	"serviceName": "Translated website",
+	"description": "Points a website's host to Ahoy SEO, which serves the translated pages and passes every other page through.",
+	"hostRequired": true,
+	"records": [
+		{
+			"groupId": "owner",
+			"type": "TXT",
+			"host": "_ahoy",
+			"data": "ahoy-verify=%token%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "ahoy-verify=",
+			"essential": "OnApply"
+		},
+		{
+			"groupId": "site",
+			"type": "CNAME",
+			"host": "@",
+			"pointsTo": "edge.ahoyseo.com",
+			"ttl": 300
+		}
+	]
+}
