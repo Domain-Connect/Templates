@@ -1,0 +1,29 @@
+{
+  "providerId": "pomelo.app",
+  "providerName": "Pomelo",
+  "serviceId": "subdomain",
+  "serviceName": "Pomelo website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://www.pomelo.app/icon.svg",
+  "description": "Opens a Pomelo creation at a subdomain",
+  "variableDescription": "proof: the code that shows Pomelo the domain is yours",
+  "syncBlock": false,
+  "syncPubKeyDomain": "pomelo.app",
+  "syncRedirectDomain": "pomelo.app,www.pomelo.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_pomelo",
+      "data": "%proof%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.pomelo.app",
+      "ttl": 600
+    }
+  ]
+}
