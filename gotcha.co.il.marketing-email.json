@@ -1,0 +1,69 @@
+{
+    "providerId": "gotcha.co.il",
+    "providerName": "GOTCHA",
+    "serviceId": "marketing-email",
+    "serviceName": "GOTCHA marketing email",
+    "version": 1,
+    "logoUrl": "https://app.gotcha.co.il/icon.svg",
+    "description": "Lets GOTCHA send a shop's marketing email from the shop's own domain: proof of ownership, DKIM keys, a return address for bounced mail and a basic DMARC policy.",
+    "variableDescription": "%verification%: the workspace's ownership code; %dkim1%, %dkim2%, %dkim3%: Amazon SES DKIM tokens of the domain; %region%: Amazon SES region that sends the email, e.g. eu-west-1",
+    "syncBlock": false,
+    "syncPubKeyDomain": "gotcha.co.il",
+    "syncRedirectDomain": "app.gotcha.co.il",
+    "records": [
+        {
+            "groupId": "sending",
+            "type": "TXT",
+            "host": "_gotcha",
+            "data": "gotcha-domain=%verification%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "gotcha-domain="
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%dkim1%._domainkey",
+            "pointsTo": "%dkim1%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%dkim2%._domainkey",
+            "pointsTo": "%dkim2%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%dkim3%._domainkey",
+            "pointsTo": "%dkim3%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "MX",
+            "host": "bounces",
+            "pointsTo": "feedback-smtp.%region%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "SPFM",
+            "host": "bounces",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        }
+    ]
+}
