@@ -1,0 +1,126 @@
+{
+    "providerId": "vovomailbox.com",
+    "providerName": "VoVo Mailbox",
+    "serviceId": "mail-records",
+    "serviceName": "Email setup",
+    "version": 1,
+    "logoUrl": "https://vovomailbox.com/logo.png",
+    "description": "Everything a domain needs for VoVo Mailbox except its mail servers, so its mail keeps arriving where it does today. The groups are asked for by name: setup always, signature once the domain has its key, policy only when the domain has no DMARC record, and apps only when no other mail service uses those names.",
+    "variableDescription": "%verification%: the code that shows VoVo Mailbox the domain is the customer's, 32 letters and digits; %dkim%: the public half of the domain's own 2048 bit signature key, in base64",
+    "syncPubKeyDomain": "vovomailbox.com",
+    "syncRedirectDomain": "vovomailbox.com",
+    "records": [
+        {
+            "groupId": "setup",
+            "type": "TXT",
+            "host": "_vovomailbox",
+            "data": "vovomailbox-verification=%verification%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "vovomailbox-verification="
+        },
+        {
+            "groupId": "setup",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "ip4:216.244.86.131"
+        },
+        {
+            "groupId": "setup",
+            "type": "CNAME",
+            "host": "em1281988",
+            "pointsTo": "return.smtp2go.net",
+            "ttl": 3600
+        },
+        {
+            "groupId": "setup",
+            "type": "CNAME",
+            "host": "s1281988._domainkey",
+            "pointsTo": "dkim.smtp2go.net",
+            "ttl": 3600
+        },
+        {
+            "groupId": "signature",
+            "type": "TXT",
+            "host": "default._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkim%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "policy",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        },
+        {
+            "groupId": "apps",
+            "type": "SRV",
+            "name": "@",
+            "service": "_imaps",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 993,
+            "target": "mail.vovomailbox.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "apps",
+            "type": "SRV",
+            "name": "@",
+            "service": "_submissions",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 465,
+            "target": "mail.vovomailbox.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "apps",
+            "type": "SRV",
+            "name": "@",
+            "service": "_autodiscover",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 443,
+            "target": "autodiscover.vovomailbox.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "apps",
+            "type": "SRV",
+            "name": "@",
+            "service": "_caldavs",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 443,
+            "target": "dav.vovomailbox.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "apps",
+            "type": "SRV",
+            "name": "@",
+            "service": "_carddavs",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 443,
+            "target": "dav.vovomailbox.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}
