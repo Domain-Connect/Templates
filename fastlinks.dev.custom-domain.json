@@ -1,0 +1,28 @@
+{
+  "providerId": "fastlinks.dev",
+  "providerName": "Fastlinks",
+  "serviceId": "custom-domain",
+  "serviceName": "Branded Short Links",
+  "version": 1,
+  "logoUrl": "https://app-test.fastlinks.dev/icon.svg",
+  "hostRequired": true,
+  "syncBlock": false,
+  "syncPubKeyDomain": "fastlinks.dev",
+  "syncRedirectDomain": "fastlinks.dev",
+  "description": "Connects your domain or subdomain to Fastlinks for branded short links over HTTPS.",
+  "variableDescription": "%token%: server-generated ownership verification token. %target%: Fastlinks routing hostname label under fastlinks.dev.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.fastlinks.dev",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_shortener",
+      "data": "shortener-verify=%token%",
+      "ttl": 600
+    }
+  ]
+}
