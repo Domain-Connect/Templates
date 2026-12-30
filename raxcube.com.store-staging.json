@@ -4,7 +4,7 @@
     "serviceId": "store-staging",
     "serviceName": "RaxCube online store (pre-production)",
     "version": 3,
-    "logoUrl": "https://raw.githubusercontent.com/TECHNOSTAT-LABS/Templates/b014d2ebf109801b9821be606ec7ea64bcae7bf4/raxcube-logo/raxcube-lockup-160.png",
+    "logoUrl": "https://raw.githubusercontent.com/TECHNOSTAT-LABS/Templates/7025d7a0d9cb81f3d24a226133d130674712af8b/raxcube-logo/raxcube-lockup-160.png",
     "description": "RaxCube's pre-production (staging) environment, identical to raxcube.com.store but pointing into rax-cube.shop, where staging stores answer. Connects a domain the merchant already owns to their RaxCube online store. Apply the groups separately: verify proves the domain is theirs, www points www at the store, apex sends the bare domain to www.",
     "variableDescription": "%code%: the one-time ownership code RaxCube issued for this domain (32 hex characters); %target%: the RaxCube edge host the store answers behind, as a label under rax-cube.shop (for example customers)",
     "syncBlock": false,
