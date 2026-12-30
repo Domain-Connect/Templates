@@ -1,0 +1,36 @@
+{
+  "providerId": "gugab.com",
+  "providerName": "Gugab",
+  "serviceId": "quotes-postmark",
+  "serviceName": "Branded links and outgoing email via Postmark",
+  "version": 1,
+  "syncPubKeyDomain": "gugab.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "quotes",
+      "pointsTo": "quote-edge.gugab.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_quote-verify.quotes",
+      "data": "quote-verify=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "quote-verify="
+    },
+    {
+      "type": "TXT",
+      "host": "%selector%._domainkey",
+      "data": "%dkim%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "pm-bounces",
+      "pointsTo": "pm.mtasv.net",
+      "ttl": 3600
+    }
+  ]
+}
