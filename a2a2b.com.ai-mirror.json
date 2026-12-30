@@ -1,0 +1,21 @@
+{
+  "providerId": "a2a2b.com",
+  "providerName": "A2A2B Autopilot",
+  "serviceId": "ai-mirror",
+  "serviceName": "Branded AI Mirror Subdomain (ai.)",
+  "version": 1,
+  "description": "Adds a single CNAME record (ai -> your-slug.a2a2b.com) so AI assistants can read your verified business mirror under your own domain. Never modifies @, www, or email (MX) records.",
+  "logoUrl": "https://a2a2b.com/favicon.svg",
+  "variableDescription": "target is the hosted A2A2B mirror hostname assigned to your business (e.g. your-business.a2a2b.com).",
+  "syncPubKeyDomain": "domainconnect.a2a2b.com",
+  "syncRedirectDomain": "a2a2b.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "ai",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}
