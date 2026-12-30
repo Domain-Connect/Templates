@@ -1,0 +1,42 @@
+{
+    "providerId": "baydesq.com",
+    "providerName": "BayDesq",
+    "serviceId": "email-sending",
+    "serviceName": "BayDesq email from your own domain",
+    "version": 1,
+    "logoUrl": "https://app.baydesq.com/images/brand/baydesq-app-icon.svg",
+    "description": "Lets BayDesq send your shop's quotes, reminders and receipts from your own domain without landing in spam. Every record sits on one name of its own, baydesq.<your domain>, so your existing email (MX), SPF and DMARC records are never touched.",
+    "variableDescription": "%dkimkey%: the DKIM selector BayDesq's mail provider (Mailgun) gives the sending domain baydesq.<domain>, like pic or k1; %dkimpublickey%: the base64 public key from that same DKIM record (the part after p=)",
+    "syncBlock": false,
+    "syncPubKeyDomain": "baydesq.com",
+    "syncRedirectDomain": "app.baydesq.com,staging.baydesq.com",
+    "records": [
+        {
+            "type": "SPFM",
+            "host": "baydesq",
+            "spfRules": "include:mailgun.org",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "%dkimkey%._domainkey.baydesq",
+            "data": "k=rsa; p=%dkimpublickey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "MX",
+            "host": "baydesq",
+            "pointsTo": "mxa.mailgun.org",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "host": "baydesq",
+            "pointsTo": "mxb.mailgun.org",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}

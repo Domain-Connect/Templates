@@ -1,0 +1,22 @@
+{
+    "providerId": "baydesq.com",
+    "providerName": "BayDesq",
+    "serviceId": "website",
+    "serviceName": "BayDesq booking page on your own web address",
+    "version": 1,
+    "logoUrl": "https://app.baydesq.com/images/brand/baydesq-app-icon.svg",
+    "description": "Points one web address you choose (like book.<your domain> or www.<your domain>) at your shop's BayDesq booking page and website. BayDesq's network issues the secure certificate. Never applied to the bare domain; nothing else on your domain changes.",
+    "variableDescription": "No variables. Apply with host=<the chosen subdomain>, e.g. book or www; the template is never applied to the bare domain.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "baydesq.com",
+    "syncRedirectDomain": "app.baydesq.com,staging.baydesq.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "domains.baydesq.com",
+            "ttl": 3600
+        }
+    ]
+}
