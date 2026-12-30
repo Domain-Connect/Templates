@@ -1,0 +1,29 @@
+{
+  "providerId": "xclusiveagents.com",
+  "providerName": "Xclusive Agents",
+  "serviceId": "website",
+  "serviceName": "Xclusive Agents website",
+  "version": 1,
+  "logoUrl": "https://www.xclusiveagents.com/media/app-icon-512.png",
+  "description": "Points your domain and www at your Xclusive Agents real estate website. Email (MX) records are not changed.",
+  "variableDescription": "ip: the A record address for the domain, from our hosting (Vercel). cname: the CNAME target for www, from our hosting (Vercel).",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "xclusiveagents.com",
+  "syncRedirectDomain": "agent.xclusiveagents.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cname%",
+      "ttl": 600
+    }
+  ]
+}
