@@ -1,0 +1,17 @@
+{
+  "providerId": "lanlan.site",
+  "providerName": "Lanlan",
+  "serviceId": "website",
+  "serviceName": "Website on your root domain",
+  "version": 1,
+  "logoUrl": "https://app.lanlan.site/icon-512.png",
+  "description": "Connects a root domain (example.com) and its www to a website built on Lanlan. The root domain points at Lanlan's forwarders, which send visitors on to www; www points at the site.",
+  "syncPubKeyDomain": "domainconnect.lanlan.site",
+  "syncRedirectDomain": "lanlan.site",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "168.220.95.158", "ttl": 3600 },
+    { "type": "A", "host": "@", "pointsTo": "137.66.51.9", "ttl": 3600 },
+    { "type": "A", "host": "@", "pointsTo": "66.51.127.149", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "sites.lanlan.site", "ttl": 3600 }
+  ]
+}
