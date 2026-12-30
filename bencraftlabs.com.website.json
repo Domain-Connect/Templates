@@ -1,0 +1,27 @@
+{
+  "providerId": "bencraftlabs.com",
+  "providerName": "BenCraft",
+  "serviceId": "website",
+  "serviceName": "BenCraft website",
+  "version": 1,
+  "logoUrl": "https://bencraftlabs.com/icon.svg",
+  "description": "Points a domain and its www address at a website BenCraft hosts. Email records are not changed.",
+  "variableDescription": "ip: the website's address, given by the host for this site. cname: the website's host name, given by the host for this site.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.bencraftlabs.com",
+  "syncRedirectDomain": "portal.bencraftlabs.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cname%",
+      "ttl": 600
+    }
+  ]
+}

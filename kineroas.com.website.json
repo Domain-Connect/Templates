@@ -1,0 +1,33 @@
+{
+  "providerId": "kineroas.com",
+  "providerName": "Kineroas",
+  "serviceId": "website",
+  "serviceName": "Kineroas website",
+  "version": 1,
+  "logoUrl": "https://kineroas.com/logo.png",
+  "description": "Puts the website you built in Kineroas on your domain: a CNAME record for www, an A record for the domain itself and a CNAME record that lets Google issue the domain's security certificate. Replaces a website already on the domain.",
+  "variableDescription": "%webenv%: the Kineroas host that www points at, domains (production) or domains-test (test); %apexip%: the Kineroas IP address for the domain itself; %certid% and %certtarget%: name and value of the record Google Certificate Manager asks for to verify the domain",
+  "syncPubKeyDomain": "kineroas.com",
+  "syncRedirectDomain": "kineroas.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%webenv%.kineroas.com",
+      "ttl": 3600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%apexip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge_%certid%",
+      "pointsTo": "%certtarget%.authorize.certificatemanager.goog",
+      "ttl": 3600
+    }
+  ]
+}
