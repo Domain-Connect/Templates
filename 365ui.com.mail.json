@@ -1,0 +1,68 @@
+{
+  "providerId": "365ui.com",
+  "providerName": "365UI Hub",
+  "serviceId": "mail",
+  "serviceName": "365UI Mail sending domain",
+  "version": 1,
+  "logoUrl": "https://hub.365ui.com/favicon.svg",
+  "description": "Publishes the DNS records a domain needs to send email with 365UI Mail: DKIM, a custom MAIL FROM with SPF, the ownership record and a DMARC policy.",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: Amazon SES Easy DKIM tokens; %region%: Amazon SES region of the MAIL FROM feedback server; %verificationtoken%: proof that a 365UI workspace may send for the domain; %dmarcpolicy%: none, or quarantine for a domain that sends no other mail",
+  "syncPubKeyDomain": "domainconnect.365ui.com",
+  "syncRedirectDomain": "hub.365ui.com",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_365ui-verify",
+      "data": "365ui-domain-verification=%verificationtoken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "365ui-domain-verification="
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%dmarcpolicy%; sp=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
