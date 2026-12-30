@@ -3,7 +3,7 @@
   "providerName": "Plicly",
   "serviceId": "email",
   "serviceName": "Plicly email sending",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://plicly.com/plicly-sigla.svg",
   "description": "Authenticates a domain for sending email marketing campaigns through Plicly: SPF, DKIM (delegated by CNAME), the tracking links subdomain, domain ownership verification and a minimal DMARC policy.",
   "variableDescription": "id: the domain's id at Plicly (32 hex characters); zona: Plicly's delegated DKIM zone (dk.plicly.com); cod: the domain ownership verification code",
@@ -53,6 +53,13 @@
       "type": "CNAME",
       "host": "links",
       "pointsTo": "links.%zona%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "tracking",
+      "pointsTo": "api.elasticemail.com",
       "ttl": 3600
     },
     {
