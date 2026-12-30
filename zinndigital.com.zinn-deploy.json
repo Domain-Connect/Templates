@@ -1,0 +1,21 @@
+{
+  "providerId": "zinndigital.com",
+  "providerName": "Zinn Digital",
+  "serviceId": "zinn-deploy",
+  "serviceName": "Zinn Deploy",
+  "version": 1,
+  "description": "Points a subdomain at an app hosted on Zinn Deploy.",
+  "variableDescription": "app: the fixed name of the app on Zinn Deploy, for example my-app-1a2b",
+  "syncPubKeyDomain": "domainconnect.zinndeploy.app",
+  "syncRedirectDomain": "app.zinndigital.com",
+  "syncBlock": false,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%app%.edge.zinndeploy.app",
+      "ttl": 3600
+    }
+  ]
+}
