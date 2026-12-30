@@ -1,0 +1,31 @@
+{
+  "providerId": "cloudswift",
+  "providerName": "Cloudswift",
+  "serviceId": "reach-dkim",
+  "serviceName": "Reach Email Authentication",
+  "version": 1,
+  "description": "Configures SES DKIM CNAME records for Cloudswift Reach email campaigns",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect-keys.cloudswift.app",
+  "syncRedirectDomain": "cloudswift.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}
