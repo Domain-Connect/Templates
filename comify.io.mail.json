@@ -1,0 +1,47 @@
+{
+	"providerId": "comify.io",
+	"providerName": "Comify",
+	"serviceId": "mail",
+	"serviceName": "Comify Mail",
+	"version": 1,
+	"syncPubKeyDomain": "domainconnect.comify.io",
+	"syncRedirectDomain": "cloud.comify.io",
+	"description": "Enable email signing and the custom MAIL FROM domain for sending with Comify Mail.",
+	"records": [
+		{
+			"groupId": "dkim",
+			"type": "CNAME",
+			"host": "%dkim1%._domainkey",
+			"pointsTo": "%dkim1%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dkim",
+			"type": "CNAME",
+			"host": "%dkim2%._domainkey",
+			"pointsTo": "%dkim2%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dkim",
+			"type": "CNAME",
+			"host": "%dkim3%._domainkey",
+			"pointsTo": "%dkim3%.dkim.amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "mailfrom",
+			"type": "MX",
+			"host": "mail",
+			"pointsTo": "feedback-smtp.ap-south-1.amazonses.com",
+			"priority": 10,
+			"ttl": 3600
+		},
+		{
+			"groupId": "mailfrom",
+			"type": "SPFM",
+			"host": "mail",
+			"spfRules": "include:amazonses.com"
+		}
+	]
+}
