@@ -1,0 +1,15 @@
+{
+  "providerId": "lanlan.site",
+  "providerName": "Lanlan",
+  "serviceId": "website-subdomain",
+  "serviceName": "Website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://app.lanlan.site/icon-512.png",
+  "description": "Connects a subdomain (shop.example.com) to a website built on Lanlan.",
+  "syncPubKeyDomain": "domainconnect.lanlan.site",
+  "syncRedirectDomain": "lanlan.site",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "sites.lanlan.site", "ttl": 3600 }
+  ]
+}
