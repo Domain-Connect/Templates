@@ -1,0 +1,13 @@
+{
+	"providerId": "claudinary.com",
+	"providerName": "Claudinary",
+	"serviceId": "portal",
+	"serviceName": "Claudinary client portal",
+	"version": 1,
+	"logoUrl": "https://claudinary.com/logo.svg",
+	"description": "Serves an agency's client portals at a subdomain of its own domain.",
+	"syncPubKeyDomain": "claudinary.com",
+	"syncRedirectDomain": "claudinary.com",
+	"hostRequired": true,
+	"records": [{ "type": "CNAME", "host": "@", "pointsTo": "portals.claudinary.com", "ttl": 3600 }]
+}
