@@ -1,0 +1,22 @@
+{
+  "providerId": "mycomic.ai",
+  "providerName": "MyComic.ai",
+  "serviceId": "verify",
+  "serviceName": "Verify comic domain ownership",
+  "version": 1,
+  "logoUrl": "https://mycomic.ai/favicon.png",
+  "description": "Adds the TXT record that proves you control this comic domain.",
+  "variableDescription": "%token%: one-time ownership proof issued by MyComic.ai",
+  "syncPubKeyDomain": "domainconnect.mycomic.ai",
+  "syncRedirectDomain": "app.mycomic.ai",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_mycomic-verification",
+      "data": "mycomic-domain=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "mycomic-domain="
+    }
+  ]
+}
