@@ -1,0 +1,31 @@
+{
+  "providerId": "formulahighticket.com.br",
+  "providerName": "Fórmula High Ticket",
+  "serviceId": "builder-dominio",
+  "serviceName": "FHT Builder: domínio próprio",
+  "version": 1,
+  "logoUrl": "https://builder.formulahighticket.com.br/logo-fht-placa.svg",
+  "description": "Conecta um subdomínio seu às páginas que você publica no FHT Builder: um CNAME que aponta para a FHT e um TXT que comprova que o domínio é seu. O site principal não muda.",
+  "variableDescription": "prova: código de comprovação gerado pelo FHT Builder para este domínio",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "formulahighticket.com.br",
+  "syncRedirectDomain": "builder.formulahighticket.com.br,builder.lab.formulahighticket.com.br",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.formulahighticket.com.br",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_fht-builder",
+      "data": "fht-builder=%prova%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "fht-builder="
+    }
+  ]
+}
