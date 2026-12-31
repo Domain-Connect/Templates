@@ -1,0 +1,31 @@
+{
+  "providerId": "blanc.day",
+  "providerName": "Blancmail",
+  "serviceId": "mail",
+  "serviceName": "Blancmail",
+  "version": 1,
+  "logoUrl": "https://blanc.day/mail/wordmark/icon.png",
+  "description": "Sends and receives mail for your own domain with Blancmail.",
+  "variableDescription": "%token%: proves who owns the domain; %dkim1%, %dkim2%, %dkim3%: the domain's DKIM selectors at Amazon SES",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.blnc.page",
+  "syncRedirectDomain": "blanc.day",
+  "records": [
+    { "groupId": "ownership", "type": "TXT", "host": "@", "data": "blanc-verification=%token%", "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "blanc-verification=" },
+    { "groupId": "send", "type": "SPFM", "host": "bounce", "spfRules": "include:amazonses.com" },
+    { "groupId": "send", "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "send", "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "send", "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "send", "type": "MX", "host": "bounce", "pointsTo": "feedback-smtp.us-east-2.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "receive", "type": "MX", "host": "@", "pointsTo": "mail.blnc.day", "priority": 10, "ttl": 3600 },
+    { "groupId": "policy", "type": "SPFM", "host": "@", "spfRules": "include:amazonses.com" },
+    { "groupId": "policy", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=quarantine; rua=mailto:dmarc@blnc.page", "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" },
+    { "groupId": "sts", "type": "TXT", "host": "_mta-sts", "data": "v=STSv1; id=20261205a", "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=STSv1" },
+    { "groupId": "sts", "type": "CNAME", "host": "mta-sts", "pointsTo": "sts.blnc.page", "ttl": 3600 },
+    { "groupId": "tlsrpt", "type": "TXT", "host": "_smtp._tls", "data": "v=TLSRPTv1; rua=mailto:tls-reports@blnc.page", "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=TLSRPTv1" }
+  ]
+}
