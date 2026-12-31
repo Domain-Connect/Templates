@@ -1,0 +1,22 @@
+{
+  "providerId": "kirrascreen.com",
+  "providerName": "Kirra Screen",
+  "serviceId": "domain-proof",
+  "serviceName": "Domain proof",
+  "version": 1,
+  "logoUrl": "https://app.kirrascreen.com/brand/kirra-screen.svg",
+  "description": "Proves to Kirra Screen that a firm owns its domain. Adds one TXT record and does not affect website or email.",
+  "variableDescription": "proof: the code shown to the firm's administrator in Kirra Screen, Firm Settings, Security",
+  "syncPubKeyDomain": "kirrascreen.com",
+  "syncRedirectDomain": "app.kirrascreen.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_kirrascreen",
+      "data": "kirrascreen-verification=%proof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "kirrascreen-verification="
+    }
+  ]
+}
