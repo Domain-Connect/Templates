@@ -6,17 +6,18 @@
   "version": 1,
   "logoUrl": "https://goblossom.org/images/blossom-logo.svg",
   "description": "Points your custom domain or subdomain to your Blossom competition portal for automatic HTTPS and multi-session archive routing.",
-  "variableDescription": "host is '@' for the root domain or a subdomain label such as 'comp' or 'www'; target is 'goblossom.org'.",
+  "variableDescription": "Pass host='@' for the root domain or a subdomain label such as 'comp' or 'www'.",
   "syncBlock": false,
-  "syncPubKeyDomain": "_dc-key.goblossom.org",
+  "syncPubKeyDomain": "dc-key.goblossom.org",
   "syncRedirectDomain": "goblossom.org",
   "warnPhishing": false,
+  "hostRequired": true,
   "records": [
     {
       "groupId": "portal-cname",
       "type": "CNAME",
-      "host": "%host%",
-      "pointsTo": "%target%",
+      "host": "@",
+      "pointsTo": "goblossom.org",
       "ttl": 300,
       "essential": "Always"
     }
