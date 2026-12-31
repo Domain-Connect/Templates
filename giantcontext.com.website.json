@@ -1,0 +1,44 @@
+{
+	"providerId": "giantcontext.com",
+	"providerName": "Giant Context",
+	"serviceId": "website",
+	"serviceName": "Website",
+	"version": 1,
+	"logoUrl": "https://api.giantcontext.com/f/dc74a61e-ba8d-4161-8330-529aa72ef163.png",
+	"description": "Points a domain or subdomain at a Giant Context website: an A record to Giant Context's load balancer, the CNAME that lets Google Certificate Manager issue its HTTPS certificate, a TXT claim asked only when another account held the name, and for a bare domain the A record for its www. Groups pick the records a domain needs: a subdomain sharing its bare domain's certificate, or a name nobody else held, leaves some out.",
+	"variableDescription": "acme: the Certificate Manager DNS authorization label before .authorize.certificatemanager.goog, such as 1f0e5c3a-7b2d-4e8f-9a61-0c5d2e7b4a19.6. claim: the hex digest after gc-claim- that names the claiming account.",
+	"syncPubKeyDomain": "giantcontext.com",
+	"hostRequired": false,
+	"records": [
+		{
+			"groupId": "address",
+			"type": "A",
+			"host": "@",
+			"pointsTo": "34.117.26.150",
+			"ttl": 600
+		},
+		{
+			"groupId": "certificate",
+			"type": "CNAME",
+			"host": "_acme-challenge",
+			"pointsTo": "%acme%.authorize.certificatemanager.goog",
+			"ttl": 600
+		},
+		{
+			"groupId": "claim",
+			"type": "TXT",
+			"host": "_gc-claim",
+			"data": "gc-claim-%claim%",
+			"ttl": 600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "gc-claim-"
+		},
+		{
+			"groupId": "www",
+			"type": "A",
+			"host": "www",
+			"pointsTo": "34.117.26.150",
+			"ttl": 600
+		}
+	]
+}
