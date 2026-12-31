@@ -1,0 +1,13 @@
+{
+  "providerId": "everly.so",
+  "providerName": "Everly",
+  "serviceId": "subdomain",
+  "serviceName": "Everly website",
+  "version": 1,
+  "logoUrl": "https://everly.so/logo.png",
+  "description": "Opens your Everly website on one address under your own domain",
+  "syncPubKeyDomain": "everly.so",
+  "syncBlock": false,
+  "hostRequired": true,
+  "records": [{ "type": "CNAME", "host": "@", "pointsTo": "cname.vercel-dns.com", "ttl": 3600 }]
+}
