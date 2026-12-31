@@ -1,0 +1,29 @@
+{
+  "providerId": "amend.build",
+  "providerName": "Amend",
+  "serviceId": "website",
+  "serviceName": "Amend website",
+  "version": 1,
+  "logoUrl": "https://amend.build/icon-192.png",
+  "description": "Shows your Amend website on your own web address, www.<your domain>. Your email and every other record stay as they are.",
+  "variableDescription": "verification proves you own the domain. The records are placed under the host you choose (www).",
+  "syncPubKeyDomain": "amend.build",
+  "syncRedirectDomain": "amend.build",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.amend.build",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_amend-verification",
+      "data": "amend-verification=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "amend-verification="
+    }
+  ]
+}
