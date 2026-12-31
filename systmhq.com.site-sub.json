@@ -1,0 +1,30 @@
+{
+  "providerId": "systmhq.com",
+  "providerName": "SYSTM",
+  "version": 1,
+  "logoUrl": "https://brand.systmhq.com/icon.png",
+  "syncPubKeyDomain": "systmhq.com",
+  "syncRedirectDomain": "app.systmhq.com",
+  "syncBlock": false,
+  "serviceId": "site-sub",
+  "serviceName": "Website on a Subdomain",
+  "hostRequired": true,
+  "description": "Opens your SYSTM site on part of your domain, like shop.example.com.",
+  "variableDescription": "%ip%: address of the server that hosts the site; %token%: random code that proves who connected the domain",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_systm-verify",
+      "data": "systm-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "systm-verify="
+    }
+  ]
+}
