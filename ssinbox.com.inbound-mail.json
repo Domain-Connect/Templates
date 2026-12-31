@@ -2,16 +2,17 @@
   "providerId": "ssinbox.com",
   "providerName": "ssinbox",
   "serviceId": "inbound-mail",
-  "serviceName": "ssinbox inbound email",
-  "version": 1,
+  "serviceName": "ssinbox email",
+  "version": 2,
   "logoUrl": "https://ssinbox.com/icon.svg",
-  "description": "Receive email for your domain with ssinbox: routes incoming mail (MX) to ssinbox and proves domain ownership with three DKIM CNAME records.",
+  "description": "Set up email for your domain with ssinbox: routes incoming mail (MX) to ssinbox, signs outgoing mail with three DKIM CNAME records, sets a custom MAIL FROM subdomain (mail.) with its MX and SPF records, and publishes a DMARC policy (p=none). An existing DMARC record is replaced.",
   "variableDescription": "%dkim1%, %dkim2%, %dkim3%: per-domain DKIM tokens issued by ssinbox's mail infrastructure (Amazon SES Easy DKIM).",
   "syncBlock": false,
   "syncPubKeyDomain": "ssinbox.com",
   "syncRedirectDomain": "ssinbox.com",
   "records": [
     {
+      "groupId": "mx",
       "type": "MX",
       "host": "@",
       "pointsTo": "inbound-smtp.eu-west-1.amazonaws.com",
@@ -20,6 +21,7 @@
       "essential": "Always"
     },
     {
+      "groupId": "dkim",
       "type": "CNAME",
       "host": "%dkim1%._domainkey",
       "pointsTo": "%dkim1%.dkim.amazonses.com",
@@ -27,6 +29,7 @@
       "essential": "Always"
     },
     {
+      "groupId": "dkim",
       "type": "CNAME",
       "host": "%dkim2%._domainkey",
       "pointsTo": "%dkim2%.dkim.amazonses.com",
@@ -34,11 +37,38 @@
       "essential": "Always"
     },
     {
+      "groupId": "dkim",
       "type": "CNAME",
       "host": "%dkim3%._domainkey",
       "pointsTo": "%dkim3%.dkim.amazonses.com",
       "ttl": 3600,
       "essential": "Always"
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "MX",
+      "host": "mail",
+      "pointsTo": "feedback-smtp.eu-west-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "SPFM",
+      "host": "mail",
+      "spfRules": "include:amazonses.com",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
     }
   ]
 }
