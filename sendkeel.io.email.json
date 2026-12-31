@@ -1,15 +1,15 @@
 {
-  "providerId": "sendkeel.app",
+  "providerId": "sendkeel.io",
   "providerName": "SendKeel",
   "serviceId": "email",
   "serviceName": "Email sending",
   "version": 1,
-  "logoUrl": "https://sendkeel.app/email/logo.png",
+  "logoUrl": "https://sendkeel.io/email/logo.png",
   "description": "Verifies your domain for sending email through SendKeel: three DKIM records and, if you have none yet, a starter DMARC record.",
   "variableDescription": "dkim1, dkim2, dkim3: Amazon SES Easy DKIM tokens for the domain.",
   "syncBlock": false,
-  "syncPubKeyDomain": "sendkeel.app",
-  "syncRedirectDomain": "sendkeel.app",
+  "syncPubKeyDomain": "sendkeel.io",
+  "syncRedirectDomain": "sendkeel.io",
   "records": [
     {
       "groupId": "dkim",
