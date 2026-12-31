@@ -1,0 +1,24 @@
+{
+  "providerId": "goblossom.org",
+  "providerName": "Blossom",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom Competition Portal",
+  "version": 1,
+  "logoUrl": "https://goblossom.org/images/blossom-logo.svg",
+  "description": "Points your custom domain or subdomain to your Blossom competition portal for automatic HTTPS and multi-session archive routing.",
+  "variableDescription": "Pass host='@' for the root domain or a subdomain label such as 'comp' or 'www'.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc-key.goblossom.org",
+  "syncRedirectDomain": "goblossom.org",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "portal-cname",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "goblossom.org",
+      "ttl": 300,
+      "essential": "Always"
+    }
+  ]
+}
