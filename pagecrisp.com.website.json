@@ -1,0 +1,19 @@
+{
+    "providerId": "pagecrisp.com",
+    "providerName": "Pagecrisp",
+    "serviceId": "website",
+    "serviceName": "Pagecrisp Website",
+    "version": 1,
+    "logoUrl": "https://pagecrisp.com/images/pagecrisp-logo.png",
+    "description": "Points www at the shop's website on Pagecrisp. No other record is changed.",
+    "syncPubKeyDomain": "pagecrisp.com",
+    "syncRedirectDomain": "pagecrisp.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "fallback.pagecrisp.com",
+            "ttl": 3600
+        }
+    ]
+}
