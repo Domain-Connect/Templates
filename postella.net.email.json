@@ -1,0 +1,73 @@
+{
+    "providerId": "postella.net",
+    "providerName": "Postella",
+    "serviceId": "email",
+    "serviceName": "Postella Cloud Email",
+    "version": 1,
+    "logoUrl": "https://app.postella.net/logo.png",
+    "description": "Configure DNS records for Postella custom-domain email: Dual-MX routing, SPF, Ed25519 DKIM, DMARC, and JMAP auto-discovery.",
+    "variableDescription": "verify: Postella domain ownership verification token; dkimkey: Base64-encoded Ed25519 DKIM public key generated for your domain.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "postella.net",
+    "syncRedirectDomain": "app.postella.net",
+    "records": [
+        {
+            "groupId": "us",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx1-us.postella.net",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "us",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx2-us.postella.net",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "eu",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx1-eu.postella.net",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "core",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.postella.net"
+        },
+        {
+            "groupId": "core",
+            "type": "TXT",
+            "host": "@",
+            "data": "postella-verify=%verify%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "postella-verify="
+        },
+        {
+            "groupId": "core",
+            "type": "TXT",
+            "host": "p2026._domainkey",
+            "data": "v=DKIM1; k=ed25519; p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DKIM1"
+        },
+        {
+            "groupId": "core",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=quarantine; adkim=s; aspf=s",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}
