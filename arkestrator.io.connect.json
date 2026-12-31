@@ -1,0 +1,26 @@
+{
+  "providerId": "arkestrator.io",
+  "providerName": "Arkestrator",
+  "serviceId": "connect",
+  "serviceName": "Arkestrator Connect",
+  "version": 1,
+  "description": "Connect a subdomain to an Arkestrator Core and verify ownership.",
+  "logoUrl": "https://arkestrator.com/images/branding/arkestrator-logo.svg",
+  "syncPubKeyDomain": "arkestrator.io",
+  "syncRedirectDomain": "arkestrator.com,dev.arkestrator.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.arkestrator.io",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_arkestrator-challenge",
+      "data": "arkestrator-domain=%challenge%",
+      "ttl": 3600
+    }
+  ]
+}
