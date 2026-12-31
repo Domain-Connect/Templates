@@ -1,0 +1,24 @@
+{
+  "providerId": "monkeyballz.io",
+  "providerName": "monkeyballz.io",
+  "serviceId": "hostverify",
+  "serviceName": "Site ownership verification",
+  "version": 1,
+  "logoUrl": "https://monkeyballz.io/static/img/face.svg",
+  "description": "Adds a TXT record that proves you own the site, so monkeyballz.io (Uptime Monkey and Monkey Wrench) can test it.",
+  "variableDescription": "token: the verification token monkeyballz.io shows for this site",
+  "syncBlock": false,
+  "syncPubKeyDomain": "monkeyballz.io",
+  "syncRedirectDomain": "monkeyballz.io",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_monkeywrench",
+      "data": "monkeywrench-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "monkeywrench-verify="
+    }
+  ]
+}
