@@ -1,0 +1,45 @@
+{
+  "providerId": "artistryhost.com",
+  "providerName": "ArtistryHost",
+  "serviceId": "marketing-email",
+  "serviceName": "Marketing email",
+  "version": 1,
+  "logoUrl": "https://app.artistryhost.com/icon-512.png",
+  "description": "Lets ArtistryHost send a studio's marketing email from its own web address",
+  "variableDescription": "k1, k2, k3: the three DKIM keys Amazon SES issues for the sending address",
+  "syncPubKeyDomain": "domainconnect.artistryhost.com",
+  "syncRedirectDomain": "app.artistryhost.com",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%k1%._domainkey",
+      "pointsTo": "%k1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%k2%._domainkey",
+      "pointsTo": "%k2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%k3%._domainkey",
+      "pointsTo": "%k3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}
