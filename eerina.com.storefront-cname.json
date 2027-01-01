@@ -1,0 +1,30 @@
+{
+  "providerId": "eerina.com",
+  "providerName": "Eerina",
+  "serviceId": "storefront-cname",
+  "serviceName": "Eerina Storefront Subdomain",
+  "version": 1,
+  "logoUrl": "https://eerina.com/icon-192x192.png",
+  "description": "Connect a custom subdomain (for example, shop.yourbrand.com) to your Eerina storefront with automatic SSL.",
+  "variableDescription": "subhost is the relative subdomain label (e.g. shop). cnameTarget is the storefront routing target. txtValue is an optional ownership verification token applied only when requested via groupId=routing,ownership.",
+  "syncPubKeyDomain": "eerina.com",
+  "syncRedirectDomain": "app.eerina.com",
+  "records": [
+    {
+      "groupId": "routing",
+      "type": "CNAME",
+      "host": "%subhost%",
+      "pointsTo": "%cnameTarget%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "%txtValue%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "vc-domain-verify="
+    }
+  ]
+}
