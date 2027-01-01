@@ -1,0 +1,21 @@
+{
+  "providerId": "kuldio.hu",
+  "providerName": "Küldio",
+  "serviceId": "ownership",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://app.kuldio.hu/mark.svg",
+  "description": "Verify control of a sending domain for Küldio.",
+  "variableDescription": "proof is the 48-character hexadecimal verification token.",
+  "syncPubKeyDomain": "kuldio.hu",
+  "syncRedirectDomain": "app.kuldio.hu",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_kuldio",
+      "ttl": 600,
+      "data": "kuldio=%proof%",
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

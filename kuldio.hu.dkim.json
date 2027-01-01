@@ -1,0 +1,32 @@
+{
+  "providerId": "kuldio.hu",
+  "providerName": "Küldio",
+  "serviceId": "dkim",
+  "serviceName": "DKIM email signing",
+  "version": 1,
+  "logoUrl": "https://app.kuldio.hu/mark.svg",
+  "description": "Enable email signing for a verified Küldio sending domain in Amazon SES.",
+  "variableDescription": "dkim1, dkim2 and dkim3 are the three signing tokens issued by Amazon SES.",
+  "syncPubKeyDomain": "kuldio.hu",
+  "syncRedirectDomain": "app.kuldio.hu",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "ttl": 600,
+      "pointsTo": "%dkim1%.dkim.amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "ttl": 600,
+      "pointsTo": "%dkim2%.dkim.amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "ttl": 600,
+      "pointsTo": "%dkim3%.dkim.amazonses.com"
+    }
+  ]
+}
