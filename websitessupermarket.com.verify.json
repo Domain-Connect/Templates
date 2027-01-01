@@ -1,0 +1,21 @@
+{
+  "providerId": "websitessupermarket.com",
+  "providerName": "Websites Supermarket",
+  "serviceId": "verify",
+  "serviceName": "Verify domain ownership",
+  "version": 1,
+  "logoUrl": "https://websitessupermarket.com/favicon.svg",
+  "description": "Add a TXT record to confirm control of this website address.",
+  "variableDescription": "%proof% is the ownership challenge for this order and hostname.",
+  "syncPubKeyDomain": "websitessupermarket.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_ws-connect",
+      "ttl": "3600",
+      "data": "ws-verify=%proof%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ws-verify="
+    }
+  ]
+}
