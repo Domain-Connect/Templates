@@ -3,9 +3,9 @@
   "providerName": "Pomelo",
   "serviceId": "website",
   "serviceName": "Pomelo website",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://www.pomelo.app/icon.svg",
-  "description": "Opens a Pomelo creation at the www address of a domain",
+  "description": "Opens a Pomelo creation at the www address of a domain, and sends the bare domain there",
   "variableDescription": "proof: the code that shows Pomelo the domain is yours",
   "syncBlock": false,
   "syncPubKeyDomain": "pomelo.app",
@@ -22,6 +22,12 @@
       "type": "CNAME",
       "host": "www",
       "pointsTo": "customers.pomelo.app",
+      "ttl": 600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "216.150.1.1",
       "ttl": 600
     }
   ]
