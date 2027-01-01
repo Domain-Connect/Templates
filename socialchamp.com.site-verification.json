@@ -1,0 +1,21 @@
+{
+	"providerId": "socialchamp.com",
+	"providerName": "Social Champ",
+	"serviceId": "site-verification",
+	"serviceName": "Website ownership verification",
+	"version": 1,
+	"logoUrl": "https://app.socialchamp.com/favicon.ico",
+	"description": "Proves to Social Champ that you manage this website, so its site audits can repeat automatically and check more pages.",
+	"variableDescription": "%token%: the verification token Social Champ issued for this website",
+	"syncBlock": false,
+	"syncPubKeyDomain": "socialchamp.com",
+	"records": [
+		{
+			"type": "TXT",
+			"host": "@",
+			"ttl": 300,
+			"data": "socialchamp-site-verification=%token%",
+			"essential": "OnApply"
+		}
+	]
+}
