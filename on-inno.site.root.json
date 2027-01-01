@@ -1,0 +1,17 @@
+{
+  "providerId": "on-inno.site",
+  "providerName": "Inno-Site",
+  "serviceId": "root",
+  "serviceName": "Website on your domain (CNAME at the root)",
+  "version": 1,
+  "syncPubKeyDomain": "on-inno.site",
+  "logoUrl": "https://site.innomart.uz/brand/domain-connect.svg",
+  "description": "Points the root of a domain, and optionally www, to a website hosted on Inno-Site by CNAME and verifies domain ownership. For Cloudflare DNS, which flattens a CNAME at the root: Inno-Site asks for this service only there, without host. hostRequired is set only because a CNAME at @ requires it in this repository; Cloudflare ignores it. Mail and other records are left alone.",
+  "variableDescription": "%region%: region code of the website; %token%: domain ownership token",
+  "hostRequired": true,
+  "records": [
+    { "groupId": "root", "type": "TXT", "host": "_innosite", "data": "innosite-verify=%token%", "ttl": 600, "txtConflictMatchingMode": "All" },
+    { "groupId": "root", "type": "CNAME", "host": "@", "pointsTo": "cname-%region%.on-inno.site", "ttl": 600 },
+    { "groupId": "www", "type": "CNAME", "host": "www", "pointsTo": "cname-%region%.on-inno.site", "ttl": 600 }
+  ]
+}
