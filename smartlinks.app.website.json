@@ -1,0 +1,17 @@
+{
+  "providerId": "smartlinks.app",
+  "providerName": "SmartLinks",
+  "serviceId": "website",
+  "serviceName": "SmartLinks website",
+  "version": 1,
+  "logoUrl": "https://smartlinks.app/studio/smartlinks/logo-text.png",
+  "description": "Points a business's own domain (the bare domain and www) at its SmartLinks website: an A record for the bare domain and a CNAME for www. Apply it with no host.",
+  "syncPubKeyDomain": "smartlinks.app",
+  "syncRedirectDomain": "smartlinks.app",
+  "warnPhishing": false,
+  "hostRequired": false,
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "136.110.156.224", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "cname.smartlinks.host", "ttl": 3600 }
+  ]
+}
