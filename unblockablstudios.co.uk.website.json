@@ -1,0 +1,25 @@
+{
+  "providerId": "unblockablstudios.co.uk",
+  "providerName": "Unblockabl Studios Ltd",
+  "serviceId": "website",
+  "serviceName": "Unblockabl Studios Site Hosting",
+  "version": 1,
+  "logoUrl": "https://unblockablstudios.co.uk/media/logo-1080.png",
+  "description": "Connect your domain to your Unblockabl Studios website. Existing email records and nameservers are not changed.",
+  "syncPubKeyDomain": "unblockablstudios.co.uk",
+  "syncRedirectDomain": "unblockablstudios.co.uk",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "143.198.240.10",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 3600
+    }
+  ]
+}
