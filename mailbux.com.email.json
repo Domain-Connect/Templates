@@ -1,0 +1,62 @@
+{
+    "providerId": "mailbux.com",
+    "providerName": "Mailbux",
+    "serviceId": "email",
+    "serviceName": "Mailbux Email",
+    "version": 1,
+    "logoUrl": "https://mailbux.com/logo.png",
+    "description": "Sets up email for your domain with Mailbux",
+    "variableDescription": "rsaselector and edselector: DKIM key names; rsakey and edkey: DKIM public keys",
+    "syncBlock": false,
+    "syncPubKeyDomain": "mailbux.com",
+    "syncRedirectDomain": "dash.mailbux.com,dash.cloudwish.com",
+    "records": [
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "my.mailbux.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:msg25.com"
+        },
+        {
+            "groupId": "dkimrsa",
+            "type": "TXT",
+            "host": "%rsaselector%._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%rsakey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "dkimed",
+            "type": "TXT",
+            "host": "%edselector%._domainkey",
+            "data": "v=DKIM1; k=ed25519; p=%edkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=quarantine; rua=mailto:postmaster@%domain%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        },
+        {
+            "groupId": "autoconfig",
+            "type": "CNAME",
+            "host": "autoconfig",
+            "pointsTo": "my.mailbux.com",
+            "ttl": 3600
+        }
+    ]
+}

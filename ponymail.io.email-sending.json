@@ -1,0 +1,38 @@
+{
+  "providerId": "ponymail.io",
+  "providerName": "ponymail",
+  "serviceId": "email-sending",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://ponymail.io/brand/ponymail-icon.svg",
+  "description": "Lets ponymail send email from your domain: a DKIM key and a bounce host, both kept by ponymail, and a DMARC policy if the domain has none yet.",
+  "variableDescription": "dkimselector: the DKIM selector, e.g. mlr1. delegation: this domain's own name in ponymail's DNS zone, e.g. k7m2p9qx.dns.ponymail.io.",
+  "syncPubKeyDomain": "ponymail.io",
+  "syncRedirectDomain": "ponymail.io",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkimselector%._domainkey",
+      "pointsTo": "%dkimselector%.dkim.%delegation%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "bounce",
+      "pointsTo": "rp.%delegation%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@%delegation%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

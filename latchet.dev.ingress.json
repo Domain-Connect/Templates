@@ -1,0 +1,29 @@
+{
+  "providerId": "latchet.dev",
+  "providerName": "Latchet",
+  "serviceId": "ingress",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "logoUrl": "https://latchet.dev/favicon.svg",
+  "description": "Points a subdomain to a service published with Latchet and proves that you own it.",
+  "variableDescription": "token: the value that proves the ownership of the domain",
+  "syncPubKeyDomain": "latchet.dev",
+  "syncRedirectDomain": "app.latchet.dev",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "edge.latchet.page",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_latchet-challenge",
+      "data": "latchet-verification=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "latchet-verification="
+    }
+  ]
+}

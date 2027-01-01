@@ -1,0 +1,20 @@
+{
+  "providerId": "fixmydomain.net",
+  "providerName": "Fix My Domain",
+  "serviceId": "spf",
+  "serviceName": "One-time SPF sender setup",
+  "version": 1,
+  "logoUrl": "https://fixmydomain.net/icon.svg",
+  "description": "Merge approved email sender authorizations into the domain's SPF policy. Does not change MX, DKIM or DMARC records.",
+  "variableDescription": "%spfRules%: server-validated positive include mechanisms for the reviewed email senders, separated by single spaces. Excludes the v=spf1 prefix, all mechanism, modifiers and macros. Existing sender authorizations are preserved by the DNS provider's SPFM merge.",
+  "syncPubKeyDomain": "fixmydomain.net",
+  "syncRedirectDomain": "fixmydomain.net",
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "%spfRules%",
+      "essential": "OnApply"
+    }
+  ]
+}

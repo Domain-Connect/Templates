@@ -1,0 +1,19 @@
+{
+  "providerId": "propzips.com",
+  "providerName": "PropZips",
+  "serviceId": "subdomain",
+  "serviceName": "Your brokerage website",
+  "version": 1,
+  "syncPubKeyDomain": "domainconnect.sites.propzips.com",
+  "syncRedirectDomain": "sites.propzips.com",
+  "description": "Points one address of your domain at your hosted website",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ],
+  "hostRequired": true
+}

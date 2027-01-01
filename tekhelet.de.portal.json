@@ -1,0 +1,21 @@
+{
+  "providerId": "tekhelet.de",
+  "providerName": "Tekhelet",
+  "serviceId": "portal",
+  "serviceName": "Tekhelet Kundenportal",
+  "version": 1,
+  "description": "Connect a customer-owned subdomain to a tenant's Tekhelet inquiry portal.",
+  "logoUrl": "https://preview.tekhelet.de/brand/tekhelet-logo-on-light.svg",
+  "syncPubKeyDomain": "domainconnect.tekhelet.de",
+  "syncRedirectDomain": "preview.tekhelet.de,app.tekhelet.de",
+  "hostRequired": true,
+  "variableDescription": "tenant is the DNS label Tekhelet reserves for the tenant. zone is preview-portal for preview or portal for production.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%tenant%.%zone%.tekhelet.de.",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "providerId": "channelized.ai",
+  "providerName": "Channelized",
+  "serviceId": "domain-verify",
+  "serviceName": "Channelized domain verification",
+  "version": 1,
+  "logoUrl": "https://docs.channelized.ai/channelized-mark.svg",
+  "description": "Adds one TXT record that proves your company owns this domain in Channelized. It changes nothing on your website.",
+  "variableDescription": "token: the verification code Channelized shows for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "channelized.ai",
+  "syncRedirectDomain": "console.channelized.ai,console.eu.channelized.ai,console.us.channelized.ai,console.staging.channelized.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_channelized",
+      "data": "channelized-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

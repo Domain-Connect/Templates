@@ -1,0 +1,22 @@
+{
+  "providerId": "kewbi.ai",
+  "providerName": "Kewbi",
+  "serviceId": "workspace",
+  "serviceName": "Kewbi cube",
+  "version": 1,
+  "logoUrl": "https://app.kewbi.ai/favicon.svg",
+  "description": "Points one address on your domain (for example app or blog) at your Kewbi cube, so the sites you run there answer on it. Use an address that is not already in use: records on it are replaced. Your main domain and email are not changed.",
+  "variableDescription": "vmid: the cube's id, whose name under vm.kewbi.ai the address points at",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kewbi.ai",
+  "syncRedirectDomain": "app.kewbi.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%vmid%.vm.kewbi.ai",
+      "ttl": 300
+    }
+  ]
+}

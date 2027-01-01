@@ -1,0 +1,27 @@
+{
+    "providerId": "wkrpro.com",
+    "providerName": "WorkPro",
+    "serviceId": "website",
+    "serviceName": "Business website",
+    "version": 1,
+    "logoUrl": "https://wkrpro.com/brand/workpro-icon.png",
+    "description": "Points a business's own domain, with and without www, to the website it has in WorkPro.",
+    "variableDescription": "slug is the name of the business in WorkPro, a single DNS label: its website is slug.wkrpro.com.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "wkrpro.com",
+    "syncRedirectDomain": "wkrpro.com,admin.wkrpro.com",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "216.24.57.1",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%slug%.wkrpro.com",
+            "ttl": 3600
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+  "providerId": "cysecpro.com",
+  "providerName": "CySecPro",
+  "serviceId": "trustcenter",
+  "serviceName": "Trust Center",
+  "version": 1,
+  "description": "Serves your CySecPro Trust Center on a subdomain of your own domain, such as trust.example.com.",
+  "variableDescription": "No variables. The record always points at domains.cysecpro.com.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "cysecpro.com",
+  "syncRedirectDomain": "app.cysecpro.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.cysecpro.com",
+      "ttl": 3600
+    }
+  ]
+}

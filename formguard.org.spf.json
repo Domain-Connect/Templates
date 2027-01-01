@@ -1,0 +1,19 @@
+{
+    "providerId": "formguard.org",
+    "providerName": "FormGuard",
+    "serviceId": "spf",
+    "serviceName": "SPF senders",
+    "version": 1,
+    "logoUrl": "https://formguard.org/logo.svg",
+    "description": "Adds the senders recommended or chosen in FormGuard's free email tools (email setup checker, SPF record generator) to the domain's SPF record. The DNS provider merges them into the existing SPF record.",
+    "variableDescription": "spfrules: SPF mechanisms of the domain's senders, without v=spf1 and without all, e.g. 'include:_spf.google.com ip4:192.0.2.10'",
+    "syncPubKeyDomain": "formguard.org",
+    "syncRedirectDomain": "formguard.org",
+    "records": [
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "%spfrules%"
+        }
+    ]
+}

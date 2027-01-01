@@ -1,0 +1,32 @@
+{
+	"providerId": "prel.cl",
+	"providerName": "Prel",
+	"serviceId": "store",
+	"serviceName": "Tienda en Prel",
+	"version": 1,
+	"logoUrl": "https://prel.cl/logo.svg",
+	"description": "Conecta un dominio a una tienda de Prel: prueba que es tuyo y lo apunta a la tienda.",
+	"variableDescription": "token: el código que prueba que el dominio es tuyo (lo da Prel al agregar el dominio).",
+	"syncBlock": false,
+	"shared": true,
+	"sharedProviderName": true,
+	"hostRequired": true,
+	"syncPubKeyDomain": "tiendaprel.cl",
+	"syncRedirectDomain": "admin.prel.cl,admin-qa.prel.cl",
+	"records": [
+		{
+			"type": "CNAME",
+			"host": "@",
+			"pointsTo": "shops.tiendaprel.cl",
+			"ttl": 3600
+		},
+		{
+			"type": "TXT",
+			"host": "_prel-challenge",
+			"data": "prel-verify=%token%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "prel-verify="
+		}
+	]
+}

@@ -1,0 +1,23 @@
+{
+  "providerId": "booksparkermail.com",
+  "providerName": "BookSparker Mail",
+  "serviceId": "links",
+  "serviceName": "BookSparker Mail",
+  "version": 1,
+  "logoUrl": "https://app.booksparkermail.com/logo.svg",
+  "description": "Points this host at BookSparker Mail, for the links and images in emails sent from this domain. Use a name that is not in use: records on it are replaced.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "booksparkermail.com",
+  "syncRedirectDomain": "booksparkermail.com,app.booksparkermail.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "links.booksparkermail.com",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

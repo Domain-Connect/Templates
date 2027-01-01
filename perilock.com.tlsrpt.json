@@ -1,0 +1,23 @@
+{
+  "providerId": "perilock.com",
+  "providerName": "PeriLock",
+  "serviceId": "tlsrpt",
+  "serviceName": "Reports of failed encrypted delivery (TLS-RPT)",
+  "version": 1,
+  "logoUrl": "https://perilock.com/brand/perilock.svg",
+  "description": "Adds a TLS reporting record, so mail services report when they can't deliver to the domain over an encrypted connection. The reports go to the subscriber's own PeriLock address. It changes nothing about how email is delivered. Offered only to a subscriber whose domain has no TLS reporting record.",
+  "variableDescription": "%rua%: the subscriber's own report address at in.perilock.com",
+  "syncPubKeyDomain": "perilock.com",
+  "syncRedirectDomain": "perilock.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_smtp._tls",
+      "data": "v=TLSRPTv1; rua=mailto:%rua%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=TLSRPTv1",
+      "essential": "OnApply"
+    }
+  ]
+}

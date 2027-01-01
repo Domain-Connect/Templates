@@ -1,0 +1,27 @@
+{
+  "providerId": "getferrum.com",
+  "providerName": "Ferrum",
+  "serviceId": "website-forward",
+  "serviceName": "Ferrum website (bare domain forwards)",
+  "version": 1,
+  "logoUrl": "https://getferrum.com/brand/icon.png",
+  "description": "Points www at the business's website on Ferrum and forwards the bare domain to www. Email records are not changed.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "getferrum.com",
+  "syncRedirectDomain": "app.getferrum.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.sitednspoint.com",
+      "ttl": 3600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

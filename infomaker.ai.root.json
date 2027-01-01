@@ -1,0 +1,21 @@
+{
+  "providerId": "infomaker.ai",
+  "providerName": "infomaker.ai",
+  "serviceId": "root",
+  "serviceName": "Ebook sales page (root domain)",
+  "version": 1,
+  "logoUrl": "https://www.infomaker.ai/brand/icon.svg",
+  "description": "Opens your infomaker.ai sales page on the root domain.",
+  "variableDescription": "%ip%: the hosting IP address given to this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "infomaker.ai",
+  "syncRedirectDomain": "www.infomaker.ai",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    }
+  ]
+}

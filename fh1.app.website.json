@@ -1,0 +1,21 @@
+{
+  "providerId": "fh1.app",
+  "providerName": "Firehouse One",
+  "serviceId": "website",
+  "serviceName": "Firehouse One department website",
+  "version": 1,
+  "logoUrl": "https://fh1.app/beacon.svg",
+  "description": "Points a fire department's own domain at its public website on Firehouse One (https://fh1.app), the fire department app from EnRoute Firehouse Technologies, LLC. Adds one CNAME: www to the department's site, <slug>.fh1.app.",
+  "variableDescription": "slug: the department's short name on Firehouse One; its site is served at <slug>.fh1.app (lower-case letters, digits and hyphens)",
+  "syncPubKeyDomain": "domainconnect.fh1.app",
+  "syncRedirectDomain": "fh1.app,app.fh1.app,test.fh1.app",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%slug%.fh1.app",
+      "ttl": 3600
+    }
+  ]
+}

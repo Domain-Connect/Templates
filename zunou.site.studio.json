@@ -1,0 +1,26 @@
+{
+    "providerId": "zunou.site",
+    "providerName": "Zunou",
+    "serviceId": "studio",
+    "serviceName": "Zunou Studio website",
+    "version": 1,
+    "description": "Connects www on your domain to a website made in Zunou Studio, and adds the note that shows Zunou the domain is yours.",
+    "variableDescription": "%token%: the code Zunou shows for this domain, proving the person who connects it holds its DNS",
+    "syncPubKeyDomain": "zunou.site",
+    "records": [
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "_zunou-verify",
+            "data": "zunou-verify=%token%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "connect.zunou.site",
+            "ttl": 3600
+        }
+    ]
+}

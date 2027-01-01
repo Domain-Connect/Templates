@@ -1,0 +1,21 @@
+{
+    "providerId": "fijom.com",
+    "providerName": "Fijom",
+    "serviceId": "email-receive",
+    "serviceName": "Fijom email receiving",
+    "version": 1,
+    "logoUrl": "https://fijom.com/brand/icon.svg",
+    "description": "Lets Fijom receive the email sent to your domain (MX record). Only use it on a domain or subdomain without another mail service.",
+    "syncPubKeyDomain": "fijom.com",
+    "syncRedirectDomain": "fijom.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mail.fijom.com",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}

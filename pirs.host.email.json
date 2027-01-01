@@ -1,0 +1,48 @@
+{
+  "providerId": "pirs.host",
+  "providerName": "PIRS",
+  "serviceId": "email",
+  "serviceName": "PIRS Email",
+  "version": 1,
+  "logoUrl": "https://pirs.host/assets/brand/pirs-logo-navy.svg",
+  "description": "Sets up a domain for sending email with PIRS Email: the DKIM key, the SPF and MX records of the bounce subdomain (pirs-bounces) and a DMARC record when the domain has none.",
+  "variableDescription": "selector: the DKIM selector PIRS made for this domain (for example pirs1a2b3c); dkimkey: the DKIM public key, base64",
+  "syncBlock": false,
+  "syncPubKeyDomain": "pirs.host",
+  "syncRedirectDomain": "pirs.host",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%selector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "SPFM",
+      "host": "pirs-bounces",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "MX",
+      "host": "pirs-bounces",
+      "pointsTo": "feedback-smtp.eu-north-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

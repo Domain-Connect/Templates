@@ -1,0 +1,27 @@
+{
+  "providerId": "cldcode.host",
+  "providerName": "Cloudcode",
+  "serviceId": "minecraft",
+  "serviceName": "Cloudcode Minecraft Server",
+  "version": 1,
+  "logoUrl": "https://clooud.codes/logo.png",
+  "description": "Adds a Minecraft SRV record on your domain or subdomain so players can join your Cloudcode Minecraft server without typing a port, while leaving website and email records untouched.",
+  "variableDescription": "target: the Cloudcode node hostname hosting this server. port: the server allocation port number.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cldcode.host",
+  "syncRedirectDomain": "apps.clooud.codes,clooud.codes,my.cloudcode.io.vn",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "SRV",
+      "name": "@",
+      "service": "_minecraft",
+      "protocol": "_tcp",
+      "target": "%target%",
+      "port": "%port%",
+      "priority": 0,
+      "weight": 5,
+      "ttl": 300
+    }
+  ]
+}

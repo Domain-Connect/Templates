@@ -1,0 +1,20 @@
+{
+    "providerId": "aient.ai",
+    "providerName": "Aient",
+    "serviceId": "status-route",
+    "serviceName": "Connect a public status page",
+    "version": 1,
+    "logoUrl": "https://aient.ai/marketing/mark.svg",
+    "description": "Route visitors at the selected hostname to your Aient status page. Check any conflicting records before approving this change.",
+    "syncPubKeyDomain": "aient.ai",
+    "syncRedirectDomain": "aient.ai",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "status-edge.aient.ai",
+            "ttl": "3600"
+        }
+    ]
+}

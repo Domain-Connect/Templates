@@ -1,0 +1,17 @@
+{
+  "providerId": "mykajabi-staging.com",
+  "providerName": "Kajabi (staging)",
+  "serviceId": "website",
+  "serviceName": "Kajabi website",
+  "version": 1,
+  "logoUrl": "https://cdn.prod.website-files.com/693317e747432cd054b3bdc6/693a057a27ade1233a0c9ed9_Footer%20Icon.svg",
+  "description": "Points www at a website hosted on Kajabi and forwards the bare domain to www. Email (MX) and other records are not touched.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mykajabi-staging.com",
+  "syncRedirectDomain": "app.newkajabi-qa3.com,app.newkajabi-staging.com",
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "ssl.mykajabi-staging.com", "ttl": 3600 },
+    { "type": "REDIR301", "host": "@", "target": "https://www.%fqdn%" }
+  ]
+}

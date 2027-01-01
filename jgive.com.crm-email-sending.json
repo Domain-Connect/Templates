@@ -1,0 +1,28 @@
+{
+  "providerId": "jgive.com",
+  "providerName": "Jgive",
+  "serviceId": "crm-email-sending",
+  "serviceName": "Jgive CRM email sending",
+  "version": 1,
+  "logoUrl": "https://www.jgive.com/favicon-48x48.png",
+  "description": "Lets a charity send its Jgive CRM emails from its own domain. Adds the Postmark return-path CNAME and the DKIM TXT record.",
+  "variableDescription": "%dkimSelector%: the DKIM selector Postmark issued for the domain; %dkimValue%: the DKIM public key record",
+  "syncBlock": false,
+  "syncPubKeyDomain": "jgive.com",
+  "syncRedirectDomain": "www.jgive.com,staging.jgive.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "jgive-crm-bounces",
+      "pointsTo": "pm.mtasv.net",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "%dkimSelector%._domainkey",
+      "data": "%dkimValue%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

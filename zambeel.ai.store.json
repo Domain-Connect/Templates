@@ -1,0 +1,25 @@
+{
+    "providerId": "zambeel.ai",
+    "providerName": "Zambeel AI",
+    "serviceId": "store",
+    "serviceName": "Online store",
+    "version": 1,
+    "logoUrl": "https://zambeel.ai/icon-1024.png",
+    "description": "Opens a Zambeel AI online store on the domain, with and without www. Two records; email records are not touched.",
+    "syncPubKeyDomain": "zambeel.ai",
+    "syncRedirectDomain": "app.zambeel.ai",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "52.220.156.166",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "shops.zambeel.ai",
+            "ttl": 3600
+        }
+    ]
+}

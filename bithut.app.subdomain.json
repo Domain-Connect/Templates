@@ -1,0 +1,22 @@
+{
+  "providerId": "bithut.app",
+  "providerName": "BitHut",
+  "version": 1,
+  "logoUrl": "https://bithut.app/brand/bithut-mark-tile-512.png",
+  "syncPubKeyDomain": "bithut.app",
+  "syncRedirectDomain": "app.bithut.app",
+  "syncBlock": false,
+  "serviceId": "subdomain",
+  "serviceName": "Site on BitHut, subdomain",
+  "description": "Points a subdomain at a site on BitHut.",
+  "variableDescription": "site: the first part of the site's BitHut address, before .up.bithut.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%site%.up.bithut.app",
+      "ttl": 600
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "providerId": "laivy.co",
+  "providerName": "Laivy",
+  "serviceId": "workspace-proof",
+  "serviceName": "Laivy workspace verification",
+  "version": 1,
+  "description": "Verify a business workspace with a single TXT record at the selected Laivy verification name. No website or email changes.",
+  "logoUrl": "https://www.laivy.co/laivy-favicon.png",
+  "syncPubKeyDomain": "laivy.co",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "laivy-verification=%proof%",
+      "txtConflictMatchingMode": "None",
+      "ttl": 600
+    }
+  ],
+  "variableDescription": "%proof% is the 64-character hexadecimal public proof generated for this business workspace."
+}

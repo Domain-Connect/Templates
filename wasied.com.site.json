@@ -1,0 +1,21 @@
+{
+  "providerId": "wasied.com",
+  "providerName": "Wasied",
+  "serviceId": "site",
+  "serviceName": "Wasied website custom domain",
+  "version": 2,
+  "logoUrl": "https://wasied.com/favicon.png",
+  "description": "Points a hostname at a website hosted on Wasied. The HTTPS certificate is issued and renewed automatically.",
+  "variableDescription": "%target%: Wasied host that serves the record, for example ssl (website) or apex (www redirect)",
+  "syncPubKeyDomain": "wasied.com",
+  "hostRequired": true,
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.wasied.net.",
+      "ttl": 3600
+    }
+  ]
+}

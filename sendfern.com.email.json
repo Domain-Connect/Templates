@@ -1,0 +1,40 @@
+{
+  "providerId": "sendfern.com",
+  "providerName": "Sendfern",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://app.sendfern.com/icon.svg",
+  "description": "Authenticates a domain for sending email with Sendfern: a DKIM key, and a MAIL FROM subdomain with its bounce MX and SPF.",
+  "variableDescription": "%dkimSelector%: DKIM selector (sendfern); %dkimKey%: base64 DKIM public key generated for this domain; %region%: sending region, e.g. us-east-1",
+  "syncBlock": false,
+  "syncPubKeyDomain": "sendfern.com",
+  "syncRedirectDomain": "app.sendfern.com",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimSelector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "Always"
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:_spf.sendfern.com",
+      "ttl": 3600
+    }
+  ]
+}

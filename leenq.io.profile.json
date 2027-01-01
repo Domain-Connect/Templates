@@ -1,0 +1,35 @@
+{
+  "providerId": "leenq.io",
+  "providerName": "Leenq",
+  "serviceId": "profile",
+  "serviceName": "Leenq subdomain",
+  "version": 2,
+  "logoUrl": "https://leenq.io/icon.png",
+  "description": "Connect an unused subdomain to a Leenq page and verify ownership.",
+  "hostRequired": true,
+  "variableDescription": "%verification%: Leenq domain verification code",
+  "syncPubKeyDomain": "leenq.io",
+  "syncRedirectDomain": "leenq.io",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "162.159.140.98",
+      "ttl": 1800
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "172.66.0.96",
+      "ttl": 1800
+    },
+    {
+      "type": "TXT",
+      "host": "_leenq",
+      "data": "leenq-verification=%verification%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "leenq-verification=",
+      "ttl": 1800
+    }
+  ]
+}

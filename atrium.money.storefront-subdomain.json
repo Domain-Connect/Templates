@@ -1,0 +1,29 @@
+{
+    "providerId": "atrium.money",
+    "providerName": "Atrium",
+    "serviceId": "storefront-subdomain",
+    "serviceName": "Store address",
+    "version": 1,
+    "logoUrl": "https://atrium.money/icon.svg",
+    "description": "Points a subdomain the merchant owns (for example shop.example.com or www.example.com) at their Atrium store by CNAME, with a TXT record that proves ownership.",
+    "variableDescription": "%ownership%: one-time ownership token Atrium issues for this address (48 hex characters). The host parameter is the subdomain, for example shop or www.",
+    "syncPubKeyDomain": "domainconnect.atrium.money",
+    "syncRedirectDomain": "app.atrium.money",
+    "syncBlock": false,
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_atrium-domain",
+            "data": "%ownership%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.atrium.money",
+            "ttl": 3600
+        }
+    ]
+}

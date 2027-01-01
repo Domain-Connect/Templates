@@ -1,0 +1,29 @@
+{
+  "providerId": "teable.ai",
+  "providerName": "Teable",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "logoUrl": "https://teable.ai/assets/images/logo.svg",
+  "description": "Connect the selected hostname to a Teable app.",
+  "variableDescription": "%binding% is the unique DNS label Teable assigns to this hostname binding.",
+  "hostRequired": true,
+  "syncPubKeyDomain": "domainconnect.teable.ai",
+  "syncRedirectDomain": "app.teable.ai",
+  "records": [
+    {
+      "type": "CNAME",
+      "groupId": "routing",
+      "host": "@",
+      "pointsTo": "%binding%.customers.teable.site",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "groupId": "verification",
+      "host": "_teable",
+      "pointsTo": "%binding%.customers.teable.site",
+      "ttl": 300
+    }
+  ]
+}

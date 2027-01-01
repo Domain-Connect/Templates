@@ -1,0 +1,29 @@
+{
+  "providerId": "s1sphere.com",
+  "providerName": "S1 Sphere",
+  "serviceId": "hosting",
+  "serviceName": "S1 Sphere Website Hosting",
+  "version": 1,
+  "logoUrl": "https://s1sphere.com/s1-sphere-logo.svg",
+  "description": "Connects a domain to a website hosted on S1 Sphere by Spectre One Management.",
+  "variableDescription": "site is the S1 Sphere site subdomain assigned to your website (for example, acme for acme.s1sphere.com).",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "domainconnect.s1sphere.com",
+  "syncRedirectDomain": "s1sphere.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "APEXCNAME",
+      "host": "@",
+      "pointsTo": "%site%.s1sphere.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%site%.s1sphere.com",
+      "ttl": 3600
+    }
+  ]
+}

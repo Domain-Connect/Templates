@@ -1,0 +1,41 @@
+{
+    "providerId": "adrospace.com",
+    "providerName": "Adro",
+    "serviceId": "storefront",
+    "serviceName": "Вітрина магазину",
+    "version": 1,
+    "logoUrl": "https://adro.com.ua/favicon.svg",
+    "description": "Connects a domain to an Adro online store storefront: the apex points to the Adro edge, www is a CNAME to the store's storefront host, and a TXT record proves domain ownership.",
+    "variableDescription": "ip4: Adro edge IPv4 address. ip6: Adro edge IPv6 address. target: the store's storefront host, e.g. brand.adrospace.shop. verify: ownership token, published as adro-verify=<token> at _adro.www.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "adrospace.com",
+    "syncRedirectDomain": "adrospace.com",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip4%",
+            "ttl": 3600
+        },
+        {
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%ip6%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_adro.www",
+            "data": "adro-verify=%verify%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "adro-verify="
+        }
+    ]
+}

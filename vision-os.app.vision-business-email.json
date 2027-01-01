@@ -1,0 +1,44 @@
+{
+  "providerId": "vision-os.app",
+  "providerName": "Vision OS",
+  "serviceId": "vision-business-email",
+  "serviceName": "Email",
+  "description": "Verify the business domain, authenticate outgoing email and receive replies on the reply subdomain. Existing inboxes keep their MX records.",
+  "variableDescription": "%proof% is the domain verification digest. %key1%, %key2% and %key3% are DKIM selectors.",
+  "version": 1,
+  "syncPubKeyDomain": "keys.vision-os.app",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_vision",
+      "data": "%proof%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "%key1%._domainkey",
+      "pointsTo": "%key1%.dkim.amazonses.com",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "%key2%._domainkey",
+      "pointsTo": "%key2%.dkim.amazonses.com",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "%key3%._domainkey",
+      "pointsTo": "%key3%.dkim.amazonses.com",
+      "ttl": 600
+    },
+    {
+      "type": "MX",
+      "host": "reply",
+      "pointsTo": "inbound-smtp.us-east-1.amazonaws.com",
+      "priority": 10,
+      "ttl": 600
+    }
+  ]
+}

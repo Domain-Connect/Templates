@@ -1,0 +1,52 @@
+{
+  "providerId": "essentreach.com",
+  "providerName": "Essent Reach",
+  "serviceId": "sender-domain",
+  "serviceName": "Essent Reach sender domain",
+  "version": 1,
+  "logoUrl": "https://essentreach.com/logo.svg",
+  "description": "Lets Essent Reach send a store's emails from the store's own domain: two DKIM CNAMEs and the return path CNAME point into Essent Reach's DNS zone (keys and SPF change only there), a DMARC record is added when the domain has none, and an optional CNAME gives the store its own link domain for tracked links.",
+  "variableDescription": "label: the sending domain's random id in Essent Reach's zone ('d' + 20 base32 characters), never the domain name",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mx.essentreach.com",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "er1._domainkey",
+      "pointsTo": "%label%.er1.mx.essentreach.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "er2._domainkey",
+      "pointsTo": "%label%.er2.mx.essentreach.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "CNAME",
+      "host": "reach",
+      "pointsTo": "rp.mx.essentreach.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "links",
+      "type": "CNAME",
+      "host": "links",
+      "pointsTo": "%label%.click.mx.essentreach.com",
+      "ttl": 3600
+    }
+  ]
+}

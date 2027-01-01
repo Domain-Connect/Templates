@@ -1,0 +1,24 @@
+{
+  "providerId": "maxinbox.io",
+  "providerName": "MaxInbox",
+  "serviceId": "email-dmarc",
+  "serviceName": "MaxInbox DMARC (monitoring)",
+  "version": 1,
+  "logoUrl": "https://www.maxinbox.io/brand/logo-mark.svg",
+  "description": "Publishes a monitoring-only DMARC record (p=none) at _dmarc under the sending domain ([host.]domain). MaxInbox offers it only after reading, right before it builds the apply URL, that neither the sending domain nor its organizational domain has a DMARC record; the template does not stop a second DMARC record on providers that ignore TXT conflict matching. OnApply lets the owner tighten or remove the policy later without dropping the template.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "maxinbox.io",
+  "syncRedirectDomain": "maxinbox.io,www.maxinbox.io",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
+      "ttl": 3600
+    }
+  ]
+}

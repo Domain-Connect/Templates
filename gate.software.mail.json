@@ -1,0 +1,60 @@
+{
+    "providerId": "gate.software",
+    "providerName": "GATE",
+    "serviceId": "mail",
+    "serviceName": "GATE email sending (Pigeon)",
+    "version": 1,
+    "logoUrl": "https://dash.gate1.dev/public/assets/gate-wordmark-ink.svg",
+    "description": "Lets GATE send email as your domain through Postmark: DKIM signing key, bounce (Return-Path) host, SPF, this organisation's ownership proof, optional open and click tracking host, and a starter DMARC record.",
+    "variableDescription": "dkimSelector: Postmark DKIM selector for this domain, e.g. 20260827pm. dkimPublicKey: the public key Postmark minted for this domain. ownershipToken: this GATE organisation's own token for the domain. trackTarget: the GATE host the tracking CNAME points at, e.g. mailtrack.gate1.dev.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "gate.software",
+    "syncRedirectDomain": "dash.gate1.dev",
+    "records": [
+        {
+            "groupId": "outbound",
+            "type": "TXT",
+            "host": "%dkimSelector%._domainkey",
+            "data": "k=rsa;p=%dkimPublicKey%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "outbound",
+            "type": "CNAME",
+            "host": "pm-bounces",
+            "pointsTo": "pm.mtasv.net",
+            "ttl": 3600
+        },
+        {
+            "groupId": "outbound",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:spf.mtasv.net"
+        },
+        {
+            "groupId": "ownership",
+            "type": "TXT",
+            "host": "_gate-verify",
+            "data": "gate-verify=%ownershipToken%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "None"
+        },
+        {
+            "groupId": "tracking",
+            "type": "CNAME",
+            "host": "track",
+            "pointsTo": "%trackTarget%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; rua=mailto:dmarc@%fqdn%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

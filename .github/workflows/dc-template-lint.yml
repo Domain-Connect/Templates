@@ -11,7 +11,7 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Setup refs
         id: setup-refs
@@ -20,10 +20,11 @@ jobs:
           echo "head_sha=${{ github.event.pull_request.head.sha }}${{ github.event.merge_group.head_sha }}" >> "$GITHUB_OUTPUT"
         
       - name: Check out code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
             fetch-depth: 2
             ref: ${{ steps.setup-refs.outputs.head_sha }}
+            allow-unsafe-pr-checkout: true
 
       - name: Dump GitHub context
         env:
@@ -32,9 +33,10 @@ jobs:
 
       - name: Get all changed json files
         id: changed-json-files
-        uses: tj-actions/changed-files@v45
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
           files: '*.json'
+          files_ignore: '.github/**'
       - name: Print all changed json files
         if: steps.changed-json-files.outputs.any_changed == 'true'
         env:
@@ -69,26 +71,26 @@ jobs:
 
       - name: Comment PR with version check result
         if: steps.check-version-bump-needed.outputs.version_bump_check == 1 && github.event_name == 'pull_request_target'
-        uses: thollander/actions-comment-pull-request@v2
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           message: |
             Version bump needed for the files:
             ```
             ${{ env.version_bump_check }}
             ```
-          comment_tag: version_bump
+          comment-tag: version_bump
 
       - name: Remove comment PR with version check result if not needed
         if: steps.check-version-bump-needed.outputs.version_bump_check != 1 && github.event_name == 'pull_request_target'
-        uses: thollander/actions-comment-pull-request@v2
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           message: "Version bump not needed"
           mode: delete
-          create_if_not_exists: false
-          comment_tag: version_bump
+          create-if-not-exists: false
+          comment-tag: version_bump
 
       - name: Set up Go
-        uses: actions/setup-go@v2
+        uses: actions/setup-go@v7
         with:
           go-version: '^1.16'
 
@@ -97,47 +99,60 @@ jobs:
             go install github.com/Domain-Connect/dc-template-linter@latest
             echo `go env GOPATH`/bin
 
+      - name: Install jq
+        run: sudo apt-get install -y jq
+
       - name: Lint changed Templates
         if: steps.changed-json-files.outputs.any_changed == 'true'
         id: linter-output
         env:
             ALL_CHANGED_FILES: ${{ steps.changed-json-files.outputs.all_changed_files }}
         run: |
-          echo "linter_error=0" >> "$GITHUB_OUTPUT"
-          echo "linter_output<<EOF" >> $GITHUB_ENV
-          for file in ${ALL_CHANGED_FILES}; do
-            echo "Linter result for $file" >> $GITHUB_ENV
-            `go env GOPATH`/bin/dc-template-linter -logos -loglevel info $file 2>> $GITHUB_ENV || true
-            if ! `go env GOPATH`/bin/dc-template-linter -logos -tolerate warn $file; then
-                echo "linter_error=1" >> "$GITHUB_OUTPUT"
-                echo "Linter error for $file"
-                `go env GOPATH`/bin/dc-template-linter -loglevel error $file || true
-            fi
-          done
-          echo "EOF" >> $GITHUB_ENV
+          linter_error=0
+          {
+            echo "linter_output<<EOF"
+            for file in ${ALL_CHANGED_FILES}; do
+              echo "### \`$file\`"
+              echo "| Level | Code | Note |"
+              echo "| ----- | ---- | ---- |"
+              `go env GOPATH`/bin/dc-template-linter -loglevel info $file 2>&1 | while IFS= read -r line; do
+                level=$(echo "$line" | jq -r '.level // empty')
+                code=$(echo "$line"  | jq -r '.code // empty')
+                note=$(echo "$line"  | jq -r '.dctl_note // empty')
+                if [ -n "$level" ] && [ -n "$code" ]; then
+                  echo "| $level | [$code](https://github.com/Domain-Connect/dc-template-linter/wiki/$code) | $note |"
+                fi
+              done
+              echo ""
+              if ! `go env GOPATH`/bin/dc-template-linter -tolerate warn $file 2>/dev/null; then
+                linter_error=1
+              fi
+            done
+            echo "EOF"
+          } >> $GITHUB_ENV
+          echo "linter_error=$linter_error" >> "$GITHUB_OUTPUT"
 
       - name: Comment PR with linter error result
         if: steps.linter-output.outputs.linter_error == 1 && github.event_name == 'pull_request_target'
-        uses: thollander/actions-comment-pull-request@v2
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           message: |
-            Linter error:
-            ```
+            ## Linter error
+
             ${{ env.linter_output }}
-            ```
-          comment_tag: linter
+          comment-tag: linter
 
       - name: Comment PR with linter OK result
         if: steps.linter-output.outputs.linter_error != 1 && github.event_name == 'pull_request_target'
-        uses: thollander/actions-comment-pull-request@v2
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
-            message: |
-              Linter OK:
-              ```
-              ${{ env.linter_output }}
-              ```
-            comment_tag: linter
+          message: |
+            ## Linter OK
+
+            ${{ env.linter_output }}
+          comment-tag: linter
 
       - name: Fail job if version check or linter fails
         if: steps.linter-output.outputs.linter_error == 1 || steps.check-version-bump-needed.outputs.version_bump_check == 1
         run: exit 1
+

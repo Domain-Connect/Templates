@@ -1,0 +1,49 @@
+{
+  "providerId": "codegene.ai",
+  "providerName": "CodeGene",
+  "serviceId": "website",
+  "serviceName": "CodeGene website",
+  "version": 1,
+  "logoUrl": "https://app.codegene.ai/mark.svg",
+  "description": "Points one subdomain (the host the link names, such as www or shop) at a website hosted on CodeGene, and adds the TXT records below it that prove the owner controls it and let its certificate be issued, when the site needs them. Only names at or below that host are written, so email and other records at the root of the domain are left alone.",
+  "syncPubKeyDomain": "codegene.ai",
+  "syncRedirectDomain": "app.codegene.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "website",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "fallback.codegene.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "cloudflare-ownership",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%cloudflareOwnership%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "codegene-ownership",
+      "type": "TXT",
+      "host": "_codegene-ownership",
+      "data": "codegene-ownership=%codegeneOwnership%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "certificate",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%certificate%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "certificate-2",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%certificate2%",
+      "ttl": 3600
+    }
+  ]
+}

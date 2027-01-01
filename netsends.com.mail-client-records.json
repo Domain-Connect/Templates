@@ -1,0 +1,26 @@
+{
+  "providerId": "netsends.com",
+  "providerName": "netsends",
+  "serviceId": "mail-client-records",
+  "serviceName": "Email signing and client hostname",
+  "version": 1,
+  "syncPubKeyDomain": "netsends.com",
+  "syncRedirectDomain": "netsends.com",
+  "description": "Add the email signing key and client hostname, leaving delivery routing and policies unchanged.",
+  "variableDescription": "dkimData is the DNS TXT presentation string issued by the email service and mailTarget is its client hostname.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "dkim._domainkey",
+      "data": "%dkimData%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "type": "CNAME",
+      "host": "mail",
+      "pointsTo": "%mailTarget%.",
+      "ttl": 3600
+    }
+  ]
+}

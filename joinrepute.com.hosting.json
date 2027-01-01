@@ -1,0 +1,24 @@
+{
+  "providerId": "joinrepute.com",
+  "providerName": "Repute",
+  "serviceId": "hosting",
+  "serviceName": "Blog hosting verification",
+  "version": 1,
+  "logoUrl": "https://joinrepute.com/icon-192.png",
+  "description": "Adds the TXT record Vercel, which serves the blogs Repute hosts, asks for when a subdomain was used with Vercel before. Nothing else on the domain changes.",
+  "variableDescription": "code: the verification code Vercel issued for this domain's blog",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "joinrepute.com",
+  "syncRedirectDomain": "joinrepute.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

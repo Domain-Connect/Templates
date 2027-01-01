@@ -1,0 +1,23 @@
+{
+    "providerId": "pawpayments.com",
+    "providerName": "PawPayments",
+    "serviceId": "domain-verification",
+    "serviceName": "Domain verification",
+    "version": 1,
+    "logoUrl": "https://pawpayments.com/icon.png",
+    "description": "Adds the TXT record that proves to PawPayments, a crypto payment gateway, that the merchant controls the domain of their website.",
+    "variableDescription": "code: the merchant's verification code from the PawPayments dashboard (18 characters of URL-safe base64).",
+    "syncPubKeyDomain": "pawpayments.com",
+    "syncRedirectDomain": "pawpayments.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "@",
+            "ttl": 300,
+            "data": "pawpayments-verification: %code%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "pawpayments-verification:",
+            "essential": "OnApply"
+        }
+    ]
+}

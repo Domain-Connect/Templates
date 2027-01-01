@@ -1,0 +1,21 @@
+{
+  "providerId": "matchdayshield.com",
+  "providerName": "Matchday shield",
+  "serviceId": "shield-subdomain",
+  "serviceName": "Matchday shield for a subdomain",
+  "version": 3,
+  "logoUrl": "https://matchdayshield.com/favicon.svg",
+  "description": "Keeps a site reachable during match-day blocks. Points the site at Matchday shield. Email records aren't touched.",
+  "variableDescription": "siteid: the site's random id at Matchday shield",
+  "syncPubKeyDomain": "matchdayshield.com",
+  "syncRedirectDomain": "matchdayshield.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%siteid%.geo.matchdayshield.com",
+      "ttl": 300
+    }
+  ],
+  "hostRequired": true
+}

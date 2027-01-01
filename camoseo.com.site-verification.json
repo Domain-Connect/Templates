@@ -1,0 +1,24 @@
+{
+    "providerId": "camoseo.com",
+    "providerName": "Camo SEO",
+    "serviceId": "site-verification",
+    "serviceName": "Website ownership",
+    "version": 1,
+    "logoUrl": "https://camoseo.com/mascot/hue-logo.png",
+    "description": "Adds one TXT record that shows the website belongs to this Camo SEO customer. Nothing about the website or its email changes.",
+    "variableDescription": "%code%: the customer's own verification code, 24 characters, shown in Camo SEO",
+    "syncBlock": false,
+    "syncPubKeyDomain": "camoseo.com",
+    "syncRedirectDomain": "camoseo.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "@",
+            "ttl": 3600,
+            "data": "camo-site-verification=%code%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "camo-site-verification=",
+            "essential": "OnApply"
+        }
+    ]
+}

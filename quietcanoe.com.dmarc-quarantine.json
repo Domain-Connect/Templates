@@ -1,0 +1,23 @@
+{
+  "providerId": "quietcanoe.com",
+  "providerName": "Quiet Canoe",
+  "serviceId": "dmarc-quarantine",
+  "serviceName": "Send fake email to spam",
+  "version": 1,
+  "description": "Moves the domain's DMARC policy to quarantine (failing email goes to spam), keeping reports with Quiet Canoe Mail Monitor. Offered only after reports show every real sender passing.",
+  "logoUrl": "https://check.quietcanoe.com/favicon.svg",
+  "syncPubKeyDomain": "domainconnect.quietcanoe.com",
+  "syncRedirectDomain": "check.quietcanoe.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "data": "v=DMARC1; p=quarantine; rua=mailto:reports@quietcanoe.com",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1;",
+      "essential": "OnApply"
+    }
+  ]
+}

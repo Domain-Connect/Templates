@@ -1,0 +1,21 @@
+{
+  "providerId": "elevay.app",
+  "providerName": "Elevay",
+  "serviceId": "link-host",
+  "serviceName": "Elevay tracking link domain",
+  "version": 1,
+  "logoUrl": "https://elevay.app/logo-Elevay.svg",
+  "description": "Adds link.<your domain> as a CNAME to Elevay so the unsubscribe, open and click links in the emails you send from this domain use your own domain instead of a shared one. Elevay issues the HTTPS certificate automatically. Your website and mailboxes are not changed.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "elevay.app",
+  "syncRedirectDomain": "elevay.app",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "link",
+      "pointsTo": "b0ef7dfe1aa4fb18.vercel-dns-016.com",
+      "ttl": 3600
+    }
+  ]
+}

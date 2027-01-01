@@ -1,0 +1,48 @@
+{
+  "providerId": "red-bot.ai",
+  "providerName": "Red-Bot",
+  "serviceId": "email",
+  "serviceName": "Red-Bot email follow-ups (sending domain)",
+  "version": 1,
+  "logoUrl": "https://red-bot.ai/assets/rb/icon-180.png",
+  "description": "Lets a business send its Red-Bot follow-up emails from its own address. Adds the DKIM key and the return-path (MX + SPF on the send subdomain) that Red-Bot's sending provider (Resend, on Amazon SES us-east-1) checks, and an optional starter DMARC policy.",
+  "variableDescription": "%dkimp%: the public DKIM key Resend creates for this domain (the part after p= in the resend._domainkey TXT record). It is different for every domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "red-bot.ai",
+  "syncRedirectDomain": "assistant.red-sphere.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimp%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "sending",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

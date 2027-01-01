@@ -1,0 +1,63 @@
+{
+  "providerId": "perceny.com",
+  "providerName": "Perceny",
+  "serviceId": "email",
+  "serviceName": "Perceny email from your domain",
+  "version": 1,
+  "logoUrl": "https://www.perceny.com/assets/image/brands/perceny-app-icon.png",
+  "description": "Lets the business send email to its clients from its own domain (SendGrid domain authentication), receives replies on a reply subdomain (never the domain itself, so the existing mailbox keeps working) and adds a reporting-only DMARC policy where the domain has none.",
+  "variableDescription": "token: the business's ownership token. emid: the number in SendGrid's mail link host (em<emid>). uid and wl: the SendGrid user and branding numbers in the CNAME targets (u<uid>.wl<wl>.sendgrid.net).",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "perceny.com",
+  "syncRedirectDomain": "perceny.com,app.perceny.com,qa.perceny.com",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "_perceny-verification",
+      "data": "perceny-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "em%emid%",
+      "pointsTo": "u%uid%.wl%wl%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "s1._domainkey",
+      "pointsTo": "s1.domainkey.u%uid%.wl%wl%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "s2._domainkey",
+      "pointsTo": "s2.domainkey.u%uid%.wl%wl%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "reply",
+      "type": "MX",
+      "host": "reply",
+      "pointsTo": "mx.sendgrid.net",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}

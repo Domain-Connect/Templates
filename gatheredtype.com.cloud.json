@@ -1,0 +1,26 @@
+{
+  "providerId": "gatheredtype.com",
+  "providerName": "Gathered Type",
+  "serviceId": "cloud",
+  "serviceName": "Gathered Type Cloud",
+  "version": 1,
+  "logoUrl": "https://gatheredtype.com/assets/mark.svg",
+  "syncPubKeyDomain": "gatheredtype.com",
+  "syncRedirectDomain": "gatheredtype.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_gathered-type",
+      "data": "gt-verify=%verification%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "gt-verify="
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 300
+    }
+  ]
+}

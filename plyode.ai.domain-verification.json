@@ -1,0 +1,23 @@
+{
+    "providerId": "plyode.ai",
+    "providerName": "Plyode",
+    "serviceId": "domain-verification",
+    "serviceName": "Plyode Domain Verification",
+    "version": 1,
+    "logoUrl": "https://plyode.ai/brand/plyode-mark-light.svg",
+    "description": "Verify ownership of a domain to lock it to SSO on Plyode.",
+    "variableDescription": "verification is the domain-ownership token issued by Plyode.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.plyode.ai",
+    "syncRedirectDomain": "plyode.ai",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_plyode-verify",
+            "ttl": "3600",
+            "data": "plyode-domain-verify=%verification%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "plyode-domain-verify="
+        }
+    ]
+}

@@ -1,0 +1,60 @@
+{
+    "providerId": "taipisi.com",
+    "providerName": "Taipisi",
+    "serviceId": "customdomain",
+    "serviceName": "Custom form domain",
+    "version": 1,
+    "logoUrl": "https://taipisi.com/mascot/icon-512.png",
+    "description": "Points a name under the customer's domain at a Taipisi form. The name comes from the host parameter. An optional ownership group adds the Cloudflare for SaaS ownership TXT when Cloudflare issues one.",
+    "variableDescription": "ownership: the exact Cloudflare for SaaS ownership_verification token for this hostname. It is applied only with groupId ownership. The CNAME target is fixed at fallback.taipisi.com. The name under the domain comes from the host parameter, not a template variable.",
+    "syncPubKeyDomain": "dc.taipisi.com",
+    "syncRedirectDomain": "taipisi.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "groupId": "domain",
+            "host": "@",
+            "pointsTo": "fallback.taipisi.com",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "groupId": "ownership",
+            "host": "_cf-custom-hostname",
+            "txtConflictMatchingMode": "All",
+            "data": "%ownership%",
+            "ttl": 3600
+        }
+    ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

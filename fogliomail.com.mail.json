@@ -1,0 +1,97 @@
+{
+  "providerId": "fogliomail.com",
+  "providerName": "Foglio Mail",
+  "serviceId": "mail",
+  "serviceName": "Foglio Mail Hosting",
+  "version": 1,
+  "logoUrl": "https://fogliomail.com/apple-touch-icon.png",
+  "description": "Configures DNS records (ownership verification, MX, SPF, DMARC, DKIM, and Outlook/Apple Mail Autodiscover SRV) for Foglio Mail.",
+  "variableDescription": "%verifyToken%: one-time ownership token; %dkimSelector%: DKIM selector label (e.g. v1-rsa-20261209); %dkimKey%: base64 RSA public key for DKIM",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc.fogliomail.com",
+  "syncRedirectDomain": "go.fogliomail.com",
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_foglio",
+      "data": "foglio-verify=%verifyToken%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "foglio-verify="
+    },
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.fogliomail.com",
+      "priority": 10,
+      "ttl": 300
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "ip4:52.64.224.169",
+      "ttl": 300
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine; rua=mailto:postmaster@%domain%",
+      "ttl": 300,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "groupId": "mail",
+      "type": "SRV",
+      "name": "_imaps._tcp",
+      "service": "_imaps",
+      "protocol": "_tcp",
+      "host": "@",
+      "target": "mx.fogliomail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 993,
+      "ttl": 300
+    },
+    {
+      "groupId": "mail",
+      "type": "SRV",
+      "name": "_submissions._tcp",
+      "service": "_submissions",
+      "protocol": "_tcp",
+      "host": "@",
+      "target": "mx.fogliomail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 465,
+      "ttl": 300
+    },
+    {
+      "groupId": "mail",
+      "type": "SRV",
+      "name": "_autodiscover._tcp",
+      "service": "_autodiscover",
+      "protocol": "_tcp",
+      "host": "@",
+      "target": "go.fogliomail.com",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "ttl": 300
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimSelector%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimKey%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1"
+    }
+  ]
+}

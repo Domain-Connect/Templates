@@ -1,0 +1,25 @@
+{
+  "providerId": "extremclust.com",
+  "providerName": "EXTREMCLUST LTD",
+  "serviceId": "halvaris-verify",
+  "serviceName": "Halvaris AI domain proof",
+  "version": 1,
+  "logoUrl": "https://halvaris.extremclust.com/favicon.svg",
+  "description": "Adds a TXT record that proves to Halvaris AI that you own this domain, so Halvaris AI may run polite security tests on your website.",
+  "variableDescription": "%token%: the one-time proof value shown in the Halvaris AI app (letters, digits, - and _)",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "extremclust.com",
+  "syncRedirectDomain": "halvaris.extremclust.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_extremclust-verify",
+      "data": "extremclust-verify=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "extremclust-verify="
+    }
+  ]
+}

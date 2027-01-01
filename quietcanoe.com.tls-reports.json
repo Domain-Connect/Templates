@@ -1,0 +1,23 @@
+{
+  "providerId": "quietcanoe.com",
+  "providerName": "Quiet Canoe",
+  "serviceId": "tls-reports",
+  "serviceName": "Encrypted delivery reports",
+  "version": 1,
+  "description": "Adds an SMTP TLS reporting record (TLS-RPT) so mail servers report encrypted-delivery failures to Quiet Canoe Mail Monitor.",
+  "logoUrl": "https://check.quietcanoe.com/favicon.svg",
+  "syncPubKeyDomain": "domainconnect.quietcanoe.com",
+  "syncRedirectDomain": "check.quietcanoe.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_smtp._tls",
+      "ttl": 3600,
+      "data": "v=TLSRPTv1; rua=mailto:reports@quietcanoe.com",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=TLSRPTv1;",
+      "essential": "OnApply"
+    }
+  ]
+}

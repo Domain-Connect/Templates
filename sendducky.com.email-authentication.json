@@ -1,0 +1,25 @@
+{
+  "providerId": "sendducky.com",
+  "providerName": "SendDucky",
+  "serviceId": "email-authentication",
+  "serviceName": "Sender domain authentication",
+  "description": "Verify a SendDucky sender domain and enable Amazon SES Easy DKIM signing.",
+  "variableDescription": "verification: SendDucky ownership token; dkim1selector, dkim2selector, dkim3selector: Easy DKIM selectors; dkimZone: the SES signing zone before .amazonses.com.",
+  "version": 1,
+  "syncPubKeyDomain": "keys.sendducky.com",
+  "syncRedirectDomain": "sendducky.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_sendducky",
+      "data": "sendducky-verification=%verification%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sendducky-verification=",
+      "ttl": 3600
+    },
+    { "type": "CNAME", "host": "%dkim1selector%._domainkey", "pointsTo": "%dkim1selector%.%dkimZone%.amazonses.com.", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim2selector%._domainkey", "pointsTo": "%dkim2selector%.%dkimZone%.amazonses.com.", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim3selector%._domainkey", "pointsTo": "%dkim3selector%.%dkimZone%.amazonses.com.", "ttl": 3600 }
+  ]
+}

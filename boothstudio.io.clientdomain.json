@@ -1,0 +1,30 @@
+{
+  "providerId": "boothstudio.io",
+  "providerName": "Booth Studio",
+  "serviceId": "clientdomain",
+  "serviceName": "Booth Studio client pages",
+  "version": 1,
+  "description": "Puts a business's client pages - proposals, contracts, invoices and their client portal - on a name inside the business's own domain. A TXT record proves the domain is theirs and a CNAME sends visitors to Booth Studio.",
+  "variableDescription": "%challenge%: the ownership token Booth Studio minted for this business and host. The template writes the fixed booth-studio-domain-verification= prefix itself, so only the token varies.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "boothstudio.io",
+  "syncRedirectDomain": "boothstudio.io",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_booth-studio-challenge",
+      "data": "booth-studio-domain-verification=%challenge%",
+      "ttl": 3600,
+      "essential": "Always",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "clients.boothstudio.io",
+      "ttl": 3600,
+      "essential": "Always"
+    }
+  ]
+}

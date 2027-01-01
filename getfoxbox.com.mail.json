@@ -1,0 +1,65 @@
+{
+    "providerId": "getfoxbox.com",
+    "providerName": "Foxbox",
+    "serviceId": "mail",
+    "serviceName": "Foxbox Mail",
+    "version": 1,
+    "logoUrl": "https://getfoxbox.com/assets/logo.svg",
+    "description": "Email on your own domain with Foxbox: mail comes to your Foxbox mailboxes, and mail you send is signed so receivers trust it.",
+    "variableDescription": "verify: a token that shows the domain is yours (hex); dkim: the domain's DKIM public key (base64)",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "getfoxbox.com",
+    "syncRedirectDomain": "getfoxbox.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "mail",
+            "type": "TXT",
+            "host": "_foxbox",
+            "data": "foxbox-verify=%verify%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "foxbox-verify="
+        },
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mail.getfoxbox.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.mail.getfoxbox.com"
+        },
+        {
+            "groupId": "mail",
+            "type": "TXT",
+            "host": "foxbox._domainkey",
+            "data": "v=DKIM1; k=rsa; h=sha256; p=%dkim%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "autoconfig",
+            "pointsTo": "mail.getfoxbox.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; rua=mailto:dmarc@mail.getfoxbox.com",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

@@ -1,0 +1,70 @@
+{
+  "providerId": "netcraft.studio",
+  "providerName": "Netcraft Studio",
+  "serviceId": "website",
+  "serviceName": "Netcraft Studio website",
+  "version": 1,
+  "logoUrl": "https://netcraft.studio/brand/checkout-logo.png",
+  "description": "Points the domain and its www address at a website built with Netcraft Studio. Optional groups prove ownership to the hosting platform and set up the domain's email records.",
+  "variableDescription": "ip: IPv4 address the website answers on; verify: ownership code issued by the hosting platform; mx: mail server; spf: SPF include of the mail service; dkim: DKIM public key of the mail service",
+  "syncBlock": false,
+  "syncPubKeyDomain": "netcraft.studio",
+  "syncRedirectDomain": "netcraft.studio",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "web",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "web",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "domains.netcraft.studio",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "email",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "%mx%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "email",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:%spf%"
+    },
+    {
+      "groupId": "email",
+      "type": "TXT",
+      "host": "dkim._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "email",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

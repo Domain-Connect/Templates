@@ -1,0 +1,22 @@
+{
+  "providerId": "kagoba.com",
+  "providerName": "Kagoba",
+  "serviceId": "edge-cname",
+  "serviceName": "Kagoba First-Party Edge Domain",
+  "version": 1,
+  "logoUrl": "https://kagoba.com/icon.svg",
+  "description": "Connect a first-party subdomain to Kagoba edge collection via a DNS-only CNAME record.",
+  "variableDescription": "target is the Kagoba edge CNAME target hostname (for example edge.kagoba.com).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kagoba.com",
+  "syncRedirectDomain": "app.kagoba.com,kagoba.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 300
+    }
+  ]
+}

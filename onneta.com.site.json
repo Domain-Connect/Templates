@@ -1,0 +1,22 @@
+{
+  "providerId": "onneta.com",
+  "providerName": "Onneta",
+  "serviceId": "site",
+  "serviceName": "Onneta site",
+  "version": 1,
+  "logoUrl": "https://onneta.com/brand/icon-512.png",
+  "description": "Points a domain at a site built and hosted on Onneta. Only the groups the site needs are applied.",
+  "variableDescription": "ip/wildip/ip6: the site's server address; wwwtarget: the site's oni.build name; acme: the certificate check name; verify: the ownership token",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "onneta.com",
+  "hostRequired": false,
+  "records": [
+    { "groupId": "a", "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 600 },
+    { "groupId": "wild", "type": "A", "host": "*", "pointsTo": "%wildip%", "ttl": 600 },
+    { "groupId": "aaaa", "type": "AAAA", "host": "@", "pointsTo": "%ip6%", "ttl": 600 },
+    { "groupId": "www", "type": "CNAME", "host": "www", "pointsTo": "%wwwtarget%", "ttl": 600 },
+    { "groupId": "acme", "type": "CNAME", "host": "_acme-challenge", "pointsTo": "%acme%", "ttl": 600 },
+    { "groupId": "verify", "type": "TXT", "host": "_onneta", "data": "onneta-verify=%verify%", "ttl": 600, "txtConflictMatchingMode": "All" }
+  ]
+}

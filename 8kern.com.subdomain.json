@@ -1,0 +1,29 @@
+{
+  "providerId": "8kern.com",
+  "providerName": "8kern",
+  "serviceId": "subdomain",
+  "serviceName": "8kern Website (Subdomain)",
+  "version": 1,
+  "description": "Connects one name to a website on 8kern, a subdomain given as host (such as shop or www) or the domain itself: points it to 8kern's web server and sets the proof that the owner connected it in the 8kern admin. Mail records are not touched.",
+  "variableDescription": "verification: the proof for this name, shown in the 8kern admin",
+  "syncBlock": false,
+  "syncPubKeyDomain": "8kern.com",
+  "syncRedirectDomain": "admin.8kern.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "31.70.173.126",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_8kern",
+      "data": "8kern-verify=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}

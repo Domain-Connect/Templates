@@ -1,0 +1,20 @@
+{
+  "providerId": "regalrankai.com",
+  "providerName": "Regal Rank",
+  "serviceId": "articles",
+  "serviceName": "Articles page",
+  "version": 1,
+  "logoUrl": "https://app.regalrankai.com/regal-rank-logo.png",
+  "description": "Points one subdomain of the customer's domain at their Regal Rank articles page. Adds a single CNAME record and changes nothing else.",
+  "syncPubKeyDomain": "regalrankai.com",
+  "syncRedirectDomain": "app.regalrankai.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "6c158bfef94d97b3.vercel-dns-017.com",
+      "ttl": "3600"
+    }
+  ]
+}

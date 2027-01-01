@@ -1,0 +1,27 @@
+{
+  "providerId": "secondcoat.uk",
+  "providerName": "Second Coat Websites",
+  "serviceId": "website-root",
+  "serviceName": "Website, with and without www",
+  "version": 1,
+  "logoUrl": "https://secondcoat.uk/icon.svg",
+  "description": "Points your web address, with and without www, at your new Second Coat website. Your email isn't changed.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "secondcoat.uk",
+  "syncRedirectDomain": "secondcoat.uk",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.secondcoat.uk",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.secondcoat.uk",
+      "ttl": 3600
+    }
+  ]
+}

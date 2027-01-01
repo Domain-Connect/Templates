@@ -1,0 +1,20 @@
+{
+  "providerId": "monarkpms.com",
+  "providerName": "Monark PMS",
+  "serviceId": "verificacion",
+  "serviceName": "Verificación del dominio",
+  "version": 1,
+  "logoUrl": "https://monarkpms.com/hero/monark-mark.svg",
+  "description": "Proves domain ownership so the Monark PMS booking site can be served over HTTPS",
+  "variableDescription": "verification: value issued by the hosting provider for this domain",
+  "syncPubKeyDomain": "monarkpms.com",
+  "syncRedirectDomain": "monarkpms.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%verification%",
+      "ttl": 3600
+    }
+  ]
+}

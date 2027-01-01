@@ -1,0 +1,25 @@
+{
+  "providerId": "leenq.io",
+  "providerName": "Leenq",
+  "serviceId": "website",
+  "serviceName": "Leenq website",
+  "version": 1,
+  "logoUrl": "https://leenq.io/icon.png",
+  "description": "Connect a verified domain to a Leenq page.",
+  "syncPubKeyDomain": "leenq.io",
+  "syncRedirectDomain": "leenq.io",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "162.159.140.98",
+      "ttl": 1800
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "172.66.0.96",
+      "ttl": 1800
+    }
+  ]
+}

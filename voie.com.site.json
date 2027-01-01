@@ -1,0 +1,21 @@
+{
+  "providerId": "voie.com",
+  "providerName": "VOIE",
+  "serviceId": "site",
+  "serviceName": "VOIE Site",
+  "version": 1,
+  "logoUrl": "https://www.voie.com/icon.svg",
+  "description": "Shows your VOIE site at your own domain. Adds one CNAME record pointing your address (like www) to sites.voie.com.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "domainconnect.voie.com",
+  "syncRedirectDomain": "voie.com,www.voie.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.voie.com",
+      "ttl": 3600
+    }
+  ]
+}

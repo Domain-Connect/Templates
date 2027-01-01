@@ -1,0 +1,59 @@
+{
+  "providerId": "meser10.co.il",
+  "providerName": "Meser 10",
+  "serviceId": "sendingdomain",
+  "serviceName": "Email sending domain authentication",
+  "version": 1,
+  "logoUrl": "https://www.meser10.co.il/assets/apple-touch-icon.png",
+  "description": "Authenticates the sender subdomain for sending email through Meser 10 (Kosher Email): SPF, DKIM for each sending server group, and a bounce MX. Existing records of the domain are not changed.",
+  "variableDescription": "No variables. All records are created under the sender subdomain.",
+  "syncBlock": false,
+  "shared": false,
+  "syncPubKeyDomain": "dc.msr10.com",
+  "syncRedirectDomain": "www.meser10.co.il",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "sender",
+      "spfRules": "include:msr10.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rttf._domainkey.sender",
+      "pointsTo": "rttf._domainkey.nc1polanse.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "ncci._domainkey.sender",
+      "pointsTo": "ncci._domainkey.mymeser.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "iawv._domainkey.sender",
+      "pointsTo": "iawv._domainkey.sendmeser.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "iuid._domainkey.sender",
+      "pointsTo": "iuid._domainkey.meser1send.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "vrax._domainkey.sender",
+      "pointsTo": "vrax._domainkey.ncsndgrid.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "sender",
+      "pointsTo": "mail.msr10.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

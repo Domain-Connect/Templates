@@ -1,0 +1,22 @@
+{
+  "providerId": "cubixhosts.com",
+  "providerName": "Cubix Hosts",
+  "serviceId": "web-address",
+  "serviceName": "Web page of a Minecraft server",
+  "version": 1,
+  "logoUrl": "https://cubixhosts.com/icon.svg",
+  "description": "Serves a web page of a Minecraft server hosted at Cubix Hosts, such as a live map, on a subdomain of the customer's own domain, for example map.example.com. A host is required.",
+  "variableDescription": "%target%: the random label that Cubix Hosts keeps for the server, always one label under web.bycubix.com",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cubixhosts.com",
+  "syncRedirectDomain": "cubixhosts.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.web.bycubix.com",
+      "ttl": 3600
+    }
+  ]
+}

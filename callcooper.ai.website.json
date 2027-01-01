@@ -1,0 +1,24 @@
+{
+  "providerId": "callcooper.ai",
+  "providerName": "Cooper",
+  "serviceId": "website",
+  "serviceName": "Cooper Website",
+  "version": 1,
+  "logoUrl": "https://callcooper.ai/logo.svg",
+  "description": "Points a domain and its www address at the business's website on Cooper. Email records are not changed.",
+  "variableDescription": "site: the id of the business's website on Cooper, used to confirm who connected the domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "callcooper.ai",
+  "syncRedirectDomain": "dashboard.callcooper.ai",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "13.87.107.3", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "sites.callcooper.ai", "ttl": 3600 },
+    {
+      "type": "TXT",
+      "host": "_cooper",
+      "data": "cooper-site=%site%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

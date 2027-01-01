@@ -1,0 +1,53 @@
+{
+  "providerId": "scalewithblacksky.com",
+  "providerName": "BlackSky Digital",
+  "serviceId": "client-domain",
+  "serviceName": "Funnel and call emails",
+  "version": 1,
+  "logoUrl": "https://scalewithblacksky.com/assets/logo-circle.png",
+  "description": "Connects one subdomain, such as go.yourdomain.com, to BlackSky for your funnel and your call emails. Your main website and your normal email are not changed.",
+  "variableDescription": "%dkim%: the DKIM public key Resend issues for this subdomain, without the leading p=; %returnhost%: the return path host Resend issues, such as send",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.scalewithblacksky.com",
+  "syncRedirectDomain": "scalewithblacksky.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "funnel",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "149.248.204.97",
+      "ttl": 3600
+    },
+    {
+      "groupId": "email",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "email",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "email",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.eu-west-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "email",
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%returnhost%.forge.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}

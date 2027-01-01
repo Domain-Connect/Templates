@@ -1,0 +1,26 @@
+{
+    "providerId": "sellebrate.io",
+    "providerName": "Sellebrate",
+    "serviceId": "agencyweb",
+    "serviceName": "Estate agency website",
+    "version": 1,
+    "logoUrl": "https://sellebrate.io/favicon.svg",
+    "description": "Points the domain of an estate agency to its website hosted by Sellebrate: www is the website and the apex redirects to www. No email records are touched.",
+    "variableDescription": "%apexip%: IPv4 address of the Sellebrate load balancer that redirects the apex to www. The same value for every customer, set by Sellebrate and covered by the request signature.",
+    "syncPubKeyDomain": "domainconnect.sellebrate.io",
+    "syncRedirectDomain": "sellebrate.io",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%apexip%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "sites.sellebrate.io",
+            "ttl": 3600
+        }
+    ]
+}

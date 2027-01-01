@@ -1,0 +1,21 @@
+{
+    "providerId": "mailbare.com",
+    "providerName": "Mailbare",
+    "serviceId": "verify",
+    "serviceName": "Verify domain ownership for Mailbare",
+    "version": 1,
+    "description": "Publish the issued Mailbare DKIM verification TXT record without changing mail routing or website records.",
+    "variableDescription": "%selectorToken%: the 32 lowercase hex characters from the issued Mailbare DKIM selector; %publicKey%: the standard Base64 RSA public key from the issued verification record.",
+    "syncPubKeyDomain": "domainconnect.mailbare.com",
+    "multiInstance": true,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "mb-%selectorToken%._domainkey",
+            "ttl": "3600",
+            "data": "v=DKIM1; k=rsa; p=%publicKey%",
+            "txtConflictMatchingMode": "None",
+            "essential": "OnApply"
+        }
+    ]
+}

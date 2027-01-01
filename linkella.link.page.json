@@ -1,0 +1,21 @@
+{
+    "providerId": "linkella.link",
+    "providerName": "Linkella",
+    "serviceId": "page",
+    "serviceName": "Linkella page on your own subdomain",
+    "version": 1,
+    "logoUrl": "https://linkella.link/icons/linkella.svg",
+    "description": "Points one subdomain (the host passed in the apply URL) at the customer's Linkella page with a single CNAME. Linkella verifies ownership by reading the public CNAME chain, so the record must stay a plain DNS-only CNAME.",
+    "variableDescription": "%target%: the customer's Linkella domain label, a 24-character lowercase hexadecimal string shown in the Linkella domain settings.",
+    "syncPubKeyDomain": "linkella.link",
+    "syncRedirectDomain": "linkella.link,sandbox.linkella.link",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%.domains.linkella.link",
+            "ttl": 3600
+        }
+    ]
+}

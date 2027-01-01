@@ -1,0 +1,22 @@
+{
+  "providerId": "aparecer.com.br",
+  "providerName": "Aparecer",
+  "serviceId": "campaign-apex",
+  "serviceName": "Landing pages da Aparecer no domínio principal",
+  "version": 1,
+  "logoUrl": "https://aparecer.com.br/icon.png",
+  "description": "Aponta o domínio principal para os servidores das landing pages da Aparecer.",
+  "variableDescription": "ip: IPv4 do edge da Aparecer (EDGE_CNAME_TARGET)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "aparecer.com.br",
+  "syncRedirectDomain": "api.aparecer.com.br",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    }
+  ]
+}

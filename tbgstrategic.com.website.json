@@ -1,0 +1,34 @@
+{
+  "providerId": "tbgstrategic.com",
+  "providerName": "TBG Strategic",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://tbgstrategic.com/favicon.svg",
+  "description": "Opens your new website at www.yourdomain and sends visitors who leave out www to it. Email and other records are not touched.",
+  "variableDescription": "verification: the code that shows this domain belongs to this client (letters and digits).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "tbgstrategic.com",
+  "syncRedirectDomain": "app.tbgstrategic.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.tbgstrategic.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_kit-verify.www",
+      "data": "kit-verify=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "kit-verify="
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

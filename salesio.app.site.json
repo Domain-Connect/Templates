@@ -1,0 +1,34 @@
+{
+  "providerId": "salesio.app",
+  "providerName": "Salesio",
+  "serviceId": "site",
+  "serviceName": "Salesio Website",
+  "version": 1,
+  "logoUrl": "https://www.salesio.app/logo.png",
+  "description": "Connects your domain to your Salesio website, with and without www. Points the domain and www at Salesio and adds the one-time record that confirms the domain is yours. Email records are not touched.",
+  "variableDescription": "%ip%: IPv4 address of the Salesio edge that serves the domain. %verification%: the ownership value issued for this domain when it is added to Salesio (Cloudflare custom-hostname pre-validation); a UUID prescribed in full, at a fixed underscore host, so it cannot carry a prefix.",
+  "syncPubKeyDomain": "salesio.app",
+  "syncRedirectDomain": "salesio.app,webapp.salesio.app,www.salesio.app",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.salesio.site",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%verification%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}

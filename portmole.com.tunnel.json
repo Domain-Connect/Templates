@@ -1,0 +1,29 @@
+{
+    "providerId": "portmole.com",
+    "providerName": "portmole",
+    "serviceId": "tunnel",
+    "serviceName": "portmole tunnel",
+    "version": 1,
+    "description": "Serve a portmole dev tunnel on your own domain",
+    "variableDescription": "%token%: the value that proves the domain to portmole",
+    "syncPubKeyDomain": "portmole.dev",
+    "syncRedirectDomain": "my.portmole.dev",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_portmole",
+            "data": "portmole-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "portmole-verify="
+        },
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "portmole.dev",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}

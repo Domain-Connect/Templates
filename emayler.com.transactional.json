@@ -1,0 +1,29 @@
+{
+    "providerId": "emayler.com",
+    "providerName": "Emayler",
+    "serviceId": "transactional",
+    "serviceName": "Emayler transactional email",
+    "version": 1,
+    "logoUrl": "https://emayler.com/icon.svg",
+    "description": "Lets an app send receipts, sign-in codes and other transactional email as the domain through Emayler: a DKIM key and a return path. Does not touch MX, SPF or existing mail.",
+    "variableDescription": "dkimkey: public DKIM key issued by Emayler for this domain, base64.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.emayler.com",
+    "syncRedirectDomain": "app.emayler.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "emayler-tx._domainkey",
+            "data": "p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "CNAME",
+            "host": "esend",
+            "pointsTo": "esend.tx.emayler.net",
+            "ttl": 3600
+        }
+    ]
+}

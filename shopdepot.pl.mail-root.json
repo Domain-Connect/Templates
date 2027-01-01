@@ -1,0 +1,39 @@
+{
+  "providerId": "shopdepot.pl",
+  "providerName": "ShopDepot",
+  "serviceId": "mail-root",
+  "serviceName": "ShopDepot store e-mails (main domain)",
+  "version": 1,
+  "logoUrl": "https://shopdepot.pl/brand/favicon.svg",
+  "description": "Lets a store send e-mails from its own main domain through ShopDepot (Mailgun EU): adds Mailgun to the existing SPF record, DKIM (Mailgun Automatic Sender Security) and the tracking CNAME. MX records are not changed - the store's mailbox stays where it is.",
+  "variableDescription": "%dkimid%: Mailgun DKIM key id of the domain, e.g. 7294a5.dkim5 in pdk1._domainkey.7294a5.dkim5.eu.mgsend.org",
+  "syncBlock": false,
+  "syncPubKeyDomain": "shopdepot.pl",
+  "syncRedirectDomain": "admin.shopdepot.pl",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:mailgun.org"
+    },
+    {
+      "type": "CNAME",
+      "host": "pdk1._domainkey",
+      "pointsTo": "pdk1._domainkey.%dkimid%.eu.mgsend.org",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "pdk2._domainkey",
+      "pointsTo": "pdk2._domainkey.%dkimid%.eu.mgsend.org",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "email",
+      "pointsTo": "eu.mailgun.org",
+      "ttl": 3600
+    }
+  ]
+}

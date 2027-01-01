@@ -1,0 +1,16 @@
+{
+  "providerId": "digifront.co.uk",
+  "providerName": "DigiFront",
+  "serviceId": "website",
+  "serviceName": "DigiFront website",
+  "version": 1,
+  "logoUrl": "https://digifront.co.uk/brand/digifront-logo.svg",
+  "description": "Points your domain and www at your DigiFront website. Email records are not changed.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "digifront.co.uk",
+  "syncRedirectDomain": "digifront.co.uk",
+  "records": [
+    { "type": "A", "host": "@",   "pointsTo": "217.160.174.119", "ttl": 3600, "essential": "Always" },
+    { "type": "A", "host": "www", "pointsTo": "217.160.174.119", "ttl": 3600, "essential": "OnApply" }
+  ]
+}

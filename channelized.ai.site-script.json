@@ -1,0 +1,22 @@
+{
+  "providerId": "channelized.ai",
+  "providerName": "Channelized",
+  "serviceId": "site-script",
+  "serviceName": "Channelized site script",
+  "version": 1,
+  "logoUrl": "https://docs.channelized.ai/channelized-mark.svg",
+  "description": "Points a subdomain of your website (such as ai.example.com) to Channelized, so AI assistants connect and your site script loads from your own domain.",
+  "variableDescription": "host: the subdomain, such as ai",
+  "syncBlock": false,
+  "syncPubKeyDomain": "channelized.ai",
+  "syncRedirectDomain": "console.channelized.ai,console.eu.channelized.ai,console.us.channelized.ai,console.staging.channelized.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "mcp-fallback.channelized.ai",
+      "ttl": 3600
+    }
+  ]
+}

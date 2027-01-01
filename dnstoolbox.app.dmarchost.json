@@ -1,0 +1,21 @@
+{
+    "providerId": "dnstoolbox.app",
+    "providerName": "DNS Toolbox",
+    "serviceId": "dmarchost",
+    "serviceName": "Hosted DMARC policy",
+    "version": 1,
+    "logoUrl": "https://dnstoolbox.app/wp-content/plugins/dns-toolbox/assets/public/brand/favicon.svg",
+    "description": "Points the domain's DMARC record at the policy DNS Toolbox publishes for it, so that the owner can change the DMARC policy in DNS Toolbox without another DNS change. The CNAME replaces the TXT record at _dmarc; DNS Toolbox publishes the same policy first, so nothing changes for receivers.",
+    "variableDescription": "token: the domain's identifier at DNS Toolbox, e.g. 'q8m2kd71xw0pz3c5vb9n' (the CNAME points to q8m2kd71xw0pz3c5vb9n.dmarc.dnstoolbox.app).",
+    "syncPubKeyDomain": "dnstoolbox.app",
+    "syncRedirectDomain": "dnstoolbox.app",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "_dmarc",
+            "pointsTo": "%token%.dmarc.dnstoolbox.app",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}

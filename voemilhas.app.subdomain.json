@@ -1,0 +1,22 @@
+{
+  "providerId": "voemilhas.app",
+  "providerName": "VoeMilhas",
+  "serviceId": "subdomain",
+  "serviceName": "Custom Subdomain Website",
+  "version": 1,
+  "description": "Configures a CNAME DNS record to connect a custom subdomain to a VoeMilhas agency website.",
+  "logoUrl": "https://voemilhas.app/favicon.png",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "voemilhas.app",
+  "syncRedirectDomain": "voemilhas.app",
+  "records": [
+    {
+      "groupId": "subdomain",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

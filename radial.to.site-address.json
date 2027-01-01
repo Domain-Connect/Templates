@@ -1,0 +1,16 @@
+{
+	"providerId": "radial.to",
+	"providerName": "Radial",
+	"serviceId": "site-address",
+	"serviceName": "Your site on your domain",
+	"version": 1,
+	"logoUrl": "https://app.radial.to/radial-icon.svg",
+	"description": "Points one address of a domain (www, or another subdomain, given as host) at the customer's site on Radial. The CNAME shows whose address it is, and its certificate is issued over HTTP once it is in place. DNS only, never proxied.",
+	"variableDescription": "site: the 12 letters and digits that name the customer's site at radialsites.com",
+	"syncPubKeyDomain": "radial.to",
+	"syncRedirectDomain": "app.radial.to",
+	"hostRequired": true,
+	"records": [
+		{ "type": "CNAME", "host": "@", "pointsTo": "%site%.radialsites.com", "ttl": 600 }
+	]
+}

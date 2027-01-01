@@ -1,0 +1,21 @@
+{
+  "providerId": "vaybestudio.com",
+  "providerName": "VayBe! Studio",
+  "serviceId": "site-host",
+  "serviceName": "VayBe! website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://vaybestudio.com/vaybe-icon.svg",
+  "description": "Shows your VayBe! website on one subdomain (for example www or shop). Mail records are not changed.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "vaybestudio.com",
+  "syncRedirectDomain": "vaybestudio.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.vaybestudio.com",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "providerId": "uptimeswift.com",
+  "providerName": "UptimeSwift",
+  "serviceId": "statuspage",
+  "serviceName": "Status page on your own address",
+  "version": 1,
+  "logoUrl": "https://uptimeswift.com/logo.svg",
+  "description": "Points a subdomain at an UptimeSwift status page and adds the ownership record for its secure certificate.",
+  "variableDescription": "host: the subdomain for the status page (for example status). verification: ownership value shown in the UptimeSwift dashboard.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "uptimeswift.com",
+  "syncRedirectDomain": "uptimeswift.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.uptimeswift.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

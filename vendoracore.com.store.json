@@ -1,0 +1,39 @@
+{
+    "providerId": "vendoracore.com",
+    "providerName": "Vendora",
+    "serviceId": "store",
+    "serviceName": "Vendora online store",
+    "version": 1,
+    "logoUrl": "https://vendoracore.com/images/admin/vendora-logo.png",
+    "description": "Connects a merchant's own domain to their Vendora online store. Group 'store' points the domain at Vendora and proves ownership; group 'www' points the www name at the domain. For a root domain apply both groups (omit groupId). For a subdomain apply only groupId=store.",
+    "variableDescription": "%ownershiptoken%: one-time token (48 hexadecimal characters) that Vendora issues to prove the merchant controls the domain",
+    "syncPubKeyDomain": "vendoracore.com",
+    "syncRedirectDomain": "vendoracore.com,app.vendoracore.com",
+    "records": [
+        {
+            "groupId": "store",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "46.101.127.16",
+            "ttl": 3600
+        },
+        {
+            "groupId": "store",
+            "type": "TXT",
+            "host": "_vendora-challenge",
+            "data": "vendora-domain-verification=%ownershiptoken%",
+            "ttl": 600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "vendora-domain-verification="
+        },
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "@",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+  "providerId": "refigdigital.com",
+  "providerName": "Refig Digital",
+  "serviceId": "website",
+  "serviceName": "Refig Connect",
+  "description": "Connect a website subdomain to Refig Digital and validate ownership and HTTPS.",
+  "version": 1,
+  "syncPubKeyDomain": "connect.refigdigital.com",
+  "syncRedirectDomain": "refigdigital.com",
+  "hostRequired": true,
+  "variableDescription": "ownership is the Cloudflare hostname verification token. certificate is the certificate validation token.",
+  "records": [
+    {
+      "groupId": "web",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.refigdigital.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "owner",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "tls",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%certificate%",
+      "essential": "OnApply",
+      "ttl": 3600
+    }
+  ]
+}

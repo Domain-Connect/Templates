@@ -1,0 +1,27 @@
+{
+  "providerId": "floot.com",
+  "providerName": "Floot",
+  "serviceId": "website",
+  "serviceName": "Floot app",
+  "version": 1,
+  "logoUrl": "https://floot.com/images/logo.png",
+  "description": "Points a domain and its www host at a Floot app and proves its ownership for the HTTPS certificate.",
+  "variableDescription": "certname: name of the AWS Certificate Manager validation record, without its leading underscore. certvalue: the validation target, without its leading underscore and the acm-validations.aws suffix.",
+  "syncPubKeyDomain": "floot.com",
+  "records": [
+    { "groupId": "site", "type": "A", "host": "@", "pointsTo": "3.173.23.154", "ttl": 300 },
+    { "groupId": "site", "type": "A", "host": "@", "pointsTo": "3.173.22.154", "ttl": 300 },
+    { "groupId": "site", "type": "A", "host": "@", "pointsTo": "3.173.21.154", "ttl": 300 },
+    { "groupId": "site", "type": "A", "host": "www", "pointsTo": "3.173.23.154", "ttl": 300 },
+    { "groupId": "site", "type": "A", "host": "www", "pointsTo": "3.173.22.154", "ttl": 300 },
+    { "groupId": "site", "type": "A", "host": "www", "pointsTo": "3.173.21.154", "ttl": 300 },
+    {
+      "groupId": "certificate",
+      "type": "CNAME",
+      "host": "_%certname%",
+      "pointsTo": "_%certvalue%.acm-validations.aws",
+      "ttl": 300,
+      "essential": "OnApply"
+    }
+  ]
+}

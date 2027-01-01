@@ -1,0 +1,37 @@
+{
+  "providerId": "sidewalksites.org",
+  "providerName": "Sidewalk Sites",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://partners.sidewalksites.org/domain-connect-logo.svg",
+  "description": "Lets the domain send email through the email service set up for it: a bounce MX and an SPF rule on the send name, and a DKIM key on resend._domainkey. The domain's own email records (its MX, SPF and DMARC) stay as they are.",
+  "variableDescription": "%mxregion%: the email service's region in the bounce MX host (like us-east-1). %dkimkey%: the domain's DKIM public key, the part after p=.",
+  "shared": true,
+  "sharedProviderName": true,
+  "syncBlock": false,
+  "syncPubKeyDomain": "localsitesapp.com",
+  "syncRedirectDomain": "localsitesapp.com",
+  "records": [
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%mxregion%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "p="
+    }
+  ]
+}

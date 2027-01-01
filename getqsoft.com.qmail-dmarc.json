@@ -1,0 +1,22 @@
+{
+    "providerId": "getqsoft.com",
+    "providerName": "qSoft",
+    "serviceId": "qmail-dmarc",
+    "serviceName": "qMail DMARC monitoring",
+    "version": 1,
+    "logoUrl": "https://qmail.getqsoft.com/brand/qmail-logo.svg",
+    "description": "Publishes a monitoring-only DMARC policy. qMail applies it only when the domain has no DMARC record.",
+    "syncPubKeyDomain": "domainconnect.getqsoft.com",
+    "syncRedirectDomain": "qmail.getqsoft.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

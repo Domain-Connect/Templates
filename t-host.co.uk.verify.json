@@ -1,0 +1,22 @@
+{
+  "providerId": "t-host.co.uk",
+  "providerName": "THOST",
+  "serviceId": "verify",
+  "serviceName": "THOST domain confirmation",
+  "version": 1,
+  "logoUrl": "https://www.t-host.co.uk/og-image.png",
+  "description": "Adds one TXT record that tells THOST you control this domain (needed before a private website preview). It does not change where the domain or its e-mail points.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "t-host.co.uk",
+  "syncRedirectDomain": "www.t-host.co.uk,billing.t-host.co.uk",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_thost-verify",
+      "data": "thost-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

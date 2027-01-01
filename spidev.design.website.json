@@ -1,0 +1,20 @@
+{
+  "providerId": "spidev.design",
+  "providerName": "SPI Development",
+  "logoUrl": "https://spidev.design/favicon.svg",
+  "serviceId": "website",
+  "serviceName": "Connect your website to SPI",
+  "version": 1,
+  "description": "Point your approved website subdomain to its hosting destination.",
+  "variableDescription": "%target% is the hosting destination approved for this website.",
+  "syncPubKeyDomain": "domainconnect.spidev.design",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "ttl": 600,
+      "pointsTo": "%target%"
+    }
+  ]
+}

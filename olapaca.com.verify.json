@@ -1,0 +1,23 @@
+{
+    "providerId": "olapaca.com",
+    "providerName": "PacaGuard",
+    "serviceId": "verify",
+    "serviceName": "PacaGuard Domain Ownership",
+    "version": 1,
+    "logoUrl": "https://guard.olapaca.com/pacaguard-mark.svg",
+    "description": "Adds one TXT record that proves to PacaGuard that you control this domain, so the PacaGuard account that started this request can run a full security check on it. It does not change your website or email.",
+    "variableDescription": "%code%: one-time ownership code issued in the PacaGuard console, uppercase letters and digits only",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.olapaca.com",
+    "syncRedirectDomain": "guard.olapaca.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_safecheck",
+            "data": "sc-verify=%code%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "sc-verify="
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+  "providerId": "red-bot.ai",
+  "providerName": "Red-Bot",
+  "serviceId": "website",
+  "serviceName": "Red-Bot Starter Page (own domain)",
+  "version": 1,
+  "logoUrl": "https://red-bot.ai/assets/rb/icon-180.png",
+  "description": "Points a business's own domain (and www) at its Red-Bot Starter Page. Red-Bot issues the TLS certificate once the records resolve.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "red-bot.ai",
+  "syncRedirectDomain": "assistant.red-sphere.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "209.142.64.199",
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "type": "A",
+      "host": "www",
+      "pointsTo": "209.142.64.199",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

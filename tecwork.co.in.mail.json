@@ -1,0 +1,66 @@
+{
+  "providerId": "tecwork.co.in",
+  "providerName": "TecSpace",
+  "serviceId": "mail",
+  "serviceName": "TecSpace Mail",
+  "version": 1,
+  "logoUrl": "https://tecwork.co.in/tecwork-logo.png",
+  "description": "Connects your domain to TecSpace Mail: proves ownership, delivers incoming mail to TecSpace, and lets TecSpace send and sign mail for the domain.",
+  "variableDescription": "%verify%: workspace verification token (group mail); %dkimsel%: DKIM selector and %dkimkey%: DKIM public key, base64 (group dkim). The dkim group is applied once TecSpace has created the domain's signing key, after ownership is verified.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "tecwork.co.in",
+  "syncRedirectDomain": "tecwork.co.in",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "@",
+      "data": "tecspace-verification=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "tecspace-verification="
+    },
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx1.tecwork.co.in",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx2.tecwork.co.in",
+      "priority": 20,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.tecwork.co.in",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimsel%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

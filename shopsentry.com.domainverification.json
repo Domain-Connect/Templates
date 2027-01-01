@@ -1,0 +1,37 @@
+{
+    "providerId": "shopsentry.com",
+    "providerName": "Shop Sentry",
+    "serviceId": "domainverification",
+    "serviceName": "Domain verification",
+    "version": 1,
+    "logoUrl": "https://app.shopsentry.com/images/shopsentry-logo.svg",
+    "description": "Proves a domain belongs to a Shop Sentry customer. Group hibp proves control of the domain to Have I Been Pwned for stolen login checks; group ownership proves an email domain belongs to the Shopify store; group appownership proves a developer owns their app's website, applied with host set to the website's subdomain.",
+    "variableDescription": "hibptoken: the token Have I Been Pwned issues for the domain. ownertoken: the token Shop Sentry issues for the store. apptoken: the token Shop Sentry issues for the developer's app.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.shopsentry.com",
+    "syncRedirectDomain": "app.shopsentry.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "hibp",
+            "type": "TXT",
+            "host": "@",
+            "data": "hibp-verify=%hibptoken%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "ownership",
+            "type": "TXT",
+            "host": "@",
+            "data": "shopsentry-verify=%ownertoken%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "appownership",
+            "type": "TXT",
+            "host": "_shopsentry",
+            "data": "shopsentry-verification=%apptoken%",
+            "ttl": 3600
+        }
+    ]
+}

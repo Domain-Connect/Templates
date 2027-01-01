@@ -1,0 +1,24 @@
+{
+  "providerId": "bytesms.com",
+  "providerName": "Bytesms",
+  "serviceId": "domainclaim",
+  "serviceName": "Bytesms Domain Ownership Check",
+  "version": 1,
+  "description": "Adds one TXT record that proves the domain owner wants to move this sending domain to their own Bytesms workspace. The record holds a one-time token shown on the Bytesms dashboard and can be deleted once the move is done. No other record is changed.",
+  "variableDescription": "claimtoken: the one-time token shown on the Bytesms dashboard (base64url, 32 characters).",
+  "logoUrl": "https://bytesms.com/domain-connect-logo.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "bytesms.com",
+  "syncRedirectDomain": "bytesms.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_bytesms-claim",
+      "data": "bytesms-claim=%claimtoken%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "bytesms-claim="
+    }
+  ]
+}

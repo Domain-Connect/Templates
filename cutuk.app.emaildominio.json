@@ -1,0 +1,32 @@
+{
+    "providerId": "cutuk.app",
+    "providerName": "Cutuk",
+    "serviceId": "emaildominio",
+    "serviceName": "Cutuk e-mail (Amazon SES)",
+    "version": 1,
+    "logoUrl": "https://cutuk.app/icon.svg",
+    "description": "Publishes the three Easy DKIM CNAME records a Cutuk account needs to send its e-mail marketing from its own domain through Amazon SES.",
+    "variableDescription": "dkimSelector1, dkimSelector2, dkimSelector3: the Easy DKIM selectors (tokens) Amazon SES assigned to the domain identity.",
+    "syncPubKeyDomain": "cutuk.app",
+    "syncRedirectDomain": "cutuk.app",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "%dkimSelector1%._domainkey",
+            "pointsTo": "%dkimSelector1%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "%dkimSelector2%._domainkey",
+            "pointsTo": "%dkimSelector2%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "%dkimSelector3%._domainkey",
+            "pointsTo": "%dkimSelector3%.dkim.amazonses.com",
+            "ttl": 3600
+        }
+    ]
+}

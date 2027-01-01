@@ -1,0 +1,46 @@
+{
+  "providerId": "fonte.is",
+  "providerName": "Fonte",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 2,
+  "logoUrl": "https://fonte.is/icon.png",
+  "description": "Lets Fonte send email from your domain: one DKIM signing record and one bounce record, both pointing to names Fonte manages, plus DMARC reporting only when the domain has no DMARC policy and optional Gmail Postmaster verification.",
+  "variableDescription": "%id%: Fonte's identifier for this sending domain (names Fonte publishes the signing key and bounce routing under); %postmaster%: Gmail Postmaster Tools verification token",
+  "syncPubKeyDomain": "domainconnect.fonte.is",
+  "syncRedirectDomain": "fonte.is",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "fonte1._domainkey",
+      "pointsTo": "%id%.k1.dkim.rails.fonte.is",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "fonte-bounce",
+      "pointsTo": "%id%.mf.rails.fonte.is",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@reports.fonte.is;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "groupId": "postmaster",
+      "type": "TXT",
+      "host": "@",
+      "data": "google-site-verification=%postmaster%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

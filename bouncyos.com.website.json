@@ -1,0 +1,37 @@
+{
+  "providerId": "bouncyos.com",
+  "providerName": "BouncyOS",
+  "serviceId": "website",
+  "serviceName": "BouncyOS website",
+  "version": 1,
+  "logoUrl": "https://bouncyos.com/favicon.svg",
+  "description": "Points a subdomain (like www) at a bounce house and party rental website hosted on BouncyOS, and adds the records that prove ownership and allow a free SSL certificate.",
+  "variableDescription": "target: the hostname the website is served from; token: the BouncyOS ownership code; railway: the SSL verification code from the hosting provider",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "bouncyos.com",
+  "syncRedirectDomain": "bouncyos.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_bounceos",
+      "data": "bounceos-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
+      "host": "_railway-verify",
+      "data": "%railway%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

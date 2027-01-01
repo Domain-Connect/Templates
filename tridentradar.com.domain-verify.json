@@ -1,0 +1,21 @@
+{
+  "providerId": "tridentradar.com",
+  "providerName": "Trident Radar",
+  "serviceId": "domain-verify",
+  "serviceName": "Domain ownership verification",
+  "version": 1,
+  "description": "Adds the _tridentradar TXT record that proves you control the domain Trident Radar scans.",
+  "variableDescription": "token: the per-challenge value Trident Radar issues, without the trident-v1- prefix",
+  "syncBlock": false,
+  "syncPubKeyDomain": "tridentradar.com",
+  "syncRedirectDomain": "tridentradar.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_tridentradar",
+      "data": "trident-v1-%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

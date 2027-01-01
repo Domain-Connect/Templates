@@ -1,0 +1,42 @@
+{
+  "providerId": "matchdayshield.com",
+  "providerName": "Matchday shield",
+  "serviceId": "shield",
+  "serviceName": "Matchday shield",
+  "version": 3,
+  "logoUrl": "https://matchdayshield.com/favicon.svg",
+  "description": "Keeps a site reachable during match-day blocks. Points www at Matchday shield and redirects the address without www to it. Email records aren't touched.",
+  "variableDescription": "siteid: the site's random id at Matchday shield; ip1, ip2, ip3: the addresses that redirect the bare domain to www",
+  "syncPubKeyDomain": "matchdayshield.com",
+  "syncRedirectDomain": "matchdayshield.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "groupId": "www",
+      "host": "www",
+      "pointsTo": "%siteid%.geo.matchdayshield.com",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "groupId": "bare",
+      "host": "@",
+      "pointsTo": "%ip1%",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "groupId": "bare2",
+      "host": "@",
+      "pointsTo": "%ip2%",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "groupId": "bare3",
+      "host": "@",
+      "pointsTo": "%ip3%",
+      "ttl": 300
+    }
+  ]
+}

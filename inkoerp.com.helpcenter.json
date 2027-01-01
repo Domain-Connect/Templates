@@ -1,0 +1,32 @@
+{
+  "providerId": "inkoerp.com",
+  "providerName": "InkoERP",
+  "serviceId": "helpcenter",
+  "serviceName": "InkoERP Help Center custom domain",
+  "version": 1,
+  "logoUrl": "https://inkoerp.com/logo-domain-connect.png",
+  "description": "Points a subdomain to the InkoERP Help Center (CNAME) and proves ownership (TXT).",
+  "variableDescription": "target: opaque id of the Help Center host; txt: ownership code (26 base32 characters each)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "inkoerp.com",
+  "syncRedirectDomain": "app.inkoerp.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_inkoerp-verify",
+      "data": "inkoerp-verify=%txt%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "inkoerp-verify="
+    },
+    {
+      "groupId": "cname",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.cname.inkoerp.com",
+      "ttl": 3600
+    }
+  ]
+}

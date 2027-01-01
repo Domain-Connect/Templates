@@ -1,0 +1,32 @@
+{
+  "providerId": "uselaterless.com",
+  "providerName": "LaterLess",
+  "serviceId": "email",
+  "serviceName": "Email Sending",
+  "version": 1,
+  "logoUrl": "https://www.uselaterless.com/laterless-icon.svg",
+  "description": "Lets LaterLess send your firm's client emails from your own domain. Your existing mailboxes are not affected.",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: DKIM selectors issued by Amazon SES; %dkimzone%: Amazon SES DKIM zone, e.g. dkim",
+  "syncPubKeyDomain": "uselaterless.com",
+  "syncRedirectDomain": "uselaterless.com,www.uselaterless.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.%dkimzone%.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.%dkimzone%.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.%dkimzone%.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}

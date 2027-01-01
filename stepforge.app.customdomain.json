@@ -1,0 +1,30 @@
+{
+    "providerId": "stepforge.app",
+    "providerName": "Stepforge",
+    "serviceId": "customdomain",
+    "serviceName": "Custom domain",
+    "version": 1,
+    "logoUrl": "https://stepforge.app/favicon.svg",
+    "description": "Points a domain or subdomain at a website or patient portal built on Stepforge, and adds the record that proves you own it.",
+    "variableDescription": "verifytoken: the ownership token Stepforge shows for this domain",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "hostRequired": true,
+    "syncPubKeyDomain": "stepforge.app",
+    "syncRedirectDomain": "stepforge.app",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.stepforge.app",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_stepforge-verify",
+            "data": "%verifytoken%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

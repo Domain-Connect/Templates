@@ -1,0 +1,44 @@
+{
+    "providerId": "usebravo.app",
+    "providerName": "Bravo",
+    "serviceId": "storedomainapex",
+    "serviceName": "Bravo online store (bare domain)",
+    "logoUrl": "https://usebravo.app/bravo-kite-horizontal.svg",
+    "version": 2,
+    "description": "For a merchant who enters their bare domain (for example brand.com), where the DNS provider can redirect: sets the same records as storedomain with host=shop, and forwards the bare domain to https://shop with a permanent redirect. Applied at the zone apex, without a host.",
+    "variableDescription": "token: the store's verification token for the shop host, 32 hexadecimal characters, made by Bravo when the merchant adds the domain. stores: the domain of Bravo's stores without .app, mybravo for live stores or mybravotest for our test stages. Apply without host. Groups: shop for the store, checkout for the checkout and the verification token, redirect for the bare domain.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.usebravo.app",
+    "syncRedirectDomain": "merchant.usebravo.app,merchant.dev.usebravo.app,merchant.stg.usebravo.app",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "CNAME",
+            "groupId": "shop",
+            "host": "shop",
+            "pointsTo": "shops.%stores%.app",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "checkout",
+            "host": "bravo.shop",
+            "pointsTo": "shops.%stores%.app",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "groupId": "checkout",
+            "host": "_bravo.shop",
+            "data": "bravo-verify=%token%",
+            "txtConflictMatchingMode": "All",
+            "ttl": 3600
+        },
+        {
+            "type": "REDIR301",
+            "groupId": "redirect",
+            "host": "@",
+            "target": "https://shop.%fqdn%"
+        }
+    ]
+}

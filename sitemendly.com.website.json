@@ -1,0 +1,17 @@
+{
+  "providerId": "sitemendly.com",
+  "providerName": "Sitemendly",
+  "serviceId": "website",
+  "serviceName": "Sitemendly website",
+  "version": 1,
+  "logoUrl": "https://www.sitemendly.com/icon.svg",
+  "description": "Points the domain and its www address at a website hosted on Sitemendly, and adds a record proving the customer owns the domain",
+  "variableDescription": "%token%: random value shown in the customer's Sitemendly dashboard that proves the domain belongs to their account",
+  "syncPubKeyDomain": "sitemendly.com",
+  "syncRedirectDomain": "sitemendly.com,www.sitemendly.com",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "76.76.21.21", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "cname.vercel-dns.com", "ttl": 3600 },
+    { "type": "TXT", "host": "_sitemendly", "data": "sitemendly=%token%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "sitemendly=" }
+  ]
+}

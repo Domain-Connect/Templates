@@ -1,0 +1,20 @@
+{
+  "providerId": "fesi.help",
+  "providerName": "Fesi",
+  "serviceId": "helpcenter",
+  "serviceName": "Fesi Help Center",
+  "version": 1,
+  "logoUrl": "https://fesi.help/logo.png",
+  "description": "Connect your custom subdomain to host your Fesi Knowledge Base and Help Center.",
+  "syncPubKeyDomain": "domainconnect.fesi.help",
+  "syncRedirectDomain": "app.fesi.help",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.fesi.help",
+      "ttl": 3600
+    }
+  ]
+}

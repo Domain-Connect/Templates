@@ -1,0 +1,25 @@
+{
+    "providerId": "getqsoft.com",
+    "providerName": "qSoft",
+    "serviceId": "ses-mailfrom",
+    "serviceName": "qMail bounce domain (Amazon SES custom MAIL FROM)",
+    "version": 1,
+    "logoUrl": "https://qmail.getqsoft.com/brand/qmail-logo.svg",
+    "description": "Configures bounce.<domain> as the Amazon SES custom MAIL FROM domain (eu-north-1).",
+    "syncPubKeyDomain": "domainconnect.getqsoft.com",
+    "syncRedirectDomain": "qmail.getqsoft.com",
+    "records": [
+        {
+            "type": "MX",
+            "host": "bounce",
+            "pointsTo": "feedback-smtp.eu-north-1.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "bounce",
+            "spfRules": "include:amazonses.com"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "providerId": "kiteout.com",
+    "providerName": "KiteOut",
+    "serviceId": "ownership",
+    "serviceName": "Verify domain ownership",
+    "version": 1,
+    "description": "Confirm control of the sending domain in KiteOut.",
+    "variableDescription": "PROOF is the verification token assigned to this domain.",
+    "syncPubKeyDomain": "connect.kiteout.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_kiteout",
+            "data": "kiteout-verification=%PROOF%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "kiteout-verification=",
+            "ttl": 300
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+  "providerId": "signaturedash.com",
+  "providerName": "Signature Dash",
+  "serviceId": "address",
+  "serviceName": "Links and pages address",
+  "version": 2,
+  "logoUrl": "https://app.signaturedash.com/signaturedash-assets/brand/symbol-square.svg",
+  "description": "Opens links and pages at an address like links.example.com.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "signaturedash.com",
+  "syncRedirectDomain": "app.signaturedash.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

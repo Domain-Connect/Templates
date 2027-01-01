@@ -1,0 +1,22 @@
+{
+  "providerId": "associados.app",
+  "providerName": "Associados.app",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://associados.app/associados-logo-transparent.png",
+  "description": "Proves that the domain belongs to the association that is connecting it",
+  "variableDescription": "%code%: the association's verification code",
+  "syncPubKeyDomain": "associados.app",
+  "syncRedirectDomain": "associados.app",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_associados",
+      "data": "associados-verificacao=%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "associados-verificacao="
+    }
+  ]
+}

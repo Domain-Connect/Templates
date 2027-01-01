@@ -1,0 +1,20 @@
+{
+  "providerId": "withbaker.com",
+  "providerName": "Baker",
+  "serviceId": "landing-domain",
+  "serviceName": "Landing domain",
+  "version": 1,
+  "logoUrl": "https://withbaker.com/brand/baker-isotipo-black.svg",
+  "description": "Point a subdomain (such as landing.example.com) at Baker, so the company's landing pages are served on it.",
+  "hostRequired": true,
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.withbaker.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.withbaker.com",
+      "ttl": 3600
+    }
+  ]
+}

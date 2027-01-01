@@ -1,0 +1,18 @@
+{
+  "providerId": "balancete.app",
+  "providerName": "Balancete",
+  "serviceId": "portal",
+  "serviceName": "Client portal",
+  "version": 1,
+  "description": "Points a subdomain of an accounting firm's site to its Balancete client portal",
+  "syncPubKeyDomain": "balancete.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.balancete.app",
+      "ttl": 3600
+    }
+  ]
+}

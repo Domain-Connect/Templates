@@ -1,0 +1,61 @@
+{
+  "providerId": "opensuits.com",
+  "providerName": "OpenSuits",
+  "serviceId": "mail",
+  "serviceName": "Shop email",
+  "version": 1,
+  "logoUrl": "https://opensuits.com/favicon-512x512.png",
+  "description": "Lets your OpenSuits shop send email to customers from your own domain",
+  "variableDescription": "verifyToken: ownership code for this shop; sesToken: mail service domain verification code; dkim1, dkim2, dkim3: the three DKIM signing key names",
+  "syncPubKeyDomain": "dc.opensuits.com",
+  "syncRedirectDomain": "suit.opensuits.com,suit.dev.opensuits.com",
+  "records": [
+    {
+      "type": "TXT",
+      "groupId": "verify",
+      "host": "_suits-verify",
+      "data": "suits-verify=%verifyToken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "suits-verify=",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "groupId": "verify",
+      "host": "_amazonses",
+      "data": "%sesToken%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "groupId": "dkim",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "groupId": "dkim",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "groupId": "dkim",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "groupId": "dmarc",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
+      "ttl": 3600
+    }
+  ]
+}

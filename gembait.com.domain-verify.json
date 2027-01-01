@@ -1,0 +1,21 @@
+{
+    "providerId": "gembait.com",
+    "providerName": "GEMBA IT",
+    "serviceId": "domain-verify",
+    "serviceName": "Gemba Verify: confirm domain ownership",
+    "version": 1,
+    "logoUrl": "https://gembait.com/favicon.svg",
+    "description": "Adds one TXT record that shows you control this domain, so Gemba Verify can confirm it for GembaPay, GembaTicket and other GEMBA IT services. Nothing else in your DNS changes.",
+    "variableDescription": "gvtoken: the one-time code Gemba Verify shows for this domain (starts with gv-). The record becomes gemba-verify=<code>.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "gembait.com",
+    "syncRedirectDomain": "gembapay.com,gembaticket.com,gembait.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_gemba-verify",
+            "data": "gemba-verify=%gvtoken%",
+            "ttl": 3600
+        }
+    ]
+}

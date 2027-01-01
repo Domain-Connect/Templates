@@ -1,0 +1,19 @@
+{
+    "providerId": "finduntappedgrowth.com",
+    "providerName": "Find Untapped Growth",
+    "serviceId": "website",
+    "serviceName": "Website",
+    "version": 1,
+    "logoUrl": "https://finduntappedgrowth.com/favicon.svg",
+    "description": "Points www at the website Find Untapped Growth builds for the domain owner. Email and all other records are left alone.",
+    "syncPubKeyDomain": "finduntappedgrowth.com",
+    "syncRedirectDomain": "finduntappedgrowth.com,api.finduntappedgrowth.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "customers.finduntappedgrowth.com",
+            "ttl": 3600
+        }
+    ]
+}

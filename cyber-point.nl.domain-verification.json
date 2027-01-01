@@ -1,0 +1,23 @@
+{
+    "providerId": "cyber-point.nl",
+    "providerName": "CyberPoint",
+    "serviceId": "domain-verification",
+    "serviceName": "Domain ownership verification",
+    "version": 1,
+    "logoUrl": "https://cyber-point.nl/icons/icon-512.png",
+    "description": "Adds the TXT record that proves the customer owns the domain or host, so CyberPoint may run the security scans the customer ordered against it.",
+    "variableDescription": "token: the verification token CyberPoint shows to the customer in the CyberPoint console for this domain or host",
+    "syncBlock": false,
+    "syncPubKeyDomain": "cyber-point.nl",
+    "syncRedirectDomain": "admin.cyber-point.nl",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_cyberpoint-verify",
+            "data": "cyberpoint-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "cyberpoint-verify="
+        }
+    ]
+}

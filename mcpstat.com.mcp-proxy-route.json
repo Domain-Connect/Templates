@@ -1,0 +1,23 @@
+{
+    "providerId": "mcpstat.com",
+    "providerName": "MCPStat",
+    "serviceId": "mcp-proxy-route",
+    "serviceName": "MCP proxy routing",
+    "version": 2,
+    "logoUrl": "https://mcpstat.com/brand/mcpstat.svg",
+    "description": "Route your public MCP domain to the MCPStat edge. Requires verified HTTPS and an enabled proxy.",
+    "variableDescription": "edgeHost is the operator-controlled DNS-only edge hostname. Use the standard host parameter to select the public MCP subdomain.",
+    "syncBlock": false,
+    "hostRequired": true,
+    "syncPubKeyDomain": "domainconnect.mcpstat.com",
+    "syncRedirectDomain": "app.mcpstat.com,admin.mcpstat.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%edgeHost%",
+            "essential": "OnApply",
+            "ttl": 300
+        }
+    ]
+}

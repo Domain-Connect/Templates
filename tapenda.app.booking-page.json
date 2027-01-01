@@ -1,0 +1,34 @@
+{
+  "providerId": "tapenda.app",
+  "providerName": "Tapenda",
+  "version": 1,
+  "logoUrl": "https://tapenda.app/brand/email-logo.png",
+  "syncPubKeyDomain": "tapenda.app",
+  "syncRedirectDomain": "app.tapenda.app,staging.tapenda.app",
+  "variableDescription": "ip: the address Vercel recommends for a root domain; cname: the Vercel CNAME target; verify: the ownership token Tapenda issued for this domain",
+  "serviceId": "booking-page",
+  "serviceName": "Booking page",
+  "description": "Connects your domain to your Tapenda booking page",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cname%",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_tapenda",
+      "data": "tapenda-verify=%verify%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "tapenda-verify="
+    }
+  ]
+}

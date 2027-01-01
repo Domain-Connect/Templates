@@ -1,0 +1,13 @@
+{
+  "providerId": "thewebaddicts.com",
+  "providerName": "The Web Addicts",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "description": "Connect a subdomain to your published website",
+  "hostRequired": true,
+  "syncPubKeyDomain": "thewebaddicts.com",
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%site%.live.twalab.cloud", "ttl": 3600 }
+  ]
+}

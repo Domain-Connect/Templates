@@ -1,0 +1,38 @@
+{
+  "providerId": "paa.ge",
+  "providerName": "Paage",
+  "serviceId": "page-domain",
+  "serviceName": "Paage custom domain",
+  "version": 1,
+  "logoUrl": "https://paa.ge/_mkt/brand/paage-wordmark-black.svg",
+  "description": "Connects a bare domain (brand.com) to a Paage page. Adds the TXT record proving the merchant owns the domain, the A record pointing it to Paage and the www record. Subdomains use the page-subdomain template. Email and other records are not changed.",
+  "variableDescription": "%token%: the ownership code Paage issues for this domain. %ip%: the IPv4 address Paage's hosting (Vercel) assigns for the A record (e.g. 216.150.1.1). %cname%: the hostname Vercel assigns for the www CNAME (e.g. 7bb471704a40ba67.vercel-dns-016.com).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "paa.ge",
+  "syncRedirectDomain": "app.paa.ge",
+  "records": [
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_paage",
+      "data": "paage-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "paage-verification="
+    },
+    {
+      "groupId": "a",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cname%",
+      "ttl": 600
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "providerId": "purple-ops.io",
+  "providerName": "Purple Ops",
+  "serviceId": "ownership",
+  "serviceName": "Domain ownership",
+  "version": 1,
+  "logoUrl": "https://purple-ops.io/logo.svg",
+  "description": "Lets the Purple Ops account you are setting up see this domain's leaked logins. Confirm only if you started this in Purple Ops yourself. It adds one TXT record and changes nothing else.",
+  "variableDescription": "token: 32 hexadecimal characters that Purple Ops made for this domain and account",
+  "syncBlock": false,
+  "multiInstance": true,
+  "syncPubKeyDomain": "domainconnect.purple-ops.io",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_purple-ops-verify",
+      "data": "purple-ops-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "providerId": "hedwigai.com",
+  "providerName": "hedwigai",
+  "serviceId": "mail",
+  "serviceName": "Mail sending",
+  "version": 1,
+  "logoUrl": "https://app.hedwigai.com/logo-512.png",
+  "description": "Lets an app built on hedwigai send email from this domain, with DKIM and SPF. The website and existing mailboxes are not changed.",
+  "variableDescription": "%dkim%: DKIM public key issued for the domain; %region%: region of the mail feedback host, such as us-east-1; %rsend%: label of the return-path host under rmta.net.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.hedwigai.com",
+  "records": [
+    { "groupId": "mail", "type": "TXT", "host": "resend._domainkey", "data": "p=%dkim%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "groupId": "mail", "type": "MX", "host": "send", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "mail", "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com" },
+    { "groupId": "returnpath", "type": "CNAME", "host": "rsend", "pointsTo": "%rsend%.rmta.net", "ttl": 3600 }
+  ]
+}

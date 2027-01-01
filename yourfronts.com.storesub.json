@@ -1,0 +1,31 @@
+{
+  "providerId": "yourfronts.com",
+  "providerName": "YourFronts",
+  "serviceId": "storesub",
+  "serviceName": "YourFronts store on a subdomain",
+  "version": 1,
+  "logoUrl": "https://yourfronts.com/brand/domain-connect.svg",
+  "description": "Points one subdomain (the host parameter, e.g. shop) at an online store made with YourFronts through cname.yourfronts.store, plus our hosting's ownership TXT at the zone apex only when it asks for one.",
+  "variableDescription": "verify: the part after vc-domain-verify= of the ownership value Vercel asks for, only when it asks.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "yourfronts.com",
+  "syncRedirectDomain": "yourfronts.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.yourfronts.store",
+      "ttl": 600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_vercel.%domain%.",
+      "data": "vc-domain-verify=%verify%",
+      "ttl": 600,
+      "essential": "OnApply"
+    }
+  ]
+}

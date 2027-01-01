@@ -1,0 +1,24 @@
+{
+  "providerId": "conquerstyles.com",
+  "providerName": "ConquerStyles",
+  "serviceId": "siteverify",
+  "serviceName": "Site verification",
+  "version": 1,
+  "logoUrl": "https://conquerstyles.com/favicon.svg",
+  "description": "Adds the TXT record that proves to ConquerStyles that you own this domain, so its analytics site can be verified.",
+  "variableDescription": "verifyTxt: verification token (csv_ followed by 24 hex characters)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "conquerstyles.com",
+  "syncRedirectDomain": "app.conquerstyles.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "conquerstyles-verify=%verifyTxt%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "conquerstyles-verify="
+    }
+  ]
+}

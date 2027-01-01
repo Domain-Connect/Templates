@@ -1,0 +1,22 @@
+{
+    "providerId": "deplooy.ai",
+    "providerName": "Deplooy",
+    "serviceId": "custom-domain-apex",
+    "serviceName": "Custom root domain",
+    "version": 1,
+    "logoUrl": "https://deplooy.ai/mark.svg",
+    "description": "Points a root domain (for example example.com) at an app hosted on Deplooy. Deplooy issues the HTTPS certificate automatically. Existing A, AAAA and CNAME records on the root are replaced. Other records, including email, are not changed.",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "deplooy.ai",
+    "syncRedirectDomain": "deplooy.ai",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "103.155.225.160",
+            "ttl": 3600
+        }
+    ]
+}

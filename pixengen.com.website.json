@@ -1,0 +1,28 @@
+{
+    "providerId": "pixengen.com",
+    "providerName": "Pixengen",
+    "serviceId": "website",
+    "serviceName": "Pixengen website",
+    "version": 1,
+    "logoUrl": "https://pixengen.com/logo.svg",
+    "description": "Points a domain name to a website built with Pixengen.",
+    "variableDescription": "ip: public IPv4 address of the Pixengen server hosting the website",
+    "syncPubKeyDomain": "pixengen.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "site",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "www",
+            "type": "A",
+            "host": "www",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        }
+    ]
+}

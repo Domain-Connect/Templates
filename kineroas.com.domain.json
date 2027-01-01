@@ -1,0 +1,79 @@
+{
+  "providerId": "kineroas.com",
+  "providerName": "Kineroas",
+  "serviceId": "domain",
+  "serviceName": "Kineroas email and web addresses",
+  "version": 1,
+  "logoUrl": "https://kineroas.com/logo.png",
+  "description": "Lets Kineroas send email from your domain and run your app and CRM on it: DKIM, SPF and return-path records for the notifications and mail subdomains, and CNAME records for the app and crm subdomains.",
+  "variableDescription": "%dkimnotifications%: DKIM public key (without p=) for the notifications subdomain; %dkimmail%: DKIM public key (without p=) for the mail subdomain; %webenv%: the Kineroas host that app and crm point at, domains (production) or domains-test (test)",
+  "syncPubKeyDomain": "kineroas.com",
+  "syncRedirectDomain": "kineroas.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey.notifications",
+      "data": "p=%dkimnotifications%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send.notifications",
+      "pointsTo": "feedback-smtp.eu-west-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send.notifications",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend.notifications",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "resend._domainkey.mail",
+      "data": "p=%dkimmail%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send.mail",
+      "pointsTo": "feedback-smtp.eu-west-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send.mail",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend.mail",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "app",
+      "pointsTo": "%webenv%.kineroas.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "crm",
+      "pointsTo": "%webenv%.kineroas.com",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "providerId": "wabot.app.br",
+  "providerName": "Wabot",
+  "serviceId": "linkcurto",
+  "serviceName": "Link curto da loja",
+  "version": 1,
+  "logoUrl": "https://app.wabot.app.br/integrations/wabot-logo-bling.svg",
+  "description": "Cria o registro CNAME que liga um subdomínio da loja (ex.: l.sualoja.com.br) ao encurtador de links do Wabot.",
+  "variableDescription": "Nenhuma variável: o destino é fixo (links.wabot.app.br). O subdomínio vem do parâmetro host.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "wabot.app.br",
+  "syncRedirectDomain": "app.wabot.app.br",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "links.wabot.app.br",
+      "ttl": 3600
+    }
+  ]
+}

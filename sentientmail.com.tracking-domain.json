@@ -1,0 +1,29 @@
+{
+    "providerId": "sentientmail.com",
+    "providerName": "SentientMail",
+    "version": 1,
+    "logoUrl": "https://app.sentientmail.com/icon-512.png",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.sentientmail.com",
+    "syncRedirectDomain": "app.sentientmail.com",
+    "serviceId": "tracking-domain",
+    "serviceName": "Branded link tracking domain",
+    "description": "Points a subdomain at SentientMail's Amazon SES click-tracking endpoint so links in your email use your own domain, and publishes the ownership record that proves the subdomain is yours.",
+    "variableDescription": "%sesregion%: AWS region of the click-tracking endpoint (e.g. us-east-1). Apply with host set to the tracking subdomain (e.g. host=click). %verifytoken%: the domain's SentientMail ownership token, published at _sentientmail-verify under the tracking subdomain.",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "r.%sesregion%.awstrack.me",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_sentientmail-verify",
+            "data": "sentientmail-verify=%verifytoken%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

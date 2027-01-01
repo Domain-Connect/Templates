@@ -1,0 +1,21 @@
+{
+  "providerId": "harvyit.com",
+  "providerName": "Harvy",
+  "serviceId": "m365verify",
+  "serviceName": "Microsoft 365 domain confirmation",
+  "version": 1,
+  "description": "Adds the one TXT record Microsoft 365 uses to confirm you own this domain. It changes nothing about your website or email.",
+  "variableDescription": "msid: the confirmation code Microsoft 365 gives for this domain, without the leading MS= (for example ms12345678).",
+  "syncPubKeyDomain": "domainconnect.harvyit.com",
+  "syncRedirectDomain": "portal.harvyit.com,harvyit-wip-cdbqdzb2bmggepa8.westus-01.azurewebsites.net",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "MS=%msid%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "MS=ms"
+    }
+  ]
+}

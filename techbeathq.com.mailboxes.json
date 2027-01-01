@@ -1,0 +1,59 @@
+{
+  "providerId": "techbeathq.com",
+  "providerName": "TechBeatHQ",
+  "serviceId": "mailboxes",
+  "serviceName": "Business email",
+  "version": 1,
+  "logoUrl": "https://techbeathq.com/apple-touch-icon.png",
+  "description": "Business mailboxes on the customer's own domain: mail is received by mail.techbeathq.com and sent through Amazon SES, which signs it for the domain (Easy DKIM).",
+  "variableDescription": "dkim1, dkim2, dkim3: the three Amazon SES Easy DKIM tokens for the domain (lowercase letters and digits). Groups: 'mail' (MX, SPF, signing records) is always applied; 'dmarc' only when the domain has no DMARC record yet.",
+  "syncPubKeyDomain": "techbeathq.com",
+  "syncRedirectDomain": "app.techbeathq.com",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.techbeathq.com",
+      "priority": 10,
+      "ttl": 3600,
+      "groupId": "mail"
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:amazonses.com",
+      "groupId": "mail"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600,
+      "groupId": "mail"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600,
+      "groupId": "mail"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600,
+      "groupId": "mail"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
+      "groupId": "dmarc"
+    }
+  ]
+}

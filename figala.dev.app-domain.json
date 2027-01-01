@@ -1,0 +1,29 @@
+{
+    "providerId": "figala.dev",
+    "providerName": "Figala",
+    "serviceId": "app-domain",
+    "serviceName": "Custom domain (subdomain)",
+    "version": 1,
+    "logoUrl": "https://figala.dev/icon.svg",
+    "description": "Connects a subdomain to an app hosted on Figala: one CNAME for traffic and one TXT record that proves ownership.",
+    "variableDescription": "%target%: the project's random CNAME label; %token%: the ownership token of this host name",
+    "syncPubKeyDomain": "domainconnect.figala.dev",
+    "syncRedirectDomain": "figala.dev",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%.cname.figala.app",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_figala",
+            "data": "figala-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "figala-verify="
+        }
+    ]
+}

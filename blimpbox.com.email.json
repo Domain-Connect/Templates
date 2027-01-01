@@ -1,0 +1,54 @@
+{
+  "providerId": "blimpbox.com",
+  "providerName": "Blimpbox",
+  "serviceId": "email",
+  "serviceName": "Email hosting",
+  "version": 3,
+  "logoUrl": "https://blimpbox.com/logo.png",
+  "description": "Sets up email for your domain with Blimpbox: MX, SPF and DKIM records, a DMARC policy when the domain has none, and mail app auto-configuration.",
+  "variableDescription": "dkimkey: the base64 DKIM public key Blimpbox generated for this domain (selector blimpbox)",
+  "syncPubKeyDomain": "dc.blimpbox.com",
+  "syncRedirectDomain": "blimpbox.com",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.blimpbox.com",
+      "priority": 10,
+      "ttl": 3600,
+      "groupId": "email"
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.blimpbox.com",
+      "groupId": "email"
+    },
+    {
+      "type": "TXT",
+      "host": "blimpbox._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "groupId": "dkim"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "essential": "OnApply",
+      "groupId": "dmarc",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mail.blimpbox.com",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "groupId": "email"
+    }
+  ]
+}

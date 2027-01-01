@@ -1,0 +1,58 @@
+{
+  "providerId": "selly.co",
+  "providerName": "Selly",
+  "serviceId": "email-sending",
+  "serviceName": "Selly Email",
+  "version": 1,
+  "logoUrl": "https://app.selly.co/images/logo/selly-icon-navy.svg",
+  "description": "Lets Selly send email as addresses at this domain, signed for it so it passes SPF, DKIM and DMARC, and shows this domain in the links in that email. Where the domain's email is delivered doesn't change.",
+  "variableDescription": "%returnpath%: SendGrid return-path target. %dkim1%, %dkim2%: SendGrid DKIM key targets. %links%: SendGrid branded-link target. %linkowner%: SendGrid branded-link ownership target. %linkacme%: certificate validation target for the branded-link host. %linktxt%: Cloudflare custom-hostname verification token for the branded-link host (a per-domain UUID).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "selly.co",
+  "syncRedirectDomain": "app.selly.co,sellyweb-stage.sellyagent.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "sellymail",
+      "pointsTo": "%returnpath%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "sly._domainkey",
+      "pointsTo": "%dkim1%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "sly2._domainkey",
+      "pointsTo": "%dkim2%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "sellylinks",
+      "pointsTo": "%links%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "115976097",
+      "pointsTo": "%linkowner%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge.sellylinks",
+      "pointsTo": "%linkacme%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname.sellylinks",
+      "data": "%linktxt%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

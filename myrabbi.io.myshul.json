@@ -1,0 +1,19 @@
+{
+  "providerId": "myrabbi.io",
+  "providerName": "MyRabbi",
+  "serviceId": "myshul",
+  "serviceName": "My Shul website and email",
+  "version": 1,
+  "logoUrl": "https://myrabbi.io/logo.svg",
+  "description": "Points a synagogue's website at My Shul on MyRabbi, and lets MyRabbi send the synagogue's member email from its own domain.",
+  "variableDescription": "siteIp: MyRabbi's web server address, for the bare domain; region: the email sending region, e.g. us-east-1; domainKey: the public DKIM key for the synagogue's email",
+  "syncPubKeyDomain": "myrabbi.io",
+  "syncRedirectDomain": "myrabbi.io",
+  "records": [
+    { "groupId": "www", "type": "CNAME", "host": "www", "pointsTo": "sites.myrabbi.io", "ttl": 3600 },
+    { "groupId": "apex", "type": "A", "host": "@", "pointsTo": "%siteIp%", "ttl": 3600 },
+    { "groupId": "email", "type": "MX", "host": "send", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "email", "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com", "ttl": 3600 },
+    { "groupId": "email", "type": "TXT", "host": "resend._domainkey", "data": "p=%domainKey%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "p=" }
+  ]
+}

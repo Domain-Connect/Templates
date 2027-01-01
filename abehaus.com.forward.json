@@ -1,0 +1,12 @@
+{
+  "providerId": "abehaus.com",
+  "providerName": "ABE HAUS",
+  "serviceId": "forward",
+  "serviceName": "Forward to www",
+  "description": "Permanently send visitors from the root domain to your secure www website.",
+  "version": 1,
+  "syncPubKeyDomain": "abehaus.com",
+  "records": [
+    { "type": "REDIR301", "host": "@", "target": "https://www.%domain%" }
+  ]
+}

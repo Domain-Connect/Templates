@@ -1,0 +1,28 @@
+{
+  "providerId": "easyozy.com",
+  "providerName": "EasyOzy",
+  "serviceId": "website-subdomain",
+  "serviceName": "Ordering website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://easyozy.com/favicon.svg",
+  "description": "Opens the shop's EasyOzy ordering website on one subdomain, such as order.yourshop.com, and proves the domain belongs to the shop. The rest of the domain, email included, is not touched.",
+  "variableDescription": "%verification%: the code EasyOzy made for this shop, to prove the domain is theirs (64 letters and digits)",
+  "syncPubKeyDomain": "domainconnect.easyozy.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "storefront.easyozy.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_easyozy-verify",
+      "data": "easyozy-verify=%verification%",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

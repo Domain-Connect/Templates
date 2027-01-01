@@ -1,0 +1,25 @@
+{
+  "providerId": "onestopagent.com",
+  "providerName": "One Stop Agent",
+  "serviceId": "website",
+  "serviceName": "Connect website",
+  "description": "Route the domain and www to the published One Stop Agent website.",
+  "version": 1,
+  "logoUrl": "https://onestopagent.com/brand/osa-emblem-512.png",
+  "syncPubKeyDomain": "onestopagent.com",
+  "syncRedirectDomain": "studio.onestopagent.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%address%",
+      "ttl": "3600"
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": "3600"
+    }
+  ]
+}

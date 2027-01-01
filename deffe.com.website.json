@@ -1,0 +1,36 @@
+{
+  "providerId": "deffe.com",
+  "providerName": "Deffe.com",
+  "serviceId": "website",
+  "serviceName": "Deffe website hosting",
+  "version": 1,
+  "description": "Connect your website to Deffe.com without changing email records. Cloudflare DNS only: apex CNAME uses flattening; hostRequired is ignored by Cloudflare.",
+  "syncPubKeyDomain": "domainconnect.deffe.com",
+  "syncRedirectDomain": "deffe.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "edge.deffe.com",
+      "ttl": 600,
+      "groupId": "primary"
+    },
+    {
+      "type": "TXT",
+      "host": "_deffe-challenge",
+      "data": "%verification%",
+      "ttl": 600,
+      "groupId": "primary"
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "edge.deffe.com",
+      "ttl": 600,
+      "groupId": "www"
+    }
+  ],
+  "hostRequired": true,
+  "logoUrl": "https://deffe.com/domain-connect/deffe-logo.svg"
+}

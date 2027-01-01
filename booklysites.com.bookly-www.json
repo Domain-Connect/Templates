@@ -1,0 +1,25 @@
+{
+    "providerId": "booklysites.com",
+    "providerName": "Bookly Sites",
+    "serviceId": "bookly-www",
+    "serviceName": "Bookly Sites (www & apex)",
+    "version": 1,
+    "logoUrl": "https://app.booklysites.com/bookly-mark.svg",
+    "description": "Points your root domain (@) and www subdomain to Bookly Sites.",
+    "syncPubKeyDomain": "dc.booklysites.com",
+    "syncRedirectDomain": "app.booklysites.com",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%IP%",
+            "ttl": 300
+        },
+        {
+            "type": "A",
+            "host": "www",
+            "pointsTo": "%IP%",
+            "ttl": 300
+        }
+    ]
+}

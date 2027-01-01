@@ -1,0 +1,39 @@
+{
+  "providerId": "modcommand.com",
+  "providerName": "Mod Command",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://app.modcommand.com/brand/modcommand-mark-black.png",
+  "description": "Lets Mod Command (a real estate CRM) send email from your domain. Adds sending permission only: your website and your normal email are not changed.",
+  "variableDescription": "dkimKey: the DKIM public key for your domain (base64, without the p= prefix); region: the Amazon SES region of the sending service (for example us-east-1)",
+  "syncPubKeyDomain": "modcommand.com",
+  "syncRedirectDomain": "app.modcommand.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "providerId": "dmarcdrift.com",
+  "providerName": "dmarcdrift",
+  "serviceId": "parked-lockdown",
+  "serviceName": "Parked Domain Lockdown",
+  "version": 1,
+  "syncPubKeyDomain": "parked-lockdown-keys.dmarcdrift.com",
+  "syncRedirectDomain": "api.dmarcdrift.com",
+  "logoUrl": "https://dmarcdrift.com/icon-512.png",
+  "description": "Block all senders on a parked domain.",
+  "variableDescription": "",
+  "records": [
+    {
+      "type": "TXT",
+      "essential": "OnApply",
+      "host": "@",
+      "data": "v=spf1 -all",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=spf1"
+    }
+  ]
+}

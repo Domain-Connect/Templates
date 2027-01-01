@@ -1,0 +1,20 @@
+{
+  "providerId": "collisioncenter.ai",
+  "providerName": "Collision Center",
+  "serviceId": "inbox",
+  "serviceName": "Email address",
+  "version": 1,
+  "logoUrl": "https://app.collisioncenter.ai/icon.svg",
+  "description": "Receives email at a domain that takes none yet, for an address the shop asks Collision Center to make. Only offered while the domain has no MX record.",
+  "syncPubKeyDomain": "collisioncenter.ai",
+  "syncRedirectDomain": "app.collisioncenter.ai",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.sendgrid.net",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

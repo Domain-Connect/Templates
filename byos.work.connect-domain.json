@@ -1,0 +1,30 @@
+{
+  "providerId": "byos.work",
+  "providerName": "BYOS",
+  "serviceId": "connect-domain",
+  "serviceName": "Connect your domain to your app",
+  "version": 1,
+  "logoUrl": "https://byos.work/logo.svg",
+  "description": "Points a name in your domain at your app on BYOS and adds the record that proves the name is yours.",
+  "variableDescription": "proof: the random part of the owner's proof value (byos-verify=<proof>)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "byos.work",
+  "syncRedirectDomain": "app.byos.work",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_byos",
+      "ttl": 600,
+      "data": "byos-verify=%proof%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "byos-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "ttl": 600,
+      "pointsTo": "customers.byos.site"
+    }
+  ]
+}

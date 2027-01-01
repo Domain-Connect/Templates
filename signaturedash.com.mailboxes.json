@@ -1,0 +1,21 @@
+{
+  "providerId": "signaturedash.com",
+  "providerName": "Signature Dash",
+  "serviceId": "mailboxes",
+  "serviceName": "Mailboxes",
+  "version": 2,
+  "logoUrl": "https://app.signaturedash.com/signaturedash-assets/brand/symbol-square.svg",
+  "description": "Delivers a domain's email to Signature Dash mailboxes.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "signaturedash.com",
+  "syncRedirectDomain": "app.signaturedash.com",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.signaturedash.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

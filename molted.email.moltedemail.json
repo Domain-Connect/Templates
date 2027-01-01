@@ -1,0 +1,60 @@
+{
+  "providerId": "molted.email",
+  "providerName": "Molted Email",
+  "serviceId": "moltedemail",
+  "serviceName": "Molted Email Authentication",
+  "version": 3,
+  "logoUrl": "https://molted.email/logo.svg",
+  "description": "Configure sending with DKIM, SPF and feedback MX. Optionally add the return-path CNAME, DMARC reporting and inbound mail routing.",
+  "variableDescription": "dkimValue1 is the full DKIM public key record. mxSend and mxInbound are the regional feedback and inbound MX destinations. spfInclude is the SPF include domain. rsendTarget is the additional CNAME destination when issued. dmarcRua is the reporting address without the mailto prefix.",
+  "syncPubKeyDomain": "molted.email",
+  "syncRedirectDomain": "molted.email",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "%dkimValue1%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "groupId": "send"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "%mxSend%",
+      "priority": 10,
+      "ttl": 3600,
+      "groupId": "send"
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:%spfInclude%",
+      "groupId": "send"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%rsendTarget%",
+      "ttl": 3600,
+      "groupId": "rsend"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:%dmarcRua%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "groupId": "dmarc"
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "%mxInbound%",
+      "priority": 10,
+      "ttl": 3600,
+      "groupId": "receive"
+    }
+  ]
+}

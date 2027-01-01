@@ -1,0 +1,23 @@
+{
+    "providerId": "casqade.io",
+    "providerName": "Casqade",
+    "serviceId": "web-address-live",
+    "serviceName": "Web address go live",
+    "version": 1,
+    "description": "Points a web address at the Casqade storefront.",
+    "variableDescription": "target: the Casqade hostname the web address points to",
+    "logoUrl": "https://casqade.io/logo.svg",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "casqade.io",
+    "syncRedirectDomain": "app.casqade.io",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+{
+  "providerId": "courtpass.com.au",
+  "providerName": "CourtPass",
+  "version": 1,
+  "logoUrl": "https://admin.courtpass.com.au/logo-icon.png",
+  "syncBlock": false,
+  "syncPubKeyDomain": "courtpass.com.au",
+  "syncRedirectDomain": "admin.courtpass.com.au",
+  "serviceId": "website",
+  "serviceName": "Club website",
+  "description": "Points a club's own domain (yourclub.com.au) at its CourtPass website and adds the ownership record CourtPass checks. Mail records are not touched.",
+  "variableDescription": "ip, ip2: the two website addresses for the domain itself; token: the club's ownership token",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip2%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_courtpass",
+      "data": "%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "cp-verify-"
+    }
+  ]
+}

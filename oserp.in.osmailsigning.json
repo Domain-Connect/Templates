@@ -1,0 +1,22 @@
+{
+  "providerId": "oserp.in",
+  "providerName": "OS Mail",
+  "logoUrl": "https://mail.oserp.in/osmail-mark.png",
+  "syncPubKeyDomain": "mail.oserp.in",
+  "syncRedirectDomain": "mail.oserp.in",
+  "hostRequired": false,
+  "serviceId": "osmailsigning",
+  "serviceName": "OS Mail message signing (DKIM)",
+  "version": 1,
+  "description": "Publishes the DKIM public key OS Mail signs this domain's mail with, so receivers can verify it.",
+  "variableDescription": "dkimselector: the DKIM selector (e.g. dkim); dkimkey: the base64 RSA public key.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

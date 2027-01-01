@@ -1,0 +1,26 @@
+{
+  "providerId": "safedomain.co.uk",
+  "providerName": "SafeDomain",
+  "serviceId": "m365dkim",
+  "serviceName": "SafeDomain Microsoft 365 DKIM",
+  "version": 1,
+  "logoUrl": "https://safedomain.co.uk/brand/logo.png",
+  "description": "Points the two Microsoft 365 DKIM selectors at Microsoft so your emails are digitally signed.",
+  "variableDescription": "sel1/sel2: the part of the Microsoft-provided CNAME target before .onmicrosoft.com (e.g. selector1-contoso-com._domainkey.contoso)",
+  "syncPubKeyDomain": "safedomain.co.uk",
+  "syncRedirectDomain": "safedomain.co.uk",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "selector1._domainkey",
+      "pointsTo": "%sel1%.onmicrosoft.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "selector2._domainkey",
+      "pointsTo": "%sel2%.onmicrosoft.com",
+      "ttl": 3600
+    }
+  ]
+}

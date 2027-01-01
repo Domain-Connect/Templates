@@ -1,0 +1,22 @@
+{
+    "providerId": "toinbox.ai",
+    "providerName": "Toinbox",
+    "serviceId": "domain-verification",
+    "serviceName": "Domain Verification",
+    "description": "Adds the TXT record that verifies domain ownership for Toinbox mailbox onboarding (Google Workspace and Microsoft 365)",
+    "syncPubKeyDomain": "domainconnect.toinbox.ai",
+    "multiInstance": true,
+    "version": 1,
+    "variableDescription": "txt: domain ownership verification token (e.g. google-site-verification=... or MS=ms...)",
+    "records": [
+        {
+            "groupId": "verification",
+            "type": "TXT",
+            "host": "@",
+            "data": "%txt%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "None",
+            "essential": "OnApply"
+        }
+    ]
+}

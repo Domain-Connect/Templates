@@ -1,0 +1,43 @@
+{
+	"providerId": "zsender.io",
+	"providerName": "zSender",
+	"serviceId": "sending",
+	"serviceName": "zSender email sending",
+	"version": 1,
+	"syncBlock": false,
+	"syncPubKeyDomain": "dc.zsender.io",
+	"syncRedirectDomain": "zsender.io",
+	"logoUrl": "https://zsender.io/logo.svg",
+	"description": "Authorizes zSender to send email for the domain: adds zSender to the SPF record, publishes the DKIM signing key, the return-path CNAME and the open and click tracking CNAME.",
+	"variableDescription": "%dkimSelector%: the 6-character DKIM selector zSender assigned to the domain; %dkimKey%: the base64 DKIM public key for that selector.",
+	"records": [
+		{
+			"groupId": "spf",
+			"type": "SPFM",
+			"host": "@",
+			"spfRules": "include:spf.zsender.io",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dkim",
+			"type": "TXT",
+			"host": "zsender-%dkimSelector%._domainkey",
+			"data": "v=DKIM1; t=s; h=sha256; p=%dkimKey%",
+			"ttl": 3600
+		},
+		{
+			"groupId": "return-path",
+			"type": "CNAME",
+			"host": "psrp",
+			"pointsTo": "rp.zsender.io",
+			"ttl": 3600
+		},
+		{
+			"groupId": "tracking",
+			"type": "CNAME",
+			"host": "track",
+			"pointsTo": "track.zsender.io",
+			"ttl": 3600
+		}
+	]
+}

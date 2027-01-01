@@ -1,0 +1,36 @@
+{
+    "providerId": "do-awesome.com",
+    "providerName": "do compute",
+    "serviceId": "sender",
+    "serviceName": "[do] email from your own domain",
+    "version": 1,
+    "logoUrl": "https://do-awesome.com/favicon.svg",
+    "description": "Lets an app built on [do] send its email from the owner's own domain. Adds one key that signs the app's email, plus two entries on the do-bounce name so bounced email comes back to [do]. Nothing is changed at the top of the domain, so the website and mailboxes keep working.",
+    "variableDescription": "%sel%: the random name [do] picks for this key, letters and digits only (the entry becomes do<sel>._domainkey); %key64%: the public half of the signing key [do] made for this owner and domain, in base64",
+    "syncBlock": false,
+    "syncPubKeyDomain": "do-awesome.com",
+    "syncRedirectDomain": "do-awesome.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "do%sel%._domainkey",
+            "data": "p=%key64%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "MX",
+            "host": "do-bounce",
+            "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+            "priority": 10,
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "type": "SPFM",
+            "host": "do-bounce",
+            "spfRules": "include:amazonses.com",
+            "essential": "OnApply"
+        }
+    ]
+}

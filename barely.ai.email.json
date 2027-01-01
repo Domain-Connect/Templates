@@ -1,0 +1,63 @@
+{
+	"providerId": "barely.ai",
+	"providerName": "barely",
+	"serviceId": "email",
+	"serviceName": "Email sending",
+	"version": 1,
+	"logoUrl": "https://www.barely.ai/_static/logo.png",
+	"description": "Sends email from your domain through barely (DKIM, SPF and DMARC), and optionally receives replies and tracks links.",
+	"variableDescription": "dkimkey: the domain's DKIM public key; sendmx: the sending region's feedback MX host; dmarc: the DMARC record; receivemx: the receiving MX host; tracking: the link-tracking CNAME target",
+	"syncBlock": false,
+	"syncPubKeyDomain": "barely.ai",
+	"syncRedirectDomain": "app.barely.ai",
+	"hostRequired": false,
+	"records": [
+		{
+			"groupId": "send",
+			"type": "TXT",
+			"host": "resend._domainkey",
+			"data": "%dkimkey%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "All"
+		},
+		{
+			"groupId": "send",
+			"type": "MX",
+			"host": "send",
+			"pointsTo": "%sendmx%",
+			"priority": 10,
+			"ttl": 3600
+		},
+		{
+			"groupId": "send",
+			"type": "SPFM",
+			"host": "send",
+			"spfRules": "include:amazonses.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dmarc",
+			"type": "TXT",
+			"host": "_dmarc",
+			"data": "%dmarc%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "v=DMARC1"
+		},
+		{
+			"groupId": "receive",
+			"type": "MX",
+			"host": "@",
+			"pointsTo": "%receivemx%",
+			"priority": 10,
+			"ttl": 3600
+		},
+		{
+			"groupId": "tracking",
+			"type": "CNAME",
+			"host": "links",
+			"pointsTo": "%tracking%",
+			"ttl": 3600
+		}
+	]
+}

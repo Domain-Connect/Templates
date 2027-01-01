@@ -1,0 +1,24 @@
+{
+  "providerId": "mywallet.nkdigitalhub.com.my",
+  "providerName": "Qiandai",
+  "serviceId": "shop-apex-v1",
+  "serviceName": "Qiandai shop address",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "shop-apex-v1.mywallet.nkdigitalhub.com.my",
+  "logoUrl": "https://mywallet.nkdigitalhub.com.my/brand/qiandai-c3.png",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "162.159.143.30",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "172.66.3.26",
+      "ttl": 300
+    }
+  ]
+}

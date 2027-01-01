@@ -1,0 +1,29 @@
+{
+  "providerId": "pl4m.com",
+  "providerName": "Platform",
+  "serviceId": "custom-domain",
+  "serviceName": "Platform custom domain (subdomain)",
+  "version": 1,
+  "logoUrl": "https://pl4m.com/brand/platform.svg",
+  "description": "Points a subdomain (for example www.example.com) at a site hosted on Platform, and adds the ownership record Platform checks before it serves the site. Any existing A, AAAA or CNAME record at that exact name is replaced. Nothing else on the domain is changed.",
+  "variableDescription": "%ownershipTxt%: the ownership value Platform issued for this hostname; it is the TXT record Cloudflare for SaaS asks for at _cf-custom-hostname.<hostname>.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.pl4m.com",
+  "syncRedirectDomain": "app.pl4m.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cdn.pl4m.site",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownershipTxt%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

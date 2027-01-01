@@ -1,0 +1,23 @@
+{
+  "providerId": "hotelscale.app",
+  "providerName": "HotelScale",
+  "serviceId": "guestpages",
+  "serviceName": "Guest pages on your own domain",
+  "version": 1,
+  "logoUrl": "https://app.hotelscale.de/favicon.svg",
+  "description": "One CNAME record so that a hotel's guest pages (table reservations, vouchers, newsletter) run under a subdomain of the hotel's own domain.",
+  "variableDescription": "No variables; host is the hotel's subdomain.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "hotelscale.app",
+  "syncRedirectDomain": "app.hotelscale.de",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "saas.hotelscale.app",
+      "ttl": 3600
+    }
+  ]
+}

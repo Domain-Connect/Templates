@@ -1,0 +1,48 @@
+{
+  "providerId": "fh1.app",
+  "providerName": "Firehouse One",
+  "serviceId": "email",
+  "serviceName": "Firehouse One department email sending",
+  "version": 1,
+  "logoUrl": "https://fh1.app/beacon.svg",
+  "description": "Lets Firehouse One (https://fh1.app), the fire department app from EnRoute Firehouse Technologies, LLC, send notices and role-address mail in a department's own domain name through its mail sender, Postmark. Adds the SPF include, the DKIM key and the return-path name, and a DMARC record in report-only mode (p=none) only when the domain has none. Existing MX records are never touched.",
+  "variableDescription": "dkimkey: the DKIM selector Postmark issued for this domain (for example 20261208000000pm); dkimpk: that key's public key, base64, as Postmark gives it after p=",
+  "syncPubKeyDomain": "domainconnect.fh1.app",
+  "syncRedirectDomain": "fh1.app,app.fh1.app,test.fh1.app",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "groupId": "spf",
+      "host": "@",
+      "spfRules": "include:spf.mtasv.net"
+    },
+    {
+      "type": "TXT",
+      "groupId": "dkim",
+      "host": "%dkimkey%._domainkey",
+      "data": "k=rsa;p=%dkimpk%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "groupId": "returnpath",
+      "host": "pm-bounces",
+      "pointsTo": "pm.mtasv.net",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "TXT",
+      "groupId": "dmarc",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc-reports@fh1.app",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "providerId": "alexgn.de",
+  "providerName": "alexgn.de",
+  "serviceId": "mail",
+  "serviceName": "Mail Hosting",
+  "version": 1,
+  "description": "Mail delivery, sender authentication and client autoconfiguration",
+  "variableDescription": "selector: DKIM selector, dkim: DKIM public key (base64)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "alexgn.de",
+  "records": [
+    {
+      "type": "TXT",
+      "groupId": "mail",
+      "host": "%selector%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkim%",
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "groupId": "mail",
+      "host": "@",
+      "spfRules": "mx"
+    },
+    {
+      "type": "MX",
+      "groupId": "mail",
+      "host": "@",
+      "pointsTo": "mx01.alexgn.de",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "groupId": "mail",
+      "host": "@",
+      "pointsTo": "mx02.alexgn.de",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "groupId": "dmarc",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=reject; rua=mailto:postmaster@%fqdn%",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "type": "CNAME",
+      "groupId": "mail",
+      "host": "autoconfig",
+      "pointsTo": "mx.alexgn.de",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "groupId": "mail",
+      "host": "autodiscover",
+      "pointsTo": "mx.alexgn.de",
+      "ttl": 3600
+    }
+  ]
+}

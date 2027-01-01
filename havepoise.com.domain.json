@@ -1,0 +1,21 @@
+{
+  "providerId": "havepoise.com",
+  "providerName": "Poise",
+  "serviceId": "domain",
+  "serviceName": "Studio domain",
+  "version": 1,
+  "logoUrl": "https://havepoise.com/brand/poise-symbol.svg",
+  "description": "Points a subdomain such as book.yourstudio.com at your Poise dashboard or booking site.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "havepoise.com",
+  "syncRedirectDomain": "havepoise.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

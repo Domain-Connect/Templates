@@ -1,0 +1,22 @@
+{
+    "providerId": "slck.ai",
+    "providerName": "Slick",
+    "serviceId": "pages",
+    "serviceName": "Slick pages on your own domain",
+    "version": 1,
+    "logoUrl": "https://getslick.ai/logo/slick-favicon.svg",
+    "description": "Points a subdomain at Slick, so the pages a business sends its prospects use the business’s own domain",
+    "variableDescription": "%token%: the name Slick gave the business’s domain, for example c-1a2b3c4d5e6f",
+    "syncBlock": false,
+    "syncPubKeyDomain": "slck.ai",
+    "syncRedirectDomain": "getslick.ai,app.getslick.ai",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%token%.pages.slck.ai",
+            "ttl": 3600
+        }
+    ]
+}

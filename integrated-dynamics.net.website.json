@@ -1,0 +1,33 @@
+{
+  "providerId": "integrated-dynamics.net",
+  "providerName": "Integrated Dynamics",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://integrated-dynamics.net/favicon.svg",
+  "description": "Points your domain at your new website from Integrated Dynamics. Email records are not changed.",
+  "variableDescription": "%verify%: ownership token that Cloudflare for SaaS issues for the www hostname",
+  "syncPubKeyDomain": "integrated-dynamics.net",
+  "syncRedirectDomain": "login.integrated-dynamics.net",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.integrated-dynamics.net",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www",
+      "data": "%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "75.2.60.5",
+      "ttl": 3600
+    }
+  ]
+}

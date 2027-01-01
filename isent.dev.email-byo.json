@@ -1,0 +1,44 @@
+{
+  "providerId": "isent.dev",
+  "providerName": "isent",
+  "serviceId": "email-byo",
+  "serviceName": "isent email sending",
+  "version": 1,
+  "description": "Verifies the domain with isent and lets isent send email from it: an ownership TXT record, a DKIM TXT record and the return-path MX and SPF records.",
+  "variableDescription": "verify: the domain's ownership token. dkimkey: the DKIM public key (base64). returnpath: the return-path subdomain, for example send. region: the sending region, for example us-east-1.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "isent.dev",
+  "syncRedirectDomain": "isent.dev",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_isent",
+      "data": "isent-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "isent-verify="
+    },
+    {
+      "type": "TXT",
+      "host": "isent._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "%returnpath%",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "%returnpath%",
+      "spfRules": "include:_spf.isent.dev",
+      "ttl": 3600
+    }
+  ]
+}

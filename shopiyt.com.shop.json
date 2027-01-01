@@ -1,0 +1,29 @@
+{
+    "providerId": "shopiyt.com",
+    "providerName": "ShopiYt",
+    "serviceId": "shop",
+    "serviceName": "ShopiYt online shop",
+    "version": 1,
+    "logoUrl": "https://shopiyt.com/assets/8GK1eZZMXE0RiSTN8sy3yYz2MksUISfT/imgs/logo.png",
+    "description": "Opens an online shop made with ShopiYt on the owner's domain or subdomain (like www.myshop.com).",
+    "variableDescription": "verifytxt: the code that proves the owner added the domain to the shop (Cloudflare for SaaS hostname ownership)",
+    "syncBlock": false,
+    "syncPubKeyDomain": "shopiyt.com",
+    "syncRedirectDomain": "shopiyt.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.shopiyt.com",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%verifytxt%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

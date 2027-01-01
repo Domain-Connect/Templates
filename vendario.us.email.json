@@ -1,0 +1,73 @@
+{
+  "providerId": "vendario.us",
+  "providerName": "Vendario",
+  "serviceId": "email",
+  "serviceName": "Vendario Email",
+  "version": 1,
+  "logoUrl": "https://vendario.us/icon.svg",
+  "description": "Configures DNS records required to verify a domain and send/receive email through Vendario (Amazon SES): domain ownership TXT, Easy DKIM CNAMEs, custom MAIL FROM (bounce subdomain), SPF authorization, and optional inbound MX.",
+  "variableDescription": "%ses_token%: Amazon SES domain verification TXT token. %dkim1%, %dkim2%, %dkim3%: Amazon SES Easy DKIM tokens. %aws_region%: AWS SES region (e.g. us-east-2).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dcpubkey.vendario.us",
+  "syncRedirectDomain": "vendario.us",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_amazonses",
+      "data": "%ses_token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail_from",
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.%aws_region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail_from",
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.%aws_region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

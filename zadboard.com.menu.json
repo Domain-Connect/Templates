@@ -1,0 +1,17 @@
+{
+  "providerId": "zadboard.com",
+  "providerName": "ZadBoard",
+  "serviceId": "menu",
+  "serviceName": "ZadBoard restaurant menu",
+  "version": 1,
+  "logoUrl": "https://zadboard.com/public/after-hours/zb-mark.svg",
+  "description": "Points a restaurant's own domain (for example menu.restaurant.com) to its menu on ZadBoard.",
+  "variableDescription": "No variables. The host (for example 'menu') is chosen by the restaurant.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.zadboard.com",
+  "syncRedirectDomain": "zadboard.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "customers.zadboard.com", "ttl": 3600 }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "providerId": "zenithxrm.com",
+  "providerName": "Zenith XRM",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://zenithxrm.com/assets/zenith-mark-still.png",
+  "description": "Authenticates the domain for sending email from Zenith XRM through SendGrid (return path and DKIM CNAMEs) and optionally adds a monitoring-only DMARC policy.",
+  "variableDescription": "%emid%: digits of the SendGrid link/return-path subdomain (em%emid%); %sgtarget%: the account-specific SendGrid target label, e.g. u1234567.wl123, used for all three CNAME targets under sendgrid.net",
+  "syncBlock": false,
+  "shared": false,
+  "syncPubKeyDomain": "dc.zenithxrm.com",
+  "syncRedirectDomain": "zenithxrm.com,live.zenithxrm.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "em%emid%",
+      "pointsTo": "%sgtarget%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "s1._domainkey",
+      "pointsTo": "s1.domainkey.%sgtarget%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "s2._domainkey",
+      "pointsTo": "s2.domainkey.%sgtarget%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

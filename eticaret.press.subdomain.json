@@ -1,0 +1,32 @@
+{
+  "providerId": "eticaret.press",
+  "providerName": "eticaret.press",
+  "serviceId": "subdomain",
+  "serviceName": "Market Subdomain",
+  "version": 1,
+  "logoUrl": "https://eticaret.press/icon-192.png",
+  "description": "Points a market subdomain (such as uk.example.com) to an eticaret.press storefront.",
+  "variableDescription": "verification: base64url ownership verification token issued by eticaret.press for the _eticaret-verification TXT record.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.eticaret.press",
+  "syncRedirectDomain": "eticaret.press",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "edge.eticaret.press",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_eticaret-verification",
+      "data": "%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}

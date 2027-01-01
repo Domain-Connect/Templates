@@ -1,0 +1,36 @@
+{
+  "providerId": "loisium.dev",
+  "providerName": "Loisium",
+  "serviceId": "own-domain",
+  "serviceName": "Your domain on Loisium",
+  "version": 1,
+  "description": "Points a domain and its www name at one software hosted on Loisium, and adds the TXT record that proves the domain is the owner's. It only adds: it never writes MX, SPF, DKIM or DMARC records.",
+  "variableDescription": "proof: the random proof Loisium made for this software and this domain (52 letters and digits). pay: the software's own target, p- and 16 letters and digits.",
+  "syncPubKeyDomain": "loisium.dev",
+  "syncRedirectDomain": "app.loisium.dev",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_loisium-challenge",
+      "data": "loisium-proof=%proof%",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "loisium-proof="
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "20.244.108.24",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%pay%.loisium.live",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "providerId": "harvyit.com",
+  "providerName": "Harvy",
+  "serviceId": "m365devices",
+  "serviceName": "Microsoft 365 devices",
+  "version": 1,
+  "description": "Adds the two records that let this domain's Windows devices join Microsoft 365. It doesn't move your email or change where it goes. It replaces anything already set up at those two names.",
+  "variableDescription": "Harvy takes both values from Microsoft's published values and checks them against Microsoft's known formats before it signs the link. entreg: the device registration target (enterpriseregistration.windows.net). entenroll: the device enrollment target (enterpriseenrollment-s.manage.microsoft.com).",
+  "syncPubKeyDomain": "domainconnect.harvyit.com",
+  "syncRedirectDomain": "portal.harvyit.com,harvyit-wip-cdbqdzb2bmggepa8.westus-01.azurewebsites.net",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "enterpriseregistration",
+      "pointsTo": "%entreg%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "enterpriseenrollment",
+      "pointsTo": "%entenroll%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

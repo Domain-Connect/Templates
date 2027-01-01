@@ -1,0 +1,19 @@
+{
+  "providerId": "defect.tech",
+  "providerName": "Defect Technologies",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://defect.tech/brand/d-paper-512.png",
+  "description": "Points a domain and its www subdomain at a website that Defect Technologies hosts on Vercel. When Vercel asks the owner to prove they own the domain, it also adds the _vercel TXT records Vercel wants.",
+  "variableDescription": "verifyapex is the token after vc-domain-verify= in the _vercel TXT record that Vercel asks for to verify the bare domain. verifywww is the same token for the www subdomain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "defect.tech",
+  "syncRedirectDomain": "defect.tech",
+  "records": [
+    { "groupId": "site", "type": "A", "host": "@", "pointsTo": "76.76.21.21", "ttl": 3600 },
+    { "groupId": "site", "type": "CNAME", "host": "www", "pointsTo": "cname.vercel-dns.com", "ttl": 3600 },
+    { "groupId": "verify-apex", "type": "TXT", "host": "_vercel", "data": "vc-domain-verify=%verifyapex%", "ttl": 3600, "txtConflictMatchingMode": "None" },
+    { "groupId": "verify-www", "type": "TXT", "host": "_vercel", "data": "vc-domain-verify=%verifywww%", "ttl": 3600, "txtConflictMatchingMode": "None" }
+  ]
+}

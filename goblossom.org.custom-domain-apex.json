@@ -1,0 +1,38 @@
+{
+  "providerId": "goblossom.org",
+  "providerName": "Blossom",
+  "serviceId": "custom-domain-apex",
+  "serviceName": "Custom Competition Portal (Root Domain)",
+  "version": 1,
+  "logoUrl": "https://goblossom.org/images/blossom-logo.svg",
+  "description": "Points your root domain (@) and www subdomain to your Blossom competition portal for automatic HTTPS and multi-session archive routing.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc-key.goblossom.org",
+  "syncRedirectDomain": "goblossom.org",
+  "records": [
+    {
+      "groupId": "portal-apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "104.21.18.20",
+      "ttl": 300,
+      "essential": "Always"
+    },
+    {
+      "groupId": "portal-apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "172.67.179.161",
+      "ttl": 300,
+      "essential": "Always"
+    },
+    {
+      "groupId": "portal-www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "goblossom.org",
+      "ttl": 300,
+      "essential": "OnApply"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "providerId": "associados.app",
+  "providerName": "Associados.app",
+  "serviceId": "public-page",
+  "serviceName": "Public page",
+  "version": 1,
+  "logoUrl": "https://associados.app/associados-logo-transparent.png",
+  "description": "Shows the association's public page on a subdomain",
+  "syncPubKeyDomain": "associados.app",
+  "syncRedirectDomain": "associados.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "dominios.associados.app",
+      "ttl": 3600
+    }
+  ]
+}

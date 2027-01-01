@@ -1,0 +1,53 @@
+{
+    "providerId": "mailpanda.ai",
+    "providerName": "MailPanda",
+    "serviceId": "klaviyo-sending-domain",
+    "serviceName": "Klaviyo branded sending domain",
+    "version": 1,
+    "logoUrl": "https://mailpanda.ai/brand/logo-mark.svg",
+    "description": "Lets MailPanda connect a brand's own domain to Klaviyo for sending: the send subdomain and two DKIM selectors point at Klaviyo, Klaviyo's site verification record proves the brand owns the domain, and, for a domain without one, a DMARC policy that starts at p=none.",
+    "variableDescription": "kdns: the Klaviyo DNS label the records point to (1 in 1.klaviyodns.com). sel1, sel2: the DKIM selectors Klaviyo issued for the domain, e.g. km1 and km2. siteid: the Klaviyo account's public API key, used in Klaviyo's site verification record.",
+    "syncPubKeyDomain": "mailpanda.ai",
+    "syncRedirectDomain": "app.mailpanda.ai,staging.mailpanda.ai",
+    "records": [
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "send",
+            "pointsTo": "%kdns%.klaviyodns.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "%sel1%._domainkey",
+            "pointsTo": "%sel1%._domainkey.%kdns%.klaviyodns.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "%sel2%._domainkey",
+            "pointsTo": "%sel2%._domainkey.%kdns%.klaviyodns.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "@",
+            "data": "klaviyo-site-verification=%siteid%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "None"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

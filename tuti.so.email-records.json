@@ -1,0 +1,17 @@
+{
+  "providerId": "tuti.so",
+  "providerName": "Tuti",
+  "serviceId": "email-records",
+  "serviceName": "Email from your own address",
+  "version": 1,
+  "logoUrl": "https://tuti.so/icon.svg",
+  "description": "The team's DKIM record and return path, both pointing into Tuti's own mail host, so Tuti sends their emails from their own address. Applied with host set when the address is on a subdomain.",
+  "variableDescription": "%token%: the domain's own token; %mailhost%: Tuti's mail host (tuti.email)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "tuti.so",
+  "syncRedirectDomain": "tuti.so",
+  "records": [
+    { "type": "CNAME", "host": "tuti._domainkey", "pointsTo": "%token%.dkim.%mailhost%", "ttl": 3600 },
+    { "type": "CNAME", "host": "rp", "pointsTo": "%token%.rp.%mailhost%", "ttl": 3600 }
+  ]
+}

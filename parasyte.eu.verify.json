@@ -1,0 +1,21 @@
+{
+  "providerId": "parasyte.eu",
+  "providerName": "Parasyte",
+  "serviceId": "verify",
+  "serviceName": "Domain ownership check",
+  "version": 1,
+  "description": "Adds the TXT record that proves to Parasyte the customer controls the domain before a security test.",
+  "variableDescription": "token: the verification code Parasyte made for this domain",
+  "syncPubKeyDomain": "parasyte.eu",
+  "syncRedirectDomain": "parasyte.eu",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_parasyte",
+      "data": "parasyte-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "parasyte-verify="
+    }
+  ]
+}

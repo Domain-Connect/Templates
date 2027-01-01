@@ -1,0 +1,27 @@
+{
+  "providerId": "filmclusive.com",
+  "providerName": "Filmclusive",
+  "serviceId": "website",
+  "serviceName": "Filmclusive website",
+  "version": 1,
+  "description": "Verify ownership and route this hostname to your Filmclusive website.",
+  "variableDescription": "%ownership%: Filmclusive ownership challenge token",
+  "logoUrl": "https://filmclusive.com/FILMCLUSIVE_ICON_NOTEXT_V2.png",
+  "syncPubKeyDomain": "domain-connect.filmclusive.com",
+  "syncRedirectDomain": "filmclusive.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_filmclusive-verify",
+      "data": "filmclusive-domain=%ownership%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "customers.filmclusive.com",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "providerId": "eventmagic.ai",
+  "providerName": "EventMagic",
+  "serviceId": "events",
+  "serviceName": "Event registration and community chat",
+  "version": 1,
+  "logoUrl": "https://www.eventmagic.ai/eventmagic-icon-192.png",
+  "description": "Connects a subdomain to EventMagic for event registration and community chat and verifies ownership.",
+  "variableDescription": "challenge is a unique ownership verification UUID issued by EventMagic for the selected subdomain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eventmagic.ai",
+  "syncRedirectDomain": "www.eventmagic.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "82940df29f516dab.vercel-dns-016.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_eventmagic",
+      "data": "%challenge%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600
+    }
+  ]
+}

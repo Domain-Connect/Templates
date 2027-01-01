@@ -1,0 +1,19 @@
+{
+  "providerId": "fashionconvert.ai",
+  "providerName": "FashionConvert",
+  "serviceId": "store-address",
+  "serviceName": "Store subdomain",
+  "version": 1,
+  "logoUrl": "https://agents-setup.fashionconvert.ai/logo.svg",
+  "description": "Connects a subdomain of the store to FashionConvert.",
+  "syncPubKeyDomain": "fashionconvert.ai",
+  "syncRedirectDomain": "agents-app.fashionconvert.ai",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "agents",
+      "pointsTo": "brands.fashionconvert.ai",
+      "ttl": 3600
+    }
+  ]
+}

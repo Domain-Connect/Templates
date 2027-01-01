@@ -1,0 +1,35 @@
+{
+    "providerId": "runstack.com",
+    "providerName": "Runstack",
+    "serviceId": "site",
+    "serviceName": "Website",
+    "version": 1,
+    "logoUrl": "https://www.runstack.com/icon-512.png",
+    "description": "Points a domain to the website Runstack hosts for it: an A record at the domain and at its www, or at one subdomain, to the address of the website's server.",
+    "variableDescription": "ip: the IPv4 address of the server that hosts the website.",
+    "syncPubKeyDomain": "runstack.com",
+    "syncRedirectDomain": "runstack.com,cockpit.runstack.com,app.runstack.com",
+    "records": [
+        {
+            "groupId": "pair",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 600
+        },
+        {
+            "groupId": "pair",
+            "type": "A",
+            "host": "www",
+            "pointsTo": "%ip%",
+            "ttl": 600
+        },
+        {
+            "groupId": "one",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 600
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "providerId": "fijom.com",
+    "providerName": "Fijom",
+    "serviceId": "email",
+    "serviceName": "Fijom email sending",
+    "version": 1,
+    "logoUrl": "https://fijom.com/brand/icon.svg",
+    "description": "Lets Fijom send email from your domain: sender check (SPF), signature (DKIM) and bounce handling.",
+    "variableDescription": "dkimselector is the DKIM selector, dkimkey is the DKIM public key",
+    "syncPubKeyDomain": "fijom.com",
+    "syncRedirectDomain": "fijom.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:spf.fijom.com"
+        },
+        {
+            "type": "TXT",
+            "host": "%dkimselector%._domainkey",
+            "ttl": 3600,
+            "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "CNAME",
+            "host": "rh-bounce",
+            "ttl": 3600,
+            "pointsTo": "bounces.fijom.com"
+        }
+    ]
+}

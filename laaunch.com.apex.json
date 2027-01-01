@@ -1,0 +1,20 @@
+{
+  "providerId": "laaunch.com",
+  "providerName": "Laaunch",
+  "serviceId": "apex",
+  "serviceName": "Laaunch page",
+  "version": 1,
+  "logoUrl": "https://www.laaunch.com/assets/images/laaunch-icon.svg",
+  "description": "Points the domain at Laaunch with one A record, so Laaunch shows the page its owner chose there and handles its HTTPS certificate. Any A, AAAA or CNAME record already at that name is replaced. Email and the domain's other names stay as they are.",
+  "syncPubKeyDomain": "laaunch.com",
+  "syncRedirectDomain": "laaunch.com,www.laaunch.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "23.21.146.91",
+      "ttl": 600
+    }
+  ]
+}

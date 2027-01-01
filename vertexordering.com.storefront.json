@@ -1,0 +1,16 @@
+{
+  "providerId": "vertexordering.com",
+  "providerName": "Vertex Ordering",
+  "serviceId": "storefront",
+  "serviceName": "Vertex storefront",
+  "version": 1,
+  "logoUrl": "https://vertexordering.com/favicon.svg",
+  "description": "Connect a subdomain to your Vertex storefront.",
+  "variableDescription": "%target% is the unique Vertex routing label assigned to this storefront connection.",
+  "syncPubKeyDomain": "domainconnect.vertexordering.com",
+  "syncRedirectDomain": "vertexordering.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%target%.vertexordering.com", "ttl": 3600 }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "providerId": "teriyaki.ai",
+  "providerName": "Teriyaki",
+  "serviceId": "sito",
+  "serviceName": "App di Teriyaki sul dominio principale",
+  "version": 1,
+  "logoUrl": "https://prod.teriyaki.ai/favicon.svg",
+  "description": "Points a root domain (and optionally its www) to an app published with Teriyaki: A on the root, CNAME on www, and the TXT records that prove the domain is the customer's.",
+  "variableDescription": "%ip%: public IPv4 of Teriyaki's ingress; %cname%: Teriyaki's host name for custom domains; %token%: proof for the root domain; %tokenwww%: proof for www",
+  "syncPubKeyDomain": "teriyaki.ai",
+  "syncRedirectDomain": "prod.teriyaki.ai,teriyaki.hoplo.ai,esperimenti.teriyaki.ai",
+  "records": [
+    { "groupId": "radice", "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 600 },
+    { "groupId": "radice", "type": "TXT", "host": "_teriyaki", "data": "teriyaki-app=%token%", "ttl": 600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "teriyaki-app=" },
+    { "groupId": "www", "type": "CNAME", "host": "www", "pointsTo": "%cname%", "ttl": 600 },
+    { "groupId": "www", "type": "TXT", "host": "_teriyaki.www", "data": "teriyaki-app=%tokenwww%", "ttl": 600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "teriyaki-app=" }
+  ]
+}

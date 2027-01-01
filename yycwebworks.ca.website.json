@@ -1,0 +1,36 @@
+{
+  "providerId": "yycwebworks.ca",
+  "providerName": "YYC Webworks",
+  "serviceId": "website",
+  "serviceName": "Managed website",
+  "version": 2,
+  "logoUrl": "https://yycwebworks.ca/logo-icon.svg",
+  "description": "Connects a domain or subdomain to a website hosted by YYC Webworks and verifies the connection. The website can also use the www address at a root domain.",
+  "variableDescription": "%ipv4% is the hosting server's IPv4 address. %proof% is the connection's verification value, stored under _yyc-webworks. %wwwTarget% is the website's primary hostname.",
+  "syncPubKeyDomain": "domainconnect.yycwebworks.ca",
+  "syncRedirectDomain": "yycwebworks.ca",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ipv4%",
+      "ttl": 600,
+      "groupId": "main"
+    },
+    {
+      "type": "TXT",
+      "host": "_yyc-webworks",
+      "data": "%proof%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 600,
+      "groupId": "main"
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%wwwTarget%",
+      "ttl": 600,
+      "groupId": "www"
+    }
+  ]
+}

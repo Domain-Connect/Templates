@@ -1,0 +1,95 @@
+{
+  "description": "Adds the DNS records that let BetterMail receive and send email for your domain.",
+  "logoUrl": "https://app.bettermail.et/assets/brand/logo.svg",
+  "providerId": "mail.bettermail.et",
+  "providerName": "BetterMail",
+  "records": [
+    {
+      "data": "mail-verify=%verifytoken%",
+      "host": "_mail-verify",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "mail-verify=",
+      "type": "TXT"
+    },
+    {
+      "host": "@",
+      "pointsTo": "mx1.%mxset%.bettermail.et",
+      "priority": 10,
+      "ttl": 3600,
+      "type": "MX"
+    },
+    {
+      "host": "@",
+      "pointsTo": "mx2.%mxset%.bettermail.et",
+      "priority": 20,
+      "ttl": 3600,
+      "type": "MX"
+    },
+    {
+      "host": "@",
+      "spfRules": "include:_spf.p2p.bettermail.et",
+      "type": "SPFM"
+    },
+    {
+      "host": "b1._domainkey",
+      "pointsTo": "b1.%domainid%.dk.bettermail.et",
+      "ttl": 3600,
+      "type": "CNAME"
+    },
+    {
+      "host": "b2._domainkey",
+      "pointsTo": "b2.%domainid%.dk.bettermail.et",
+      "ttl": 3600,
+      "type": "CNAME"
+    },
+    {
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@rua.bettermail.et",
+      "essential": "OnApply",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "type": "TXT"
+    },
+    {
+      "host": "_mta-sts",
+      "pointsTo": "%domainid%.sts.bettermail.et",
+      "ttl": 3600,
+      "type": "CNAME"
+    },
+    {
+      "host": "mta-sts",
+      "pointsTo": "mta-sts.bettermail.et",
+      "ttl": 3600,
+      "type": "CNAME"
+    },
+    {
+      "data": "v=TLSRPTv1; rua=mailto:tlsrpt@rua.bettermail.et",
+      "host": "_smtp._tls",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=TLSRPTv1",
+      "type": "TXT"
+    },
+    {
+      "host": "autoconfig",
+      "pointsTo": "autoconfig.bettermail.et",
+      "ttl": 3600,
+      "type": "CNAME"
+    },
+    {
+      "host": "autodiscover",
+      "pointsTo": "autoconfig.bettermail.et",
+      "ttl": 3600,
+      "type": "CNAME"
+    }
+  ],
+  "serviceId": "mail",
+  "serviceName": "BetterMail email",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mail.bettermail.et",
+  "syncRedirectDomain": "app.bettermail.et",
+  "variableDescription": "verifytoken: proves you own the domain; mxset: your mail server group; domainid: your domain's id, used in the DKIM and MTA-STS targets.",
+  "version": 1
+}

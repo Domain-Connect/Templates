@@ -1,0 +1,21 @@
+{
+  "providerId": "rdstation",
+  "providerName": "RD Station Marketing",
+  "serviceId": "rdsm-landing-page",
+  "serviceName": "RD Station Marketing Landing Page",
+  "version": 1,
+  "logoUrl": "https://d3jj9yc7rgpax4.cloudfront.net/brand-system/logos/rd-station-default.svg",
+  "description": "Points a landing page subdomain to RD Station Marketing.",
+  "variableDescription": "%pointsTo%: account-specific RD Station Landing Page CNAME target.",
+  "syncPubKeyDomain": "domainconnect-poc.rd.services",
+  "syncRedirectDomain": "app-staging.rdstation.com.br,www.rdstation.com.br",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%pointsTo%",
+      "ttl": 3600
+    }
+  ]
+}

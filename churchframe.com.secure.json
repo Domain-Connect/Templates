@@ -1,0 +1,27 @@
+{
+  "providerId": "churchframe.com",
+  "providerName": "Churchframe",
+  "serviceId": "secure",
+  "serviceName": "Churchframe website security",
+  "version": 1,
+  "description": "Verify the www hostname and prepare its certificate before website migration.",
+  "variableDescription": "%ownership%: Cloudflare hostname verification token. %certificate%: certificate authority DNS challenge.",
+  "syncPubKeyDomain": "keys.churchframe.com",
+  "syncRedirectDomain": "app.churchframe.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www",
+      "data": "%ownership%",
+      "essential": "OnApply",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_acme-challenge.www",
+      "data": "%certificate%",
+      "essential": "OnApply",
+      "ttl": 600
+    }
+  ]
+}

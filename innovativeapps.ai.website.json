@@ -1,0 +1,17 @@
+{
+  "providerId": "innovativeapps.ai",
+  "providerName": "Innovative Applications",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 2,
+  "logoUrl": "https://innovativeapps.ai/logo-mark.svg",
+  "hostRequired": false,
+  "description": "Points a domain at its new website: www to the website, and the bare domain forwarded to www. Email and all other records stay as they are.",
+  "variableDescription": "site: the name of the client's website project at the host, such as ocean-vibe",
+  "syncPubKeyDomain": "domainconnect.innovativeapps.ai",
+  "syncRedirectDomain": "portal.innovativeapps.ai",
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "%site%.pages.dev", "ttl": 600 },
+    { "type": "REDIR301", "host": "@", "target": "https://www.%fqdn%" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "providerId": "eteacher.pro",
+  "providerName": "eTeacher PRO",
+  "serviceId": "sender-dmarc",
+  "serviceName": "Email sending DMARC",
+  "version": 1,
+  "logoUrl": "https://eteacher.pro/Portals/87/SingleLine_200.jpg",
+  "description": "eTeacher PRO email sending: a monitoring-only DMARC policy (p=none) on the sending subdomain the customer chose, so mailbox providers that require DMARC accept bulk mail from it. It is set on that subdomain only and never changes the policy of the customer's main domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eteacher.pro",
+  "syncRedirectDomain": "ecomms.eteacher.pro",
+  "hostRequired": true,
+  "records": [
+    { "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1" }
+  ]
+}

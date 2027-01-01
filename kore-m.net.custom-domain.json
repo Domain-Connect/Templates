@@ -1,0 +1,29 @@
+{
+  "providerId": "kore-m.net",
+  "providerName": "KORE。",
+  "serviceId": "custom-domain",
+  "serviceName": "KORE。 Custom Domain",
+  "version": 1,
+  "hostRequired": true,
+  "syncPubKeyDomain": "kore-m.net",
+  "logoUrl": "https://kore-m.net/pwa/apple-touch-icon.png",
+  "description": "Connect a subdomain of your domain (for example gallery.yourdomain.com) to a showcase published on KORE。: one CNAME record pointing to custom.kore-m.app and one _cf-custom-hostname TXT record for hostname ownership verification so TLS certificates are issued automatically. Nothing is added at the apex and no other records are changed.",
+  "variableDescription": "%ownership% - the hostname ownership verification token issued by KORE。 when the custom domain is registered (published as the _cf-custom-hostname TXT record under the chosen subdomain).",
+  "records": [
+    {
+      "groupId": "routing",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "custom.kore-m.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

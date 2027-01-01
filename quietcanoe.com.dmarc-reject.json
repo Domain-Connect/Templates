@@ -1,0 +1,23 @@
+{
+  "providerId": "quietcanoe.com",
+  "providerName": "Quiet Canoe",
+  "serviceId": "dmarc-reject",
+  "serviceName": "Block fake email",
+  "version": 1,
+  "description": "Moves the domain's DMARC policy to reject (failing email is blocked), keeping reports with Quiet Canoe Mail Monitor. Offered only after reports show every real sender passing.",
+  "logoUrl": "https://check.quietcanoe.com/favicon.svg",
+  "syncPubKeyDomain": "domainconnect.quietcanoe.com",
+  "syncRedirectDomain": "check.quietcanoe.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "data": "v=DMARC1; p=reject; rua=mailto:reports@quietcanoe.com",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1;",
+      "essential": "OnApply"
+    }
+  ]
+}

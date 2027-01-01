@@ -1,0 +1,28 @@
+{
+    "providerId": "delicity.com",
+    "providerName": "Delicity",
+    "serviceId": "website",
+    "serviceName": "Site Delicity",
+    "version": 1,
+    "logoUrl": "https://delicity.com/marketplace_assets/images/logo.png",
+    "description": "Fait pointer le domaine et www vers le site Delicity du restaurant.",
+    "variableDescription": "ip : adresse IPv4 du serveur des sites Delicity",
+    "syncBlock": false,
+    "syncPubKeyDomain": "delicity.com",
+    "syncRedirectDomain": "gateway.delicity.io",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "host": "www",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        }
+    ]
+}

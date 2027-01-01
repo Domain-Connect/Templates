@@ -1,0 +1,73 @@
+{
+  "providerId": "avecruxportal.com",
+  "providerName": "Ave Crux",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://avecruxportal.com/connect-logo.png",
+  "description": "Lets Ave Crux send your emails from mail.yourdomain and hello.yourdomain. Your inbox is not changed.",
+  "variableDescription": "%dkim%: public signing key for the mail name; %dkimbackup%: public signing key for the hello name",
+  "syncBlock": false,
+  "syncPubKeyDomain": "avecruxportal.com",
+  "syncRedirectDomain": "avecruxportal.com",
+  "records": [
+    {
+      "groupId": "mail",
+      "type": "TXT",
+      "host": "resend._domainkey.mail",
+      "data": "p=%dkim%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "MX",
+      "host": "send.mail",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mail",
+      "type": "SPFM",
+      "host": "send.mail",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "mailreturn",
+      "type": "CNAME",
+      "host": "rsend.mail",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "hello",
+      "type": "TXT",
+      "host": "resend._domainkey.hello",
+      "data": "p=%dkimbackup%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600
+    },
+    {
+      "groupId": "hello",
+      "type": "MX",
+      "host": "send.hello",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "hello",
+      "type": "SPFM",
+      "host": "send.hello",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "helloreturn",
+      "type": "CNAME",
+      "host": "rsend.hello",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}

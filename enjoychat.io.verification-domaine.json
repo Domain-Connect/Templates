@@ -1,0 +1,24 @@
+{
+  "providerId": "enjoychat.io",
+  "providerName": "enjoychat",
+  "serviceId": "verification-domaine",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://api.enjoychat.io/img/logo-enjoychat.svg",
+  "description": "Adds the TXT record that proves the domain belongs to the brand, so its enjoychat assistant can read this website.",
+  "variableDescription": "jeton: verification token for this domain (hexadecimal)",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "enjoychat.io",
+  "syncRedirectDomain": "auth.enjoychat.io,admin.enjoychat.io",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "enjoychat-verification=%jeton%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

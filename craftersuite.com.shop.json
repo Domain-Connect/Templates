@@ -1,0 +1,17 @@
+{
+  "providerId": "craftersuite.com",
+  "providerName": "CrafterSuite",
+  "serviceId": "shop",
+  "serviceName": "CrafterSuite shop",
+  "version": 1,
+  "logoUrl": "https://craftersuite.com/favicon.svg",
+  "description": "Points a maker's domain (such as www.yourshop.co.uk) at their CrafterSuite shop.",
+  "variableDescription": "No variables. The host is the part of the domain the shop uses, such as www.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "craftersuite.com",
+  "syncRedirectDomain": "app.craftersuite.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "domains.craftersuite.app", "ttl": 3600 }
+  ]
+}

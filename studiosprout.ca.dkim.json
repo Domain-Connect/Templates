@@ -1,0 +1,29 @@
+{
+  "providerId": "studiosprout.ca",
+  "providerName": "StudioSprout",
+  "serviceId": "dkim",
+  "serviceName": "Email authentication",
+  "version": 1,
+  "syncPubKeyDomain": "studiosprout.ca",
+  "description": "Authenticate outgoing studio mail with three Amazon SES DKIM records.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%token1%._domainkey",
+      "pointsTo": "%token1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%token2%._domainkey",
+      "pointsTo": "%token2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%token3%._domainkey",
+      "pointsTo": "%token3%.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}

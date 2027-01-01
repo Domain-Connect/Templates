@@ -1,0 +1,20 @@
+{
+  "providerId": "kodaflow.dev",
+  "providerName": "Koda",
+  "serviceId": "mail",
+  "serviceName": "Koda email move",
+  "version": 1,
+  "logoUrl": "https://kodaflow.dev/koda-logo.svg",
+  "description": "Moves the domain's email to Google Workspace or Microsoft 365 when its owner has asked Koda to set that up. Koda applies one group, never both.",
+  "variableDescription": "mstenant: the domain's Microsoft 365 mail host label (the domain with dots as dashes)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kodaflow.dev",
+  "syncRedirectDomain": "app.kodaflow.dev",
+  "records": [
+    { "groupId": "google", "type": "MX", "host": "@", "pointsTo": "smtp.google.com", "priority": 1, "ttl": 3600 },
+    { "groupId": "google", "type": "SPFM", "host": "@", "spfRules": "include:_spf.google.com" },
+    { "groupId": "microsoft", "type": "MX", "host": "@", "pointsTo": "%mstenant%.mail.protection.outlook.com", "priority": 0, "ttl": 3600 },
+    { "groupId": "microsoft", "type": "CNAME", "host": "autodiscover", "pointsTo": "autodiscover.outlook.com", "ttl": 3600 },
+    { "groupId": "microsoft", "type": "SPFM", "host": "@", "spfRules": "include:spf.protection.outlook.com" }
+  ]
+}

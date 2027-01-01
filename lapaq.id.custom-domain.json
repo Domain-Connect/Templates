@@ -1,0 +1,34 @@
+{
+  "providerId": "lapaq.id",
+  "providerName": "Lapaq",
+  "serviceId": "custom-domain",
+  "serviceName": "Lapaq Custom Domain",
+  "version": 1,
+  "logoUrl": "https://lapaq.id/lapaq/logo.svg",
+  "description": "Connects a domain to a Lapaq online store: verifies ownership and points the domain and www to the store.",
+  "variableDescription": "target: Lapaq hostname the domain points to (differs per Lapaq environment); verification: one-time ownership token published as lapaq-verify=<token> at _lapaq.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "lapaq.id",
+  "syncRedirectDomain": "lapaq.id,staging.lapaq.id",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_lapaq",
+      "data": "lapaq-verify=%verification%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    }
+  ]
+}

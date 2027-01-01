@@ -1,0 +1,40 @@
+{
+  "providerId": "mailglo.com",
+  "providerName": "MailGlo",
+  "serviceId": "setup",
+  "serviceName": "MailGlo email authentication setup",
+  "version": 2,
+  "logoUrl": "https://mailglo.com/favicon.svg",
+  "description": "Adds the DNS records MailGlo's setup asks for: the domain access record, the DMARC record with MailGlo's report address, and MailGlo's list of the services allowed to send for the domain, merged into its SPF record.",
+  "variableDescription": "access: the token part of the domain access value MailGlo issued; dmarc: the full DMARC record (RFC 9989 fixes its format, so it carries no service prefix); spfhost: the domain's own name at MailGlo, which lists the services allowed to send for it",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mailglo.com",
+  "syncRedirectDomain": "mailglo.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "access",
+      "type": "TXT",
+      "host": "_mailglo-challenge",
+      "data": "mailglo-verify=%access%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    },
+    {
+      "groupId": "reports",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "%dmarc%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "senders",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:%spfhost%"
+    }
+  ]
+}

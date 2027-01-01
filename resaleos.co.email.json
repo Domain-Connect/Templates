@@ -1,0 +1,41 @@
+{
+  "providerId": "resaleos.co",
+  "providerName": "ResaleOS",
+  "serviceId": "email",
+  "serviceName": "ResaleOS Store Email",
+  "version": 1,
+  "logoUrl": "https://www.resaleos.co/logo/logo.png",
+  "description": "Lets a store's receipts, notices and newsletters be sent by ResaleOS from an address on its own domain (e.g. hello@yourbrand.com): a DKIM key, the bounce MX and SPF for the send subdomain.",
+  "variableDescription": "dkimkey: the public DKIM key generated for this domain, supplied by ResaleOS at apply time.",
+  "syncPubKeyDomain": "resaleos.co",
+  "syncRedirectDomain": "resaleos.co,www.resaleos.co",
+  "syncBlock": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}

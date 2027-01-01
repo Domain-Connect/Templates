@@ -1,0 +1,36 @@
+{
+  "providerId": "unciacms.com",
+  "providerName": "Uncia",
+  "serviceId": "site",
+  "serviceName": "Uncia website",
+  "version": 1,
+  "logoUrl": "https://unciacms.com/brand/uncia-isaret-gece.svg",
+  "description": "Connects a domain to a website hosted on Uncia CMS: www and the admin panel point to the platform, the bare domain to the server, and a TXT record proves domain ownership.",
+  "variableDescription": "ip: Uncia server IPv4 address; dogrulama: per-site ownership code",
+  "syncBlock": false,
+  "syncPubKeyDomain": "unciacms.com",
+  "syncRedirectDomain": "my.unciacms.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.unciacms.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "admin",
+      "pointsTo": "cname.unciacms.com",
+      "ttl": 3600
+    },
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    {
+      "type": "TXT",
+      "host": "_uncia",
+      "data": "uncia-dogrulama=%dogrulama%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

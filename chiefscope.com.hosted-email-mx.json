@@ -1,0 +1,24 @@
+{
+  "providerId": "chiefscope.com",
+  "providerName": "Chiefscope",
+  "version": 2,
+  "logoUrl": "https://chiefscope.com/icon.png",
+  "syncPubKeyDomain": "chiefscope.com",
+  "syncRedirectDomain": "chiefscope.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "multiInstance": false,
+  "serviceId": "hosted-email-mx",
+  "serviceName": "Chiefscope Business Email (switch incoming mail)",
+  "description": "Points incoming mail to Chiefscope. The old MX record is replaced; you can restore it at any time.",
+  "variableDescription": "postaAdi: mail server host name.",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "%postaAdi%",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

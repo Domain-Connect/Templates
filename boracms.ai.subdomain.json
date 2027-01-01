@@ -1,0 +1,15 @@
+{
+  "providerId": "boracms.ai",
+  "providerName": "Bora",
+  "serviceId": "subdomain",
+  "serviceName": "Website",
+  "version": 1,
+  "description": "Shows a website made with Bora at a part of a domain, such as go.example.com",
+  "variableDescription": "%code%: shows Bora that the domain belongs to this website",
+  "syncPubKeyDomain": "boracms.ai",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "cname.vercel-dns.com", "ttl": 600 },
+    { "type": "TXT", "host": "_bora", "data": "bora-%code%", "ttl": 600, "txtConflictMatchingMode": "All", "essential": "OnApply" }
+  ]
+}

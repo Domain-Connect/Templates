@@ -1,0 +1,23 @@
+{
+  "providerId": "nextunesolutions.com",
+  "providerName": "Nextune Solutions",
+  "serviceId": "mail-webmail",
+  "serviceName": "Nextune Mail Webmail Address",
+  "version": 1,
+  "logoUrl": "https://www.nextunesolutions.com/logo.png",
+  "description": "Open your email in the browser at mail.yourdomain.",
+  "variableDescription": "webmailTarget is the webmail endpoint.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "nextunesolutions.com",
+  "syncRedirectDomain": "www.nextunesolutions.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "groupId": "webmail",
+      "host": "mail",
+      "pointsTo": "%webmailTarget%",
+      "ttl": 3600
+    }
+  ]
+}

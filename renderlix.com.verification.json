@@ -1,0 +1,21 @@
+{
+  "providerId": "renderlix.com",
+  "providerName": "Renderlix",
+  "serviceId": "verification",
+  "serviceName": "Renderlix domain verification",
+  "version": 1,
+  "logoUrl": "https://renderlix.com/site/favicon.svg",
+  "description": "Proves to Renderlix that you own the domain, with a TXT record.",
+  "variableDescription": "%token%: the verification code Renderlix shows for the domain",
+  "syncPubKeyDomain": "renderlix.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "renderlix-site-verification_%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "renderlix-site-verification_"
+    }
+  ]
+}

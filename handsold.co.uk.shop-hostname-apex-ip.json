@@ -1,0 +1,34 @@
+{
+  "providerId": "handsold.co.uk",
+  "providerName": "Handsold",
+  "version": 1,
+  "logoUrl": "https://handsold.co.uk/brand/handsold-mark.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "handsold.co.uk",
+  "syncRedirectDomain": "sell.handsold.co.uk",
+  "serviceId": "shop-hostname-apex-ip",
+  "serviceName": "Your shop on your own domain (www)",
+  "description": "Puts your shop on www.yourname.co.uk and sends yourname.co.uk on to it, with a TXT record that proves the domain is yours.",
+  "variableDescription": "token: the shop's ownership token, a random string from Handsold. For DNS hosts that can't flatten a CNAME at the root: the A record points the domain on its own at Handsold's edge server, which redirects it to www.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_handsold.www",
+      "data": "handsold-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "domains.handsold.co.uk",
+      "ttl": 3600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "91.98.111.43",
+      "ttl": 3600
+    }
+  ]
+}

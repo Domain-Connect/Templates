@@ -1,0 +1,19 @@
+{
+  "providerId": "caredock.co",
+  "providerName": "CareDock",
+  "serviceId": "email",
+  "serviceName": "Support email",
+  "version": 1,
+  "logoUrl": "https://caredock.co/caredock-mark.svg",
+  "description": "Lets CareDock send support replies from the domain (Amazon SES DKIM) and, in group inbound, receive its email as tickets.",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: Amazon SES DKIM tokens. %region%: AWS region of the inbound mail server, like eu-west-3.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "caredock.co",
+  "syncRedirectDomain": "caredock.co",
+  "records": [
+    { "groupId": "dkim", "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "dkim", "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "dkim", "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "inbound", "type": "MX", "host": "@", "pointsTo": "inbound-smtp.%region%.amazonaws.com", "priority": 10, "ttl": 3600 }
+  ]
+}

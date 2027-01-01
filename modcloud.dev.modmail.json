@@ -1,0 +1,43 @@
+{
+  "providerId": "modcloud.dev",
+  "providerName": "modcloud",
+  "serviceId": "modmail",
+  "serviceName": "ModMail",
+  "version": 1,
+  "logoUrl": "https://mail.modcloud.dev/android-chrome-512x512.png",
+  "description": "Configures DNS records for sending transactional and campaign email through ModMail.",
+  "variableDescription": "dkimkey is the base64 DKIM public key. region is the sending region (e.g. ap-southeast-2).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "modcloud.dev",
+  "syncRedirectDomain": "mail.modcloud.dev",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "modmail._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "mail",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "mail",
+      "spfRules": "include:spf.modcloud.dev"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1;",
+      "essential": "OnApply"
+    }
+  ]
+}

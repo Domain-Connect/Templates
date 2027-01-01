@@ -1,0 +1,30 @@
+{
+    "providerId": "quickshop.kotelek.dev",
+    "providerName": "quickshop",
+    "serviceId": "storefront",
+    "serviceName": "quickshop storefront on a subdomain",
+    "version": 1,
+    "logoUrl": "https://quickshop.kotelek.dev/logo.png",
+    "description": "Opens a quickshop storefront on a subdomain the seller owns, like shop.example.com. Points the host at the quickshop custom domain proxy with a CNAME and adds the TXT record that ties the domain to one store.",
+    "variableDescription": "%token%: 32 hex character ownership token for the store and domain.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "quickshop.kotelek.dev",
+    "syncRedirectDomain": "quickshop.kotelek.dev",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "domains.quickshop.kotelek.dev",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_quickshop",
+            "data": "quickshop-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "quickshop-verify="
+        }
+    ]
+}

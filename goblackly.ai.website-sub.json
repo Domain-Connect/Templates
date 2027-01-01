@@ -1,0 +1,22 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "logoUrl": "https://app.goblackly.ai/brand/icon-512.png",
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "serviceId": "website-sub",
+    "serviceName": "GoBlackly Website",
+    "description": "Points a subdomain (for example shop.yourdomain.com) at a website hosted by GoBlackly. Applied with the host parameter.",
+    "variableDescription": "target: the hosting host name.",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        }
+    ],
+    "hostRequired": true
+}

@@ -1,0 +1,102 @@
+{
+    "providerId": "namecrane.com",
+    "providerName": "NameCrane",
+    "serviceId": "cranemail",
+    "serviceName": "CraneMail",
+    "version": 1,
+    "logoUrl": "https://namecrane.com/images/logo.svg",
+    "description": "Sets a domain up for CraneMail email hosting: the domain ownership check, MX records (straight to the mail server, or through the MXFilter spam filter), the mail and autodiscover hostnames, SPF, DKIM and DMARC. Each part is its own group, and only the parts a domain is missing are applied.",
+    "variableDescription": "server: the CraneMail server's name under workspace.org (us1 for us1.workspace.org). dkimselector, dkimkey: the domain's DKIM selector and public key. verifytoken: the domain's ownership check code, which CraneMail looks for as the whole value of the craneverify TXT record.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "namecrane.com",
+    "syncRedirectDomain": "namecrane.com",
+    "records": [
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "craneverify",
+            "data": "%verifytoken%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All",
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "mx",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "%server%.workspace.org",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mxfilter",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx1.mxfilter.net",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mxfilter",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx2.mxfilter.net",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mxfilter",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx3.mxfilter.net",
+            "priority": 20,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mxfilter",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx4.mxfilter.net",
+            "priority": 20,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mailhost",
+            "type": "CNAME",
+            "host": "mail",
+            "pointsTo": "%server%.workspace.org",
+            "ttl": 3600
+        },
+        {
+            "groupId": "autodiscover",
+            "type": "CNAME",
+            "host": "autodiscover",
+            "pointsTo": "%server%.workspace.org",
+            "ttl": 3600
+        },
+        {
+            "groupId": "spf",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.workspace.org"
+        },
+        {
+            "groupId": "dkim",
+            "type": "TXT",
+            "host": "%dkimselector%._domainkey",
+            "data": "v=DKIM1;k=rsa;p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; sp=none",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

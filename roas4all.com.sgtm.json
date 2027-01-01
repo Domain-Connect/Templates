@@ -1,0 +1,21 @@
+{
+  "providerId": "roas4all.com",
+  "providerName": "Roas4All",
+  "serviceId": "sgtm",
+  "serviceName": "Server-side tracking",
+  "version": 1,
+  "logoUrl": "https://www.roas4all.com/web/image/website/5/logo",
+  "description": "Adds the measurement subdomain (one CNAME record) of your Roas4All server-side tracking.",
+  "variableDescription": "rid: ID of the tracking server in lower case",
+  "syncPubKeyDomain": "roas4all.com",
+  "syncRedirectDomain": "www.roas4all.com",
+  "multiInstance": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "r4a-%rid%",
+      "pointsTo": "clients.roas4all.com",
+      "ttl": 3600
+    }
+  ]
+}

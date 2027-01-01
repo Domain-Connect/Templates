@@ -1,0 +1,23 @@
+{
+  "providerId": "nincol.com",
+  "providerName": "Nincol",
+  "serviceId": "website-ownership",
+  "serviceName": "Website ownership check",
+  "version": 1,
+  "logoUrl": "https://nincol.com/logo-mark-512.png",
+  "description": "Adds the TXT record that proves you control a website before Nincol monitors or tests it.",
+  "variableDescription": "token: the verification code shown on the Nincol setup page",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "nincol.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "ttl": 3600,
+      "data": "nincol-verify=%token%",
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

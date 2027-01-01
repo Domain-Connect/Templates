@@ -1,0 +1,65 @@
+{
+  "providerId": "rdstation",
+  "providerName": "RD Station Marketing",
+  "serviceId": "rdsm-email",
+  "serviceName": "RD Station Marketing Email",
+  "version": 1,
+  "logoUrl": "https://d3jj9yc7rgpax4.cloudfront.net/brand-system/logos/rd-station-default.svg",
+  "description": "Configures SendGrid authentication and RD Station Marketing email sending records.",
+  "variableDescription": "%mailHost%: whitelabel email subdomain; %sendgridWhitelabel%: SendGrid u...wl... label; %sendgridAccountId%: numeric SendGrid account label; %dmarcDomain%: full sending domain used in DMARC report addresses.",
+  "syncPubKeyDomain": "domainconnect-poc.rd.services",
+  "syncRedirectDomain": "app-staging.rdstation.com.br,www.rdstation.com.br",
+  "records": [
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "%mailHost%",
+      "pointsTo": "%sendgridWhitelabel%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "s1._domainkey",
+      "pointsTo": "s1.domainkey.%sendgridWhitelabel%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "s2._domainkey",
+      "pointsTo": "s2.domainkey.%sendgridWhitelabel%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "link",
+      "type": "CNAME",
+      "host": "click%mailHost%",
+      "pointsTo": "sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "link",
+      "type": "CNAME",
+      "host": "%sendgridAccountId%",
+      "pointsTo": "sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.rdstation.com.br include:sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@%dmarcDomain%; ruf=mailto:dmarc@%dmarcDomain%; rf=afrf; pct=100",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "ttl": 3600
+    }
+  ]
+}

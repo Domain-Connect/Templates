@@ -1,0 +1,27 @@
+{
+  "providerId": "vlot.ai",
+  "providerName": "Vlot",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://beheer.vlot.ai/v1/vlot-logo.png",
+  "description": "Koppelt uw domeinnaam aan uw website van Vlot.",
+  "variableDescription": "ip: IPv4-adres van de Vlot-hosting; cname: hostnaam van de Vlot-hosting voor www",
+  "syncBlock": false,
+  "syncPubKeyDomain": "vlot.ai",
+  "syncRedirectDomain": "beheer.vlot.ai",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cname%",
+      "ttl": 3600
+    }
+  ]
+}

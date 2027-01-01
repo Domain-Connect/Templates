@@ -1,0 +1,18 @@
+{
+  "providerId": "mattgraphy.design",
+  "providerName": "MattGraphy",
+  "serviceId": "website",
+  "serviceName": "MattGraphy Website Hosting",
+  "version": 1,
+  "logoUrl": "https://mattgraphy.design/assets/favicon.svg",
+  "description": "Connect the website domain and www address to MattGraphy hosting. This template requests only website records, not mail records or nameserver changes.",
+  "variableDescription": "ip is the public IPv4 address of the hosting account assigned and verified by MattGraphy for this customer website.",
+  "syncPubKeyDomain": "mattgraphy.design",
+  "syncRedirectDomain": "mattgraphy.design",
+  "hostRequired": false,
+  "syncBlock": false,
+  "records": [
+    {"type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600},
+    {"type": "CNAME", "host": "www", "pointsTo": "@", "ttl": 3600}
+  ]
+}

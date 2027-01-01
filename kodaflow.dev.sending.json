@@ -1,0 +1,19 @@
+{
+  "providerId": "kodaflow.dev",
+  "providerName": "Koda",
+  "serviceId": "sending",
+  "serviceName": "Koda messages email",
+  "version": 1,
+  "logoUrl": "https://kodaflow.dev/koda-logo.svg",
+  "description": "Lets the owner's messages to their customers be sent from, and replied to at, their own domain. Records on the send and reply subdomains only: the domain's own email (apex MX and SPF) is never touched.",
+  "variableDescription": "dkim: the signing key for the owner's outgoing messages (the part after p=); sendregion: the region of the bounce server for outgoing messages; replyregion: the region of the server that receives replies",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kodaflow.dev",
+  "syncRedirectDomain": "app.kodaflow.dev",
+  "records": [
+    { "type": "TXT", "host": "resend._domainkey", "data": "p=%dkim%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "type": "MX", "host": "send", "pointsTo": "feedback-smtp.%sendregion%.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com" },
+    { "type": "MX", "host": "reply", "pointsTo": "inbound-smtp.%replyregion%.amazonaws.com", "priority": 10, "ttl": 3600 }
+  ]
+}

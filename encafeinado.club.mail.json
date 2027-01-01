@@ -1,0 +1,57 @@
+{
+  "providerId": "encafeinado.club",
+  "providerName": "Encafeinado",
+  "serviceId": "mail",
+  "serviceName": "Encafeinado Email Sending",
+  "version": 1,
+  "logoUrl": "https://encafeinado.club/favicon.svg",
+  "description": "Configure DKIM, SPF, Return-Path, Tracking, and DMARC DNS records for outbound email sending via Encafeinado.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "encafeinado.club",
+  "syncRedirectDomain": "encafeinado.club",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimSelector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimPublicKey%",
+      "ttl": 300,
+      "essential": "Always"
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.encafeinado.club",
+      "ttl": 300,
+      "essential": "Always"
+    },
+    {
+      "groupId": "returnPath",
+      "type": "CNAME",
+      "host": "%returnPathSubdomain%",
+      "pointsTo": "%returnPathTarget%",
+      "ttl": 300,
+      "essential": "Always"
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "%trackingSubdomain%",
+      "pointsTo": "track.encafeinado.club",
+      "ttl": 300,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc-reports@encafeinado.club",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

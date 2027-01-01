@@ -1,0 +1,59 @@
+{
+  "providerId": "aireviewgen.com",
+  "providerName": "AiReviewGen",
+  "serviceId": "sending",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://app.aireviewgen.com/logo-square.png",
+  "description": "Verifies the domain and sets it up for sending email with AiReviewGen.",
+  "variableDescription": "token1, token2, token3: the DKIM tokens Amazon SES issued for the domain. region: the Amazon SES region, for example ap-south-1",
+  "syncPubKeyDomain": "aireviewgen.com",
+  "syncRedirectDomain": "app.aireviewgen.com",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%token1%._domainkey",
+      "pointsTo": "%token1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%token2%._domainkey",
+      "pointsTo": "%token2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%token3%._domainkey",
+      "pointsTo": "%token3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "MX",
+      "host": "mail",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "SPFM",
+      "host": "mail",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

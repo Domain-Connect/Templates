@@ -1,0 +1,23 @@
+{
+  "providerId": "halfday.help",
+  "providerName": "Halfday",
+  "serviceId": "booking",
+  "serviceName": "Halfday booking page on a subdomain",
+  "version": 1,
+  "logoUrl": "https://halfday.help/icon-512.png",
+  "description": "Points a subdomain you choose (for example book.example.com) at your Halfday booking page. Your main website and email are not changed.",
+  "variableDescription": "No variables. The subdomain is chosen with the host parameter.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "halfday.help",
+  "syncRedirectDomain": "halfday.help",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.halfday.help",
+      "ttl": 3600
+    }
+  ]
+}

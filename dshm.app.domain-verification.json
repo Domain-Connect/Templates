@@ -1,0 +1,21 @@
+{
+  "providerId": "dshm.app",
+  "providerName": "DSHM",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "description": "Adds the TXT record that proves you control this domain in DSHM (Domain Sending Health Monitor).",
+  "variableDescription": "token: per-domain verification token issued by DSHM",
+  "syncPubKeyDomain": "dshm.app",
+  "syncRedirectDomain": "dshm.app",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dshm-verify",
+      "data": "dshm-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "dshm-verify="
+    }
+  ]
+}

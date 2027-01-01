@@ -1,0 +1,72 @@
+{
+  "providerId": "wakato.io",
+  "providerName": "Wakato",
+  "serviceId": "website-email",
+  "serviceName": "Wakato website and email",
+  "version": 1,
+  "logoUrl": "https://www.wakato.io/wakato-logo.png",
+  "description": "Shows a website made in Wakato on this domain (www shows the website and visitors who leave out www are sent to it) and lets Wakato send and receive its email.",
+  "variableDescription": "dkim1, dkim2, dkim3: the three DKIM tokens Amazon SES issued for this domain. dmarcid: Wakato's id for the domain's DMARC reports.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "wakato.io",
+  "syncRedirectDomain": "www.wakato.io",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "domains.wakato.io",
+      "ttl": 3600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.us-east-1.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc-%dmarcid%@agents.wakato.io",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

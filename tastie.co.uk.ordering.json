@@ -1,0 +1,29 @@
+{
+  "providerId": "tastie.co.uk",
+  "providerName": "tastie.",
+  "serviceId": "ordering",
+  "serviceName": "Restaurant online ordering",
+  "version": 1,
+  "logoUrl": "https://tastie.co.uk/assets/favicon-48.png",
+  "description": "Connect a restaurant’s ordering address to its tastie. shop and verify ownership of that address.",
+  "variableDescription": "%verification% is the restaurant’s verification UUID, supplied by tastie. without the tastie- prefix.",
+  "syncPubKeyDomain": "domainconnect.tastie.co.uk",
+  "syncRedirectDomain": "app.tastie.co.uk",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "shops.tastie.co.uk",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_tastie",
+      "data": "tastie-%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "tastie-"
+    }
+  ]
+}

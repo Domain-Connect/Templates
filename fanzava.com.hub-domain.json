@@ -1,0 +1,21 @@
+{
+  "providerId": "fanzava.com",
+  "providerName": "Fanzava",
+  "serviceId": "hub-domain",
+  "serviceName": "Fanzava hub website",
+  "version": 2,
+  "logoUrl": "https://www.fanzava.com/favicon.svg",
+  "description": "Points a subdomain at a Fanzava hub with a CNAME to the hub's host.",
+  "variableDescription": "hubslug: the hub's subdomain on fanzava.com. Group: route.",
+  "syncPubKeyDomain": "fanzava.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%hubslug%.fanzava.com",
+      "ttl": 300,
+      "groupId": "route"
+    }
+  ]
+}

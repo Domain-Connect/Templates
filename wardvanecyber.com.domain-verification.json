@@ -1,0 +1,24 @@
+{
+  "providerId": "wardvanecyber.com",
+  "providerName": "Wardvane Cyber",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain ownership verification",
+  "version": 1,
+  "logoUrl": "https://wardvanecyber.com/favicon.svg",
+  "description": "Adds one TXT record that proves the domain owner allows Wardvane Cyber to run security scans of this domain.",
+  "variableDescription": "verifyToken: the random verification token Wardvane Cyber shows the customer for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "wardvanecyber.com",
+  "syncRedirectDomain": "app.wardvanecyber.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "wardvane-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "wardvane-verify="
+    }
+  ]
+}

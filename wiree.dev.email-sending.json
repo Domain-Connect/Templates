@@ -1,0 +1,18 @@
+{
+  "providerId": "wiree.dev",
+  "providerName": "Wiree",
+  "serviceId": "email-sending",
+  "serviceName": "Wiree email sending",
+  "version": 1,
+  "description": "Publishes the DKIM and return-path records for a Wiree sending domain.",
+  "variableDescription": "dkim1, dkim2 and dkim3 are the three assigned DKIM selectors. dkimZone is their verification target suffix. region is the sending region.",
+  "syncPubKeyDomain": "wiree.dev",
+  "multiInstance": true,
+  "records": [
+    { "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.%dkimZone%", "ttl": 300 },
+    { "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.%dkimZone%", "ttl": 300 },
+    { "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.%dkimZone%", "ttl": 300 },
+    { "type": "MX", "host": "wiree-bounce", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 300 },
+    { "type": "SPFM", "host": "wiree-bounce", "spfRules": "include:amazonses.com", "ttl": 300 }
+  ]
+}

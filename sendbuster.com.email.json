@@ -1,0 +1,53 @@
+{
+  "providerId": "sendbuster.com",
+  "providerName": "Sendbuster",
+  "serviceId": "email",
+  "serviceName": "Email campaigns",
+  "version": 1,
+  "syncPubKeyDomain": "sendbuster.com",
+  "syncRedirectDomain": "sendbuster.com",
+  "logoUrl": "https://sendbuster.com/brand/icon-512.png",
+  "description": "Lets Sendbuster send your email campaigns from your domain. Your website and your mailbox do not change.",
+  "variableDescription": "%code%: proves that this Sendbuster customer controls the domain. %dkim1%, %dkim2%, %dkim3%: the three DKIM tokens that Amazon SES gives for the domain.",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "TXT",
+      "host": "_sendbuster",
+      "data": "sendbuster-verification=%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

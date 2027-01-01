@@ -1,0 +1,22 @@
+{
+    "providerId": "tadasites.com",
+    "providerName": "Tada Sites",
+    "serviceId": "website",
+    "serviceName": "Tada Sites website",
+    "version": 1,
+    "logoUrl": "https://tadasites.com/tada-mark.png",
+    "description": "Points www at a website hosted by Tada Sites. Email and other records are not touched.",
+    "variableDescription": "No variables.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "tadasites.com",
+    "syncRedirectDomain": "app.tadasites.com,app-dev.tadasites.com",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "sites.tadasites.com",
+            "ttl": 3600
+        }
+    ]
+}

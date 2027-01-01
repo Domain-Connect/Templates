@@ -1,0 +1,30 @@
+{
+  "providerId": "restoo.be",
+  "providerName": "Restoo",
+  "serviceId": "storefront",
+  "serviceName": "Restoo online ordering",
+  "version": 1,
+  "logoUrl": "https://restoo.be/icons/icon-512.png",
+  "description": "Points a subdomain of your domain (for example order.yourrestaurant.com) to your Restoo online ordering page and adds the TXT record that proves you own it. Your website and e-mail are not changed.",
+  "variableDescription": "target is the storefront host label on the platform domain (stores); token is the verification code shown in the restaurant's console",
+  "syncBlock": false,
+  "syncPubKeyDomain": "restoo.be",
+  "syncRedirectDomain": "restoo.be,dev.restoo.be",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.restoo.be",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_storefront-verify",
+      "data": "storefront-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "storefront-verify="
+    }
+  ]
+}

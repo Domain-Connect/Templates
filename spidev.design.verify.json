@@ -1,0 +1,21 @@
+{
+  "providerId": "spidev.design",
+  "providerName": "SPI Development",
+  "logoUrl": "https://spidev.design/favicon.svg",
+  "serviceId": "verify",
+  "serviceName": "Verify your domain with SPI",
+  "version": 1,
+  "description": "Add a TXT record to confirm control of your domain. Your website and email stay with their current providers.",
+  "variableDescription": "%token% is the verification code for this website.",
+  "syncPubKeyDomain": "domainconnect.spidev.design",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_spi",
+      "ttl": 600,
+      "data": "spi-verify=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "spi-verify="
+    }
+  ]
+}

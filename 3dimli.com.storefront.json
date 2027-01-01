@@ -1,0 +1,30 @@
+{
+  "providerId": "3dimli.com",
+  "providerName": "3DIMLI",
+  "serviceId": "storefront",
+  "serviceName": "Custom Domain (CNAME)",
+  "version": 1,
+  "logoUrl": "https://3dimli.com/icons/3dimli-favicon.svg",
+  "description": "Connects your own custom domain to your 3DIMLI store and verifies it through DNS. This CNAME template supports addresses such as shop.example.com.",
+  "variableDescription": "%cnameTarget%: the project-specific hosting CNAME provided by 3DIMLI; %verificationToken%: the exact ownership token provided by 3DIMLI.",
+  "hostRequired": true,
+  "syncPubKeyDomain": "3dimli.com",
+  "syncRedirectDomain": "3dimli.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%cnameTarget%",
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "type": "TXT",
+      "host": "_3dimli",
+      "data": "%verificationToken%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600,
+      "essential": "Always"
+    }
+  ]
+}

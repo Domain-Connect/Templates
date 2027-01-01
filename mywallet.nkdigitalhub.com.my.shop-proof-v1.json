@@ -1,0 +1,21 @@
+{
+  "providerId": "mywallet.nkdigitalhub.com.my",
+  "providerName": "Qiandai",
+  "serviceId": "shop-proof-v1",
+  "serviceName": "Qiandai shop ownership",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "shop-proof-v1.mywallet.nkdigitalhub.com.my",
+  "logoUrl": "https://mywallet.nkdigitalhub.com.my/brand/qiandai-c3.png",
+  "variableDescription": "%proof%: unique 48-character lowercase hexadecimal ownership challenge",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_qd-store",
+      "data": "qd-store-v1=%proof%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "qd-store-v1="
+    }
+  ]
+}

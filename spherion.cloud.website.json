@@ -1,0 +1,26 @@
+{
+    "providerId": "spherion.cloud",
+    "providerName": "Spherion",
+    "serviceId": "website",
+    "serviceName": "Website",
+    "version": 1,
+    "logoUrl": "https://spherion.cloud/branding/orbs/orb-violet.svg",
+    "description": "Points a domain name and its www name at the website Spherion hosts for it.",
+    "variableDescription": "%webip%: IPv4 address of the Spherion web server that serves this website.",
+    "syncPubKeyDomain": "spherion.cloud",
+    "syncRedirectDomain": "spherion.cloud",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%webip%",
+            "ttl": 3600
+        },
+        {
+            "type": "A",
+            "host": "www",
+            "pointsTo": "%webip%",
+            "ttl": 3600
+        }
+    ]
+}

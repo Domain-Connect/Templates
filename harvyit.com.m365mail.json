@@ -1,0 +1,60 @@
+{
+  "providerId": "harvyit.com",
+  "providerName": "Harvy",
+  "serviceId": "m365mail",
+  "serviceName": "Microsoft 365 email and devices",
+  "version": 1,
+  "description": "Moves this domain's email to Microsoft 365, signs its email so other mail systems can trust it, and lets its Windows devices join Microsoft 365. It replaces where your email goes today, so only apply it when you are moving your email now.",
+  "variableDescription": "Harvy reads mxhost, dkim1 and dkim2 from the customer's own Microsoft 365 tenant, takes the others from Microsoft's published values, and checks every value against Microsoft's known formats before it signs the link. mxhost: the mail server (for example contoso-com.mail.protection.outlook.com or contoso-com.o-v1.mx.microsoft). dkim1, dkim2: the two DKIM signing targets (for example selector1-contoso-com._domainkey.contoso.onmicrosoft.com). spfinclude: the SPF rule Microsoft 365 needs (include:spf.protection.outlook.com). autodiscover: the autodiscover target (autodiscover.outlook.com). entreg: the device registration target (enterpriseregistration.windows.net). entenroll: the device enrollment target (enterpriseenrollment-s.manage.microsoft.com).",
+  "syncPubKeyDomain": "domainconnect.harvyit.com",
+  "syncRedirectDomain": "portal.harvyit.com,harvyit-wip-cdbqdzb2bmggepa8.westus-01.azurewebsites.net",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "%mxhost%",
+      "priority": 0,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "%spfinclude%",
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "%autodiscover%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "selector1._domainkey",
+      "pointsTo": "%dkim1%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "selector2._domainkey",
+      "pointsTo": "%dkim2%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "enterpriseregistration",
+      "pointsTo": "%entreg%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "enterpriseenrollment",
+      "pointsTo": "%entenroll%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

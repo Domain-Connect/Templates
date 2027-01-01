@@ -1,0 +1,21 @@
+{
+  "providerId": "drohp.link",
+  "providerName": "Drohp",
+  "version": 1,
+  "logoUrl": "https://drohp.link/favicon.svg",
+  "syncPubKeyDomain": "drohp.link",
+  "syncRedirectDomain": "drohp.link",
+  "serviceId": "address",
+  "serviceName": "Drohp app on a sub-address",
+  "description": "Points one address under your domain (the host you choose) to your Drohp app.",
+  "variableDescription": "none",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.drohp.link",
+      "ttl": 3600
+    }
+  ]
+}

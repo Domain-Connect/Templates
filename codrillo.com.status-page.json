@@ -1,0 +1,21 @@
+{
+  "providerId": "codrillo.com",
+  "providerName": "Codrillo",
+  "serviceId": "status-page",
+  "serviceName": "Codrillo status page",
+  "version": 1,
+  "logoUrl": "https://codrillo.com/logo-mascot.png",
+  "description": "Points a subdomain of your domain, such as status.example.com, to your Codrillo status page.",
+  "variableDescription": "None. The host is the subdomain you chose for your status page.",
+  "hostRequired": true,
+  "syncPubKeyDomain": "codrillo.com",
+  "syncRedirectDomain": "app.codrillo.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.status.codrillo.com",
+      "ttl": 3600
+    }
+  ]
+}

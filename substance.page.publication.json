@@ -1,0 +1,30 @@
+{
+    "providerId": "substance.page",
+    "providerName": "Substance",
+    "serviceId": "publication",
+    "serviceName": "Publication on your own domain",
+    "version": 1,
+    "logoUrl": "https://substance.page/icon.svg",
+    "description": "Shows a Substance publication on a domain of its writer.",
+    "variableDescription": "code: 32 letters and digits that prove whose domain it is",
+    "syncBlock": false,
+    "syncPubKeyDomain": "substance.page",
+    "syncRedirectDomain": "substance.page",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "domains.substance.page",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_substance",
+            "data": "substance=%code%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "substance="
+        }
+    ]
+}

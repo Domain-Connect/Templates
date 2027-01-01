@@ -1,0 +1,40 @@
+{
+  "providerId": "fungies.io",
+  "providerName": "Fungies",
+  "serviceId": "custom-domain",
+  "serviceName": "Fungies store domain",
+  "version": 1,
+  "logoUrl": "https://fungies.io/brand/fungies-logo-black.svg",
+  "description": "Points your domain at your Fungies store and proves you control it.",
+  "variableDescription": "target: Fungies edge host; ownership, acme: per-domain proofs",
+  "syncBlock": false,
+  "syncPubKeyDomain": "fungies.io",
+  "syncRedirectDomain": "dash.fungies.io",
+  "hostRequired": true,
+  "multiInstance": false,
+  "records": [
+    {
+      "groupId": "routing",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "preverify",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "preverify",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%acme%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

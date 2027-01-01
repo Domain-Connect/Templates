@@ -1,0 +1,21 @@
+{
+  "providerId": "signaturedash.com",
+  "providerName": "Signature Dash",
+  "serviceId": "forwarding",
+  "serviceName": "Email forwarding",
+  "version": 2,
+  "logoUrl": "https://app.signaturedash.com/signaturedash-assets/brand/symbol-square.svg",
+  "description": "Sends a domain's email to the inboxes chosen in Signature Dash.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "signaturedash.com",
+  "syncRedirectDomain": "app.signaturedash.com",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.ap-southeast-2.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

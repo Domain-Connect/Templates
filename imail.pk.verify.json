@@ -1,0 +1,22 @@
+{
+    "providerId": "imail.pk",
+    "providerName": "iMail",
+    "serviceId": "verify",
+    "serviceName": "iMail domain check",
+    "version": 1,
+    "logoUrl": "https://imail.pk/assets/imail-mark.svg",
+    "description": "Proves to iMail that this domain is yours. Your current email keeps working.",
+    "variableDescription": "%code% is the code iMail gave this domain.",
+    "syncPubKeyDomain": "imail.pk",
+    "syncRedirectDomain": "imail.pk",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_imail-verification",
+            "data": "imail-verification=%code%",
+            "ttl": 600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "imail-verification="
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+  "providerId": "aib42.app",
+  "providerName": "AiB42",
+  "serviceId": "customdomain",
+  "serviceName": "Agency CRM and client portal on your domain",
+  "version": 1,
+  "logoUrl": "https://aib42.app/aib42-logo.png",
+  "description": "Points app., client., www. and training. at AiB42 so an insurance agency's CRM, client portal and website run on the agency's own domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "aib42.app",
+  "syncRedirectDomain": "aib42.app",
+  "hostRequired": false,
+  "records": [
+    { "groupId": "crm", "type": "CNAME", "host": "app", "pointsTo": "domains.aib42.app", "ttl": 3600 },
+    { "groupId": "crm", "type": "CNAME", "host": "client", "pointsTo": "domains.aib42.app", "ttl": 3600 },
+    { "groupId": "www", "type": "CNAME", "host": "www", "pointsTo": "domains.aib42.app", "ttl": 3600 },
+    { "groupId": "training", "type": "CNAME", "host": "training", "pointsTo": "domains.aib42.app", "ttl": 3600 }
+  ]
+}

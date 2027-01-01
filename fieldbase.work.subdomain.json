@@ -1,0 +1,19 @@
+{
+  "providerId": "fieldbase.work",
+  "providerName": "Fieldbase",
+  "serviceId": "subdomain",
+  "serviceName": "Custom subdomain",
+  "version": 1,
+  "logoUrl": "https://fieldbase.pt/logos/fieldbase.svg",
+  "description": "Connect your domain to Fieldbase.",
+  "syncPubKeyDomain": "domainconnect.fieldbase.work",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.fieldbase.work",
+      "ttl": 300
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "providerId": "dimripm.com",
+  "providerName": "DIMRIPM",
+  "serviceId": "connect-domain",
+  "serviceName": "DIMRIPM public links",
+  "version": 2,
+  "hostRequired": true,
+  "description": "Route the selected hostname to DIMRIPM public links.",
+  "logoUrl": "https://dimripm.com/platform/dimri-icon-192.png",
+  "syncRedirectDomain": "dimripm.com",
+  "syncPubKeyDomain": "connect.domainconnect.dimripm.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "connect.dimripm.com",
+      "ttl": 600
+    }
+  ]
+}

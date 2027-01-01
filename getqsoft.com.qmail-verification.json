@@ -1,0 +1,22 @@
+{
+    "providerId": "getqsoft.com",
+    "providerName": "qSoft",
+    "serviceId": "qmail-verification",
+    "serviceName": "qMail domain verification",
+    "version": 1,
+    "logoUrl": "https://qmail.getqsoft.com/brand/qmail-logo.svg",
+    "description": "Proves control of the domain for qMail by publishing a per-domain verification token.",
+    "variableDescription": "%token%: 64 hex characters issued by qMail for this domain",
+    "syncPubKeyDomain": "domainconnect.getqsoft.com",
+    "syncRedirectDomain": "qmail.getqsoft.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "qmail-challenge",
+            "data": "qmail-verification=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "qmail-verification="
+        }
+    ]
+}

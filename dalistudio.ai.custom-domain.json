@@ -1,0 +1,30 @@
+{
+  "providerId": "dalistudio.ai",
+  "providerName": "Dali Studio",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom domain",
+  "version": 2,
+  "logoUrl": "https://dalistudio.ai/dali-logo.svg",
+  "description": "Points a domain or subdomain at a website made with Dali Studio, and proves who owns it. For a root domain, Dali Studio only asks for it when the DNS is at Cloudflare, which flattens a CNAME at the root and ignores hostRequired. Everywhere else it always sends a host.",
+  "variableDescription": "%verification%: a random code that proves the domain belongs to the person connecting it",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dalistudio.ai",
+  "syncRedirectDomain": "dalistudio.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dali",
+      "data": "dali-verify=%verification%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "dali-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.dali.app",
+      "ttl": 300
+    }
+  ]
+}

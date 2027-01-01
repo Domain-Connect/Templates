@@ -1,0 +1,19 @@
+{
+  "providerId": "betterrewards.network",
+  "providerName": "BetterRewards",
+  "serviceId": "short-links",
+  "serviceName": "Short links",
+  "version": 1,
+  "logoUrl": "https://betterrewards.network/brand-kit/icon.svg",
+  "description": "Points a subdomain at BetterRewards, for partners' short links.",
+  "syncPubKeyDomain": "betterrewards.network",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "links.betterrewards.network",
+      "ttl": 3600
+    }
+  ]
+}

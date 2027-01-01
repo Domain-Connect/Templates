@@ -1,0 +1,31 @@
+{
+  "providerId": "craftbench.dev",
+  "providerName": "Craftbench",
+  "serviceId": "website",
+  "serviceName": "Craftbench website",
+  "version": 1,
+  "logoUrl": "https://app.craftbench.dev/brand/craftbench-mark.svg",
+  "description": "Connects a subdomain such as www to a website published with Craftbench and proves ownership for HTTPS.",
+  "variableDescription": "verifyToken: the site-specific ownership token shown in Craftbench domain settings.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "craftbench.dev",
+  "syncRedirectDomain": "app.craftbench.dev",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_craftbench-verify",
+      "data": "cb-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "cb-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.cbench.app",
+      "ttl": 3600
+    }
+  ]
+}

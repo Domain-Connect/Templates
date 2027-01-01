@@ -1,0 +1,24 @@
+{
+  "providerId": "naturopathfinder.com",
+  "providerName": "NaturopathFinder",
+  "serviceId": "verification",
+  "serviceName": "Company Domain Verification",
+  "version": 1,
+  "description": "Adds one TXT record to prove control of a company domain for a NaturopathFinder listing claim.",
+  "variableDescription": "token is the unique suffix of the verification value issued by NaturopathFinder.",
+  "logoUrl": "https://naturopathfinder.com/leaf-pin.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.naturopathfinder.com",
+  "syncRedirectDomain": "naturopathfinder.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_naturopathfinder-verification",
+      "data": "nf-%token%",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "nf-"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "providerId": "arcticsky.ai",
+  "providerName": "ArcticSky",
+  "serviceId": "website",
+  "serviceName": "ArcticSky website",
+  "version": 1,
+  "logoUrl": "https://www.arcticsky.ai/images/logo.svg",
+  "description": "Points a domain and its www address at the website ArcticSky hosts for it. Email records are not changed.",
+  "variableDescription": "ip: the IPv4 address of the ArcticSky web server that hosts the website.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "arcticsky.ai",
+  "syncRedirectDomain": "connect.arcticsky.ai",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 3600
+    }
+  ]
+}

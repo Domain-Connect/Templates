@@ -1,0 +1,40 @@
+{
+  "providerId": "sendwithwink.com",
+  "providerName": "Wink",
+  "serviceId": "email",
+  "serviceName": "Wink email sending",
+  "version": 2,
+  "syncBlock": false,
+  "syncPubKeyDomain": "sendwithwink.com",
+  "syncRedirectDomain": "app.sendwithwink.com",
+  "logoUrl": "https://sendwithwink.com/primary.svg",
+  "description": "Authorizes Wink (sendwithwink.com) to send transactional email from the domain or subdomain given as host: the DKIM key, the bounce MX and SPF for the send subdomain, and the rsend return path. Wink delivers through Amazon SES in us-east-1 and Resend Forge. No DMARC, website or inbound mail records.",
+  "variableDescription": "dkimkey: the base64 DKIM public key issued for this domain, without its leading p=. rsend: the name of the return path under rmta.net, for example send.forge",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%rsend%.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "providerId": "uselaterless.com",
+  "providerName": "LaterLess",
+  "serviceId": "portal",
+  "serviceName": "Client Portal",
+  "version": 1,
+  "logoUrl": "https://www.uselaterless.com/laterless-icon.svg",
+  "description": "Points an address such as portal.example.com to your firm's LaterLess client portal.",
+  "syncPubKeyDomain": "uselaterless.com",
+  "syncRedirectDomain": "uselaterless.com,www.uselaterless.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

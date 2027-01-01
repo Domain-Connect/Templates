@@ -1,0 +1,21 @@
+{
+    "providerId": "lumon-systems.com",
+    "providerName": "Lumon Systems",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom domain for your booking page or website",
+    "version": 1,
+    "logoUrl": "https://lumon-systems.com/marke.svg",
+    "description": "Connects one hostname the customer owns (for example booking.example.com or www.example.com) to the booking page or website that Lumon Systems hosts for them. Adds exactly one CNAME on that hostname. The certificate is issued by HTTP validation once the CNAME resolves, so no TXT record is needed. The template has no variables and requires a host: it never touches the apex.",
+    "syncBlock": false,
+    "hostRequired": true,
+    "syncPubKeyDomain": "lumon-systems.com",
+    "syncRedirectDomain": "lumon-systems.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "kunden.lumon-systems.com",
+            "ttl": 3600
+        }
+    ]
+}

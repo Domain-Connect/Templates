@@ -1,0 +1,22 @@
+{
+  "providerId": "biv.global",
+  "providerName": "Business Identity Verified",
+  "serviceId": "business-identity",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "description": "Adds one TXT record that shows a company controls this domain.",
+  "variableDescription": "%lei%: the company's Legal Entity Identifier (ISO 17442), 20 characters",
+  "syncBlock": false,
+  "syncPubKeyDomain": "biv.global",
+  "syncRedirectDomain": "app.biv.global",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_business-identity",
+      "data": "business-identity-site=%lei%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "business-identity-site="
+    }
+  ]
+}

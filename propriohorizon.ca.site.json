@@ -1,0 +1,28 @@
+{
+    "providerId": "propriohorizon.ca",
+    "providerName": "Proprio Horizon Agency",
+    "serviceId": "site",
+    "serviceName": "Website",
+    "version": 1,
+    "description": "Points a subdomain (usually www) to the customer's website",
+    "variableDescription": "PREUVE: hexadecimal code, unique per customer, proving that the domain was connected by its owner",
+    "syncBlock": false,
+    "syncPubKeyDomain": "propriohorizon.ca",
+    "syncRedirectDomain": "portail.app.propriohorizon.ca",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "sites.app.propriohorizon.ca",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_portail",
+            "data": "portail-domaine=%PREUVE%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

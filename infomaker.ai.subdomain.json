@@ -1,0 +1,22 @@
+{
+  "providerId": "infomaker.ai",
+  "providerName": "infomaker.ai",
+  "serviceId": "subdomain",
+  "serviceName": "Ebook sales page",
+  "version": 1,
+  "logoUrl": "https://www.infomaker.ai/brand/icon.svg",
+  "description": "Opens your infomaker.ai sales page on a subdomain, such as www.",
+  "variableDescription": "%target% and %zone%: identify the hosting address given to this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "infomaker.ai",
+  "syncRedirectDomain": "www.infomaker.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.vercel-dns-%zone%.com",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "providerId": "overfuel.com",
+  "providerName": "Overfuel",
+  "serviceId": "website",
+  "serviceName": "Overfuel website",
+  "version": 1,
+  "description": "Points the domain and its www host at the dealer website Overfuel hosts. Email and all other records are left as they are.",
+  "syncPubKeyDomain": "domainconnect.overfuel.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "3.173.11.76",
+      "ttl": 3600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "3.173.12.76",
+      "ttl": 3600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "3.173.13.76",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "d16v67eimpaux6.cloudfront.net",
+      "ttl": 3600
+    }
+  ]
+}

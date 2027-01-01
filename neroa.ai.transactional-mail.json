@@ -1,0 +1,47 @@
+{
+  "providerId": "neroa.ai",
+  "providerName": "Neroa",
+  "serviceId": "transactional-mail",
+  "serviceName": "Neroa transactional email",
+  "version": 1,
+  "logoUrl": "https://neroa.ai/neroa-logo.svg",
+  "description": "Lets Neroa sign and deliver your app's transactional email from your own domain. Adds DKIM and bounce CNAMEs pointing at keys Neroa hosts and rotates, plus a monitoring DMARC record if you have none.",
+  "variableDescription": "label: Neroa's random per-domain delegation label (d followed by 16 hexadecimal characters)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "neroa.ai",
+  "syncRedirectDomain": "neroa.io,neroa.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "nt1._domainkey",
+      "pointsTo": "nt1.%label%.dkim.neroa.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "nt2._domainkey",
+      "pointsTo": "nt2.%label%.dkim.neroa.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "core",
+      "type": "CNAME",
+      "host": "nb",
+      "pointsTo": "rp.%label%.dkim.neroa.ai",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc-reports@neroa.ai",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

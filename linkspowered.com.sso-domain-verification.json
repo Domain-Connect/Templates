@@ -1,0 +1,24 @@
+{
+  "providerId": "linkspowered.com",
+  "providerName": "Links",
+  "serviceId": "sso-domain-verification",
+  "serviceName": "Links SSO domain verification",
+  "version": 1,
+  "logoUrl": "https://linkspowered.com/resources/brand/links-logo-dark.png",
+  "description": "Proves ownership of a domain for single sign-on in Links with a TXT record",
+  "variableDescription": "token is the 32-character verification code shown in the Links SSO settings",
+  "syncBlock": false,
+  "syncPubKeyDomain": "linkspowered.com",
+  "syncRedirectDomain": "linkspowered.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_links-verification",
+      "data": "links-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "links-verification="
+    }
+  ]
+}

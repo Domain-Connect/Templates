@@ -1,0 +1,21 @@
+{
+  "providerId": "daddyespresso.com",
+  "providerName": "Daddy Espresso",
+  "serviceId": "enlaces",
+  "serviceName": "Enlaces con tu dominio",
+  "version": 1,
+  "logoUrl": "https://app.daddyespresso.com/icons/icon-512.png",
+  "description": "Crea un solo registro para que los enlaces de tus vídeos salgan con tu dominio, por ejemplo ver.tudominio.com. Tu web y tu correo no cambian. Usa un nombre que esté libre: lo que hubiera en él se sustituye.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "daddyespresso.com",
+  "syncRedirectDomain": "app.daddyespresso.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "go.daddyespresso.com",
+      "ttl": 3600
+    }
+  ]
+}

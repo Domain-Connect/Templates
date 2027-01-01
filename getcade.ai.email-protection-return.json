@@ -1,0 +1,23 @@
+{
+  "providerId": "getcade.ai",
+  "providerName": "Cade",
+  "serviceId": "email-protection-return",
+  "serviceName": "Take over protection from fake email",
+  "version": 1,
+  "logoUrl": "https://getcade.ai/cade-favicon.svg",
+  "description": "Writes the domain's DMARC policy into its own _dmarc record, in place of the pointer to Cade.",
+  "variableDescription": "policy is the DMARC record after v=DMARC1;, such as p=reject; rua=mailto:dmarc@example.com",
+  "syncPubKeyDomain": "dmarc.getcade.ai",
+  "syncRedirectDomain": "app.getcade.ai",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; %policy%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

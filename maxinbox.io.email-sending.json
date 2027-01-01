@@ -1,0 +1,45 @@
+{
+  "providerId": "maxinbox.io",
+  "providerName": "MaxInbox",
+  "serviceId": "email-sending",
+  "serviceName": "MaxInbox email sending (Amazon SES)",
+  "version": 1,
+  "logoUrl": "https://www.maxinbox.io/brand/logo-mark.svg",
+  "description": "Authorizes MaxInbox to send email for the sending domain ([host.]domain) through Amazon SES: the three Easy DKIM CNAME records, plus MX and SPF on the bounce subdomain used as the custom MAIL FROM domain. The domain's own SPF record is not touched. DMARC is a separate template (maxinbox.io.email-dmarc), applied only when the domain has no DMARC policy.",
+  "variableDescription": "%dkim1%, %dkim2%, %dkim3%: the three Easy DKIM tokens Amazon SES issued for the sending domain; %sesRegion%: the Amazon SES region of the account (for example eu-north-1), used in the MAIL FROM feedback host.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "maxinbox.io",
+  "syncRedirectDomain": "maxinbox.io,www.maxinbox.io",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.%sesRegion%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}

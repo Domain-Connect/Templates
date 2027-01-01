@@ -1,0 +1,17 @@
+{
+  "providerId": "teriyaki.ai",
+  "providerName": "Teriyaki",
+  "serviceId": "sottodominio",
+  "serviceName": "App di Teriyaki su un sottodominio",
+  "version": 1,
+  "logoUrl": "https://prod.teriyaki.ai/favicon.svg",
+  "description": "Points a subdomain (the host of the request, such as app or www) to an app published with Teriyaki: a CNAME, and the TXT record that proves the name is the customer's.",
+  "variableDescription": "%cname%: Teriyaki's host name for custom domains; %token%: proof for the subdomain",
+  "syncPubKeyDomain": "teriyaki.ai",
+  "syncRedirectDomain": "prod.teriyaki.ai,teriyaki.hoplo.ai,esperimenti.teriyaki.ai",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%cname%", "ttl": 600 },
+    { "type": "TXT", "host": "_teriyaki", "data": "teriyaki-app=%token%", "ttl": 600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "teriyaki-app=" }
+  ]
+}

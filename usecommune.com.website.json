@@ -1,0 +1,38 @@
+{
+    "providerId": "usecommune.com",
+    "providerName": "Commune",
+    "serviceId": "website",
+    "serviceName": "Website on your own domain",
+    "version": 1,
+    "logoUrl": "https://usecommune.com/logo/commune-mark.svg",
+    "description": "Puts a creator's Commune website on a domain they own, such as www.example.com: a TXT record that proves the hostname is theirs, a TXT record the certificate authority checks before issuing its HTTPS certificate, and the CNAME that sends visitors to the website. The two TXT values are the ones Cloudflare for SaaS issues for the hostname, so they are variables. Commune applies it without a host (a root domain) only at DNS providers that flatten a CNAME at the apex, such as Cloudflare.",
+    "variableDescription": "%ownership%: the hostname ownership value Cloudflare for SaaS issues for this hostname (a UUID), written at _cf-custom-hostname; %acme%: the certificate validation value Cloudflare for SaaS issues for this hostname, written at _acme-challenge",
+    "syncPubKeyDomain": "domainconnect.usecommune.com",
+    "syncRedirectDomain": "usecommune.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "ownership",
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%ownership%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "certificate",
+            "type": "TXT",
+            "host": "_acme-challenge",
+            "data": "%acme%",
+            "ttl": 300,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "routing",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "origin.communepages.com",
+            "ttl": 3600
+        }
+    ]
+}

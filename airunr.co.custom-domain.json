@@ -1,0 +1,29 @@
+{
+    "providerId": "airunr.co",
+    "providerName": "AIRunr",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom domain",
+    "version": 1,
+    "logoUrl": "https://airunr.co/icon.svg",
+    "description": "Serves an AIRunr agent from a domain or subdomain of its owner",
+    "variableDescription": "%token%: code that proves the ownership of the domain",
+    "syncBlock": false,
+    "syncPubKeyDomain": "airunr.co",
+    "syncRedirectDomain": "airunr.co",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.airunr.co",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_airunr",
+            "data": "airunr-verification=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

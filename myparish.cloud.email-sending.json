@@ -1,0 +1,35 @@
+{
+  "providerId": "myparish.cloud",
+  "providerName": "ParishCloud",
+  "serviceId": "email-sending",
+  "serviceName": "ParishCloud parish email",
+  "version": 1,
+  "logoUrl": "https://myparish.cloud/images/logo-icon.svg",
+  "description": "Lets ParishCloud send your parish's email from your own domain (delivered through Resend): adds the DKIM signing key and the two return-path records Resend issues for the domain.",
+  "variableDescription": "dkimKey: the DKIM public key Resend issued for this domain (the value after p=). sendTarget and rsendTarget: the return-path hosts Resend issued for the sending region (e.g. send.forge.rmta.net, rsend.forge.rmta.net). Apply with host set to the sending subdomain (e.g. notifications).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dckeys.myparish.cloud",
+  "syncRedirectDomain": "myparish.cloud",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "send",
+      "pointsTo": "%sendTarget%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%rsendTarget%",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+    "providerId": "oxid.uk",
+    "providerName": "Oxid",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom domain",
+    "version": 1,
+    "logoUrl": "https://oxid.uk/assets/favicon.svg",
+    "description": "Points a subdomain to Oxid, so its short links open on it, and proves who owns the domain.",
+    "variableDescription": "token: the code Oxid gave to the account that is connecting the domain",
+    "syncPubKeyDomain": "oxid.uk",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_oxid",
+            "data": "oxid-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "oxid-verify="
+        },
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "oxid.uk",
+            "ttl": 3600
+        }
+    ]
+}

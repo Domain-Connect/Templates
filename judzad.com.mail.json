@@ -1,0 +1,18 @@
+{
+  "providerId": "judzad.com",
+  "providerName": "Judzad",
+  "serviceId": "mail",
+  "serviceName": "Judzad Mail",
+  "version": 1,
+  "description": "Connects a domain to Judzad hosted email: ownership verification, inbound mail (MX), SPF, DMARC and, once ownership is verified, the DKIM signing key.",
+  "variableDescription": "token: ownership verification token issued for the domain; dkimKey: base64 DKIM public key generated for the domain",
+  "syncPubKeyDomain": "judzad.com",
+  "syncRedirectDomain": "admin.wlm.judzad.com",
+  "records": [
+    { "groupId": "mail", "type": "TXT", "host": "_wlm-verification", "ttl": 300, "data": "wlm-verification=%token%", "txtConflictMatchingMode": "All" },
+    { "groupId": "mail", "type": "MX", "host": "@", "ttl": 300, "pointsTo": "mx.wlm.judzad.com", "priority": 10 },
+    { "groupId": "mail", "type": "SPFM", "host": "@", "spfRules": "mx" },
+    { "groupId": "mail", "type": "TXT", "host": "_dmarc", "ttl": 300, "data": "v=DMARC1; p=none", "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" },
+    { "groupId": "dkim", "type": "TXT", "host": "dkim._domainkey", "ttl": 300, "data": "v=DKIM1; k=rsa; p=%dkimKey%", "txtConflictMatchingMode": "All" }
+  ]
+}

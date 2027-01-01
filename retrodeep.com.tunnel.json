@@ -1,0 +1,21 @@
+{
+  "providerId": "retrodeep.com",
+  "providerName": "Retrodeep",
+  "serviceId": "tunnel",
+  "serviceName": "Retrodeep Tunnel",
+  "version": 1,
+  "description": "Points a hostname at Retrodeep so it serves one of your tunnels over HTTPS.",
+  "variableDescription": "No variables. The hostname comes from the host parameter and the record points at cname.retrodeep.app.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "retrodeep.com",
+  "syncRedirectDomain": "app.retrodeep.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.retrodeep.app",
+      "ttl": 3600
+    }
+  ]
+}

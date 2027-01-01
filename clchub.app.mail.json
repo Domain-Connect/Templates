@@ -1,0 +1,20 @@
+{
+  "providerId": "clchub.app",
+  "providerName": "CLC Hub",
+  "serviceId": "mail",
+  "serviceName": "CLC Hub business email",
+  "version": 1,
+  "logoUrl": "https://clchub.app/icon.svg",
+  "description": "Lets the business send and receive its CLC Hub emails from a subdomain of its own (for example mail.example.com), using Resend (Amazon SES). The business's main inbox is not touched.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "clchub.app",
+  "syncRedirectDomain": "clchub.app",
+  "records": [
+    { "type": "TXT", "host": "resend._domainkey", "data": "p=%dkimkey%", "ttl": 3600, "txtConflictMatchingMode": "All" },
+    { "type": "MX", "host": "send", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "rsend", "pointsTo": "send.forge.rmta.net", "ttl": 3600 },
+    { "type": "MX", "host": "@", "pointsTo": "receive.forge.rmta.net", "priority": 10, "ttl": 3600 }
+  ]
+}

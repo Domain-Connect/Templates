@@ -1,0 +1,21 @@
+{
+  "providerId": "vorjo.com",
+  "providerName": "Vorjo",
+  "serviceId": "website-root",
+  "serviceName": "Vorjo website (root domain)",
+  "version": 1,
+  "logoUrl": "https://vorjo.com/brand/logo.svg",
+  "description": "Connects a root domain (example.com, without www) to a website hosted on Vorjo with one A record, because a CNAME is not allowed at the root of a zone.",
+  "variableDescription": "ip: the IPv4 address of the Vorjo web server that serves customer domains.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "vorjo.com",
+  "syncRedirectDomain": "vorjo.com,portal.vorjo.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    }
+  ]
+}

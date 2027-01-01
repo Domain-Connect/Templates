@@ -1,0 +1,21 @@
+{
+  "providerId": "receipts.pub",
+  "providerName": "receipts.pub",
+  "serviceId": "domain-verification",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://receipts.pub/icon.svg",
+  "description": "Shows that a company controls its domain, so it can publish signed receipts for its business figures.",
+  "variableDescription": "code: 40 hexadecimal characters that receipts.pub shows to an administrator of the company.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "receipts.pub",
+  "syncRedirectDomain": "receipts.pub",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_receipts",
+      "ttl": 3600,
+      "data": "receipts=%code%"
+    }
+  ]
+}

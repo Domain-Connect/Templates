@@ -1,0 +1,148 @@
+{
+    "providerId": "enpire.app",
+    "providerName": "Enpire",
+    "serviceId": "sending",
+    "serviceName": "Enpire email sending",
+    "version": 4,
+    "logoUrl": "https://enpire.app/brand/basely-logo.svg",
+    "description": "Adds Amazon SES sending records for your domain or its mail subdomain. It adds DKIM keys, MX and SPF for bounces, a report-only DMARC policy if none exists, and a BIMI record if you set a logo.",
+    "variableDescription": "For either group of records: mailDkim1..3 are the Amazon SES Easy DKIM tokens; mailDkimZone is dkim or dkim.<region>, the SES DKIM domain; mailRegion is the SES region bounces return to; mailRua is empty, or ; rua=mailto:<address> for aggregate DMARC reports; mailBimiLogo is the https URL of the SVG logo; mailBimiVmc is empty, or ; a=<https URL of the PEM certificate> for a Verified Mark Certificate.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "enpire.app",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "mail-dkim",
+            "type": "CNAME",
+            "host": "%mailDkim1%._domainkey.mail",
+            "pointsTo": "%mailDkim1%.%mailDkimZone%.amazonses.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "mail-dkim",
+            "type": "CNAME",
+            "host": "%mailDkim2%._domainkey.mail",
+            "pointsTo": "%mailDkim2%.%mailDkimZone%.amazonses.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "mail-dkim",
+            "type": "CNAME",
+            "host": "%mailDkim3%._domainkey.mail",
+            "pointsTo": "%mailDkim3%.%mailDkimZone%.amazonses.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "mail-mailfrom",
+            "type": "MX",
+            "host": "bounce.mail",
+            "pointsTo": "feedback-smtp.%mailRegion%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "mail-spf",
+            "type": "SPFM",
+            "host": "bounce.mail",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "groupId": "mail-dmarc",
+            "type": "TXT",
+            "host": "_dmarc.mail",
+            "data": "v=DMARC1; p=none%mailRua%; fo=1; adkim=r; aspf=r",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        },
+        {
+            "groupId": "mail-bimi",
+            "type": "TXT",
+            "host": "default._bimi.mail",
+            "data": "v=BIMI1; l=%mailBimiLogo%%mailBimiVmc%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=BIMI1"
+        },
+        {
+            "groupId": "root-dkim",
+            "type": "CNAME",
+            "host": "%mailDkim1%._domainkey",
+            "pointsTo": "%mailDkim1%.%mailDkimZone%.amazonses.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "root-dkim",
+            "type": "CNAME",
+            "host": "%mailDkim2%._domainkey",
+            "pointsTo": "%mailDkim2%.%mailDkimZone%.amazonses.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "root-dkim",
+            "type": "CNAME",
+            "host": "%mailDkim3%._domainkey",
+            "pointsTo": "%mailDkim3%.%mailDkimZone%.amazonses.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "root-mailfrom",
+            "type": "MX",
+            "host": "bounce",
+            "pointsTo": "feedback-smtp.%mailRegion%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "root-spf",
+            "type": "SPFM",
+            "host": "bounce",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "groupId": "root-mail-mailfrom",
+            "type": "MX",
+            "host": "mail",
+            "pointsTo": "feedback-smtp.%mailRegion%.amazonses.com",
+            "priority": 10,
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "root-mail-spf",
+            "type": "SPFM",
+            "host": "mail",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "groupId": "root-dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none%mailRua%; fo=1; adkim=r; aspf=r",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        },
+        {
+            "groupId": "root-bimi",
+            "type": "TXT",
+            "host": "default._bimi",
+            "data": "v=BIMI1; l=%mailBimiLogo%%mailBimiVmc%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=BIMI1"
+        }
+    ]
+}

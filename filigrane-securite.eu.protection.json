@@ -1,0 +1,23 @@
+{
+  "providerId": "filigrane-securite.eu",
+  "providerName": "Filigrane",
+  "serviceId": "protection",
+  "serviceName": "Filigrane email protection (DMARC)",
+  "version": 1,
+  "logoUrl": "https://filigrane-securite.eu/statique/site/logo-filigrane.svg",
+  "description": "Points the domain's DMARC policy to Filigrane, which reads the DMARC reports and tightens the policy step by step until spoofed emails are rejected.",
+  "variableDescription": "jeton: identifier of the domain at Filigrane (lowercase letters and digits)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "filigrane-securite.eu",
+  "syncRedirectDomain": "filigrane-securite.eu",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "_dmarc",
+      "pointsTo": "%jeton%._d.filigrane-securite.eu",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

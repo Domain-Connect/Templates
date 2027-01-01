@@ -1,0 +1,23 @@
+{
+    "providerId": "formguard.org",
+    "providerName": "FormGuard",
+    "serviceId": "dmarc",
+    "serviceName": "DMARC record",
+    "version": 1,
+    "logoUrl": "https://formguard.org/logo.svg",
+    "description": "Publishes the DMARC record recommended or built by FormGuard's free email tools (email setup checker, DMARC record generator, email deliverability test). It replaces an existing DMARC record on the same name, because a domain may have only one.",
+    "variableDescription": "dmarc: the DMARC tags after the version, starting with the policy, e.g. 'p=none; rua=mailto:dmarc-reports@example.com'",
+    "syncPubKeyDomain": "formguard.org",
+    "syncRedirectDomain": "formguard.org",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; %dmarc%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        }
+    ]
+}

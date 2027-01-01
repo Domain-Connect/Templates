@@ -1,0 +1,61 @@
+{
+  "providerId": "nexvato.com",
+  "providerName": "Nexvato",
+  "serviceId": "email",
+  "serviceName": "Send email from your domain",
+  "version": 1,
+  "logoUrl": "https://dashboard.nexvato.com/brand/logo/Landscape-Flat-Blue.svg",
+  "description": "Adds the records that prove you own this domain and let Nexvato send email from it with your own name on it: one ownership record and six email signing (DKIM) records. It changes nothing else, including your website and the mail you already receive.",
+  "variableDescription": "verifyToken: this account's ownership code; dkim1 to dkim6: the six email signing keys issued for this domain",
+  "syncPubKeyDomain": "nexvato.com",
+  "syncRedirectDomain": "api.nexvato.com",
+  "syncBlock": false,
+  "sharedProviderName": true,
+  "shared": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_nexvato-verify",
+      "data": "nexvato-site-verification=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "nexvato-site-verification="
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim4%._domainkey",
+      "pointsTo": "%dkim4%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim5%._domainkey",
+      "pointsTo": "%dkim5%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim6%._domainkey",
+      "pointsTo": "%dkim6%.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}

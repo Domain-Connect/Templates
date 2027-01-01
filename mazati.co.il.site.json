@@ -1,0 +1,16 @@
+{
+  "providerId": "mazati.co.il",
+  "providerName": "Mazati",
+  "serviceId": "site",
+  "serviceName": "Personal site on Mazati",
+  "version": 1,
+  "logoUrl": "https://www.mazati.co.il/dc-logo.png",
+  "description": "Points your domain and www at your personal site hosted by Mazati.",
+  "syncPubKeyDomain": "mazati.co.il",
+  "syncRedirectDomain": "www.mazati.co.il",
+  "hostRequired": false,
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "76.76.21.21", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "cname.vercel-dns.com", "ttl": 3600 }
+  ]
+}

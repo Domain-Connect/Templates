@@ -1,0 +1,25 @@
+{
+    "providerId": "getqsoft.com",
+    "providerName": "qSoft",
+    "serviceId": "qmail-inbound",
+    "serviceName": "qMail inbound email",
+    "version": 1,
+    "logoUrl": "https://qmail.getqsoft.com/brand/qmail-logo.svg",
+    "description": "Routes incoming email for the domain to qMail and authorizes the qMail mail server in SPF.",
+    "syncPubKeyDomain": "domainconnect.getqsoft.com",
+    "syncRedirectDomain": "qmail.getqsoft.com",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mail.getqsoft.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "a:mail.getqsoft.com"
+        }
+    ]
+}

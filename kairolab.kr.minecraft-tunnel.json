@@ -1,0 +1,27 @@
+{
+    "providerId": "kairolab.kr",
+    "providerName": "KairoLab",
+    "serviceId": "minecraft-tunnel",
+    "serviceName": "Minecraft server tunnel",
+    "version": 1,
+    "logoUrl": "https://tunnel.kairolab.kr/favicon.svg",
+    "description": "Lets players join a Minecraft Java server behind a KairoLab tunnel through a domain you own. Adds one SRV record.",
+    "variableDescription": "tunnel: the name of the tunnel, always one label under play.kairolab.kr",
+    "syncBlock": false,
+    "syncPubKeyDomain": "kairolab.kr",
+    "syncRedirectDomain": "tunnel.kairolab.kr",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "SRV",
+            "name": "@",
+            "service": "_minecraft",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 0,
+            "port": 25565,
+            "target": "%tunnel%.play.kairolab.kr",
+            "ttl": 300
+        }
+    ]
+}

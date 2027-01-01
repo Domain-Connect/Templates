@@ -1,0 +1,83 @@
+{
+    "providerId": "rafflex.io",
+    "providerName": "RaffleX",
+    "serviceId": "website",
+    "serviceName": "RaffleX site",
+    "version": 1,
+    "logoUrl": "https://rafflex.io/img/central/rafflex-sq-2.png",
+    "description": "Connects a domain to its RaffleX site: the records Cloudflare checks before it serves the site with a padlock, the records that let the site send email from the domain, and the record that points the domain at the site.",
+    "variableDescription": "%ownership%: the ownership value Cloudflare for SaaS issues for the domain; %padlock%, %padlock2%: the certificate (ACME) values Cloudflare for SaaS issues; %dcvid%: the Delegated DCV id of the RaffleX zone; %dkim1%, %dkim2%, %dkim3%: the Amazon SES DKIM tokens for the domain",
+    "syncBlock": false,
+    "syncPubKeyDomain": "rafflex.io",
+    "syncRedirectDomain": "rafflex.io",
+    "hostRequired": true,
+    "records": [
+        {
+            "groupId": "ownership",
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%ownership%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "padlock",
+            "type": "TXT",
+            "host": "_acme-challenge",
+            "data": "%padlock%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "padlock2",
+            "type": "TXT",
+            "host": "_acme-challenge",
+            "data": "%padlock2%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "delegated",
+            "type": "CNAME",
+            "host": "_acme-challenge",
+            "pointsTo": "%fqdn%.%dcvid%.dcv.cloudflare.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "email",
+            "type": "CNAME",
+            "host": "%dkim1%._domainkey",
+            "pointsTo": "%dkim1%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "email",
+            "type": "CNAME",
+            "host": "%dkim2%._domainkey",
+            "pointsTo": "%dkim2%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "email",
+            "type": "CNAME",
+            "host": "%dkim3%._domainkey",
+            "pointsTo": "%dkim3%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "website",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.rafflex.io",
+            "ttl": 3600
+        }
+    ]
+}

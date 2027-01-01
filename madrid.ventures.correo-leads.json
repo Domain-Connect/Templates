@@ -1,0 +1,69 @@
+{
+  "providerId": "madrid.ventures",
+  "providerName": "Madrid Ventures",
+  "serviceId": "correo-leads",
+  "serviceName": "Correo para clientes",
+  "version": 1,
+  "logoUrl": "https://www.madrid.ventures/icon.png",
+  "description": "Lets a project on Madrid Ventures send email to its leads from its own domain (via Resend) and receive their replies at respuestas.<domain>. Existing mail (MX on the apex) is not touched.",
+  "variableDescription": "region: Resend/SES region (e.g. eu-west-1); dkim: public DKIM key Resend issues for the domain; dkimr: the one for respuestas.<domain> (base64, without the leading p=). Groups: envio (always), rsend, dkim-respuestas, and one of recepcion-forge / recepcion-ses, as Resend asks for that domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "madrid.ventures",
+  "syncRedirectDomain": "www.madrid.ventures",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "envio",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "envio",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "envio",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "rsend",
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim-respuestas",
+      "type": "TXT",
+      "host": "resend._domainkey.respuestas",
+      "data": "p=%dkimr%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "recepcion-forge",
+      "type": "MX",
+      "host": "respuestas",
+      "pointsTo": "receive.forge.rmta.net",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "recepcion-ses",
+      "type": "MX",
+      "host": "respuestas",
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "providerId": "hostcube.online",
+  "providerName": "HostCube",
+  "version": 1,
+  "logoUrl": "https://app.hostcube.online/logo.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "keys.hostcube.online",
+  "syncRedirectDomain": "app.hostcube.online",
+  "serviceId": "verify",
+  "serviceName": "Verify a mail domain",
+  "description": "Verify domain ownership for HostCube mail.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_hostcube",
+      "data": "hostcube-verification=%verification%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hostcube-verification="
+    }
+  ],
+  "hostRequired": false,
+  "variableDescription": "verification: HostCube-generated random domain ownership challenge."
+}

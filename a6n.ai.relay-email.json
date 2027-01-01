@@ -1,0 +1,20 @@
+{
+  "providerId": "a6n.ai",
+  "providerName": "Relay",
+  "serviceId": "relay-email",
+  "serviceName": "Relay email",
+  "description": "Lets Relay send email from your domain: three DKIM records that sign your mail, and two records on the name send that bring back mail that could not be delivered.",
+  "variableDescription": "token1, token2, token3: the three DKIM keys Amazon SES makes for the domain. region: the Amazon SES region the domain sends from, such as ap-south-1.",
+  "version": 1,
+  "logoUrl": "https://relay.a6n.ai/favicon.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.a6n.ai",
+  "syncRedirectDomain": "relay.a6n.ai",
+  "records": [
+    {"groupId": "signing", "type": "CNAME", "host": "%token1%._domainkey", "pointsTo": "%token1%.dkim.amazonses.com", "ttl": 3600},
+    {"groupId": "signing", "type": "CNAME", "host": "%token2%._domainkey", "pointsTo": "%token2%.dkim.amazonses.com", "ttl": 3600},
+    {"groupId": "signing", "type": "CNAME", "host": "%token3%._domainkey", "pointsTo": "%token3%.dkim.amazonses.com", "ttl": 3600},
+    {"groupId": "bounce", "type": "MX", "host": "send", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600},
+    {"groupId": "bounce", "type": "SPFM", "host": "send", "spfRules": "include:amazonses.com"}
+  ]
+}

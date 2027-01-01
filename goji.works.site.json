@@ -1,0 +1,44 @@
+{
+  "providerId": "goji.works",
+  "providerName": "goji",
+  "serviceId": "site",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://app.goji.works/icon.svg",
+  "description": "Connects a domain to a website made with goji.",
+  "variableDescription": "proof, authorization: the name and the value of the record by which Google Certificate Manager verifies the domain for HTTPS; wwwproof, wwwauthorization: the same for its www",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.goji.works",
+  "syncRedirectDomain": "goji.works",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "name",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "34.49.111.142",
+      "ttl": 3600
+    },
+    {
+      "groupId": "name",
+      "type": "CNAME",
+      "host": "_acme-challenge_%proof%",
+      "pointsTo": "%authorization%.authorize.certificatemanager.goog",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "gojiworks.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "_acme-challenge_%wwwproof%.www",
+      "pointsTo": "%wwwauthorization%.authorize.certificatemanager.goog",
+      "ttl": 3600
+    }
+  ]
+}

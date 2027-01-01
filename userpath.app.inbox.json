@@ -1,0 +1,36 @@
+{
+    "providerId": "userpath.app",
+    "providerName": "UserPath",
+    "serviceId": "inbox",
+    "serviceName": "Inbox replies",
+    "version": 2,
+    "logoUrl": "https://userpath.app/assets/favicon.svg",
+    "description": "Lets UserPath send support replies as the customer's domain (the support address's domain; a subdomain is applied with host): two DKIM CNAMEs and a bounce CNAME at mail.<domain>, all to UserPath's mail service. No CNAME may be proxied.",
+    "variableDescription": "domainlabel: the label UserPath's mail service gave this sending domain (lowercase letters, digits and dashes); its DKIM and bounce names sit under <domainlabel>.….mailset.cloud",
+    "syncBlock": false,
+    "syncPubKeyDomain": "userpath.app",
+    "syncRedirectDomain": "userpath.app",
+    "records": [
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "ms1._domainkey",
+            "pointsTo": "%domainlabel%.ms1.dkim.mailset.cloud",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "ms2._domainkey",
+            "pointsTo": "%domainlabel%.ms2.dkim.mailset.cloud",
+            "ttl": 3600
+        },
+        {
+            "groupId": "bounce",
+            "type": "CNAME",
+            "host": "mail",
+            "pointsTo": "%domainlabel%.bounces.mailset.cloud",
+            "ttl": 3600
+        }
+    ]
+}

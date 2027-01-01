@@ -1,0 +1,52 @@
+{
+    "providerId": "nomad.ooo",
+    "providerName": "Nömad",
+    "version": 1,
+    "logoUrl": "https://app.nomad.ooo/icon.svg",
+    "syncPubKeyDomain": "nomad.ooo",
+    "syncRedirectDomain": "app.nomad.ooo",
+    "serviceId": "mailing",
+    "serviceName": "Mailing",
+    "description": "Lets Nömad send the newsletters of a brand from its own domain.",
+    "variableDescription": "%key%: label of the sender in the DNS of Nömad",
+    "records": [
+        {
+            "groupId": "sender",
+            "type": "CNAME",
+            "host": "nmd1._domainkey",
+            "pointsTo": "nmd1.%key%.dkim.mailsend.nomad.ooo",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sender",
+            "type": "CNAME",
+            "host": "nmd2._domainkey",
+            "pointsTo": "nmd2.%key%.dkim.mailsend.nomad.ooo",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sender",
+            "type": "CNAME",
+            "host": "nmb",
+            "pointsTo": "%key%.bounce.mailsend.nomad.ooo",
+            "ttl": 3600
+        },
+        {
+            "groupId": "links",
+            "type": "CNAME",
+            "host": "links",
+            "pointsTo": "%key%.links.brandos.ooo",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        }
+    ]
+}

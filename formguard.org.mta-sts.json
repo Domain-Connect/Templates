@@ -1,0 +1,23 @@
+{
+    "providerId": "formguard.org",
+    "providerName": "FormGuard",
+    "serviceId": "mta-sts",
+    "serviceName": "MTA-STS record",
+    "version": 1,
+    "logoUrl": "https://formguard.org/logo.svg",
+    "description": "Publishes the MTA-STS TXT record recommended by FormGuard's email setup checker. The policy file itself is served by the domain owner at https://mta-sts.<domain>/.well-known/mta-sts.txt.",
+    "variableDescription": "stsid: the policy id, letters and digits, e.g. '20261215'",
+    "syncPubKeyDomain": "formguard.org",
+    "syncRedirectDomain": "formguard.org",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_mta-sts",
+            "data": "v=STSv1; id=%stsid%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=STSv1",
+            "essential": "OnApply"
+        }
+    ]
+}

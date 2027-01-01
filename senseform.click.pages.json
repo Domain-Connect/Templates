@@ -1,0 +1,20 @@
+{
+  "providerId": "senseform.click",
+  "providerName": "SenseForm staging",
+  "serviceId": "pages",
+  "serviceName": "Answer pages",
+  "version": 1,
+  "logoUrl": "https://outbound-staging-web-567749208396.us-east4.run.app/icon.svg",
+  "description": "SenseForm's staging environment, for its own team's tests (production has its own template). Points a subdomain of the customer's domain (answers.example.com, its name chosen by the customer) at the pages SenseForm hosts for that customer. One CNAME on the host given at apply time.",
+  "variableDescription": "code: the customer's own code (letters and figures), the same in every request of that customer, so nobody else can serve pages there",
+  "syncPubKeyDomain": "senseform.click",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%code%.pages.senseform.click",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "providerId": "portarela.com",
+  "providerName": "Portarela",
+  "serviceId": "website",
+  "serviceName": "Real estate agency website",
+  "version": 1,
+  "logoUrl": "https://portarela.com/icon.svg",
+  "description": "Points a real estate agency's own domain (for example www.agency.com) to its website on Portarela.",
+  "variableDescription": "No variables. The host (for example 'www') is chosen by the agency.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "portarela.com",
+  "syncRedirectDomain": "app.portarela.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.portarela.com",
+      "ttl": 3600
+    }
+  ]
+}

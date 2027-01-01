@@ -1,0 +1,28 @@
+{
+    "providerId": "goblackly.ai",
+    "providerName": "GoBlackly",
+    "version": 1,
+    "logoUrl": "https://app.goblackly.ai/brand/icon-512.png",
+    "syncBlock": false,
+    "syncPubKeyDomain": "goblackly.ai",
+    "syncRedirectDomain": "app.goblackly.ai",
+    "serviceId": "website-cname",
+    "serviceName": "GoBlackly Website",
+    "description": "Points a domain and its www at a website hosted by GoBlackly with a CNAME on both names. The CNAME at the bare domain needs CNAME flattening, ALIAS or ANAME at the DNS host.",
+    "variableDescription": "target: the hosting host name for the domain and www.",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        }
+    ],
+    "hostRequired": true
+}

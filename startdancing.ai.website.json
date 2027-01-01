@@ -1,0 +1,26 @@
+{
+    "providerId": "startdancing.ai",
+    "providerName": "Dance",
+    "serviceId": "website",
+    "serviceName": "Dance Website",
+    "version": 1,
+    "logoUrl": "https://www.startdancing.ai/domain-connect/dance-logo.svg",
+    "description": "Points a domain and its www at the customer's Dance website",
+    "variableDescription": "ip is the IPv4 address the hosting platform gives this website for the bare domain; cname is the host name it gives this website for www",
+    "syncPubKeyDomain": "startdancing.app",
+    "syncRedirectDomain": "startdancing.ai,www.startdancing.ai",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 600
+        },
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%cname%",
+            "ttl": 600
+        }
+    ]
+}

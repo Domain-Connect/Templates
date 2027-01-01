@@ -1,0 +1,30 @@
+{
+  "providerId": "balancete.app",
+  "providerName": "Balancete",
+  "serviceId": "email",
+  "serviceName": "Email sending",
+  "version": 1,
+  "description": "DKIM records that let Balancete send email from an accounting firm's domain",
+  "variableDescription": "dkim1, dkim2 and dkim3 are the three DKIM tokens issued for the domain",
+  "syncPubKeyDomain": "balancete.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}

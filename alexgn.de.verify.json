@@ -1,0 +1,22 @@
+{
+  "providerId": "alexgn.de",
+  "providerName": "alexgn.de",
+  "serviceId": "verify",
+  "serviceName": "Domain Verification",
+  "version": 1,
+  "description": "Proves control of the domain",
+  "variableDescription": "code: random verification code",
+  "syncBlock": false,
+  "syncPubKeyDomain": "alexgn.de",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_ccp-verify",
+      "data": "ccp-verify=%code%",
+      "ttl": 300,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ccp-verify="
+    }
+  ]
+}

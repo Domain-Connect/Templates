@@ -1,0 +1,20 @@
+{
+  "providerId": "wiree.dev",
+  "providerName": "Wiree",
+  "serviceId": "domain-ownership",
+  "serviceName": "Wiree domain ownership",
+  "version": 1,
+  "description": "Adds the TXT record that confirms DNS control for a Wiree workspace.",
+  "variableDescription": "challenge: the ownership code issued by the Wiree workspace.",
+  "syncPubKeyDomain": "wiree.dev",
+  "multiInstance": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_wiree-verification",
+      "data": "wiree-verify=%challenge%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

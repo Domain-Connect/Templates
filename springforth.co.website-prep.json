@@ -1,0 +1,30 @@
+{
+    "providerId": "springforth.co",
+    "providerName": "Springforth",
+    "serviceId": "website-prep",
+    "serviceName": "Springforth website (certificate preparation)",
+    "version": 1,
+    "logoUrl": "https://springforth.ai/brand/springforth-logo-horizontal-on-light.svg",
+    "description": "Prepares www (or www under the host parameter) for a website hosted by Springforth, before any traffic moves. Adds the hostname ownership TXT record Cloudflare for SaaS issues for www and the delegated certificate validation CNAME at _acme-challenge.www, so the HTTPS certificate is ready before the website template is applied. Does not touch the apex, www itself, or any mail records.",
+    "variableDescription": "%cfown%: the hostname ownership value (a UUID) that Cloudflare for SaaS issues for the custom hostname www.<domain>, published at _cf-custom-hostname.www. The certificate CNAME target uses only the built-in %fqdn%.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "springforth.co",
+    "syncRedirectDomain": "my.springforth.ai,springforth.ai",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_cf-custom-hostname.www",
+            "data": "%cfown%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "None",
+            "essential": "OnApply"
+        },
+        {
+            "type": "CNAME",
+            "host": "_acme-challenge.www",
+            "pointsTo": "www.%fqdn%.27b1a7b8152e5f44.dcv.cloudflare.com",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}

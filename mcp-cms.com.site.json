@@ -1,0 +1,17 @@
+{
+  "providerId": "mcp-cms.com",
+  "providerName": "mcp-cms",
+  "serviceId": "site",
+  "serviceName": "mcp-cms website",
+  "version": 1,
+  "logoUrl": "https://mcp-cms.com/favicon.svg",
+  "description": "Puts a website hosted on mcp-cms on www, and forwards the bare domain there.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mcp-cms.com",
+  "syncRedirectDomain": "app.mcp-cms.com,mcp-cms.com",
+  "hostRequired": false,
+  "records": [
+    { "type": "CNAME", "host": "www", "pointsTo": "sites.mcp-cms.com", "ttl": 3600 },
+    { "type": "REDIR301", "host": "@", "target": "https://www.%fqdn%" }
+  ]
+}

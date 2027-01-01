@@ -1,0 +1,13 @@
+{
+  "providerId": "equipgroup.com",
+  "providerName": "EquipGroup",
+  "serviceId": "marketplace-subdomain",
+  "serviceName": "Marketplace on a subdomain",
+  "version": 1,
+  "description": "Points a subdomain at its EquipGroup marketplace",
+  "syncPubKeyDomain": "domainconnect.equipgroup.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "cname.vercel-dns.com", "ttl": 3600 }
+  ]
+}

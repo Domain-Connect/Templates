@@ -1,0 +1,29 @@
+{
+    "providerId": "paperhorn.com",
+    "providerName": "Paperhorn",
+    "serviceId": "sign-in",
+    "serviceName": "Sign-in",
+    "version": 1,
+    "logoUrl": "https://paperhorn.com/favicon.svg",
+    "description": "Puts the sign-in pages of a website on its own domain: auth, and auth-dev for testing. It adds these two records only and changes no other record.",
+    "variableDescription": "signin and signintest: the name Paperhorn made for this application's two sides",
+    "syncBlock": false,
+    "syncPubKeyDomain": "paperhorn.com",
+    "syncRedirectDomain": "dash.paperhorn.com",
+    "records": [
+        {
+            "groupId": "sign-in",
+            "type": "CNAME",
+            "host": "auth",
+            "pointsTo": "%signin%.sign-in.paperhorn.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sign-in-test",
+            "type": "CNAME",
+            "host": "auth-dev",
+            "pointsTo": "%signintest%.sign-in.paperhorn.com",
+            "ttl": 3600
+        }
+    ]
+}

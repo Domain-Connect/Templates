@@ -1,0 +1,18 @@
+{
+  "providerId": "encurtei.app",
+  "providerName": "encurtei.app",
+  "serviceId": "links",
+  "serviceName": "Página de links do encurtei.app",
+  "version": 1,
+  "logoUrl": "https://encurtei.app/og.png",
+  "description": "Aponta um subdomínio (ex.: links.seunegocio.com.br) para a página de links no encurtei.app.",
+  "variableDescription": "target: destino único da página, {código}.dominios.encurtei.app",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "encurtei.app",
+  "syncRedirectDomain": "encurtei.app,staging.encurtei.app",
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%target%", "ttl": 3600 }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "providerId": "paa.ge",
+  "providerName": "Paage",
+  "serviceId": "email-domain",
+  "serviceName": "Paage email sending",
+  "version": 1,
+  "logoUrl": "https://paa.ge/_mkt/brand/paage-wordmark-black.svg",
+  "description": "Lets Paage send the merchant's emails from their domain, through SendGrid. Adds the three CNAME records that authenticate the domain (return path and two DKIM keys) and, only when the domain has no DMARC policy yet, a reports-only one. Website and mailbox records are not changed.",
+  "variableDescription": "%mailid%: the digits of the SendGrid-assigned return-path label (em1234 gives 1234). %sgaccount%: the SendGrid account and whitelabel labels the records point to (u1234567.wl123). Both are issued by the SendGrid domain authentication API for this sending domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "paa.ge",
+  "syncRedirectDomain": "app.paa.ge",
+  "records": [
+    {
+      "groupId": "sendgrid",
+      "type": "CNAME",
+      "host": "em%mailid%",
+      "pointsTo": "%sgaccount%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sendgrid",
+      "type": "CNAME",
+      "host": "s1._domainkey",
+      "pointsTo": "s1.domainkey.%sgaccount%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sendgrid",
+      "type": "CNAME",
+      "host": "s2._domainkey",
+      "pointsTo": "s2.domainkey.%sgaccount%.sendgrid.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

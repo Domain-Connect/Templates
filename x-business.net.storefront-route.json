@@ -1,0 +1,31 @@
+{
+  "providerId": "x-business.net",
+  "providerName": "X Business",
+  "serviceId": "storefront-route",
+  "serviceName": "X Business storefront domain (route)",
+  "version": 1,
+  "logoUrl": "https://x-business.net/logo.png",
+  "description": "Points this host name at the X Business storefront (hosted on Railway) and adds Railway's domain ownership record.",
+  "variableDescription": "target: the first label of the Railway CNAME target (<target>.up.railway.app); rverify: the Railway domain verification token.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "x-business.net",
+  "syncRedirectDomain": "x-business.net",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.up.railway.app",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_railway-verify",
+      "data": "railway-verify=%rverify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "railway-verify="
+    }
+  ]
+}

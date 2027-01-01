@@ -1,0 +1,28 @@
+{
+  "providerId": "onfera.com",
+  "providerName": "Onfera",
+  "serviceId": "website",
+  "serviceName": "Lobby website",
+  "logoUrl": "https://files.monar.app/api/storage/973e1e4d-188c-4d9e-9558-2ac4bcffa53b",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "onfera.com",
+  "syncRedirectDomain": "app.officesuite.cc, app.onfera.com, app-staging.onfera.com",
+  "description": "Points a dental practice's domain at the website it builds in Onfera's Lobby: the bare domain and www.",
+  "variableDescription": "ip1 is the website's IPv4 address for the bare domain; wwwTarget is the host name www points to. Both come from the website's hosting answer.",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip1%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%wwwTarget%",
+      "ttl": 600
+    }
+  ]
+}

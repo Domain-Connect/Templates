@@ -1,0 +1,32 @@
+{
+  "providerId": "leanlift.ai",
+  "providerName": "LeanLift",
+  "serviceId": "blog-apex",
+  "serviceName": "LeanLift blog",
+  "version": 1,
+  "logoUrl": "https://www.leanlift.ai/email/logo.png",
+  "description": "Points an apex domain at the LeanLift public blog on Vercel.",
+  "variableDescription": "%txtValue%: the Vercel domain verification token, without the vc-domain-verify= prefix",
+  "syncBlock": false,
+  "syncPubKeyDomain": "leanlift.ai",
+  "syncRedirectDomain": "hq.leanlift.ai,hq-staging.leanlift.ai",
+  "records": [
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 86400,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "vc-domain-verify=%txtValue%",
+      "ttl": 86400,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "vc-domain-verify="
+    }
+  ]
+}

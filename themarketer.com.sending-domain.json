@@ -1,0 +1,51 @@
+{
+  "providerId": "themarketer.com",
+  "providerName": "theMarketer",
+  "serviceId": "sending-domain",
+  "serviceName": "theMarketer Sending Domain",
+  "syncPubKeyDomain": "themarketer.com",
+  "syncRedirectDomain": "app.themarketer.com",
+  "variableDescription": "id: the identifier of the sending domain in theMarketer",
+  "version": 1,
+  "description": "Places the CNAME records for DKIM, MAIL FROM and click tracking, and a DMARC record, to authenticate email sent by theMarketer.com on behalf of the user",
+  "logoUrl": "https://app.themarketer.com/logo-partial.svg",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "nwl",
+      "pointsTo": "%id%.nwl.themktr.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "mk1._domainkey",
+      "pointsTo": "%id%.k1.dkim.themktr.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "mk2._domainkey",
+      "pointsTo": "%id%.k2.dkim.themktr.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "mktr",
+      "pointsTo": "%id%.mkt.themktr.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; adkim=r; aspf=r;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

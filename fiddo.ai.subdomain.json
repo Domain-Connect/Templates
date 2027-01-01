@@ -1,0 +1,19 @@
+{
+  "providerId": "fiddo.ai",
+  "providerName": "Fiddo",
+  "serviceId": "subdomain",
+  "serviceName": "Fiddo website on a subdomain",
+  "version": 1,
+  "description": "Points a subdomain at a website made with Fiddo, hosted on Vercel.",
+  "syncPubKeyDomain": "fiddo.ai",
+  "syncRedirectDomain": "fiddo.ai,fiddo.vercel.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 600
+    }
+  ]
+}

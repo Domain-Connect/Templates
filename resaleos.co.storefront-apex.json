@@ -1,0 +1,28 @@
+{
+  "providerId": "resaleos.co",
+  "providerName": "ResaleOS",
+  "serviceId": "storefront-apex",
+  "serviceName": "ResaleOS Storefront (root domain)",
+  "version": 1,
+  "logoUrl": "https://www.resaleos.co/logo/logo.png",
+  "description": "Points a root domain (e.g. yourbrand.com) and its www host at the customer's ResaleOS storefront, with automatic HTTPS.",
+  "variableDescription": "ip: the ResaleOS edge address for the root domain; cnametarget: the ResaleOS edge hostname the www host is pointed at. Both are supplied by ResaleOS at apply time.",
+  "syncPubKeyDomain": "resaleos.co",
+  "syncRedirectDomain": "resaleos.co,www.resaleos.co",
+  "syncBlock": false,
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%cnametarget%",
+      "ttl": 600
+    }
+  ]
+}

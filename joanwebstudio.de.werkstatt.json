@@ -1,0 +1,29 @@
+{
+  "providerId": "joanwebstudio.de",
+  "providerName": "Joan Webstudio",
+  "serviceId": "werkstatt",
+  "serviceName": "Joan Werkstatt",
+  "version": 1,
+  "description": "Verify and connect an unused website hostname to Joan Werkstatt.",
+  "variableDescription": "token is the ownership challenge for this website request.",
+  "logoUrl": "https://joanwebstudio.de/favicon.svg",
+  "hostRequired": true,
+  "syncPubKeyDomain": "domainconnect-keys.joanwebstudio.de",
+  "syncRedirectDomain": "joanwebstudio.de",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_joan-werkstatt",
+      "data": "joan-werkstatt=%token%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "joan-werkstatt=",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "joan-werkstatt-sites.pages.dev",
+      "ttl": 3600
+    }
+  ]
+}

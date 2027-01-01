@@ -1,0 +1,21 @@
+{
+  "providerId": "settlewatch.com",
+  "providerName": "Settle Watch",
+  "serviceId": "payoutproof-network",
+  "serviceName": "x402 payout proof for one network",
+  "version": 1,
+  "logoUrl": "https://settlewatch.com/seal.svg",
+  "description": "Publishes the wallet address this domain is paid at on one network (for example Solana mainnet) for x402 agent payments, so AI agents can check it before they pay (x402-foundation/x402#4524).",
+  "variableDescription": "address: the payout wallet address; network: the CAIP-2 network it applies to, such as solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+  "syncBlock": false,
+  "syncPubKeyDomain": "settlewatch.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_x402-payto",
+      "data": "v=x402payto1; a=%address%; c=%network%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

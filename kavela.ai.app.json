@@ -1,0 +1,20 @@
+{
+  "providerId": "kavela.ai",
+  "providerName": "Kavela",
+  "serviceId": "app",
+  "serviceName": "Custom Domain",
+  "version": 1,
+  "logoUrl": "https://kavela.ai/icon.png",
+  "description": "Connects a subdomain to a Kavela app with a single CNAME record pointing to domains.kavela.app.",
+  "syncPubKeyDomain": "kavela.ai",
+  "syncRedirectDomain": "kavela.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.kavela.app",
+      "ttl": 3600
+    }
+  ]
+}

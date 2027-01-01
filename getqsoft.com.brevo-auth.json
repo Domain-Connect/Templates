@@ -1,0 +1,32 @@
+{
+    "providerId": "getqsoft.com",
+    "providerName": "qSoft",
+    "serviceId": "brevo-auth",
+    "serviceName": "qMail sending authentication (Brevo)",
+    "version": 1,
+    "logoUrl": "https://qmail.getqsoft.com/brand/qmail-logo.svg",
+    "description": "Publishes the Brevo domain verification code and the two Brevo DKIM selectors for the domain.",
+    "variableDescription": "%brevocode%: Brevo verification code (32 hex characters); %brevodkim%: Brevo DKIM label for the domain",
+    "syncPubKeyDomain": "domainconnect.getqsoft.com",
+    "syncRedirectDomain": "qmail.getqsoft.com",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "@",
+            "data": "brevo-code:%brevocode%",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "brevo1._domainkey",
+            "pointsTo": "b1.%brevodkim%.dkim.brevo.com",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "brevo2._domainkey",
+            "pointsTo": "b2.%brevodkim%.dkim.brevo.com",
+            "ttl": 3600
+        }
+    ]
+}

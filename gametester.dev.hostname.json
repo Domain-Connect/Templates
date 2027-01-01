@@ -1,0 +1,30 @@
+{
+  "providerId": "gametester.dev",
+  "providerName": "Game Tester",
+  "serviceId": "hostname",
+  "serviceName": "Game Tester hostname",
+  "version": 1,
+  "logoUrl": "https://dev.gametester.dev/favicon.svg",
+  "description": "Points a hostname you own, such as play.example.com, at Game Tester and publishes the Cloudflare certificate validation TXT record for that hostname.",
+  "variableDescription": "%target%: the Game Tester app label this hostname should CNAME to, either app or app-dev. %token%: the Cloudflare ACME TXT value for _acme-challenge on this hostname. The subdomain is supplied through the standard Domain Connect host parameter.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.gametester.dev",
+  "syncRedirectDomain": "app.gametester.dev,app-dev.gametester.dev",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%.gametester.dev",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%token%",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

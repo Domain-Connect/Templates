@@ -1,0 +1,16 @@
+{
+  "providerId": "btfs.sh",
+  "providerName": "btfs.sh",
+  "serviceId": "apex",
+  "serviceName": "Custom root domain (A record only)",
+  "version": 1,
+  "logoUrl": "https://btfs.sh/logo.svg",
+  "description": "Points a domain at the IP address given by the hosting service of the app that sent you here.",
+  "variableDescription": "ip: IPv4 address the domain should point to",
+  "sharedProviderName": true,
+  "shared": true,
+  "syncPubKeyDomain": "btfs.sh",
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 }
+  ]
+}

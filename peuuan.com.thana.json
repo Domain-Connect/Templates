@@ -1,0 +1,22 @@
+{
+  "providerId": "peuuan.com",
+  "providerName": "Peuuan",
+  "serviceId": "thana",
+  "serviceName": "Thana domain verification",
+  "version": 1,
+  "logoUrl": "https://peuuan.com/peuuan.svg",
+  "description": "Verify control of a domain or subdomain for a Peuuan profile by adding a single TXT record at _thana.",
+  "variableDescription": "%challenge% is the verification UUID issued by Thana for the saved domain.",
+  "syncPubKeyDomain": "domainconnect.peuuan.com",
+  "syncRedirectDomain": "peuuan.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_thana",
+      "data": "thana=%challenge%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    }
+  ]
+}

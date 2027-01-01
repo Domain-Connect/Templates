@@ -1,0 +1,18 @@
+{
+  "providerId": "stackfloss.com",
+  "providerName": "StackFloss",
+  "serviceId": "patient-email",
+  "serviceName": "Patient email",
+  "version": 1,
+  "logoUrl": "https://app.stackfloss.com/static/img/logo_no_text.svg",
+  "description": "Lets a dental practice send email to its patients from its own domain through StackFloss. Adds the three DKIM records that verify the domain with the email service (Amazon SES).",
+  "variableDescription": "dkim1, dkim2, dkim3: the three DKIM tokens Amazon SES gives for the domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "stackfloss.com",
+  "syncRedirectDomain": "stackfloss.com,stackfloss-staging.com",
+  "records": [
+    { "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+    { "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 }
+  ]
+}

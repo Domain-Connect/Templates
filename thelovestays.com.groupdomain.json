@@ -1,0 +1,21 @@
+{
+  "providerId": "thelovestays.com",
+  "providerName": "The Love Stays",
+  "serviceId": "groupdomain",
+  "serviceName": "Group remembrance site",
+  "version": 1,
+  "logoUrl": "https://thelovestays.com/brand/icon-192.png",
+  "description": "Points a group's own domain (for example www.class74memorial.org) to its remembrance page on The Love Stays.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "thelovestays.com",
+  "syncRedirectDomain": "thelovestays.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.thelovestays.com",
+      "ttl": 3600
+    }
+  ]
+}

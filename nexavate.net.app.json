@@ -1,0 +1,30 @@
+{
+  "providerId": "nexavate.net",
+  "providerName": "Nexavate",
+  "serviceId": "app",
+  "serviceName": "Nexavate app on your domain",
+  "version": 1,
+  "logoUrl": "https://nexavate-brand.pages.dev/domainconnect-logo.svg",
+  "description": "Points one host of the member's zone (apex, www or a subdomain, given by the host parameter) at the Nexavate router by A record and proves ownership with a per-claim TXT token. TLS by Let's Encrypt on our side (HTTP-01).",
+  "variableDescription": "ip: the IPv4 address of the Nexavate router of the environment (full value prescribed by Nexavate; every apply request is signed, so it cannot be changed). token: the claim's verification token, 32 characters [A-Za-z0-9_-].",
+  "syncPubKeyDomain": "domainconnect.nexavate.net",
+  "syncRedirectDomain": "nexavate.net,stage2.nexavate.net",
+  "records": [
+    {
+      "groupId": "route",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 300
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_nexavate-verification",
+      "data": "nexavate-domain-verification=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "nexavate-domain-verification="
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "providerId": "caeruz.com",
+  "providerName": "Caeruz",
+  "serviceId": "website",
+  "serviceName": "Caeruz dealer website",
+  "version": 1,
+  "logoUrl": "https://caeruz.com/icons/icon-512.png",
+  "description": "Points a dealership's own domain at its Caeruz website: www to the site, the bare domain to the site (redirects to www), and a TXT record that proves the domain belongs to that dealership.",
+  "variableDescription": "proof: the dealership's ownership code, 32 hex characters (the record reads caeruz-verify=<proof>)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "caeruz.com",
+  "syncRedirectDomain": "caeruz.com,app.caeruz.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_caeruz",
+      "data": "caeruz-verify=%proof%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

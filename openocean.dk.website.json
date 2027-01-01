@@ -1,0 +1,53 @@
+{
+    "providerId": "openocean.dk",
+    "providerName": "OpenOcean",
+    "serviceId": "website",
+    "serviceName": "Website hosted by OpenOcean",
+    "version": 1,
+    "logoUrl": "https://openocean.dk/icon.svg",
+    "description": "Points the domain to a website hosted by OpenOcean (DanskHjemmeside). Only website records are changed; mail records are left untouched.",
+    "variableDescription": "%ip1%, %ip2%: IPv4 addresses of the website host for the domain itself; %wwwtarget%: host name that www points to; %sitesverification%: custom domain verification token issued by the website host; %cfhostnameid%: custom hostname id issued by the website host's edge network",
+    "syncBlock": false,
+    "syncPubKeyDomain": "openocean.dk",
+    "syncRedirectDomain": "platform.openocean.dk",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "a1",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip1%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "a2",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip2%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%wwwtarget%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sites",
+            "type": "TXT",
+            "host": "_openai-site-verification",
+            "data": "openai-site-verification=%sitesverification%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "cfhostname",
+            "type": "TXT",
+            "host": "_cf-custom-hostname",
+            "data": "%cfhostnameid%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

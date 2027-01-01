@@ -1,0 +1,28 @@
+{
+  "providerId": "aedifiq.com",
+  "providerName": "Aedifiq",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://aedifiq.com/favicon.svg",
+  "description": "Points a host name (such as www) at a website published with Aedifiq, and proves who owns the domain",
+  "variableDescription": "%token%: random value that proves the domain belongs to this Aedifiq site",
+  "syncPubKeyDomain": "domainconnect.aedifiq.com",
+  "syncRedirectDomain": "aedifiq.com,api.aedifiq.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.aedifiq.dev",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_aedifiq-verify",
+      "data": "aedifiq-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

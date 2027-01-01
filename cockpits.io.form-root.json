@@ -1,0 +1,30 @@
+{
+  "providerId": "cockpits.io",
+  "providerName": "Cockpit",
+  "serviceId": "form-root",
+  "serviceName": "Cockpit Form Storefront (Root Domain)",
+  "version": 1,
+  "logoUrl": "https://dashboard.cockpits.io/logo.png",
+  "description": "Connects your apex domain to Cockpit Form storefront with A record routing and TXT ownership verification.",
+  "variableDescription": "verify_key is the Cockpit domain ownership verification UUID issued for this storefront.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.cockpits.io",
+  "syncRedirectDomain": "cockpits.io",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "167.233.159.229",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cockpit",
+      "data": "cockpit_verification_key=%verify_key%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "cockpit_verification_key="
+    }
+  ]
+}

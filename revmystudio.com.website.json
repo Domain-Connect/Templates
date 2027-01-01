@@ -1,0 +1,45 @@
+{
+    "providerId": "revmystudio.com",
+    "providerName": "RevMyStudio",
+    "serviceId": "website",
+    "serviceName": "Studio Website",
+    "version": 1,
+    "logoUrl": "https://revmystudio.com/brand/revmystudio-stacked.svg",
+    "description": "Points your domain at your studio's website on RevMyStudio.",
+    "variableDescription": "%verifycode%: the code that proves the domain is yours (32 characters, made by RevMyStudio for this one setup); %ip1% and %ip2%: the addresses of RevMyStudio's web servers",
+    "syncPubKeyDomain": "revmystudio.com",
+    "syncRedirectDomain": "revmystudio.com",
+    "records": [
+        {
+            "type": "TXT",
+            "groupId": "ownership",
+            "essential": "OnApply",
+            "host": "_revmystudio-verify",
+            "data": "rms-verify-%verifycode%",
+            "ttl": 600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "A",
+            "groupId": "address1",
+            "host": "@",
+            "pointsTo": "%ip1%",
+            "ttl": 600
+        },
+        {
+            "type": "A",
+            "groupId": "address2",
+            "host": "@",
+            "pointsTo": "%ip2%",
+            "ttl": 600
+        },
+        {
+            "type": "CNAME",
+            "groupId": "www",
+            "essential": "OnApply",
+            "host": "www",
+            "pointsTo": "@",
+            "ttl": 600
+        }
+    ]
+}

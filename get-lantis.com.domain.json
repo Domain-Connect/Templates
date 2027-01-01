@@ -1,0 +1,23 @@
+{
+  "providerId": "get-lantis.com",
+  "providerName": "Lantis",
+  "serviceId": "domain",
+  "serviceName": "Lantis website translation",
+  "version": 1,
+  "logoUrl": "https://get-lantis.com/icon",
+  "description": "Points a subdomain of your website (www or a language subdomain such as en) to Lantis, which serves the translated versions of your site.",
+  "variableDescription": "proxy: the Lantis proxy zone that serves the site (proxy, proxy2, proxy3...), always under get-lantis.com",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "get-lantis.com",
+  "syncRedirectDomain": "app.get-lantis.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%proxy%.get-lantis.com",
+      "ttl": 3600
+    }
+  ]
+}

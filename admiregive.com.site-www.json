@@ -1,0 +1,25 @@
+{
+  "providerId": "admiregive.com",
+  "providerName": "Admire",
+  "serviceId": "site-www",
+  "serviceName": "Admire site at www",
+  "description": "Shows your organization's Admire site at www and forwards your bare domain to it",
+  "version": 1,
+  "logoUrl": "https://admiregive.com/domain-connect-logo.svg",
+  "syncPubKeyDomain": "admiregive.com",
+  "syncRedirectDomain": "admiregive.com",
+  "variableDescription": "target: Admire's connection hostname for sites, such as customers.admiregive.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%target%",
+      "ttl": 3600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

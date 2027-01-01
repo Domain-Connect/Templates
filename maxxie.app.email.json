@@ -1,0 +1,47 @@
+{
+  "providerId": "maxxie.app",
+  "providerName": "Maxxie",
+  "serviceId": "email",
+  "serviceName": "Maxxie email sending",
+  "version": 3,
+  "logoUrl": "https://www.maxxie.app/maxxie-logo.svg",
+  "description": "Lets Maxxie send your business's marketing emails from your own domain, with link tracking. Adds a DKIM key, bounce-handling records on a 'send' subdomain, a return-path CNAME on 'rsend' and a link-tracking CNAME on 'links'. Your website and existing email are not changed.",
+  "variableDescription": "dkimkey: the DKIM public key for your domain (without the p= prefix); rsend: the return-path target host; tracking: the link-tracking target host",
+  "syncBlock": false,
+  "syncPubKeyDomain": "maxxie.app",
+  "syncRedirectDomain": "www.maxxie.app",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.us-east-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "%rsend%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "links",
+      "pointsTo": "%tracking%",
+      "ttl": 3600
+    }
+  ]
+}

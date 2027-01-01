@@ -1,0 +1,19 @@
+{
+    "providerId": "dynamicad.ai",
+    "providerName": "Dynamic Ad",
+    "serviceId": "landingpages",
+    "serviceName": "Landing pages",
+    "version": 1,
+    "description": "Connects your web address to your Dynamic Ad landing pages.",
+    "syncPubKeyDomain": "dynamicad.ai",
+    "syncRedirectDomain": "app.dynamicad.ai",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "2ea08f2ec73676af.vercel-dns-017.com",
+            "ttl": 600
+        }
+    ]
+}

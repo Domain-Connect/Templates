@@ -1,0 +1,23 @@
+{
+  "providerId": "runmail.pro",
+  "providerName": "RunMail Pro",
+  "serviceId": "receive",
+  "serviceName": "Inbound email",
+  "version": 1,
+  "logoUrl": "https://app.runmail.pro/branding/logo.svg",
+  "description": "Receive email for a domain with RunMail Pro: add the MX record for the inbound subdomain. Recommended for subdomains so your existing mailboxes are not affected.",
+  "variableDescription": "",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.runmail.pro",
+  "syncRedirectDomain": "app.runmail.pro",
+  "records": [
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "inbound",
+      "pointsTo": "send.runmail.pro",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

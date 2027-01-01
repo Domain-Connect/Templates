@@ -1,0 +1,20 @@
+{
+  "providerId": "verlu.dev",
+  "providerName": "Verlu",
+  "serviceId": "domain-verification",
+  "serviceName": "Verlu domain verification",
+  "version": 1,
+  "description": "Add a single TXT record to confirm control of the selected hostname in Verlu.",
+  "variableDescription": "verification is the unique identifier for the current Verlu verification attempt, without the verlu= prefix.",
+  "logoUrl": "https://verlu.dev/Verlu.svg",
+  "syncPubKeyDomain": "domainconnect.verlu.dev",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_verlu",
+      "data": "verlu=%verification%",
+      "ttl": 300
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "providerId": "craftersuite.com",
+  "providerName": "CrafterSuite",
+  "serviceId": "mail-resend",
+  "serviceName": "CrafterSuite shop email",
+  "version": 1,
+  "logoUrl": "https://craftersuite.com/favicon.svg",
+  "description": "Lets a maker's CrafterSuite shop send order emails from their own domain (such as mail.yourshop.co.uk), through Resend.",
+  "variableDescription": "dkim: the DKIM public key Resend makes for the sending domain (p=...). mx: Resend's bounce server for the domain's region (feedback-smtp.<region>.amazonses.com). The host is the sending part of the domain, such as mail.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "craftersuite.com",
+  "syncRedirectDomain": "app.craftersuite.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "%dkim%",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "%mx%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}

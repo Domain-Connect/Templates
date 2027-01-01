@@ -1,0 +1,118 @@
+{
+    "providerId": "seqra.app",
+    "providerName": "Seqra",
+    "serviceId": "caa",
+    "serviceName": "Certificate authorities (CAA)",
+    "version": 1,
+    "logoUrl": "https://seqra.app/favicon.svg",
+    "description": "Publishes CAA records for a domain that has none yet: one issue record for each certificate authority that issued the domain's current certificates, so only they may issue new ones, and an iodef record that sends violation reports to the security mailbox at the domain itself. Seqra offers it only when the scan and a fresh lookup right before the redirect find no CAA record.",
+    "variableDescription": "No variables. Each group allows one certificate authority (letsencrypt: letsencrypt.org, pkigoog: pki.goog, sectigo: sectigo.com, digicert: digicert.com, amazon: amazon.com, globalsign: globalsign.com, godaddy: godaddy.com, buypass: buypass.com, entrust: entrust.net, sslcom: ssl.com, microsoft: microsoft.com, certum: certum.pl); group iodef adds 0 iodef \"mailto:security@<domain>\". Seqra always applies iodef and at least one authority group.",
+    "syncPubKeyDomain": "seqra.app",
+    "syncRedirectDomain": "dash.seqra.app,dev-dash.seqra.app",
+    "records": [
+        {
+            "groupId": "letsencrypt",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"letsencrypt.org\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "pkigoog",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"pki.goog\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "sectigo",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"sectigo.com\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "digicert",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"digicert.com\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "amazon",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"amazon.com\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "globalsign",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"globalsign.com\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "godaddy",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"godaddy.com\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "buypass",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"buypass.com\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "entrust",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"entrust.net\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "sslcom",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"ssl.com\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "microsoft",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"microsoft.com\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "certum",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 issue \"certum.pl\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "iodef",
+            "type": "CAA",
+            "host": "@",
+            "data": "0 iodef \"mailto:security@%domain%\"",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}

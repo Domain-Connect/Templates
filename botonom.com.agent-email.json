@@ -1,0 +1,55 @@
+{
+  "providerId": "botonom.com",
+  "providerName": "Botonom",
+  "serviceId": "agent-email",
+  "serviceName": "Botonom agent email address",
+  "version": 1,
+  "logoUrl": "https://botonom.com/logo.png",
+  "description": "Lets a Botonom AI agent send and receive email on a subdomain of the customer's domain: DKIM signing keys, an inbound MX, SPF and a DMARC policy",
+  "variableDescription": "dkim1, dkim2 and dkim3 are the three DKIM selectors Amazon SES issues for the domain, shown in the Botonom email settings",
+  "syncBlock": false,
+  "syncPubKeyDomain": "botonom.com",
+  "syncRedirectDomain": "botonom.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.eu-central-1.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@%fqdn%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

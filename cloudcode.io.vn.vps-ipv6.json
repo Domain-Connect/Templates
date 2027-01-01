@@ -1,0 +1,22 @@
+{
+  "providerId": "cloudcode.io.vn",
+  "providerName": "Cloudcode VPS",
+  "serviceId": "vps-ipv6",
+  "serviceName": "Cloudcode VPS IPv6 Domain",
+  "version": 1,
+  "logoUrl": "https://clooud.codes/logo.png",
+  "description": "Points your domain or subdomain directly to your Cloudcode VPS dedicated public IPv6 address.",
+  "variableDescription": "ipv6: the dedicated public IPv6 address assigned to your Cloudcode VPS.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cloudcode.io.vn",
+  "syncRedirectDomain": "clooud.codes,my.cloudcode.io.vn",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "%ipv6%",
+      "ttl": 300
+    }
+  ]
+}

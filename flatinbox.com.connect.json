@@ -1,0 +1,45 @@
+{
+  "providerId": "flatinbox.com",
+  "providerName": "FlatInbox",
+  "serviceId": "connect",
+  "serviceName": "Connect your domain",
+  "version": 1,
+  "logoUrl": "https://flatinbox.com/icon.svg",
+  "description": "Connects a domain to FlatInbox so its owner can send email from it: two DKIM CNAMEs (the key in use and a spare for rotation) pointing at the domain's own names under dkim.flatinbox.net, and a CNAME for the bounce (MAIL FROM) address. Group dkim holds the DKIM records, group bounce the bounce address, and group dmarc a monitoring-only DMARC record that FlatInbox asks for only when the domain has none. For a subdomain (mail.example.com) the template is applied with host=mail.",
+  "variableDescription": "%dkimkey%: 12 lowercase letters and digits that FlatInbox gives each domain it connects; the domain's DKIM public keys are published at fi1.<dkimkey>.dkim.flatinbox.net and fi2.<dkimkey>.dkim.flatinbox.net.",
+  "syncPubKeyDomain": "domainconnect.flatinbox.com",
+  "syncRedirectDomain": "flatinbox.com",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "fi1._domainkey",
+      "pointsTo": "fi1.%dkimkey%.dkim.flatinbox.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "fi2._domainkey",
+      "pointsTo": "fi2.%dkimkey%.dkim.flatinbox.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "bounce",
+      "type": "CNAME",
+      "host": "bounce",
+      "pointsTo": "mail-from.flatinbox.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+    "providerId": "hidemail.app",
+    "providerName": "HideMail",
+    "serviceId": "custom-domain-replies",
+    "serviceName": "HideMail Replies from Custom Domain",
+    "version": 1,
+    "logoUrl": "https://hidemail.app/favicon.svg",
+    "description": "Reply from email aliases on your own domain with HideMail: a DKIM TXT record that lets HideMail sign the replies for the domain.",
+    "variableDescription": "dkimSelector: the DKIM selector HideMail made for the domain; dkimKey: the domain's public DKIM key",
+    "syncBlock": false,
+    "hostRequired": false,
+    "syncPubKeyDomain": "domainconnect.hidemail.app",
+    "syncRedirectDomain": "hidemail.app",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "%dkimSelector%._domainkey",
+            "data": "v=DKIM1; t=s; h=sha256; p=%dkimKey%;",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}

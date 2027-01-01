@@ -1,0 +1,55 @@
+{
+    "providerId": "postmarrow.com",
+    "providerName": "Postmarrow",
+    "serviceId": "email",
+    "serviceName": "Postmarrow Email",
+    "version": 1,
+    "logoUrl": "https://postmarrow.com/favicon.svg",
+    "description": "Sends and receives the email of this domain with Postmarrow.",
+    "variableDescription": "token is a random value that shows who owns the domain. dkim is the public key that the domain's mail is signed with.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "postmarrow.com",
+    "syncRedirectDomain": "app.postmarrow.com",
+    "records": [
+        {
+            "groupId": "mail",
+            "type": "TXT",
+            "host": "@",
+            "data": "postmarrow-verification=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "postmarrow-verification="
+        },
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx1.postmarrow.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:postmarrow.com"
+        },
+        {
+            "groupId": "mail",
+            "type": "TXT",
+            "host": "ms1._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkim%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none; rua=mailto:dmarc@postmarrow.com",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All",
+            "essential": "OnApply"
+        }
+    ]
+}

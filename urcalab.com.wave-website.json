@@ -1,0 +1,25 @@
+{
+  "providerId": "urcalab.com",
+  "providerName": "Urcalab",
+  "serviceId": "wave-website",
+  "serviceName": "Wave Website",
+  "version": 1,
+  "logoUrl": "https://urcalab-com.pages.dev/urcalab/favicon.ico",
+  "description": "Points www to your Wave frontend and forwards the apex domain to www without touching email (MX) records or your permanent subdomain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "urcalab.com",
+  "syncRedirectDomain": "urcalab.com,urcafit.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.urcalab.com",
+      "ttl": 300
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

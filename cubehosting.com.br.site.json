@@ -1,0 +1,32 @@
+{
+  "providerId": "cubehosting.com.br",
+  "providerName": "Cube Hosting",
+  "serviceId": "site",
+  "serviceName": "Site",
+  "version": 1,
+  "logoUrl": "https://cubehosting.com.br/marca/logo.svg",
+  "description": "Points a subdomain of the customer (such as www or app) to a website hosted on Cube Hosting: a CNAME to the Cube edge and a TXT record that proves ownership.",
+  "variableDescription": "%token%: the ownership token that Cube Hosting shows for this domain (32 hexadecimal characters).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.cubehosting.com.br",
+  "syncRedirectDomain": "app.cubehosting.com.br",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.cubehost.dev",
+      "ttl": 3600
+    },
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_cube-verify",
+      "data": "cube-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "cube-verify="
+    }
+  ]
+}

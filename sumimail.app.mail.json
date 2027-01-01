@@ -1,0 +1,69 @@
+{
+  "providerId": "sumimail.app",
+  "providerName": "Sumi",
+  "serviceId": "mail",
+  "serviceName": "Mail at your own domain",
+  "version": 1,
+  "logoUrl": "https://sumimail.app/logo.svg",
+  "description": "Lets a domain send and receive its mail with Sumi: proof of ownership, DKIM, the bounce subdomain, SPF, DMARC and, only when the owner decides to move their mail, the MX record.",
+  "variableDescription": "token: what proves that the domain is its owner's; id: the domain's identifier at Sumi (32 hexadecimal digits), part of the names its DKIM and bounce records point to",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.sumimail.app",
+  "syncRedirectDomain": "sumimail.app",
+  "records": [
+    {
+      "groupId": "setup",
+      "type": "TXT",
+      "host": "_sumi",
+      "data": "sumi-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sumi-verification="
+    },
+    {
+      "groupId": "setup",
+      "type": "CNAME",
+      "host": "mr1._domainkey",
+      "pointsTo": "%id%.mr1.send.sumimail.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "setup",
+      "type": "CNAME",
+      "host": "mr2._domainkey",
+      "pointsTo": "%id%.mr2.send.sumimail.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "setup",
+      "type": "CNAME",
+      "host": "bounce",
+      "pointsTo": "%id%.bounce.send.sumimail.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "setup",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.send.sumimail.app"
+    },
+    {
+      "groupId": "policy",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine; adkim=r; aspf=r",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx1.sumimail.app",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

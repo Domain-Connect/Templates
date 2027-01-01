@@ -1,0 +1,52 @@
+{
+  "providerId": "trulay.co",
+  "providerName": "Trulay Communications",
+  "serviceId": "email-sending",
+  "serviceName": "Email Sending",
+  "version": 1,
+  "syncBlock": false,
+  "syncPubKeyDomain": "trulay.co",
+  "syncRedirectDomain": "api.trulay.co",
+  "hostRequired": false,
+  "description": "Verify a sending domain and configure DKIM, SPF, and the return path for Trulay Email without changing MX or DMARC.",
+  "logoUrl": "https://trulay.co/favicon.svg",
+  "records": [
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_trulay-verify",
+      "data": "trulay-verification=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "trulay-verification="
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkimPrefix%._domainkey",
+      "pointsTo": "%dkimTarget%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkim",
+      "type": "CNAME",
+      "host": "%dkim2Prefix%._domainkey",
+      "pointsTo": "%dkim2Target%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "outbound",
+      "type": "CNAME",
+      "host": "bounce",
+      "pointsTo": "%rpTarget%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "outbound",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:%spfInclude%"
+    }
+  ],
+  "variableDescription": "%verifyToken%: ownership token; %dkimPrefix%, %dkim2Prefix%: DKIM selectors; %dkimTarget%, %dkim2Target%: DKIM targets; %rpTarget%: return-path target; %spfInclude%: SPF include domain."
+}

@@ -1,0 +1,31 @@
+{
+    "providerId": "masterdaweb.com",
+    "providerName": "Master da Web",
+    "serviceId": "mailboxes",
+    "serviceName": "Mailboxes",
+    "version": 1,
+    "logoUrl": "https://masterdaweb.com/logo-full.png",
+    "description": "Lets the mailboxes of the domain send as it: DKIM signing keys and SPF. Where its mail arrives does not change.",
+    "variableDescription": "dkim1, dkim2: the selector and the key id of the DKIM keys made for this domain, inside our own DKIM zone.",
+    "syncPubKeyDomain": "domainconnect.masterdaweb.com",
+    "syncRedirectDomain": "panelv2.masterdaweb.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "mwc1._domainkey",
+            "pointsTo": "%dkim1%.dkim.masterdaweb.info",
+            "ttl": 3600
+        },
+        {
+            "type": "CNAME",
+            "host": "mwc2._domainkey",
+            "pointsTo": "%dkim2%.dkim.masterdaweb.info",
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:rp.masterdaweb.info"
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+  "providerId": "freelifeportal.com",
+  "providerName": "Free Life Collective",
+  "serviceId": "site-sub",
+  "serviceName": "Free Life Portal website (subdomain)",
+  "version": 1,
+  "logoUrl": "https://www.freelifeportal.com/icon.png",
+  "description": "Points a subdomain of your own domain at your Free Life Portal landing page, forms, funnels and courses.",
+  "syncPubKeyDomain": "freelifeportal.com",
+  "syncRedirectDomain": "www.freelifeportal.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "cname.vercel-dns.com", "ttl": 3600 }
+  ]
+}

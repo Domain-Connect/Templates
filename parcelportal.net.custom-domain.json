@@ -1,0 +1,33 @@
+{
+  "providerId": "parcelportal.net",
+  "providerName": "ParcelPortal",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom Courier Portal Subdomain",
+  "version": 1,
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "parcelportal.net",
+  "syncRedirectDomain": "parcelportal.net",
+  "logoUrl": "https://parcelportal.net/images/parcelportal-logo.jpeg",
+  "description": "Connect a subdomain (such as portal.example.com or track.example.com) to your ParcelPortal courier portal without changing your root website.",
+  "variableDescription": "verificationToken: unique domain verification token issued by ParcelPortal (without the parcelportal-verify= prefix)",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "routing",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.parcelportal.net",
+      "ttl": 300
+    },
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_parcelportal-verify",
+      "data": "parcelportal-verify=%verificationToken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "parcelportal-verify=",
+      "ttl": 300
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "providerId": "recado.email",
+  "providerName": "Recado",
+  "serviceId": "mail",
+  "serviceName": "Recado email",
+  "version": 1,
+  "logoUrl": "https://recado.email/icon.svg",
+  "description": "Email on your own domain with Recado. Proves the domain is yours, brings its email to Recado, lets Recado send and sign email as it, asks other servers to reach it only over TLS, and lets phones and mail apps find their settings by themselves. Each group is one record, so only the ones your DNS is missing are applied.",
+  "variableDescription": "token: the proof of the domain (letters and numbers); dkimhost1, dkimhost2: the selectors of its Ed25519 and RSA DKIM keys (letters, numbers and dashes); dkim1, dkim2: those public keys (base64); stsid: the MTA-STS policy id (letters and numbers); uaac: the digest of the mail apps' settings (base64)",
+  "syncPubKeyDomain": "recado.email",
+  "syncRedirectDomain": "my.recado.email",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "proof",
+      "type": "TXT",
+      "host": "_recado",
+      "data": "recado-verification=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "recado-verification="
+    },
+    {
+      "groupId": "mx",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx.recado.email",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx"
+    },
+    {
+      "groupId": "dkim1",
+      "type": "TXT",
+      "host": "%dkimhost1%._domainkey",
+      "data": "v=DKIM1; k=ed25519; h=sha256; p=%dkim1%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dkim2",
+      "type": "TXT",
+      "host": "%dkimhost2%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkim2%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=reject; rua=mailto:postmaster@%fqdn%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "mta-sts",
+      "type": "CNAME",
+      "host": "mta-sts",
+      "pointsTo": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "mta-sts-policy",
+      "type": "TXT",
+      "host": "_mta-sts",
+      "data": "v=STSv1; id=%stsid%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=STSv1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "tls-reports",
+      "type": "TXT",
+      "host": "_smtp._tls",
+      "data": "v=TLSRPTv1; rua=mailto:postmaster@%fqdn%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=TLSRPTv1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "autoconfig",
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "autodiscover",
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "ua-auto-config",
+      "type": "CNAME",
+      "host": "ua-auto-config",
+      "pointsTo": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "ua-auto-config-key",
+      "type": "TXT",
+      "host": "_ua-auto-config",
+      "data": "v=UAAC1; a=sha256; d=%uaac%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=UAAC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "imaps",
+      "type": "SRV",
+      "name": "@",
+      "service": "_imaps",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 993,
+      "target": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "submissions",
+      "type": "SRV",
+      "name": "@",
+      "service": "_submissions",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 465,
+      "target": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "jmap",
+      "type": "SRV",
+      "name": "@",
+      "service": "_jmap",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "target": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "caldavs",
+      "type": "SRV",
+      "name": "@",
+      "service": "_caldavs",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "target": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "carddavs",
+      "type": "SRV",
+      "name": "@",
+      "service": "_carddavs",
+      "protocol": "_tcp",
+      "priority": 0,
+      "weight": 1,
+      "port": 443,
+      "target": "mx.recado.email",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

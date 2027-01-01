@@ -1,0 +1,25 @@
+{
+  "providerId": "advancedmarketing.co",
+  "providerName": "Advanced Marketing",
+  "serviceId": "subdomain",
+  "serviceName": "Website subdomain",
+  "version": 1,
+  "logoUrl": "https://sites.advancedmarketing.co/brand/agency-mark.svg",
+  "syncPubKeyDomain": "advancedmarketing.co",
+  "syncRedirectDomain": "sites.advancedmarketing.co",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_am-verify",
+      "data": "am-%verification%",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%project%.netlify.app",
+      "ttl": 300
+    }
+  ],
+  "hostRequired": true
+}

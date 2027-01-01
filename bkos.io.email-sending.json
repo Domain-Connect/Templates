@@ -1,0 +1,60 @@
+{
+	"providerId": "bkos.io",
+	"providerName": "BKOS",
+	"serviceId": "email-sending",
+	"serviceName": "BKOS outgoing email",
+	"version": 1,
+	"syncBlock": false,
+	"syncPubKeyDomain": "domainconnect.bkos.io",
+	"syncRedirectDomain": "bkos.io,komunily.com",
+	"logoUrl": "https://www.thesuccessfulbookkeeper.com/hubfs/BKOS/tsb-bkos-lockup-light.svg",
+	"description": "Add outgoing email DNS records for BKOS via Mailtrap without changing inbound MX or overwriting an existing DMARC policy.",
+	"variableDescription": "%mtCode%: Mailtrap domain verification CNAME suffix after mt (e.g. 47 for mt47). %dkim1% and %dkim2%: Mailtrap DKIM selector prefixes before ._domainkey (e.g. rwmt1, rwmt2). %spfRules%: optional SPF mechanisms merged via SPFM. %dmarcParams%: DMARC policy parameters after v=DMARC1; when no DMARC policy exists. Only selected groups are applied.",
+	"records": [
+		{
+			"groupId": "verify",
+			"type": "CNAME",
+			"host": "mt%mtCode%",
+			"pointsTo": "smtp.mailtrap.live",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dkim1",
+			"type": "CNAME",
+			"host": "%dkim1%._domainkey",
+			"pointsTo": "%dkim1%.dkim.smtp.mailtrap.live",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dkim2",
+			"type": "CNAME",
+			"host": "%dkim2%._domainkey",
+			"pointsTo": "%dkim2%.dkim.smtp.mailtrap.live",
+			"ttl": 3600
+		},
+		{
+			"groupId": "link",
+			"type": "CNAME",
+			"host": "mt-link",
+			"pointsTo": "t.mailtrap.live",
+			"ttl": 3600
+		},
+		{
+			"groupId": "spf",
+			"type": "SPFM",
+			"host": "@",
+			"spfRules": "%spfRules%",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dmarc",
+			"type": "TXT",
+			"host": "_dmarc",
+			"data": "v=DMARC1; %dmarcParams%",
+			"ttl": 3600,
+			"essential": "OnApply",
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "v=DMARC1"
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+  "providerId": "cloudcode.io.vn",
+  "providerName": "Cloudcode VPS",
+  "serviceId": "vps-nat",
+  "serviceName": "Cloudcode NAT VPS Hostname",
+  "version": 1,
+  "logoUrl": "https://clooud.codes/logo.png",
+  "description": "Points your domain or subdomain to your Cloudcode NAT VPS gateway hostname for direct forwarded-port access.",
+  "variableDescription": "target: the public gateway hostname assigned to your Cloudcode NAT VPS.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cloudcode.io.vn",
+  "syncRedirectDomain": "clooud.codes,my.cloudcode.io.vn",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 300
+    }
+  ]
+}

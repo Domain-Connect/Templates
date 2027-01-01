@@ -1,0 +1,62 @@
+{
+  "providerId": "pm7.email",
+  "providerName": "pm7.email",
+  "serviceId": "mail",
+  "serviceName": "pm7.email mail hosting",
+  "version": 1,
+  "logoUrl": "https://pm7.email/pm7-mail-icon.png",
+  "description": "Sets up a domain to receive and send email through the pm7.email mail server: the ownership proof, both DKIM keys, SPF, DMARC and the MX record, each in its own group so pm7.email applies only what is missing.",
+  "variableDescription": "token: the ownership proof pm7.email issues for the domain. rsasel and edsel: the DKIM selectors of the domain's RSA and Ed25519 keys, for example v1-rsa-20261208. rsakey and edkey: those keys' base64 public keys.",
+  "syncPubKeyDomain": "pm7.email",
+  "syncRedirectDomain": "pm7.email",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_pm7-email-verify",
+      "data": "pm7-email-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "pm7-email-verify="
+    },
+    {
+      "groupId": "dkimrsa",
+      "type": "TXT",
+      "host": "%rsasel%._domainkey",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%rsakey%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dkimed",
+      "type": "TXT",
+      "host": "%edsel%._domainkey",
+      "data": "v=DKIM1; k=ed25519; h=sha256; p=%edkey%",
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "a:mail.pm7.email"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "mx",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.pm7.email",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

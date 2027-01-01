@@ -1,0 +1,33 @@
+{
+  "providerId": "repliqo.app",
+  "providerName": "Repliqo",
+  "serviceId": "inbox-domain-v2",
+  "serviceName": "Repliqo inbox domain",
+  "version": 1,
+  "logoUrl": "https://repliqo.app/repliqo.png",
+  "description": "Connects this domain to Repliqo shared inboxes: routes inbound mail to Repliqo's email provider (PostShiba), authorizes it to sign mail for the domain with DKIM, and sets the return path for bounces.",
+  "variableDescription": "%tenant%: label of the PostShiba sending tenant provisioned for this domain, e.g. 428 in 428.customers.postshiba.com",
+  "syncPubKeyDomain": "repliqo.app",
+  "syncRedirectDomain": "repliqo.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "ps1._domainkey",
+      "pointsTo": "%tenant%.customers.postshiba.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rp",
+      "pointsTo": "rp.postshiba.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound.postshiba.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

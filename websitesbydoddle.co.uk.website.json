@@ -1,0 +1,28 @@
+{
+  "providerId": "websitesbydoddle.co.uk",
+  "providerName": "Websites by Doddle",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://websitesbydoddle.co.uk/apple-touch-icon.png",
+  "description": "Points the bare domain and www at a website built and hosted by Websites by Doddle, which runs on Vercel. Email and every other record is left alone.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "websitesbydoddle.co.uk",
+  "syncRedirectDomain": "websitesbydoddle.co.uk",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "76.76.21.21",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    }
+  ]
+}

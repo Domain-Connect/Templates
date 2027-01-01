@@ -1,0 +1,29 @@
+{
+  "providerId": "cloudcode.io.vn",
+  "providerName": "Cloudcode VPS",
+  "serviceId": "vps-web",
+  "serviceName": "Cloudcode VPS Web Domain",
+  "version": 1,
+  "logoUrl": "https://clooud.codes/logo.png",
+  "description": "Connects your domain or subdomain to an HTTP web service running on your Cloudcode VPS with automatic HTTPS via Cloudflare for SaaS.",
+  "variableDescription": "ownership: the hostname ownership verification token issued by Cloudflare for SaaS for this custom domain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "cloudcode.io.vn",
+  "syncRedirectDomain": "clooud.codes,my.cloudcode.io.vn",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "edge.cloudcode.io.vn",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

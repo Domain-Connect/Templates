@@ -1,0 +1,20 @@
+{
+  "providerId": "elitewphost.com",
+  "providerName": "EliteWPHost",
+  "serviceId": "website",
+  "serviceName": "WordPress hosting",
+  "version": 1,
+  "logoUrl": "https://elitewphost.com/favicon.svg",
+  "description": "Point the verified website hostname at the assigned EliteWPHost WordPress server. Leave mail records unchanged.",
+  "variableDescription": "ip is the IPv4 address of the WordPress server assigned to this website.",
+  "syncPubKeyDomain": "elitewphost.com",
+  "syncRedirectDomain": "app.elitewphost.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    }
+  ]
+}

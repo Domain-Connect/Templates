@@ -1,0 +1,35 @@
+{
+  "providerId": "eventmagic.ai",
+  "providerName": "EventMagic",
+  "serviceId": "email",
+  "serviceName": "Branded event email",
+  "version": 1,
+  "logoUrl": "https://www.eventmagic.ai/eventmagic-icon-192.png",
+  "description": "Authenticate a subdomain for sending EventMagic invitations, confirmations, reminders and follow-ups. Incoming mail is unchanged.",
+  "variableDescription": "domainKey is the base64 DKIM public key for this sending subdomain.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eventmagic.ai",
+  "syncRedirectDomain": "www.eventmagic.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%domainKey%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "send",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "rsend.forge.rmta.net",
+      "ttl": 3600
+    }
+  ]
+}

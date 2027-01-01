@@ -1,0 +1,27 @@
+{
+  "providerId": "elmntone.com",
+  "serviceId": "website-apex",
+  "serviceName": "ELMNT Sphere website (root domain)",
+  "providerName": "ELMNT ONE",
+  "version": 1,
+  "syncPubKeyDomain": "elmntone.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%IP%",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_elmnt-verify",
+      "data": "elmnt-verify=%PROOF%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "elmnt-verify="
+    }
+  ],
+  "description": "Connect the root domain to a website hosted by ELMNT Sphere.",
+  "logoUrl": "https://elmntone.com/brand/elmnt-mark-v1.png",
+  "variableDescription": "IP: public IPv4 address of the ELMNT-managed website edge. The application signs the configured edge address. PROOF: ELMNT-generated ownership token for the _elmnt-verify TXT record."
+}

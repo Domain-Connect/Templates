@@ -1,0 +1,48 @@
+{
+  "providerId": "mailerowl.com",
+  "providerName": "MailerOwl",
+  "serviceId": "sending",
+  "serviceName": "Email sending",
+  "version": 1,
+  "logoUrl": "https://app.mailerowl.com/static/img/icon.svg",
+  "description": "Verifies a domain for sending email through MailerOwl: a DKIM key, a custom MAIL FROM subdomain (MX and SPF) and, when none exists, a DMARC policy.",
+  "variableDescription": "dkimselector: DKIM selector, dkimkey: DKIM public key (base64), mailfrom: MAIL FROM subdomain label, region: Amazon SES region, spfinclude: SPF include host",
+  "syncBlock": false,
+  "syncPubKeyDomain": "mailerowl.com",
+  "syncRedirectDomain": "app.mailerowl.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "MX",
+      "host": "%mailfrom%",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "mailfrom",
+      "type": "SPFM",
+      "host": "%mailfrom%",
+      "spfRules": "include:%spfinclude%"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@%fqdn%; adkim=r; aspf=r",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

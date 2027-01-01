@@ -1,0 +1,29 @@
+{
+  "providerId": "upkeepcheck.com",
+  "providerName": "Upkeep Check",
+  "serviceId": "hosting",
+  "serviceName": "Upkeep Check hosting",
+  "version": 1,
+  "logoUrl": "https://upkeepcheck.com/app/icons/mark.svg",
+  "description": "Points the www name of a domain at Upkeep Check hosting and proves the owner, so Upkeep serves the site from its network.",
+  "variableDescription": "verify: the account code; the record reads upkeep-verify=<code>.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "upkeepcheck.com",
+  "syncRedirectDomain": "upkeepcheck.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_upkeep",
+      "data": "upkeep-verify=%verify%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.upkeepcheck.com",
+      "ttl": 600
+    }
+  ]
+}

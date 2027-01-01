@@ -1,0 +1,21 @@
+{
+  "providerId": "hemanthpuppala.com",
+  "providerName": "Counter test",
+  "serviceId": "subdomain",
+  "serviceName": "Restaurant website on a subdomain",
+  "version": 1,
+  "description": "Points one name of a domain, such as order, at a restaurant's website.",
+  "variableDescription": "%code%: the name of the business's own place at ours, 16 letters and digits.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "hemanthpuppala.com",
+  "syncRedirectDomain": "counter.hemanthpuppala.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%code%.sites.hemanthpuppala.com",
+      "ttl": 3600
+    }
+  ]
+}

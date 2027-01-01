@@ -1,0 +1,32 @@
+{
+  "providerId": "legacydigital.app",
+  "providerName": "Legacy Digital",
+  "serviceId": "studio-guides",
+  "serviceName": "SEO Growth Studio hosted guides",
+  "version": 2,
+  "description": "Connect the guides subdomain to SEO Growth Studio.",
+  "syncRedirectDomain": "seo.legacydigital.app",
+  "variableDescription": "OWNERSHIP is the Cloudflare hostname verification token. DCV_TARGET is the Cloudflare-issued certificate validation delegation hostname. Both must come from the server-side hostname provisioning response.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "guides",
+      "pointsTo": "studio-publisher-origin.legacydigital.app",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname.guides",
+      "data": "%OWNERSHIP%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge.guides",
+      "pointsTo": "%DCV_TARGET%",
+      "ttl": 600
+    }
+  ],
+  "syncPubKeyDomain": "domainconnect.legacydigital.app"
+}

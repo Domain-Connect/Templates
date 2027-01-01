@@ -1,0 +1,29 @@
+{
+  "providerId": "hostenberg.de",
+  "providerName": "Hostenberg",
+  "serviceId": "apex",
+  "serviceName": "Hostenberg App (Hauptdomain)",
+  "version": 1,
+  "logoUrl": "https://www.hostenberg.de/icon.svg",
+  "description": "Verbindet eine Hauptdomain (z. B. example.com) mit einer App auf Hostenberg: A-Eintrag auf den Server und TXT-Eintrag als Besitznachweis.",
+  "variableDescription": "ip: IPv4-Adresse des Hostenberg-Servers; verify: Code für den Besitznachweis",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "hostenberg.de",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_hostenberg-verify",
+      "data": "hostenberg-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hostenberg-verify="
+    }
+  ]
+}

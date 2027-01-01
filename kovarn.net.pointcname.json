@@ -1,0 +1,22 @@
+{
+  "providerId": "kovarn.net",
+  "providerName": "Kovarn",
+  "serviceId": "pointcname",
+  "serviceName": "Point your subdomain to your Kovarn server",
+  "version": 1,
+  "logoUrl": "https://r2.kovarn.net/logo/kovarn.svg",
+  "description": "Creates a CNAME record pointing your subdomain to your server's hostname on kovarn.net",
+  "variableDescription": "%srv%: server label under kovarn.net (e.g. sg1 -> sg1.kovarn.net)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dckey.kovarn.net",
+  "syncRedirectDomain": "kovarn.net,mcf.vn",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%srv%.kovarn.net",
+      "ttl": 3600
+    }
+  ]
+}

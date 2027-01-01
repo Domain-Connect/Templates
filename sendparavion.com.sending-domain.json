@@ -1,0 +1,64 @@
+{
+  "providerId": "sendparavion.com",
+  "providerName": "Paravion",
+  "serviceId": "sending-domain",
+  "serviceName": "Paravion email sending",
+  "version": 1,
+  "logoUrl": "https://sendparavion.com/icon.svg",
+  "description": "Sets up a subdomain to send email through Paravion: DKIM, DMARC, a bounce address with SPF, and a record proving the Paravion workspace owns the domain.",
+  "variableDescription": "dkim1, dkim2, dkim3: Amazon SES DKIM tokens; challenge: workspace ownership token; region: Amazon SES region (e.g. us-east-1); sendingdomain: the full sending domain, for the DMARC report address",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "sendparavion.com",
+  "syncRedirectDomain": "sendparavion.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_paravion",
+      "data": "paravion-verify=%challenge%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "paravion-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none; rua=mailto:dmarc@%sendingdomain%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}

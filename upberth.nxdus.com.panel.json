@@ -1,0 +1,27 @@
+{
+  "providerId": "upberth.nxdus.com",
+  "providerName": "Upberth",
+  "serviceId": "panel",
+  "serviceName": "Dashboard",
+  "version": 1,
+  "description": "Points the Upberth dashboard hostname to the selected Upberth server.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.upberth.nxdus.com",
+  "variableDescription": "ip: IPv4 or IPv6 address of the Upberth server. Select only the matching ipv4 or ipv6 group.",
+  "records": [
+    {
+      "type": "A",
+      "groupId": "ipv4",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 300
+    },
+    {
+      "type": "AAAA",
+      "groupId": "ipv6",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 300
+    }
+  ]
+}

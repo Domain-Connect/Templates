@@ -1,0 +1,27 @@
+{
+  "providerId": "dagangnow.com",
+  "providerName": "DagangNow",
+  "serviceId": "store-subdomain",
+  "serviceName": "DagangNow online store",
+  "version": 1,
+  "logoUrl": "https://dagangnow.com/icon.svg",
+  "description": "Opens a seller's DagangNow store on a subdomain they own, such as shop.example.com. The CNAME points the subdomain at the store and the TXT record proves ownership to Azure before the certificate is issued.",
+  "syncPubKeyDomain": "dagangnow.com",
+  "syncRedirectDomain": "app.dagangnow.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "web.greenocean-d37abc44.malaysiawest.azurecontainerapps.io",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "asuid",
+      "data": "F6EAC3AC5061A7CDE3DE4A73D7C7D3179E6FAFB75937D8C3561287699BA6EB73",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

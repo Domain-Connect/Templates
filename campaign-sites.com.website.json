@@ -1,0 +1,36 @@
+{
+    "providerId": "campaign-sites.com",
+    "providerName": "CampaignSites",
+    "serviceId": "website",
+    "serviceName": "Campaign website",
+    "version": 1,
+    "logoUrl": "https://campaign-sites.com/icon-512.svg",
+    "description": "Points a domain at a campaign website hosted by CampaignSites on Vercel (the apex and www). Never changes mail (MX, SPF, DKIM) records.",
+    "variableDescription": "ip: the Vercel project's recommended IPv4 address; target: the Vercel project's recommended CNAME target; vercelverify: the _vercel TXT ownership challenge Vercel issues when the domain is already used by another Vercel team",
+    "syncPubKeyDomain": "campaign-sites.com",
+    "syncRedirectDomain": "campaign-sites.com",
+    "records": [
+        {
+            "groupId": "apex",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 600
+        },
+        {
+            "groupId": "apex",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%target%",
+            "ttl": 600
+        },
+        {
+            "groupId": "verify",
+            "type": "TXT",
+            "host": "_vercel",
+            "data": "%vercelverify%",
+            "ttl": 600,
+            "txtConflictMatchingMode": "None"
+        }
+    ]
+}

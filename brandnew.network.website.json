@@ -1,0 +1,25 @@
+{
+  "providerId": "brandnew.network",
+  "providerName": "Brand New",
+  "serviceId": "website",
+  "serviceName": "Published website",
+  "version": 1,
+  "description": "Connect this address to a published Brand New website.",
+  "variableDescription": "%verification%: ownership verification token for this address",
+  "syncPubKeyDomain": "domainconnect.brandnew.network",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.brandnew.network",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_brandnew",
+      "data": "brandnew=%verification%",
+      "ttl": 300
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "providerId": "a6n.ai",
+  "providerName": "Relay",
+  "serviceId": "relay-bounce",
+  "serviceName": "Relay bounce domain",
+  "description": "Brings back mail that could not be delivered to a name you choose, such as bounces.example.com.",
+  "variableDescription": "region: the Amazon SES region the domain sends from, such as ap-south-1. The host is the bounce name, such as bounces.",
+  "version": 1,
+  "logoUrl": "https://relay.a6n.ai/favicon.svg",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.a6n.ai",
+  "syncRedirectDomain": "relay.a6n.ai",
+  "hostRequired": true,
+  "records": [
+    {"type": "MX", "host": "@", "pointsTo": "feedback-smtp.%region%.amazonses.com", "priority": 10, "ttl": 3600},
+    {"type": "SPFM", "host": "@", "spfRules": "include:amazonses.com"}
+  ]
+}

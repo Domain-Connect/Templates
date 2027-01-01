@@ -1,0 +1,20 @@
+{
+  "providerId": "flatinbox.com",
+  "providerName": "FlatInbox",
+  "serviceId": "receive",
+  "serviceName": "Receive email",
+  "version": 1,
+  "logoUrl": "https://flatinbox.com/icon.svg",
+  "description": "Has a domain's email delivered to FlatInbox: one MX record pointing at FlatInbox's receiving server, which replaces the domain's other MX records, so mail for every address at the domain arrives in FlatInbox. FlatInbox offers it only once the domain is connected with its connect template (flatinbox.com/connect), and only when the domain's mail doesn't come to FlatInbox already. For a subdomain (mail.example.com) the template is applied with host=mail.",
+  "syncPubKeyDomain": "domainconnect.flatinbox.com",
+  "syncRedirectDomain": "flatinbox.com",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.us-east-1.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

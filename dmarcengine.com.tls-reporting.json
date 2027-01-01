@@ -1,0 +1,23 @@
+{
+  "providerId": "dmarcengine.com",
+  "providerName": "DMARC Engine",
+  "serviceId": "tls-reporting",
+  "serviceName": "TLS reporting record",
+  "version": 1,
+  "logoUrl": "https://app.dmarcengine.com/icon.svg",
+  "description": "Delegates the domain's TLS-RPT record (RFC 8460) to DMARC Engine, so reports on failed SMTP TLS connections are collected and shown in the account.",
+  "variableDescription": "slug: the account's hosting slug, which selects the served record inside dmarcengine.com. Issued by DMARC Engine, never chosen by the user.",
+  "syncPubKeyDomain": "dmarcengine.com",
+  "syncRedirectDomain": "app.dmarcengine.com,dmarcengine.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "multiInstance": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "_smtp._tls",
+      "pointsTo": "%slug%._smtp._tls.dmarcengine.com",
+      "ttl": 300
+    }
+  ]
+}

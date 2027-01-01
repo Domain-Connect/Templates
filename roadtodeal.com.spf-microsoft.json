@@ -1,0 +1,18 @@
+{
+  "providerId": "roadtodeal.com",
+  "providerName": "RoadToDeal",
+  "serviceId": "spf-microsoft",
+  "serviceName": "Send your email with Microsoft 365",
+  "version": 1,
+  "description": "Authorizes Microsoft 365 to send email for this domain, by merging its include into the existing SPF record.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "roadtodeal.com",
+  "syncRedirectDomain": "app.roadtodeal.com",
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:spf.protection.outlook.com"
+    }
+  ]
+}

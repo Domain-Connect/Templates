@@ -1,0 +1,26 @@
+{
+  "providerId": "furity.app",
+  "providerName": "Furity",
+  "serviceId": "hosting",
+  "serviceName": "Furity Web Hosting",
+  "version": 1,
+  "logoUrl": "https://dash.furity.app/brand/furity-logo-1024.png",
+  "description": "Points the domain and its www name at the customer's Furity web hosting (Plesk). Leaves email records alone.",
+  "variableDescription": "ip: IPv4 address of the hosting server",
+  "syncPubKeyDomain": "keys.furity.app",
+  "syncRedirectDomain": "dash.furity.app",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 3600
+    }
+  ]
+}

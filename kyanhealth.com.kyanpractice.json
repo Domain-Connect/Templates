@@ -1,0 +1,52 @@
+{
+  "providerId": "kyanhealth.com",
+  "providerName": "Kyan Health",
+  "serviceId": "kyanpractice",
+  "serviceName": "Kyan Practice website",
+  "version": 1,
+  "logoUrl": "https://framerusercontent.com/images/WIibGNComzQuFfM375m7BRA1aA.png",
+  "description": "Connects a domain to a Kyan Practice website (served by Firebase Hosting): the domain and its www name point to the website, and a TXT record shows that the domain belongs to the practice.",
+  "variableDescription": "ip: the Firebase Hosting address the domain points to; hostingsite: the Firebase Hosting site id (hosting-site=<id>); verifytoken: the practice's ownership token (kyan-practice-verify=<token>)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "kyanhealth.com",
+  "syncRedirectDomain": "kyan-practice.web.app,practice.kyanhealth.com,kyanpractice.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "A",
+      "host": "www",
+      "pointsTo": "%ip%",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "hosting-site=%hostingsite%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hosting-site="
+    },
+    {
+      "type": "TXT",
+      "host": "www",
+      "data": "hosting-site=%hostingsite%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "hosting-site="
+    },
+    {
+      "type": "TXT",
+      "host": "_kyan-practice",
+      "data": "kyan-practice-verify=%verifytoken%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "kyan-practice-verify="
+    }
+  ]
+}

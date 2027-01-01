@@ -1,0 +1,21 @@
+{
+  "providerId": "getcade.ai",
+  "providerName": "Cade",
+  "serviceId": "email-protection",
+  "serviceName": "Protection from fake email",
+  "version": 1,
+  "logoUrl": "https://getcade.ai/cade-favicon.svg",
+  "description": "Points _dmarc at a DMARC record that Cade hosts for the domain, so Cade can block fake email without another DNS change.",
+  "variableDescription": "hostId is the label Cade gives the domain's hosted record",
+  "syncPubKeyDomain": "dmarc.getcade.ai",
+  "syncRedirectDomain": "app.getcade.ai",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "_dmarc",
+      "pointsTo": "%hostId%.dmarc.getcade.ai",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

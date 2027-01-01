@@ -1,0 +1,78 @@
+{
+    "providerId": "nomad.ooo",
+    "providerName": "Nömad",
+    "version": 1,
+    "logoUrl": "https://app.nomad.ooo/icon.svg",
+    "syncPubKeyDomain": "nomad.ooo",
+    "syncRedirectDomain": "app.nomad.ooo",
+    "serviceId": "web",
+    "serviceName": "Website",
+    "hostRequired": true,
+    "description": "Points a subdomain to a website connected in Nömad.",
+    "variableDescription": "%target%: host the website is served from; %a1%-%a4%, %aaaa1%-%aaaa4%: its addresses",
+    "records": [
+        {
+            "groupId": "name",
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "a-1",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%a1%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "a-2",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%a2%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "a-3",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%a3%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "a-4",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%a4%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "aaaa-1",
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%aaaa1%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "aaaa-2",
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%aaaa2%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "aaaa-3",
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%aaaa3%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "aaaa-4",
+            "type": "AAAA",
+            "host": "@",
+            "pointsTo": "%aaaa4%",
+            "ttl": 3600
+        }
+    ]
+}

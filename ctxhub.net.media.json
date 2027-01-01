@@ -1,0 +1,29 @@
+{
+  "providerId": "ctxhub.net",
+  "providerName": "ContextHub",
+  "serviceId": "media",
+  "serviceName": "Custom media domain",
+  "version": 1,
+  "logoUrl": "https://ctxhub.net/ctxhub-logo.svg",
+  "description": "Serve an organization's ContextHub media files on its own subdomain and verify the connection.",
+  "variableDescription": "verification: the 48-character hexadecimal identifier issued by ContextHub for this media subdomain",
+  "syncPubKeyDomain": "domainconnect.ctxhub.net",
+  "syncRedirectDomain": "ctxhub.net",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "media-domains.ctxhub.net",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_ctxhub-media",
+      "data": "ctxhub-%verification%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "ctxhub-",
+      "ttl": 300
+    }
+  ]
+}

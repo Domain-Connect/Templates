@@ -1,0 +1,25 @@
+{
+    "providerId": "casqade.io",
+    "providerName": "Casqade",
+    "serviceId": "domain-verification",
+    "serviceName": "Domain verification",
+    "version": 1,
+    "description": "Proves to Casqade that the workspace owns this domain.",
+    "variableDescription": "workspace: the Casqade workspace id the domain is verified for",
+    "logoUrl": "https://casqade.io/logo.svg",
+    "syncBlock": false,
+    "sharedProviderName": false,
+    "syncPubKeyDomain": "casqade.io",
+    "syncRedirectDomain": "app.casqade.io",
+    "hostRequired": false,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "@",
+            "data": "casqade-verification=%workspace%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "casqade-verification="
+        }
+    ]
+}

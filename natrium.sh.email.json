@@ -1,0 +1,56 @@
+{
+  "providerId": "natrium.sh",
+  "providerName": "Natrium",
+  "serviceId": "email",
+  "serviceName": "Natrium Encrypted Email",
+  "version": 1,
+  "logoUrl": "https://natrium.sh/app-icon-192.png",
+  "description": "Configures domain ownership verification, MX, SPF, DKIM, and DMARC records for Natrium Encrypted Email.",
+  "variableDescription": "%challenge% is the per-domain ownership verification token and %dkim% is the per-domain 2048-bit RSA DKIM public key.",
+  "syncPubKeyDomain": "domainconnect.natrium.sh",
+  "syncRedirectDomain": "natrium.sh,staging.natrium.sh",
+  "syncBlock": false,
+  "records": [
+    {
+      "groupId": "Verification",
+      "type": "TXT",
+      "host": "_natrium-challenge",
+      "data": "natrium-domain-verification=%challenge%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "natrium-domain-verification="
+    },
+    {
+      "groupId": "Email",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mail.natrium.sh",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "Email",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:natrium.sh"
+    },
+    {
+      "groupId": "Email",
+      "type": "TXT",
+      "host": "natrium2026._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkim%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "DMARC",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=reject; rua=mailto:dmarc@%fqdn%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

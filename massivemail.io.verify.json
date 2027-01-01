@@ -1,0 +1,20 @@
+{
+  "providerId": "massivemail.io",
+  "providerName": "Massive Mail",
+  "serviceId": "verify",
+  "serviceName": "Verify domain ownership",
+  "version": 2,
+  "syncPubKeyDomain": "domainconnect.massivemail.io",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_massivemail",
+      "data": "massivemail-verification=%ownership_code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "massivemail-verification="
+    }
+  ],
+  "syncRedirectDomain": "app.massivemail.io"
+}

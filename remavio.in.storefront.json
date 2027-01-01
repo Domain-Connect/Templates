@@ -1,0 +1,30 @@
+{
+  "providerId": "remavio.in",
+  "providerName": "Remavio",
+  "serviceId": "storefront",
+  "serviceName": "Remavio store",
+  "version": 1,
+  "logoUrl": "https://remavio.in/icon.png",
+  "description": "Connects your domain to your Remavio online store.",
+  "variableDescription": "token: one-time ownership token shown in your Remavio admin",
+  "syncBlock": false,
+  "syncPubKeyDomain": "remavio.in",
+  "syncRedirectDomain": "app.remavio.in",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_remavio-challenge",
+      "data": "remavio-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "remavio-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "origin.remavio.store",
+      "ttl": 3600
+    }
+  ]
+}

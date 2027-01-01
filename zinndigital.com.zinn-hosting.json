@@ -1,0 +1,26 @@
+{
+  "providerId": "zinndigital.com",
+  "providerName": "Zinn Digital",
+  "serviceId": "zinn-hosting",
+  "serviceName": "Zinn Digital Hosting",
+  "version": 1,
+  "description": "Points a domain and its www name at a website hosted by Zinn Digital.",
+  "variableDescription": "ip: the IPv4 address of the server that holds the website",
+  "syncPubKeyDomain": "domainconnect.zinndeploy.app",
+  "syncRedirectDomain": "app.zinndigital.com",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "@",
+      "ttl": 3600
+    }
+  ]
+}

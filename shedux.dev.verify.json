@@ -1,0 +1,21 @@
+{
+  "providerId": "shedux.dev",
+  "providerName": "sheduxdev works",
+  "serviceId": "verify",
+  "serviceName": "Domain verification",
+  "version": 1,
+  "logoUrl": "https://shedux.dev/favicon.svg",
+  "description": "Proves that a customer controls a domain",
+  "syncPubKeyDomain": "shedux.dev",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_shedux",
+      "data": "shedux-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "shedux-verify="
+    }
+  ]
+}

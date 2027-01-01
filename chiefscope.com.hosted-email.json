@@ -1,0 +1,85 @@
+{
+  "providerId": "chiefscope.com",
+  "providerName": "Chiefscope",
+  "version": 2,
+  "logoUrl": "https://chiefscope.com/icon.png",
+  "syncPubKeyDomain": "chiefscope.com",
+  "syncRedirectDomain": "chiefscope.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "multiInstance": false,
+  "serviceId": "hosted-email",
+  "serviceName": "Chiefscope Business Email (setup records)",
+  "description": "Verifies domain ownership, names the mail server and sets up trusted outgoing mail (SPF, DKIM, DMARC). Does not change incoming mail (MX).",
+  "variableDescription": "jeton: ownership token; sunucuIp: mail server IPv4; postaAdi: mail server host name; dkimAnahtar: DKIM public key (base64); ses1-ses3: outgoing-mail DKIM selectors.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "@",
+      "data": "chiefscope-dogrulama=%jeton%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "chiefscope-dogrulama="
+    },
+    {
+      "type": "A",
+      "host": "mail",
+      "pointsTo": "%sunucuIp%",
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "mx include:amazonses.com"
+    },
+    {
+      "type": "TXT",
+      "host": "chiefscope._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimAnahtar%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1"
+    },
+    {
+      "type": "CNAME",
+      "host": "%ses1%._domainkey",
+      "pointsTo": "%ses1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%ses2%._domainkey",
+      "pointsTo": "%ses2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%ses3%._domainkey",
+      "pointsTo": "%ses3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "autoconfig",
+      "pointsTo": "%postaAdi%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "autodiscover",
+      "pointsTo": "%postaAdi%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

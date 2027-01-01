@@ -1,0 +1,23 @@
+{
+    "providerId": "seqra.app",
+    "providerName": "Seqra",
+    "serviceId": "verify",
+    "serviceName": "Domain ownership verification",
+    "version": 1,
+    "logoUrl": "https://seqra.app/favicon.svg",
+    "description": "Publishes the TXT record that proves to Seqra that the customer controls the domain (or the subdomain given as host). The token is issued per domain and per Seqra organisation; no other record is added. TXT records of other organisations or of earlier tokens stay untouched. Seqra offers it only when no CNAME sits at _seqra-verify (a provider would replace it).",
+    "variableDescription": "%token%: the verification token Seqra issued for this domain and organisation (32 characters, lower-case base32: 0-9 and a-z without i, l, o, u).",
+    "syncPubKeyDomain": "seqra.app",
+    "syncRedirectDomain": "dash.seqra.app,dev-dash.seqra.app",
+    "multiInstance": true,
+    "records": [
+        {
+            "type": "TXT",
+            "host": "_seqra-verify",
+            "data": "seqra-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "None",
+            "essential": "OnApply"
+        }
+    ]
+}

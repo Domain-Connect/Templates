@@ -1,0 +1,42 @@
+{
+  "providerId": "repliv.co",
+  "providerName": "Repliv Marketing",
+  "serviceId": "sending-domain-dmarc",
+  "serviceName": "Email sending domain with DMARC",
+  "version": 1,
+  "logoUrl": "https://mail.repliv.co/favicon.svg",
+  "description": "Same records as repliv.co.sending-domain, plus a monitoring-only DMARC record (p=none) at _dmarc. Repliv Marketing applies this template only after reading, right before it builds the apply URL, that neither the sending domain nor its organizational domain has a DMARC record, because some DNS providers ignore TXT conflict matching. OnApply lets the owner change or tighten the DMARC policy later without dropping the template.",
+  "variableDescription": "%dkimid%: the 12-character hex key label Repliv Marketing gives the sending domain. It only fills the middle of fixed targets under dkim.replivmail.co.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dmarc.domainconnect.repliv.co",
+  "syncRedirectDomain": "mail.repliv.co",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "rp1._domainkey",
+      "pointsTo": "rp1-%dkimid%.dkim.replivmail.co",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rp2._domainkey",
+      "pointsTo": "rp2-%dkimid%.dkim.replivmail.co",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "rpb",
+      "pointsTo": "rpb-%dkimid%.dkim.replivmail.co",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

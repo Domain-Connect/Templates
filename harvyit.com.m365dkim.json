@@ -1,0 +1,27 @@
+{
+  "providerId": "harvyit.com",
+  "providerName": "Harvy",
+  "serviceId": "m365dkim",
+  "serviceName": "Microsoft 365 email signing (DKIM)",
+  "version": 1,
+  "description": "Adds the two records Microsoft 365 needs to sign this domain's email, so other mail systems can trust it. It doesn't move your email or change where it goes. It replaces anything already set up at those two names.",
+  "variableDescription": "Harvy reads both values from the customer's own Microsoft 365 tenant and checks them against Microsoft's known formats before it signs the link. dkim1, dkim2: the two DKIM signing targets (for example selector1-contoso-com._domainkey.contoso.onmicrosoft.com).",
+  "syncPubKeyDomain": "domainconnect.harvyit.com",
+  "syncRedirectDomain": "portal.harvyit.com,harvyit-wip-cdbqdzb2bmggepa8.westus-01.azurewebsites.net",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "selector1._domainkey",
+      "pointsTo": "%dkim1%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "selector2._domainkey",
+      "pointsTo": "%dkim2%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

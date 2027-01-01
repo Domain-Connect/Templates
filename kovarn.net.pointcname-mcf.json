@@ -1,0 +1,22 @@
+{
+  "providerId": "kovarn.net",
+  "providerName": "Kovarn",
+  "serviceId": "pointcname-mcf",
+  "serviceName": "Point your subdomain to your mcf.vn server",
+  "version": 1,
+  "logoUrl": "https://r2.kovarn.net/logo/kovarn.svg",
+  "description": "Creates a CNAME record pointing your subdomain to your server's hostname on mcf.vn",
+  "variableDescription": "%srv%: server label under mcf.vn (e.g. game -> game.mcf.vn)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dckey.kovarn.net",
+  "syncRedirectDomain": "kovarn.net,mcf.vn",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%srv%.mcf.vn",
+      "ttl": 3600
+    }
+  ]
+}

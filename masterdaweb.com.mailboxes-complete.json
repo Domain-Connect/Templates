@@ -1,0 +1,105 @@
+{
+    "providerId": "masterdaweb.com",
+    "providerName": "Master da Web",
+    "serviceId": "mailboxes-complete",
+    "serviceName": "Mailboxes, with incoming mail",
+    "version": 1,
+    "logoUrl": "https://masterdaweb.com/logo-full.png",
+    "description": "Mail of the domain arrives in its mailboxes: MX, DKIM signing keys, SPF, and the names that mail programs and the webmail use.",
+    "variableDescription": "dkim1, dkim2: the selector and the key id of the DKIM keys made for this domain, inside our own DKIM zone.",
+    "syncPubKeyDomain": "domainconnect.masterdaweb.com",
+    "syncRedirectDomain": "panelv2.masterdaweb.com",
+    "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx1.masterdaweb.info",
+            "priority": 10,
+            "ttl": 3600,
+            "groupId": "mail"
+        },
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx2.masterdaweb.info",
+            "priority": 20,
+            "ttl": 3600,
+            "groupId": "mail"
+        },
+        {
+            "type": "CNAME",
+            "host": "mwc1._domainkey",
+            "pointsTo": "%dkim1%.dkim.masterdaweb.info",
+            "ttl": 3600,
+            "groupId": "mail"
+        },
+        {
+            "type": "CNAME",
+            "host": "mwc2._domainkey",
+            "pointsTo": "%dkim2%.dkim.masterdaweb.info",
+            "ttl": 3600,
+            "groupId": "mail"
+        },
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:rp.masterdaweb.info",
+            "groupId": "mail"
+        },
+        {
+            "type": "SRV",
+            "name": "@",
+            "service": "_imaps",
+            "protocol": "_tcp",
+            "target": "mail.masterdaweb.info",
+            "priority": 0,
+            "weight": 1,
+            "port": 993,
+            "ttl": 3600,
+            "groupId": "programs",
+            "essential": "OnApply"
+        },
+        {
+            "type": "SRV",
+            "name": "@",
+            "service": "_submissions",
+            "protocol": "_tcp",
+            "target": "mail.masterdaweb.info",
+            "priority": 0,
+            "weight": 1,
+            "port": 465,
+            "ttl": 3600,
+            "groupId": "programs",
+            "essential": "OnApply"
+        },
+        {
+            "type": "SRV",
+            "name": "@",
+            "service": "_autodiscover",
+            "protocol": "_tcp",
+            "target": "autoconfig.masterdaweb.info",
+            "priority": 0,
+            "weight": 1,
+            "port": 443,
+            "ttl": 3600,
+            "groupId": "programs",
+            "essential": "OnApply"
+        },
+        {
+            "type": "CNAME",
+            "host": "autoconfig",
+            "pointsTo": "autoconfig.masterdaweb.info",
+            "ttl": 3600,
+            "groupId": "programs",
+            "essential": "OnApply"
+        },
+        {
+            "type": "CNAME",
+            "host": "webmail",
+            "pointsTo": "webmail.masterdaweb.info",
+            "ttl": 3600,
+            "groupId": "mail",
+            "essential": "OnApply"
+        }
+    ]
+}

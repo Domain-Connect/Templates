@@ -1,0 +1,22 @@
+{
+  "providerId": "stackeye.io",
+  "providerName": "StackEye",
+  "serviceId": "domain-verification",
+  "serviceName": "StackEye domain verification",
+  "version": 1,
+  "logoUrl": "https://stackeye.io/media/stackeye-logo.svg",
+  "description": "Adds one TXT record that proves to StackEye that you control this domain.",
+  "variableDescription": "token: the verification token StackEye shows for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.stackeye.io",
+  "syncRedirectDomain": "app.stackeye.io,app-staging.stackeye.io,app-dev.stackeye.io",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_stackeye-challenge",
+      "data": "stackeye-domain-verification=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "providerId": "yourlegacyco.com",
+  "providerName": "Your Legacy Builder",
+  "serviceId": "builder-subdomain",
+  "serviceName": "Connect a website subdomain",
+  "version": 1,
+  "logoUrl": "https://builder.yourlegacyco.com/brand/your-legacy-favicon.png",
+  "syncPubKeyDomain": "domainconnect.yourlegacyco.com",
+  "syncRedirectDomain": "yourlegacyco.com",
+  "hostRequired": true,
+  "description": "Points only the chosen subdomain to your published website.",
+  "variableDescription": "target is the CNAME host assigned to this website by Vercel.",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 600
+    }
+  ]
+}

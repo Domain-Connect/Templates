@@ -1,0 +1,30 @@
+{
+    "providerId": "kiteout.com",
+    "providerName": "KiteOut",
+    "serviceId": "dkim",
+    "serviceName": "Set up DKIM signing",
+    "version": 1,
+    "description": "Add three DKIM aliases for the verified sending domain in KiteOut.",
+    "variableDescription": "SELECTOR1, SELECTOR2 and SELECTOR3 are the three DKIM selectors assigned to this domain.",
+    "syncPubKeyDomain": "connect.kiteout.com",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "%SELECTOR1%._domainkey",
+            "pointsTo": "%SELECTOR1%.dkim.amazonses.com.",
+            "ttl": 300
+        },
+        {
+            "type": "CNAME",
+            "host": "%SELECTOR2%._domainkey",
+            "pointsTo": "%SELECTOR2%.dkim.amazonses.com.",
+            "ttl": 300
+        },
+        {
+            "type": "CNAME",
+            "host": "%SELECTOR3%._domainkey",
+            "pointsTo": "%SELECTOR3%.dkim.amazonses.com.",
+            "ttl": 300
+        }
+    ]
+}

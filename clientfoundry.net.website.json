@@ -1,0 +1,39 @@
+{
+  "providerId": "clientfoundry.net",
+  "providerName": "Client Foundry",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "logoUrl": "https://clientfoundry.net/legal/logo-light.png",
+  "description": "Verify a domain and point the root and www to a Client Foundry website.",
+  "syncPubKeyDomain": "clientfoundry.net",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "216.150.1.1",
+      "ttl": 600
+    },
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "216.150.16.1",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "9aa74f780a5a3874.vercel-dns-016.com",
+      "ttl": 600
+    },
+    {
+      "type": "TXT",
+      "host": "_clientfoundry",
+      "data": "cf-site=%apexproof%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "cf-site=",
+      "ttl": 600,
+      "essential": "OnApply"
+    }
+  ]
+}

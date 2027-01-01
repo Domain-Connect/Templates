@@ -1,0 +1,55 @@
+{
+  "providerId": "multies.si",
+  "providerName": "Multies",
+  "serviceId": "mail",
+  "serviceName": "Multies Email & Workspace",
+  "version": 1,
+  "logoUrl": "https://multies.si/favicon.svg",
+  "description": "Connects your domain to Multies email with domain ownership verification, inbound routing (MX), SPF merge, DKIM signing, and DMARC protection.",
+  "variableDescription": "verifyToken: Multies domain ownership token; mxHost: Multies inbound MX hostname; spfInclude: Multies SPF include domain; dkimSelector: DKIM selector label; dkimKey: Base64 RSA DKIM public key; dmarcRua: Email address for DMARC aggregate reports",
+  "syncPubKeyDomain": "multies.si",
+  "syncRedirectDomain": "multies.si,app.multies.si",
+  "records": [
+    {
+      "groupId": "verify",
+      "type": "TXT",
+      "host": "_multies",
+      "data": "multies-verify=%verifyToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "multies-verify="
+    },
+    {
+      "groupId": "inbound",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "%mxHost%",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "spf",
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:%spfInclude%"
+    },
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "%dkimSelector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine; rua=mailto:%dmarcRua%; adkim=r; aspf=r; pct=100",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "providerId": "cmagicwork.com",
+  "providerName": "Customer Magic",
+  "serviceId": "website-sub",
+  "serviceName": "Website on Customer Magic",
+  "version": 1,
+  "description": "Points a subdomain (join.example.com) at the business's Customer Magic website.",
+  "variableDescription": "target: the CNAME target Customer Magic's web host gives for the subdomain.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "cmagicwork.com",
+  "syncRedirectDomain": "build.cmagicwork.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%target%", "ttl": 600 }
+  ]
+}

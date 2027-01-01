@@ -1,0 +1,30 @@
+{
+	"providerId": "zsender.io",
+	"providerName": "zSender",
+	"serviceId": "receiving",
+	"serviceName": "zSender inbound email",
+	"version": 1,
+	"syncBlock": false,
+	"syncPubKeyDomain": "dc.zsender.io",
+	"syncRedirectDomain": "zsender.io",
+	"logoUrl": "https://zsender.io/logo.svg",
+	"description": "Lets zSender receive email for the domain: publishes the ownership TXT record and, if applied, routes the domain's mail to zSender with an MX record. The MX record replaces where the domain's mail is delivered today.",
+	"variableDescription": "%verificationToken%: the ownership token zSender issued for the domain.",
+	"records": [
+		{
+			"groupId": "ownership",
+			"type": "TXT",
+			"host": "_zsender-inbound",
+			"data": "zsender-verify=%verificationToken%",
+			"ttl": 3600
+		},
+		{
+			"groupId": "mx",
+			"type": "MX",
+			"host": "@",
+			"pointsTo": "mx.zsender.io",
+			"priority": 10,
+			"ttl": 3600
+		}
+	]
+}
