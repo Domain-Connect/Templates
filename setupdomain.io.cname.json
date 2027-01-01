@@ -1,0 +1,20 @@
+{
+  "providerId": "setupdomain.io",
+  "providerName": "Setupdomain.io",
+  "serviceId": "cname",
+  "serviceName": "Connect a subdomain",
+  "version": 1,
+  "description": "Point a customer subdomain to the hosting endpoint selected in Setupdomain.io.",
+  "variableDescription": "%TARGET% is the fully qualified destination hostname for the project.",
+  "syncPubKeyDomain": "setupdomain.io",
+  "syncRedirectDomain": "setupdomain.io",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%TARGET%",
+      "ttl": 3600
+    }
+  ]
+}
