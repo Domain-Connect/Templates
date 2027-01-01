@@ -1,0 +1,52 @@
+{
+  "providerId": "yaks.app",
+  "providerName": "yaks.app",
+  "serviceId": "sending",
+  "serviceName": "Sending email",
+  "version": 1,
+  "syncPubKeyDomain": "yaks.app",
+  "logoUrl": "https://yaks.app/connector.svg",
+  "description": "Lets yaks.app send email from the domain. Changes nothing about the email it receives.",
+  "variableDescription": "domainkey: the DKIM public key. region: the AWS region bounced email is reported to.",
+  "records": [
+    {
+      "groupId": "key",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%domainkey%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600
+    },
+    {
+      "groupId": "bounces",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "bounces",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    },
+    {
+      "groupId": "bounces",
+      "type": "CNAME",
+      "host": "rsend",
+      "pointsTo": "send.forge.rmta.net",
+      "ttl": 3600
+    },
+    {
+      "groupId": "policy",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply",
+      "ttl": 3600
+    }
+  ]
+}
