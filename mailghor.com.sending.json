@@ -3,10 +3,10 @@
   "providerName": "Mailghor",
   "serviceId": "sending",
   "serviceName": "Email sending",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://mailghor.com/favicon.svg",
-  "description": "Lets Mailghor send email for a domain whose mailboxes are hosted elsewhere (transactional email API and email marketing): ownership, SPF and DKIM. It adds no MX record, so the domain's existing mail keeps working, and leaves its DMARC policy as it is.",
-  "variableDescription": "verifytoken: ownership token; dkimselector: the domain's RSA DKIM selector; dkimkey: the RSA DKIM key tags after v=DKIM1 (k=, h=, p=).",
+  "description": "Lets Mailghor send email for a domain whose mailboxes are hosted elsewhere (transactional email API and email marketing): ownership, SPF and DKIM (RSA and Ed25519). It adds no MX record, so the domain's existing mail keeps working. DMARC is a group of its own that Mailghor applies only to domains with no DMARC policy and no MX of their own (a new sending subdomain).",
+  "variableDescription": "verifytoken: ownership token; dkimselector: the domain's RSA DKIM selector; dkimkey: the RSA DKIM key tags after v=DKIM1 (k=, h=, p=); dkimselector2: the domain's Ed25519 DKIM selector; dkimkey2: the Ed25519 DKIM key tags after v=DKIM1 (k=, h=, p=); dmarc: the DMARC policy tags after v=DMARC1.",
   "syncBlock": false,
   "syncPubKeyDomain": "mailghor.com",
   "syncRedirectDomain": "mailghor.com",
@@ -17,19 +17,39 @@
       "host": "_mailghor",
       "data": "mailghor-verification=%verifytoken%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "txtConflictMatchingMode": "All",
+      "groupId": "sending"
     },
     {
       "type": "SPFM",
       "host": "@",
-      "spfRules": "a:mail.mailghor.com"
+      "spfRules": "a:mail.mailghor.com",
+      "groupId": "sending"
     },
     {
       "type": "TXT",
       "host": "%dkimselector%._domainkey",
       "data": "v=DKIM1; %dkimkey%",
       "ttl": 3600,
-      "txtConflictMatchingMode": "All"
+      "txtConflictMatchingMode": "All",
+      "groupId": "sending"
+    },
+    {
+      "type": "TXT",
+      "host": "%dkimselector2%._domainkey",
+      "data": "v=DKIM1; %dkimkey2%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "groupId": "sending"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; %dmarc%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "groupId": "dmarc"
     }
   ]
 }

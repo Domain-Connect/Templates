@@ -1,0 +1,26 @@
+{
+  "providerId": "wakato.io",
+  "providerName": "Wakato",
+  "serviceId": "website",
+  "serviceName": "Wakato website",
+  "version": 1,
+  "logoUrl": "https://www.wakato.io/wakato-logo.png",
+  "description": "Shows a website made in Wakato on this domain: www shows the website and visitors who leave out www are sent to it. Email and other records are not touched.",
+  "variableDescription": "No variables.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "wakato.io",
+  "syncRedirectDomain": "www.wakato.io",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "domains.wakato.io",
+      "ttl": 3600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

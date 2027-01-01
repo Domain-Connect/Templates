@@ -1,0 +1,60 @@
+{
+  "providerId": "myspacebar.io",
+  "providerName": "Carrel",
+  "serviceId": "mailhost",
+  "serviceName": "Carrel mail hosting",
+  "version": 1,
+  "logoUrl": "https://carrel.myspacebar.io/icon-512.png",
+  "description": "Moves all of a domain's mail to Carrel: the root MX (replacing the current one), sending, DKIM and DMARC.",
+  "variableDescription": "verify: Carrel's verification token. inboundmx: where mail for the domain is received. returnmx: the bounce host for sending. spfinclude: the sending service's SPF include. dkim: the DKIM public key record.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "myspacebar.io",
+  "syncRedirectDomain": "carrel.myspacebar.io",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_carrel",
+      "ttl": 3600,
+      "data": "carrel-verify=%verify%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "carrel-verify="
+    },
+    {
+      "type": "MX",
+      "host": "@",
+      "ttl": 3600,
+      "pointsTo": "%inboundmx%",
+      "priority": 10
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "ttl": 3600,
+      "pointsTo": "%returnmx%",
+      "priority": 10
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:%spfinclude%"
+    },
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "ttl": 3600,
+      "data": "%dkim%",
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "ttl": 3600,
+      "data": "v=DMARC1; p=none;",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

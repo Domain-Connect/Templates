@@ -1,0 +1,42 @@
+{
+  "providerId": "gugab.com",
+  "providerName": "Gugab",
+  "serviceId": "quotes-resend",
+  "serviceName": "Branded links and outgoing email via Resend",
+  "version": 1,
+  "syncPubKeyDomain": "gugab.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "quotes",
+      "pointsTo": "quote-edge.gugab.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_quote-verify.quotes",
+      "data": "quote-verify=%verification%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "quote-verify="
+    },
+    {
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%dkim%",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}

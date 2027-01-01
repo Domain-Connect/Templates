@@ -3,10 +3,10 @@
   "providerName": "HackerMe",
   "serviceId": "domainverify",
   "serviceName": "HackerMe domain verification",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://hackerme.ai/app/favicon.svg",
   "description": "Adds one TXT record that proves you own this domain, so HackerMe can run its full security checks on it and show you their details.",
-  "variableDescription": "token: the verification token HackerMe issued for this domain",
+  "variableDescription": "verifycode: the verification token HackerMe issued for this domain",
   "syncBlock": false,
   "syncPubKeyDomain": "hackerme.ai",
   "syncRedirectDomain": "hackerme.ai",
@@ -15,7 +15,7 @@
       "type": "TXT",
       "host": "_hackerme-verify",
       "ttl": "3600",
-      "data": "hackerme-verify-%token%"
+      "data": "hackerme-verify-%verifycode%"
     }
   ]
 }

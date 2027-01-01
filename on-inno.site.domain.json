@@ -1,0 +1,16 @@
+{
+  "providerId": "on-inno.site",
+  "providerName": "Inno-Site",
+  "serviceId": "domain",
+  "serviceName": "Website on your domain",
+  "version": 1,
+  "syncPubKeyDomain": "on-inno.site",
+  "logoUrl": "https://site.innomart.uz/brand/domain-connect.svg",
+  "description": "Points the root of a domain, and optionally www, to a website hosted on Inno-Site and verifies domain ownership.",
+  "variableDescription": "%ip%: IPv4 address of the Inno-Site edge in the region of the website; %region%: region code of the website; %token%: domain ownership token",
+  "records": [
+    { "groupId": "root", "type": "TXT", "host": "_innosite", "data": "innosite-verify=%token%", "ttl": 600, "txtConflictMatchingMode": "All" },
+    { "groupId": "root", "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 600 },
+    { "groupId": "www", "type": "CNAME", "host": "www", "pointsTo": "cname-%region%.on-inno.site", "ttl": 600 }
+  ]
+}

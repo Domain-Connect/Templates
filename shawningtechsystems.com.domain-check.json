@@ -1,0 +1,21 @@
+{
+  "providerId": "shawningtechsystems.com",
+  "providerName": "shawning chat",
+  "serviceId": "domain-check",
+  "serviceName": "domain check",
+  "version": 1,
+  "logoUrl": "https://shawningchat.shawningtechsystems.com/hotlink-ok/icon-512.png",
+  "description": "adds one txt record that proves to shawning chat that u own le domain. only continue if u started this urself in shawning chat.",
+  "variableDescription": "code: le check code shawning chat shows u",
+  "syncBlock": false,
+  "syncPubKeyDomain": "shawningtechsystems.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_shawningchat",
+      "data": "shawningchat-verify=%code%",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}

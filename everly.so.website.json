@@ -1,0 +1,15 @@
+{
+  "providerId": "everly.so",
+  "providerName": "Everly",
+  "serviceId": "website",
+  "serviceName": "Everly website",
+  "version": 1,
+  "logoUrl": "https://everly.so/logo.png",
+  "description": "Opens your Everly website on your own domain, with and without www",
+  "syncPubKeyDomain": "everly.so",
+  "syncBlock": false,
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "76.76.21.21", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "cname.vercel-dns.com", "ttl": 3600 }
+  ]
+}

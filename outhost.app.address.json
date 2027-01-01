@@ -1,0 +1,17 @@
+{
+  "providerId": "outhost.app",
+  "providerName": "Outhost",
+  "serviceId": "address",
+  "serviceName": "Website at a subdomain",
+  "version": 1,
+  "logoUrl": "https://outhost.app/logo.svg",
+  "description": "Connects a subdomain, such as shop.example.com, to the app you published with Outhost.",
+  "variableDescription": "label: the code of the Outhost account that owns the app",
+  "syncBlock": false,
+  "syncPubKeyDomain": "outhost.app",
+  "syncRedirectDomain": "outhost.app",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "%label%.connect.outhostpages.com", "ttl": 3600 }
+  ]
+}

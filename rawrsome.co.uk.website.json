@@ -1,0 +1,21 @@
+{
+    "providerId": "rawrsome.co.uk",
+    "providerName": "Rawrsome",
+    "serviceId": "website",
+    "serviceName": "Rawrsome website",
+    "version": 1,
+    "logoUrl": "https://rawrsomecms.co.uk/favicon.svg",
+    "description": "Points an address at a website built with Rawrsome, with one CNAME record.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "rawrsome.co.uk",
+    "syncRedirectDomain": "rawrsomecms.co.uk",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "customers.rawrsomesites.co.uk",
+            "ttl": 3600
+        }
+    ]
+}

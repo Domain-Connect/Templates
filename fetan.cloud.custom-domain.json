@@ -1,0 +1,22 @@
+{
+	"providerId": "fetan.cloud",
+	"providerName": "Fetan",
+	"serviceId": "custom-domain",
+	"serviceName": "Fetan Custom Domain",
+	"version": 1,
+	"logoUrl": "https://fetan.cloud/logo.png",
+	"description": "Points a subdomain (such as www or app) at an application hosted on Fetan. Email (MX) and all other DNS records are left untouched.",
+	"variableDescription": "%target%: the Fetan application subdomain prefix (for example, my-app for my-app.fetan.app)",
+	"syncBlock": false,
+	"hostRequired": true,
+	"syncPubKeyDomain": "fetan.cloud",
+	"syncRedirectDomain": "console.fetan.cloud",
+	"records": [
+		{
+			"type": "CNAME",
+			"host": "@",
+			"pointsTo": "%target%.fetan.app",
+			"ttl": 300
+		}
+	]
+}

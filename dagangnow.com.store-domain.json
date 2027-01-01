@@ -1,0 +1,26 @@
+{
+  "providerId": "dagangnow.com",
+  "providerName": "DagangNow",
+  "serviceId": "store-domain",
+  "serviceName": "DagangNow online store",
+  "version": 1,
+  "logoUrl": "https://dagangnow.com/icon.svg",
+  "description": "Opens a seller's DagangNow store on a domain they own, such as example.com. The A record points the domain at the store and the TXT record proves ownership to Azure before the certificate is issued.",
+  "syncPubKeyDomain": "dagangnow.com",
+  "syncRedirectDomain": "app.dagangnow.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "85.211.205.135",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "asuid",
+      "data": "F6EAC3AC5061A7CDE3DE4A73D7C7D3179E6FAFB75937D8C3561287699BA6EB73",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

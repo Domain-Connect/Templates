@@ -1,0 +1,37 @@
+{
+  "providerId": "eventmagic.ai",
+  "providerName": "EventMagic",
+  "serviceId": "events-vercel",
+  "serviceName": "Event registration and community chat with hosting verification",
+  "version": 1,
+  "logoUrl": "https://www.eventmagic.ai/eventmagic-icon-192.png",
+  "description": "Connects an event subdomain to EventMagic and verifies ownership for EventMagic and its hosting provider Vercel.",
+  "variableDescription": "challenge is an EventMagic ownership UUID. vercelToken is the verification token issued by Vercel for this exact hostname.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "eventmagic.ai",
+  "syncRedirectDomain": "www.eventmagic.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "82940df29f516dab.vercel-dns-016.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_eventmagic",
+      "data": "%challenge%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_vercel.%domain%.",
+      "essential": "OnApply",
+      "data": "vc-domain-verify=%fqdn%,%vercelToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

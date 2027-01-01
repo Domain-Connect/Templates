@@ -1,0 +1,23 @@
+{
+  "providerId": "domvig.com",
+  "providerName": "Domvig",
+  "serviceId": "dmarc",
+  "serviceName": "Domvig Protect",
+  "version": 1,
+  "logoUrl": "https://domvig.com/brand/domvig-wordmark.svg",
+  "description": "Start DMARC reporting on a domain without an existing DMARC policy.",
+  "variableDescription": "%collector%: DNS-verified reporting mailbox assigned to this domain.",
+  "syncPubKeyDomain": "keys.domvig.com",
+  "syncRedirectDomain": "domvig.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "ttl": "3600",
+      "data": "v=DMARC1; p=none; rua=mailto:%collector%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

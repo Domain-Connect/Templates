@@ -1,0 +1,25 @@
+{
+  "providerId": "furity.app",
+  "providerName": "Furity",
+  "serviceId": "mail-apps",
+  "serviceName": "Furity Mail server names",
+  "version": 1,
+  "logoUrl": "https://admin.furity.app/brand/furity-mail-icon-512.png",
+  "description": "Lets mail apps use imap and smtp names of the customer's own domain for Furity Mail. Leaves email delivery records alone. The two names must not be proxied: IMAP and SMTP do not pass an HTTP proxy.",
+  "syncPubKeyDomain": "keys.furity.app",
+  "syncRedirectDomain": "admin.furity.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "imap",
+      "pointsTo": "imap.furity.app",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "smtp",
+      "pointsTo": "smtp.furity.app",
+      "ttl": 3600
+    }
+  ]
+}

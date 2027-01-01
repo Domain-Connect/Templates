@@ -1,0 +1,35 @@
+{
+  "providerId": "dalistudio.ai",
+  "providerName": "Dali Studio",
+  "serviceId": "custom-domain-forward",
+  "serviceName": "Custom domain with forwarding",
+  "version": 1,
+  "logoUrl": "https://dalistudio.ai/dali-logo.svg",
+  "description": "Points the www address of a domain at a website made with Dali Studio, forwards the domain without www to it, and proves who owns it. Email records are not touched.",
+  "variableDescription": "%verification%: a random code that proves the domain belongs to the person connecting it",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dalistudio.ai",
+  "syncRedirectDomain": "dalistudio.ai",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dali.www",
+      "data": "dali-verify=%verification%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "dali-verify="
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "domains.dali.app",
+      "ttl": 300
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

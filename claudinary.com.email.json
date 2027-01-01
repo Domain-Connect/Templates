@@ -1,0 +1,17 @@
+{
+	"providerId": "claudinary.com",
+	"providerName": "Claudinary",
+	"serviceId": "email",
+	"serviceName": "Claudinary email sending",
+	"version": 1,
+	"logoUrl": "https://claudinary.com/logo.svg",
+	"description": "Lets an agency send its client portal emails from its own domain, signed with Amazon SES.",
+	"variableDescription": "dkim1, dkim2, dkim3: the DKIM tokens Amazon SES issued for the sending domain.",
+	"syncPubKeyDomain": "claudinary.com",
+	"syncRedirectDomain": "claudinary.com",
+	"records": [
+		{ "type": "CNAME", "host": "%dkim1%._domainkey", "pointsTo": "%dkim1%.dkim.amazonses.com", "ttl": 3600 },
+		{ "type": "CNAME", "host": "%dkim2%._domainkey", "pointsTo": "%dkim2%.dkim.amazonses.com", "ttl": 3600 },
+		{ "type": "CNAME", "host": "%dkim3%._domainkey", "pointsTo": "%dkim3%.dkim.amazonses.com", "ttl": 3600 }
+	]
+}

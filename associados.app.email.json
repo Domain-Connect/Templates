@@ -1,0 +1,32 @@
+{
+  "providerId": "associados.app",
+  "providerName": "Associados.app",
+  "serviceId": "email",
+  "serviceName": "Email",
+  "version": 1,
+  "logoUrl": "https://associados.app/associados-logo-transparent.png",
+  "description": "Lets Associados.app send the association's email from a subdomain",
+  "variableDescription": "%code%: the association's own name at Associados.app",
+  "syncPubKeyDomain": "associados.app",
+  "syncRedirectDomain": "associados.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "retorno",
+      "pointsTo": "%code%.retorno.envio.associados.app",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "s1._domainkey",
+      "pointsTo": "%code%.s1.envio.associados.app",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "s2._domainkey",
+      "pointsTo": "%code%.s2.envio.associados.app",
+      "ttl": 3600
+    }
+  ]
+}

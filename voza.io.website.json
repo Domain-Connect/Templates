@@ -1,0 +1,20 @@
+{
+    "providerId": "voza.io",
+    "providerName": "Voza",
+    "serviceId": "website",
+    "serviceName": "Voza website",
+    "version": 1,
+    "logoUrl": "https://www.voza.io/media/voza.io/images/landing_pageimgs/logo.svg",
+    "description": "Shows your Voza website at www on your own domain.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "voza.io",
+    "syncRedirectDomain": "gallery.voza.io",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "connect.estate-agency.io",
+            "ttl": 3600
+        }
+    ]
+}

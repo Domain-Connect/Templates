@@ -1,0 +1,59 @@
+{
+  "providerId": "runlite.in",
+  "providerName": "RunLite",
+  "serviceId": "fulldomain",
+  "serviceName": "RunLite website (domain and www)",
+  "version": 1,
+  "logoUrl": "https://runlite.in/icon.png",
+  "description": "Connects a domain and its www address to a website hosted on RunLite: proves ownership of both names for their HTTPS certificate, then points both at RunLite, which redirects one to the other.",
+  "variableDescription": "acmToken/acmTarget: the variable parts of the AWS Certificate Manager ownership CNAME for the bare domain (_<acmToken> -> _<acmTarget>.acm-validations.aws). wwwAcmToken/wwwAcmTarget: the same for www (_<wwwAcmToken>.www -> _<wwwAcmTarget>.acm-validations.aws).",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "syncPubKeyDomain": "runlite.in",
+  "syncRedirectDomain": "app.runlite.in",
+  "hostRequired": false,
+  "records": [
+    {
+      "groupId": "validate",
+      "type": "CNAME",
+      "host": "_%acmToken%",
+      "pointsTo": "_%acmTarget%.acm-validations.aws",
+      "ttl": 3600
+    },
+    {
+      "groupId": "validate",
+      "type": "CNAME",
+      "host": "_%wwwAcmToken%.www",
+      "pointsTo": "_%wwwAcmTarget%.acm-validations.aws",
+      "ttl": 3600
+    },
+    {
+      "groupId": "point",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "3.173.17.209",
+      "ttl": 3600
+    },
+    {
+      "groupId": "point",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "3.173.18.209",
+      "ttl": 3600
+    },
+    {
+      "groupId": "point",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "3.173.19.209",
+      "ttl": 3600
+    },
+    {
+      "groupId": "point",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "connect.runlitehost.com",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+    "providerId": "hostbring.com",
+    "providerName": "HostBring",
+    "serviceId": "email",
+    "serviceName": "Business email",
+    "version": 1,
+    "logoUrl": "https://my.hostbring.com/brand/hostbring-icon.svg",
+    "description": "Connects a domain to business email at HostBring.",
+    "variableDescription": "%verify%: the ownership code from the HostBring client portal; %dkimkey%: the id of the domain's DKIM key",
+    "syncBlock": false,
+    "syncPubKeyDomain": "hostbring.com",
+    "syncRedirectDomain": "hostbring.com",
+    "records": [
+        { "groupId": "verify", "type": "TXT", "host": "_hostbring", "data": "hostbring-verify=%verify%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "hostbring-verify=" },
+        { "groupId": "sending", "type": "SPFM", "host": "@", "spfRules": "include:spf.hostbring.com", "ttl": 3600 },
+        { "groupId": "sending", "type": "CNAME", "host": "hb1._domainkey", "pointsTo": "hb1-%dkimkey%.dkim.hostbring.com", "ttl": 3600 },
+        { "groupId": "dmarc", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none; fo=1", "ttl": 3600, "essential": "OnApply", "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1" },
+        { "groupId": "receiving", "type": "MX", "host": "@", "pointsTo": "mx1.hostbring.com", "priority": 10, "ttl": 3600 }
+    ]
+}

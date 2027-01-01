@@ -3,10 +3,10 @@
   "providerName": "Dali Studio",
   "serviceId": "custom-domain-www",
   "serviceName": "Custom domain with www",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://dalistudio.ai/dali-logo.svg",
   "description": "Points a domain and its www address at a website made with Dali Studio, and proves who owns it. Dali Studio only asks for it when the DNS is at Cloudflare, which flattens a CNAME at the root. hostRequired is set only because a CNAME at @ requires it (DCTL1012); Cloudflare ignores it.",
-  "variableDescription": "%token%: a random code that proves the domain belongs to the person connecting it",
+  "variableDescription": "%verification%: a random code that proves the domain belongs to the person connecting it",
   "syncBlock": false,
   "syncPubKeyDomain": "dalistudio.ai",
   "syncRedirectDomain": "dalistudio.ai",
@@ -15,7 +15,7 @@
     {
       "type": "TXT",
       "host": "_dali",
-      "data": "dali-verify=%token%",
+      "data": "dali-verify=%verification%",
       "ttl": 300,
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "dali-verify="

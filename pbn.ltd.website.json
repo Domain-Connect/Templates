@@ -1,0 +1,25 @@
+{
+  "providerId": "pbn.ltd",
+  "providerName": "PBN.LTD",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "description": "Points the www name of a domain at a website and sends the bare domain to www. Mail and other records are left alone.",
+  "variableDescription": "www: CDN zone name for the www name",
+  "syncPubKeyDomain": "domainconnect.pbn.ltd",
+  "syncRedirectDomain": "app.pbn.ltd",
+  "syncBlock": false,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%www%.b-cdn.net",
+      "ttl": 3600
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%"
+    }
+  ]
+}

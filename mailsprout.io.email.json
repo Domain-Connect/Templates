@@ -1,0 +1,56 @@
+{
+    "providerId": "mailsprout.io",
+    "providerName": "MailSprout",
+    "serviceId": "email",
+    "serviceName": "MailSprout Email",
+    "version": 1,
+    "logoUrl": "https://mailsprout.io/domain-connect-logo.svg",
+    "description": "Sets up MailSprout email on a domain: proof of ownership, incoming mail (MX), permission to send (SPF) and the signing key (DKIM).",
+    "variableDescription": "%verify%: one-time token that proves ownership to MailSprout; %mailkey%: hex id of the ownership record the mail server checks; %mxlabel%: the customer's fixed label under mx1 and mx2.mailsprout.io",
+    "syncPubKeyDomain": "mailsprout.io",
+    "syncRedirectDomain": "mailsprout.io",
+    "records": [
+        {
+            "type": "TXT",
+            "host": "@",
+            "data": "mailsprout-verify=%verify%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "mailsprout-verify="
+        },
+        {
+            "type": "TXT",
+            "host": "_da-verify-%mailkey%",
+            "data": "domain-verified",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "%mxlabel%.mx1.mailsprout.io",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "%mxlabel%.mx2.mailsprout.io",
+            "priority": 20,
+            "ttl": 3600
+        },
+        {
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.mailsprout.io"
+        },
+        {
+            "type": "CNAME",
+            "host": "x._domainkey",
+            "pointsTo": "%fqdn%.dkim.mailsprout.io",
+            "ttl": 3600
+        }
+    ]
+}

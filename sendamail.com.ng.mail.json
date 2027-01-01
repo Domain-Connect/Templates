@@ -1,0 +1,103 @@
+{
+    "providerId": "sendamail.com.ng",
+    "providerName": "Senda",
+    "serviceId": "mail",
+    "serviceName": "Business email",
+    "version": 1,
+    "logoUrl": "https://sendamail.com.ng/brand/domain-connect/senda.svg",
+    "description": "Sets up a domain for business email with Senda. Groups: mail (ownership check, MX, SPF, DKIM), dmarc (DMARC policy and reports), sending (Amazon SES Easy DKIM for outgoing mail) and tls (TLS reports and MTA-STS). Senda reads the domain's DNS first and applies only the groups whose records are missing.",
+    "variableDescription": "%verify%: the domain's ownership token (the record reads senda-verification=<token>); %dkimkey%: the base64 RSA public key for the senda DKIM selector; %ses1%, %ses2%, %ses3%: the domain's three Amazon SES Easy DKIM tokens (32 lowercase letters and digits each); %stsid%: the id of Senda's MTA-STS policy (16 hex characters)",
+    "syncPubKeyDomain": "sendamail.com.ng",
+    "syncRedirectDomain": "app.sendamail.com.ng",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "mail",
+            "type": "TXT",
+            "host": "@",
+            "data": "senda-verification=%verify%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "senda-verification="
+        },
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx1.sendamail.com.ng",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:_spf.sendamail.com.ng",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "TXT",
+            "host": "senda._domainkey",
+            "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@%fqdn%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%ses1%._domainkey",
+            "pointsTo": "%ses1%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%ses2%._domainkey",
+            "pointsTo": "%ses2%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%ses3%._domainkey",
+            "pointsTo": "%ses3%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "tls",
+            "type": "TXT",
+            "host": "_smtp._tls",
+            "data": "v=TLSRPTv1; rua=mailto:tlsrpt@sendamail.com.ng",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=TLSRPTv1"
+        },
+        {
+            "groupId": "tls",
+            "type": "TXT",
+            "host": "_mta-sts",
+            "data": "v=STSv1; id=%stsid%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=STSv1"
+        },
+        {
+            "groupId": "tls",
+            "type": "CNAME",
+            "host": "mta-sts",
+            "pointsTo": "mx1.sendamail.com.ng",
+            "ttl": 3600
+        }
+    ]
+}

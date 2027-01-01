@@ -1,0 +1,21 @@
+{
+  "providerId": "aireviewgen.com",
+  "providerName": "AiReviewGen",
+  "serviceId": "receiving",
+  "serviceName": "Email receiving",
+  "version": 1,
+  "logoUrl": "https://app.aireviewgen.com/logo-square.png",
+  "description": "Delivers all of the domain's incoming email to the AiReviewGen inbox. Replaces the domain's current mail provider.",
+  "variableDescription": "region: the Amazon SES region, for example ap-south-1",
+  "syncPubKeyDomain": "aireviewgen.com",
+  "syncRedirectDomain": "app.aireviewgen.com",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    }
+  ]
+}

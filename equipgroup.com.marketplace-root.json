@@ -1,0 +1,14 @@
+{
+  "providerId": "equipgroup.com",
+  "providerName": "EquipGroup",
+  "serviceId": "marketplace-root",
+  "serviceName": "Marketplace on a root domain",
+  "version": 1,
+  "description": "Points a root domain at its EquipGroup marketplace",
+  "variableDescription": "%ip%: the address that serves the marketplace; %ownership%: the ownership code from our hosting provider",
+  "syncPubKeyDomain": "domainconnect.equipgroup.com",
+  "records": [
+    { "groupId": "website", "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    { "groupId": "ownership", "type": "TXT", "host": "_vercel", "data": "vc-domain-verify=%ownership%", "ttl": 3600 }
+  ]
+}

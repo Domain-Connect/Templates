@@ -3,7 +3,7 @@
   "providerName": "Epom",
   "serviceId": "mail-sending",
   "serviceName": "Ad server mail",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://epom.com/resources/img/logo.svg",
   "description": "Lets the ad server send the network's system e-mail from this domain: DKIM signing and a bounce subdomain at Amazon SES, and a record that names the network the domain belongs to.",
   "variableDescription": "dkim1, dkim2, dkim3: the Amazon SES Easy DKIM tokens of the domain; region: the Amazon SES region, e.g. us-east-1; token: the network's verification token",
@@ -14,7 +14,7 @@
   "records": [
     {
       "type": "TXT",
-      "host": "_epom-verify",
+      "host": "_mail-verify",
       "data": "domain-verification=%token%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",

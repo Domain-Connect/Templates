@@ -3,9 +3,9 @@
   "providerName": "tweak.email",
   "serviceId": "sending",
   "serviceName": "Email sending",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://tweak.email/images/brand/tweak-email-logo-light.svg",
-  "description": "Authenticates email that tweak.email sends for the domain: a DKIM key, an SPF rule merged into the existing SPF record, and a DMARC record when the domain has none.",
+  "description": "Authenticates email that tweak.email sends for the domain: a DKIM key, an SPF rule merged into the existing SPF record, a DMARC record when the domain has none, and an optional CNAME so open and click tracking links use the customer's own domain.",
   "variableDescription": "dkimselector: the DKIM selector, unique to the domain. dkimkey: the domain's public DKIM key (base64).",
   "syncBlock": false,
   "syncPubKeyDomain": "tweak.email",
@@ -32,6 +32,14 @@
       "data": "v=DMARC1; p=none; rua=mailto:dmarc@%fqdn%; fo=1",
       "ttl": 3600,
       "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "track",
+      "pointsTo": "track.tweak.email",
+      "ttl": 3600,
       "essential": "OnApply"
     }
   ]

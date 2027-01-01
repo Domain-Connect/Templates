@@ -1,0 +1,22 @@
+{
+  "providerId": "getnucleusstudio.com",
+  "providerName": "Nucleus Studio",
+  "serviceId": "website",
+  "serviceName": "Gym website and member app",
+  "version": 1,
+  "logoUrl": "https://www.getnucleusstudio.com/icons/icon-512.png",
+  "description": "Points your domain (or a subdomain like join.yourgym.com) at your Nucleus Studio Join page, member app, booking and pay links.",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": false,
+  "syncPubKeyDomain": "getnucleusstudio.com",
+  "syncRedirectDomain": "getnucleusstudio.com,www.getnucleusstudio.com",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "216.150.1.1",
+      "ttl": 600
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "providerId": "pbn.ltd",
+  "providerName": "PBN.LTD",
+  "serviceId": "website-cloudflare",
+  "serviceName": "Website (Cloudflare DNS)",
+  "version": 1,
+  "description": "Points a domain and its www name at a website. For Cloudflare DNS, which flattens a CNAME at the root. hostRequired is set only because a CNAME at @ requires it; Cloudflare ignores it. Mail and other records are left alone.",
+  "variableDescription": "root: CDN zone name for the bare domain; www: CDN zone name for the www name",
+  "syncPubKeyDomain": "domainconnect.pbn.ltd",
+  "syncRedirectDomain": "app.pbn.ltd",
+  "syncBlock": false,
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%root%.b-cdn.net",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%www%.b-cdn.net",
+      "ttl": 3600
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "providerId": "protego.me",
+  "providerName": "Protego",
+  "serviceId": "site-verification",
+  "serviceName": "Site ownership verification",
+  "version": 1,
+  "logoUrl": "https://protego.me/brand/protego-logo.svg",
+  "description": "Adds one TXT record that proves to Protego that you own this domain. Approve only if you started this on protego.me.",
+  "variableDescription": "%token%: verification code shown on your Protego account page",
+  "syncBlock": false,
+  "syncPubKeyDomain": "protego.me",
+  "syncRedirectDomain": "protego.me",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_protego-challenge",
+      "data": "protego-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply"
+    }
+  ]
+}

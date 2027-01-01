@@ -1,0 +1,16 @@
+{
+  "providerId": "on-inno.site",
+  "providerName": "Inno-Site",
+  "serviceId": "subdomain",
+  "serviceName": "Website on your subdomain",
+  "version": 1,
+  "syncPubKeyDomain": "on-inno.site",
+  "logoUrl": "https://site.innomart.uz/brand/domain-connect.svg",
+  "description": "Points a subdomain to a website hosted on Inno-Site and verifies domain ownership.",
+  "variableDescription": "%region%: region code of the website; %token%: domain ownership token",
+  "hostRequired": true,
+  "records": [
+    { "type": "TXT", "host": "_innosite", "data": "innosite-verify=%token%", "ttl": 600, "txtConflictMatchingMode": "All" },
+    { "type": "CNAME", "host": "@", "pointsTo": "cname-%region%.on-inno.site", "ttl": 600 }
+  ]
+}

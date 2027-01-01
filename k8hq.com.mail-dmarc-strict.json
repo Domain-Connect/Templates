@@ -1,0 +1,23 @@
+{
+  "providerId": "k8hq.com",
+  "providerName": "K8 HQ",
+  "serviceId": "mail-dmarc-strict",
+  "serviceName": "K8 HQ: DMARC record, keeps spam handling and sends reports to K8 HQ (does not move your mail). Approve only if you are setting up K8 HQ yourself right now.",
+  "version": 1,
+  "logoUrl": "https://k8hq.com/logo.svg",
+  "description": "Sets a DMARC record that keeps p=quarantine and sends aggregate reports to dmarc@ the domain, which K8 HQ reads. Offered only over a DNS host's default quarantine record. Does not change MX.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc.k8hq.com",
+  "syncRedirectDomain": "app.k8hq.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@%fqdn%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

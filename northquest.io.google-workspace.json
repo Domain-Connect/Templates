@@ -1,0 +1,39 @@
+{
+  "providerId": "northquest.io",
+  "providerName": "NorthQuest",
+  "serviceId": "google-workspace",
+  "serviceName": "Email sending (Google Workspace)",
+  "version": 1,
+  "logoUrl": "https://app.northquest.io/brand/app-icon.svg",
+  "description": "Lets your Google Workspace mailboxes send from this domain: adds Google to its SPF record, publishes the DKIM key Google Admin gave you, and adds a monitor-only DMARC policy (p=none, no reports) when there is none. An existing DMARC record is never replaced.",
+  "variableDescription": "dkimselector: the DKIM selector from Google Admin (usually google). dkimkey: the public key Google Admin shows for that selector (the part after p=).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "northquest.io",
+  "syncRedirectDomain": "app.northquest.io",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "groupId": "spf",
+      "host": "@",
+      "spfRules": "include:_spf.google.com"
+    },
+    {
+      "type": "TXT",
+      "groupId": "dkim",
+      "host": "%dkimselector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimkey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
+      "groupId": "dmarc",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    }
+  ]
+}

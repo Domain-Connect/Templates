@@ -1,0 +1,45 @@
+{
+  "providerId": "northquest.io",
+  "providerName": "NorthQuest",
+  "serviceId": "microsoft-365",
+  "serviceName": "Email sending (Microsoft 365)",
+  "version": 1,
+  "logoUrl": "https://app.northquest.io/brand/app-icon.svg",
+  "description": "Lets your Microsoft 365 mailboxes send from this domain: adds Microsoft to its SPF record, adds the two DKIM CNAME records Microsoft Defender gave you, and adds a monitor-only DMARC policy (p=none, no reports) when there is none. An existing DMARC record is never replaced.",
+  "variableDescription": "selectorone: the target Microsoft Defender shows for selector1._domainkey (for example selector1-contoso-com._domainkey.contoso.n-v1.dkim.mail.microsoft). selectortwo: the same for selector2._domainkey.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "northquest.io",
+  "syncRedirectDomain": "app.northquest.io",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "SPFM",
+      "groupId": "spf",
+      "host": "@",
+      "spfRules": "include:spf.protection.outlook.com"
+    },
+    {
+      "type": "CNAME",
+      "groupId": "dkim",
+      "host": "selector1._domainkey",
+      "pointsTo": "%selectorone%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "groupId": "dkim",
+      "host": "selector2._domainkey",
+      "pointsTo": "%selectortwo%",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "groupId": "dmarc",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    }
+  ]
+}
