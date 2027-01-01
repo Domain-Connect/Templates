@@ -1,0 +1,80 @@
+{
+  "providerId": "segmentstream.com",
+  "providerName": "SegmentStream",
+  "logoUrl": "https://segmentstream.com/segmentstream-logo-black.svg",
+  "serviceId": "workspace-domain",
+  "serviceName": "Workspace domain",
+  "version": 1,
+  "description": "Connect this domain to a SegmentStream workspace: its app and the email it sends.",
+  "variableDescription": "proof is the organization ownership challenge. address1 and address2 are the assigned app addresses; wwwTarget is the DNS target of the www hostname. verification and wwwVerification are the assigned hosting verification values. selector and signingId name the domain's DKIM key; region is the assigned sending region.",
+  "syncPubKeyDomain": "domainconnect.segmentstream.com",
+  "multiInstance": true,
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_segmentstream",
+      "data": "%proof%",
+      "ttl": 600
+    },
+    {
+      "groupId": "address",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%address1%",
+      "ttl": 600
+    },
+    {
+      "groupId": "second-address",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%address2%",
+      "ttl": 600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%wwwTarget%",
+      "ttl": 600
+    },
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "%verification%",
+      "ttl": 600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "www-verification",
+      "type": "TXT",
+      "host": "_vercel",
+      "data": "%wwwVerification%",
+      "ttl": 600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "signing",
+      "type": "CNAME",
+      "host": "%selector%._domainkey",
+      "pointsTo": "%signingId%.dkim.segmentstream.app",
+      "ttl": 600
+    },
+    {
+      "groupId": "sender",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 600
+    },
+    {
+      "groupId": "sender",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com",
+      "ttl": 600
+    }
+  ]
+}

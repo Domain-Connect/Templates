@@ -1,0 +1,59 @@
+{
+  "providerId": "segmentstream.com",
+  "providerName": "SegmentStream",
+  "logoUrl": "https://segmentstream.com/segmentstream-logo-black.svg",
+  "serviceId": "workspace-subdomain",
+  "serviceName": "Workspace subdomain",
+  "version": 1,
+  "description": "Connect this subdomain to a SegmentStream workspace: its app and the email it sends.",
+  "variableDescription": "proof is the organization ownership challenge. target is the DNS target of the app. verification is the assigned hosting verification value. selector and signingId name the domain's DKIM key; region is the assigned sending region.",
+  "syncPubKeyDomain": "domainconnect.segmentstream.com",
+  "hostRequired": true,
+  "multiInstance": true,
+  "records": [
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_segmentstream",
+      "data": "%proof%",
+      "ttl": 600
+    },
+    {
+      "groupId": "app",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 600
+    },
+    {
+      "groupId": "verification",
+      "type": "TXT",
+      "host": "_vercel.%domain%.",
+      "data": "%verification%",
+      "ttl": 600,
+      "essential": "OnApply"
+    },
+    {
+      "groupId": "signing",
+      "type": "CNAME",
+      "host": "%selector%._domainkey",
+      "pointsTo": "%signingId%.dkim.segmentstream.app",
+      "ttl": 600
+    },
+    {
+      "groupId": "sender",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.%region%.amazonses.com",
+      "priority": 10,
+      "ttl": 600
+    },
+    {
+      "groupId": "sender",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com",
+      "ttl": 600
+    }
+  ]
+}
