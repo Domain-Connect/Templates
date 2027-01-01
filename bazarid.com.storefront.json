@@ -1,0 +1,23 @@
+{
+  "providerId": "bazarid.com",
+  "providerName": "BAZARiD",
+  "serviceId": "storefront",
+  "serviceName": "BAZARiD Online Storefront",
+  "version": 1,
+  "logoUrl": "https://bazarid.com/favicon.svg",
+  "description": "Connect your custom domain to your BAZARiD online storefront with automatic HTTPS.",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "148.113.192.47",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "edge.bazarid.com",
+      "ttl": 3600
+    }
+  ]
+}
