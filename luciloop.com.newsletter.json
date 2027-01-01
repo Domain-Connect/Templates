@@ -1,0 +1,42 @@
+{
+    "providerId": "luciloop.com",
+    "providerName": "Luciloop",
+    "serviceId": "newsletter",
+    "serviceName": "Newsletter",
+    "version": 1,
+    "logoUrl": "https://www.luciloop.com/icon-512.png",
+    "description": "Sets up email authentication and bounce handling for newsletters sent from a dedicated subdomain. Does not change the main domain or website.",
+    "variableDescription": "%dkim% is the part of the DKIM target that Mailgun assigns to the domain, for example 49438ed.dkim8",
+    "syncPubKeyDomain": "luciloop.com",
+    "syncRedirectDomain": "luciloop.com,luciloop.de",
+    "records": [
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "pdk1._domainkey",
+            "pointsTo": "pdk1._domainkey.%dkim%.eu.mgsend.org",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "pdk2._domainkey",
+            "pointsTo": "pdk2._domainkey.%dkim%.eu.mgsend.org",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:mailgun.org"
+        },
+        {
+            "groupId": "sending",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mxa.eu.mailgun.org",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}
