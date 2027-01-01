@@ -51,6 +51,13 @@
 			"data": "p=%dkim%",
 			"ttl": 3600,
 			"txtConflictMatchingMode": "All"
+		},
+		{
+			"groupId": "emailSecond",
+			"type": "CNAME",
+			"host": "rsend",
+			"pointsTo": "send.forge.rmta.net",
+			"ttl": 3600
 		}
 	]
 }
