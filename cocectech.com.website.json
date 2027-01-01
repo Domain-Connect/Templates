@@ -1,0 +1,56 @@
+{
+	"providerId": "cocectech.com",
+	"providerName": "COCEC TECH LLC",
+	"serviceId": "website",
+	"serviceName": "Website and its emails",
+	"version": 1,
+	"description": "Leads the domain to the customer's website, and app.<domain> to its portal, both at Netlify, and lets the website send emails from the domain through Resend.",
+	"variableDescription": "%site%, %portal%: the names of the two sites at Netlify; %region%: where the email service sends from; %dkim%: the public key of the emails' signature",
+	"syncPubKeyDomain": "cocectech.com",
+	"syncRedirectDomain": "cocectech.com",
+	"records": [
+		{
+			"groupId": "website",
+			"type": "A",
+			"host": "@",
+			"pointsTo": "75.2.60.5",
+			"ttl": 3600
+		},
+		{
+			"groupId": "website",
+			"type": "CNAME",
+			"host": "www",
+			"pointsTo": "%site%.netlify.app",
+			"ttl": 3600
+		},
+		{
+			"groupId": "website",
+			"type": "CNAME",
+			"host": "app",
+			"pointsTo": "%portal%.netlify.app",
+			"ttl": 3600
+		},
+		{
+			"groupId": "email",
+			"type": "MX",
+			"host": "send",
+			"pointsTo": "feedback-smtp.%region%.amazonses.com",
+			"priority": 10,
+			"ttl": 3600
+		},
+		{
+			"groupId": "email",
+			"type": "SPFM",
+			"host": "send",
+			"spfRules": "include:amazonses.com"
+		},
+		{
+			"groupId": "email",
+			"type": "TXT",
+			"host": "resend._domainkey",
+			"data": "p=%dkim%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "All"
+		}
+	]
+}
