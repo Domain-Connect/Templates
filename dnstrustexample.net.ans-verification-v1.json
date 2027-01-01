@@ -1,0 +1,23 @@
+{
+  "providerId": "dnstrustexample.net",
+  "providerName": "DNS Trust Example",
+  "serviceId": "ans-verification-v1",
+  "serviceName": "ANS agent domain verification",
+  "version": 1,
+  "logoUrl": "https://ans-vercel-dns-test.vercel.app/ans-pilot.png",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dnstrustexample.net",
+  "multiInstance": true,
+  "description": "Add a temporary DNS TXT record to prove control of an agent hostname during ANS registration.",
+  "variableDescription": "The challenge is the DNS-01 value generated for this agent registration.",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%challenge%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    }
+  ]
+}
