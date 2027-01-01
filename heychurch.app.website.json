@@ -1,0 +1,37 @@
+{
+  "providerId": "heychurch.app",
+  "providerName": "HeyChurch",
+  "serviceId": "website",
+  "serviceName": "HeyChurch church website",
+  "version": 2,
+  "logoUrl": "https://heychurch.app/email-logo.png",
+  "description": "Points a subdomain (such as www) to the church's website hosted by HeyChurch and adds the records that prove the church owns it: HeyChurch's ownership record and the one for its HTTPS certificate.",
+  "variableDescription": "cfverify: ownership token of the custom hostname (Cloudflare for SaaS) for this domain; verify: the church's HeyChurch id (ownership proof)",
+  "syncBlock": false,
+  "sharedProviderName": false,
+  "hostRequired": true,
+  "syncPubKeyDomain": "heychurch.app",
+  "syncRedirectDomain": "admin.heychurch.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.heychurch.app",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%cfverify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "TXT",
+      "host": "_heychurch",
+      "data": "heychurch-verify=%verify%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
