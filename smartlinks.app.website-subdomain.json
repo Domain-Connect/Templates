@@ -8,7 +8,6 @@
   "description": "Points one subdomain of a business's own domain (shop.example.com) at its SmartLinks website with a CNAME. Apply it with the subdomain as the host.",
   "syncPubKeyDomain": "smartlinks.app",
   "syncRedirectDomain": "smartlinks.app",
-  "warnPhishing": false,
   "hostRequired": true,
   "records": [
     { "type": "CNAME", "host": "@", "pointsTo": "cname.smartlinks.host", "ttl": 3600 }

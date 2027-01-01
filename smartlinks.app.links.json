@@ -8,7 +8,6 @@
   "description": "Points one subdomain of a business's own domain (id.example.com) at SmartLinks for its product links, QR codes and short links with a CNAME. Apply it with the subdomain as the host.",
   "syncPubKeyDomain": "smartlinks.app",
   "syncRedirectDomain": "smartlinks.app",
-  "warnPhishing": false,
   "hostRequired": true,
   "records": [
     { "type": "CNAME", "host": "@", "pointsTo": "id1.smartlinks.app", "ttl": 3600 }
