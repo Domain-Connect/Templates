@@ -3,7 +3,7 @@
   "providerName": "Arthon",
   "serviceId": "service-dns",
   "serviceName": "Arthon service DNS",
-  "version": 1,
+  "version": 2,
   "description": "Configure selected Arthon service CNAME records on your domain.",
   "variableDescription": "CAPI_HOST, SG_HOST, SGTM_HOST and CHECKOUT_HOST are exact relative hostnames issued by Arthon for the selected workspace and domain connection. Only selected groups are applied.",
   "syncBlock": false,
@@ -13,7 +13,7 @@
       "type": "CNAME",
       "groupId": "capi",
       "host": "%CAPI_HOST%",
-      "pointsTo": "capig.arthon.ai",
+      "pointsTo": "flowcapi.arthon.ai",
       "ttl": 3600
     },
     {
@@ -34,7 +34,7 @@
       "type": "CNAME",
       "groupId": "checkout",
       "host": "%CHECKOUT_HOST%",
-      "pointsTo": "checkout.arthon.ai",
+      "pointsTo": "flowcheckout.arthon.ai",
       "ttl": 3600
     }
   ]
