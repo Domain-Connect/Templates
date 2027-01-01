@@ -1,0 +1,30 @@
+{
+    "providerId": "tojos.co",
+    "providerName": "Tojos",
+    "serviceId": "hosting",
+    "serviceName": "Online ordering address",
+    "version": 1,
+    "logoUrl": "https://tojos.co/static/favicon.svg",
+    "description": "Points a name on your domain at your print shop's online ordering.",
+    "variableDescription": "target is the first part of the address at Railway, in front of .up.railway.app. verification is the code Railway gives to prove who owns the name.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "tojos.co",
+    "syncRedirectDomain": "tojos.co",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%target%.up.railway.app",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_railway-verify",
+            "data": "railway-verify=%verification%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "railway-verify="
+        }
+    ]
+}
