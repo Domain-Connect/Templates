@@ -1,0 +1,23 @@
+{
+  "providerId": "lunex.kr",
+  "providerName": "Lunex Security",
+  "serviceId": "ownership-verify",
+  "serviceName": "Domain Ownership Verification",
+  "version": 1,
+  "logoUrl": "https://sec.lunex.kr/domain-connect-logo.png",
+  "description": "Verifies domain ownership for Lunex Security pre-launch security checks and authorized pentesting.",
+  "variableDescription": "%token%: Lunex Security domain ownership verification token",
+  "syncBlock": false,
+  "syncPubKeyDomain": "lunex.kr",
+  "syncRedirectDomain": "sec.lunex.kr",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_lunex-verify",
+      "data": "lunex-verify=%token%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "lunex-verify="
+    }
+  ]
+}
