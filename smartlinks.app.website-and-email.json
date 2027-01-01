@@ -8,7 +8,7 @@
   "hostRequired": false,
   "serviceId": "website-and-email",
   "serviceName": "SmartLinks website and email",
-  "description": "Points a business's own domain at its SmartLinks website (an A record for the bare domain, a CNAME for www) and sets up email sent from mail.<domain>: four CNAME records, plus an optional MX record so mail to mail.<domain> reaches the business's SmartLinks inbox. Apply it with no host and groupId=website,email[,receiving].",
+  "description": "Points a business's own domain at its SmartLinks website (an A record for the bare domain, a CNAME for www) and sets up email sent from smartmail.<domain>: four CNAME records, plus an optional MX record so mail to smartmail.<domain> reaches the business's SmartLinks inbox. Apply it with no host and groupId=website,email[,receiving].",
   "variableDescription": "%dnskey%: the business's own label in SmartLinks' mail domain, made from its domain name (bloombakery.com gives bloombakery-com). The rest of every value is fixed.",
   "records": [
     {
@@ -28,28 +28,28 @@
     {
       "groupId": "email",
       "type": "CNAME",
-      "host": "bounce.mail",
+      "host": "bounce.smartmail",
       "pointsTo": "%dnskey%.bounce.smartlinksmail.com",
       "ttl": 3600
     },
     {
       "groupId": "email",
       "type": "CNAME",
-      "host": "s1._domainkey.mail",
+      "host": "s1._domainkey.smartmail",
       "pointsTo": "s1.%dnskey%.dkim.smartlinksmail.com",
       "ttl": 3600
     },
     {
       "groupId": "email",
       "type": "CNAME",
-      "host": "s2._domainkey.mail",
+      "host": "s2._domainkey.smartmail",
       "pointsTo": "s2.%dnskey%.dkim.smartlinksmail.com",
       "ttl": 3600
     },
     {
       "groupId": "email",
       "type": "CNAME",
-      "host": "_dmarc.mail",
+      "host": "_dmarc.smartmail",
       "pointsTo": "%dnskey%.dmarc.smartlinksmail.com",
       "ttl": 3600,
       "essential": "OnApply"
@@ -57,7 +57,7 @@
     {
       "groupId": "receiving",
       "type": "MX",
-      "host": "mail",
+      "host": "smartmail",
       "pointsTo": "inbound-smtp.eu-west-2.amazonaws.com",
       "priority": 10,
       "ttl": 3600
