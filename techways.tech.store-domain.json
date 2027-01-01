@@ -1,0 +1,17 @@
+{
+  "providerId": "techways.tech",
+  "providerName": "NAMA",
+  "serviceId": "store-domain",
+  "serviceName": "Online store on your own domain",
+  "version": 1,
+  "logoUrl": "https://techways.tech/nama-logo.png",
+  "description": "Opens a NAMA online store on the merchant's own domain: a CNAME to the store platform and a TXT record that proves ownership. Mail and other records are not touched.",
+  "variableDescription": "proof: the one-time ownership value that NAMA issues for this domain and store (43 letters, digits, - or _)",
+  "syncBlock": false,
+  "syncPubKeyDomain": "techways.tech",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "groupId": "store", "host": "@", "pointsTo": "shops.techways.tech", "ttl": 3600 },
+    { "type": "TXT", "groupId": "ownership", "host": "_nama-verify", "data": "nama-verification=%proof%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "nama-verification=" }
+  ]
+}
