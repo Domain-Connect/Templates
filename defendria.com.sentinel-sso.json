@@ -1,0 +1,24 @@
+{
+  "providerId": "defendria.com",
+  "providerName": "Defendria Sentinel",
+  "serviceId": "sentinel-sso",
+  "serviceName": "Single sign-on domain verification",
+  "version": 1,
+  "logoUrl": "https://sentinel.defendria.com/images/sentinel-logo.png",
+  "description": "Adds the domain ownership verification record required to configure single sign-on in Defendria Sentinel. No mail, website, or nameserver records are changed.",
+  "variableDescription": "PROOF: the short-lived domain verification challenge issued by Sentinel for this organization.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.defendria.com",
+  "syncRedirectDomain": "sentinel.defendria.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_sentinel-sso",
+      "data": "sentinel-sso-verification=%PROOF%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sentinel-sso-verification=",
+      "essential": "OnApply"
+    }
+  ]
+}
