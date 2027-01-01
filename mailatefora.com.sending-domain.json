@@ -1,0 +1,45 @@
+{
+    "providerId": "mailatefora.com",
+    "providerName": "MailAtefora",
+    "serviceId": "sending-domain",
+    "serviceName": "Sending domain",
+    "version": 1,
+    "logoUrl": "https://mailatefora.com/brand/mailatefora-icon.png",
+    "description": "Lets MailAtefora send email for the domain: DKIM, return path, and DMARC if there is none.",
+    "variableDescription": "dkima and dkimb: the two names of the customer's DKIM records; pair: which pair of our keys they point to.",
+    "syncPubKeyDomain": "mailatefora.com",
+    "syncRedirectDomain": "mailatefora.com",
+    "multiInstance": true,
+    "records": [
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "%dkima%._domainkey",
+            "pointsTo": "a%pair%.dkim.ateforamail.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dkim",
+            "type": "CNAME",
+            "host": "%dkimb%._domainkey",
+            "pointsTo": "b%pair%.dkim.ateforamail.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "bounce",
+            "type": "CNAME",
+            "host": "bounce",
+            "pointsTo": "bounces.ateforamail.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All",
+            "essential": "OnApply"
+        }
+    ]
+}
