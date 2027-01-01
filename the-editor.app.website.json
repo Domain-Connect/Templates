@@ -1,0 +1,29 @@
+{
+  "providerId": "the-editor.app",
+  "providerName": "The Editor",
+  "serviceId": "website",
+  "serviceName": "The Editor website (own domain)",
+  "version": 1,
+  "logoUrl": "https://the-editor.app/assets/red-sphere-icon.png",
+  "description": "Points a business's own domain (and www) at its website built with The Editor. The Editor issues the TLS certificate once the records resolve.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "the-editor.app",
+  "syncRedirectDomain": "editor.red-sphere.com",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "209.142.64.199",
+      "ttl": 3600,
+      "essential": "Always"
+    },
+    {
+      "type": "A",
+      "host": "www",
+      "pointsTo": "209.142.64.199",
+      "ttl": 3600,
+      "essential": "OnApply"
+    }
+  ]
+}
