@@ -1,0 +1,15 @@
+{
+  "providerId": "myopdkit.com",
+  "providerName": "MyOPDKit",
+  "serviceId": "website",
+  "serviceName": "MyOPDKit website",
+  "version": 1,
+  "logoUrl": "https://myopdkit.com/brand/mark.svg",
+  "description": "Opens your MyOPDKit website on your own domain. Email records stay as they are.",
+  "syncPubKeyDomain": "myopdkit.com",
+  "syncRedirectDomain": "myopdkit.com",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "connect.myopdkit.com", "ttl": 3600 }
+  ]
+}
