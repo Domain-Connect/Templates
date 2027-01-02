@@ -1,0 +1,15 @@
+{
+  "providerId": "smartlinks.app",
+  "providerName": "SmartLinks",
+  "serviceId": "website-subdomain",
+  "serviceName": "SmartLinks website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://www.smartlinks.app/brand/smartlinks-logo.svg",
+  "description": "Points one subdomain of a business's own domain (shop.example.com) at its SmartLinks website with a CNAME. Apply it with the subdomain as the host.",
+  "syncPubKeyDomain": "smartlinks.app",
+  "syncRedirectDomain": "smartlinks.app",
+  "hostRequired": true,
+  "records": [
+    { "type": "CNAME", "host": "@", "pointsTo": "cname.smartlinks.host", "ttl": 3600 }
+  ]
+}
