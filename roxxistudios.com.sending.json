@@ -3,14 +3,28 @@
     "providerName": "RoxxiStudios",
     "serviceId": "sending",
     "serviceName": "Website Email Delivery",
-    "version": 1,
-    "logoUrl": "https://roxxistudios.com/wp-content/plugins/roxxi-api/assets/img/menu-icon.svg",
+    "version": 2,
+    "logoUrl": "https://hub.roxxistudios.com/wp-content/plugins/roxxi-api/assets/img/menu-icon.svg",
     "description": "Lets your RoxxiStudios-managed website send its email (forms, orders, password resets) from your own domain, so it reaches the inbox. Applied to the mg sending subdomain only; your mailbox and other records are not changed.",
     "variableDescription": "%dkimkey%: DKIM public key for the mg sending subdomain",
     "syncPubKeyDomain": "roxxistudios.com",
-    "syncRedirectDomain": "roxxistudios.com",
+    "syncRedirectDomain": "roxxistudios.com,hub.roxxistudios.com",
     "hostRequired": true,
     "records": [
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mxa.mailgun.org",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mxb.mailgun.org",
+            "priority": 10,
+            "ttl": 3600
+        },
         {
             "type": "SPFM",
             "host": "@",
