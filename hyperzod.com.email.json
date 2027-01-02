@@ -3,7 +3,7 @@
   "providerName": "Hyperzod",
   "serviceId": "email",
   "serviceName": "Hyperzod Email",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://www.hyperzod.com/images/hyperzod_logo.png",
   "syncBlock": false,
   "syncPubKeyDomain": "hyperzod.com",
@@ -17,13 +17,25 @@
       "data": "v=DKIM1; k=rsa; p=%publickey%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
-      "txtConflictMatchingPrefix": "v=DKIM1; k=rsa; p="
+      "txtConflictMatchingPrefix": "v=DKIM1; k=rsa; p=",
+      "groupId": "sending"
     },
     {
       "type": "CNAME",
       "host": "bounce",
       "pointsTo": "bounce.hyperzodemail.com",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "sending"
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
     }
   ]
 }
