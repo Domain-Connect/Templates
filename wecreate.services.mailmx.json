@@ -1,0 +1,20 @@
+{
+  "providerId": "wecreate.services",
+  "providerName": "WeCreate",
+  "serviceId": "mailmx",
+  "serviceName": "WeCreate Mail MX",
+  "version": 1,
+  "logoUrl": "https://wecreate.services/assets/wecreate/brand/mail-logo-v7.png",
+  "description": "WeCreate Mail will route incoming mail.",
+  "variableDescription": "No service variables.",
+  "syncPubKeyDomain": "wecreate.services",
+  "records": [
+    {
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "mx1.wecreate.services",
+      "priority": 10,
+      "ttl": 600
+    }
+  ]
+}
