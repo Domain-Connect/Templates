@@ -1,0 +1,29 @@
+{
+    "providerId": "eccohq.com",
+    "providerName": "Ecco",
+    "serviceId": "hosting",
+    "serviceName": "Ecco Pages",
+    "version": 1,
+    "logoUrl": "https://pages.eccohq.com/favicon.svg",
+    "description": "Connects your domain to the pages you publish with Ecco Pages and proves that you own it.",
+    "variableDescription": "%token%: the random code Ecco gives this domain to prove ownership",
+    "syncBlock": false,
+    "syncPubKeyDomain": "eccohq.com",
+    "syncRedirectDomain": "app.eccohq.com,staging.app.eccohq.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "proxy.eccohq.com",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_ecco-verify",
+            "data": "ecco-verify=%token%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All"
+        }
+    ]
+}
