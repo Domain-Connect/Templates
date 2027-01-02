@@ -1,0 +1,20 @@
+{
+  "providerId": "madebydotto.com",
+  "providerName": "Dotto",
+  "serviceId": "blog",
+  "serviceName": "Dotto Blog",
+  "version": 1,
+  "logoUrl": "https://www.madebydotto.com/favicon.svg",
+  "description": "Connects a subdomain, such as blog.example.com, to the blog that Dotto publishes for the domain owner.",
+  "syncPubKeyDomain": "madebydotto.com",
+  "syncRedirectDomain": "seo.madebydotto.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "blogs.madebydotto.com",
+      "ttl": 3600
+    }
+  ]
+}
