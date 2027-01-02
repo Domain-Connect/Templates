@@ -1,0 +1,29 @@
+{
+    "providerId": "frappe.page",
+    "providerName": "frappe.page",
+    "serviceId": "subdomain",
+    "serviceName": "Website on a subdomain",
+    "version": 1,
+    "logoUrl": "https://frappe.page/assets/frappe_page/images/frappe-page-logo.svg",
+    "description": "Serves a frappe.page website on a subdomain (www.example.com): a CNAME to the site's own frappe.page address, and a TXT record that proves the domain's owner added it to their frappe.page site.",
+    "variableDescription": "%sub%: the site's frappe.page subdomain (acme for acme.frappe.page); %token%: the verification token frappe.page issues for this site and domain; frappe.page checks it in the TXT record before it serves the site there",
+    "syncBlock": false,
+    "syncPubKeyDomain": "frappe.page",
+    "syncRedirectDomain": "frappe.page",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "%sub%.frappe.page",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_frappe-page",
+            "data": "frappe-page-verification=%token%",
+            "txtConflictMatchingMode": "All",
+            "ttl": 3600
+        }
+    ]
+}

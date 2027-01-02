@@ -1,0 +1,28 @@
+{
+    "providerId": "frappe.page",
+    "providerName": "frappe.page",
+    "serviceId": "website",
+    "serviceName": "Website",
+    "version": 1,
+    "logoUrl": "https://frappe.page/assets/frappe_page/images/frappe-page-logo.svg",
+    "description": "Serves a frappe.page website on a root domain (example.com): an A record to frappe.page's web server, and a TXT record that proves the domain's owner added it to their frappe.page site.",
+    "variableDescription": "%token%: the verification token frappe.page issues for this site and domain; frappe.page checks it in the TXT record before it serves the site there",
+    "syncBlock": false,
+    "syncPubKeyDomain": "frappe.page",
+    "syncRedirectDomain": "frappe.page",
+    "records": [
+        {
+            "type": "A",
+            "host": "@",
+            "pointsTo": "103.48.90.207",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_frappe-page",
+            "data": "frappe-page-verification=%token%",
+            "txtConflictMatchingMode": "All",
+            "ttl": 3600
+        }
+    ]
+}
