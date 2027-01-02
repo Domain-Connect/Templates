@@ -1,0 +1,120 @@
+{
+    "providerId": "lumitra.co",
+    "providerName": "Lumitra",
+    "serviceId": "mailboxes",
+    "serviceName": "Lumitra Mail hosted mailboxes",
+    "version": 1,
+    "logoUrl": "https://mail.lumitra.co/icon.svg",
+    "description": "Sets up a domain for mailboxes hosted on Lumitra Mail: the ownership proof, Amazon SES sending (SPF, three DKIM keys, the return path on 'bounce'), mail app discovery (SRV), a starting DMARC policy and the MX to mx1.lumitra.co. Lumitra Mail applies the groups one step at a time, so the template is multiInstance (a later step never removes an earlier one): 'ownership' alone until the domain is proven; then 'sending', 'discovery' (only where the SRV records are missing) and 'dmarc' (only when neither the domain nor its parent has a DMARC record, so an existing policy is never replaced); 'mx' only when the customer confirms moving their incoming mail, since it replaces the domain's MX records.",
+    "variableDescription": "%ownershiptoken%: the proof token Lumitra Mail issues when the domain is added (the part after 'lumitra-mail-verification='). %dkim1%, %dkim2%, %dkim3%: the three DKIM tokens Amazon SES issues for the domain (eu-central-1). They differ per domain and cannot be prefilled.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "mail.lumitra.co",
+    "syncRedirectDomain": "app.mail.lumitra.co",
+    "multiInstance": true,
+    "records": [
+        {
+            "groupId": "ownership",
+            "type": "TXT",
+            "host": "_lumitra-mail",
+            "data": "lumitra-mail-verification=%ownershiptoken%",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "All",
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "sending",
+            "type": "SPFM",
+            "host": "@",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%dkim1%._domainkey",
+            "pointsTo": "%dkim1%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%dkim2%._domainkey",
+            "pointsTo": "%dkim2%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "CNAME",
+            "host": "%dkim3%._domainkey",
+            "pointsTo": "%dkim3%.dkim.amazonses.com",
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "MX",
+            "host": "bounce",
+            "pointsTo": "feedback-smtp.eu-central-1.amazonses.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "sending",
+            "type": "SPFM",
+            "host": "bounce",
+            "spfRules": "include:amazonses.com"
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none",
+            "ttl": 3600,
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1",
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "discovery",
+            "type": "SRV",
+            "name": "@",
+            "service": "_imaps",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 993,
+            "target": "mx1.lumitra.co",
+            "ttl": 3600
+        },
+        {
+            "groupId": "discovery",
+            "type": "SRV",
+            "name": "@",
+            "service": "_submissions",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 465,
+            "target": "mx1.lumitra.co",
+            "ttl": 3600
+        },
+        {
+            "groupId": "discovery",
+            "type": "SRV",
+            "name": "@",
+            "service": "_autodiscover",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 1,
+            "port": 443,
+            "target": "mx1.lumitra.co",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mx",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "mx1.lumitra.co",
+            "priority": 10,
+            "ttl": 3600
+        }
+    ]
+}
