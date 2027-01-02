@@ -1,0 +1,28 @@
+{
+  "providerId": "signalman.io",
+  "providerName": "Signalman",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "description": "Points every subdomain of your domain at Signalman and proves that your organization owns the domain, so your projects can use any hostname under it.",
+  "variableDescription": "verifytoken: the ownership token Signalman shows for this domain on its Domains page",
+  "syncBlock": false,
+  "syncPubKeyDomain": "signalman.io",
+  "syncRedirectDomain": "app.signalman.io",
+  "logoUrl": "https://signalman.io/logo.svg",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "*",
+      "pointsTo": "cname.signalman.run",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_signalman-verify",
+      "data": "signalman-verify=%verifytoken%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
