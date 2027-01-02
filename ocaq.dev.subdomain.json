@@ -1,0 +1,21 @@
+{
+  "providerId": "ocaq.dev",
+  "providerName": "Ocaq.dev",
+  "serviceId": "subdomain",
+  "serviceName": "Ocaq.dev Subdomain",
+  "version": 1,
+  "logoUrl": "https://ocaq.dev/ocaq-brand-logo-black-bg.png",
+  "description": "Connect a custom subdomain to an Ocaq.dev deployment.",
+  "syncBlock": false,
+  "hostRequired": true,
+  "warnPhishing": false,
+  "records": [
+    {
+      "groupId": "subdomain",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.ocaq.dev",
+      "ttl": 300
+    }
+  ]
+}

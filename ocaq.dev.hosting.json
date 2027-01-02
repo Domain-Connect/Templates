@@ -1,0 +1,28 @@
+{
+  "providerId": "ocaq.dev",
+  "providerName": "Ocaq.dev",
+  "serviceId": "hosting",
+  "serviceName": "Ocaq.dev Web Hosting",
+  "version": 1,
+  "logoUrl": "https://ocaq.dev/ocaq-brand-logo-black-bg.png",
+  "description": "Connect your root domain and www subdomain to an Ocaq.dev deployment.",
+  "variableDescription": "ip is the Ocaq.dev Edge IPv4 address assigned to your project.",
+  "syncBlock": false,
+  "warnPhishing": false,
+  "records": [
+    {
+      "groupId": "apex",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 300
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "cname.ocaq.dev",
+      "ttl": 300
+    }
+  ]
+}
