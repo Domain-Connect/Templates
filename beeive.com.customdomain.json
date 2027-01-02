@@ -1,0 +1,20 @@
+{
+  "providerId": "beeive.com",
+  "providerName": "Beeive",
+  "serviceId": "customdomain",
+  "serviceName": "Your own domain for Beeive links",
+  "version": 1,
+  "logoUrl": "https://beeive.com/logo.svg",
+  "description": "Points a subdomain at Beeive, so an agency's link in bio pages, client approval links and report links open on its own address",
+  "syncPubKeyDomain": "beeive.com",
+  "syncRedirectDomain": "beeive.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.beeive.online",
+      "ttl": 3600
+    }
+  ]
+}
