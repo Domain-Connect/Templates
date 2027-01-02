@@ -1,0 +1,19 @@
+{
+  "providerId": "setupdomain.io",
+  "providerName": "Setupdomain.io",
+  "serviceId": "a",
+  "serviceName": "Connect an IPv4 address",
+  "version": 1,
+  "description": "Point a customer domain or subdomain to the IPv4 address selected in Setupdomain.io.",
+  "variableDescription": "%IP% is the destination IPv4 address for the project.",
+  "syncPubKeyDomain": "setupdomain.io",
+  "syncRedirectDomain": "setupdomain.io",
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%IP%",
+      "ttl": 3600
+    }
+  ]
+}
