@@ -1,0 +1,38 @@
+{
+  "providerId": "shiftpress.ai",
+  "providerName": "ShiftPress",
+  "serviceId": "website-cloudflare",
+  "serviceName": "ShiftPress website (Cloudflare DNS)",
+  "version": 1,
+  "logoUrl": "https://shiftpress.ai/favicon.svg",
+  "description": "Puts your ShiftPress website on your domain and on www: both point to ShiftPress, and a CNAME on each lets Cloudflare renew the HTTPS certificate on its own. For Cloudflare DNS only: Cloudflare flattens a CNAME at the root and does not support APEXCNAME, so ShiftPress requests this service only when discovery returns Cloudflare, without host. hostRequired is set only because a CNAME at @ requires it (DCTL1012); Cloudflare ignores it.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "shiftpress.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.shiftpress.ai",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.shiftpress.ai",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%fqdn%.e72af50ec9973873.dcv.cloudflare.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge.www",
+      "pointsTo": "www.%fqdn%.e72af50ec9973873.dcv.cloudflare.com",
+      "ttl": 3600
+    }
+  ]
+}

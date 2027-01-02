@@ -1,0 +1,60 @@
+{
+  "providerId": "shiftpress.ai",
+  "providerName": "ShiftPress",
+  "serviceId": "newsletter",
+  "serviceName": "ShiftPress newsletter",
+  "version": 1,
+  "logoUrl": "https://shiftpress.ai/favicon.svg",
+  "description": "Lets ShiftPress send your newsletter from your own domain through Amazon SES: three DKIM records, a return address for bounced mail (the name send under the sending domain) with its own SPF, and a DMARC record only when your domain has none. Your website and your usual email are not changed.",
+  "variableDescription": "dkim1, dkim2, dkim3: the three DKIM tokens Amazon SES issues for the sending domain. The sending domain is domain, or host.domain when it is a subdomain such as news.example.com. groupId: sending, plus dmarc only when neither the sending domain nor a domain above it has a DMARC record.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "shiftpress.ai",
+  "records": [
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "MX",
+      "host": "send",
+      "pointsTo": "feedback-smtp.eu-west-1.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "sending",
+      "type": "SPFM",
+      "host": "send",
+      "spfRules": "include:amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}

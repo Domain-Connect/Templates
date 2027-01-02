@@ -1,0 +1,26 @@
+{
+  "providerId": "shiftpress.ai",
+  "providerName": "ShiftPress",
+  "serviceId": "subdomain",
+  "serviceName": "ShiftPress website on a subdomain",
+  "version": 1,
+  "logoUrl": "https://shiftpress.ai/favicon.svg",
+  "description": "Puts your ShiftPress website on a subdomain such as blog.example.com: it points to ShiftPress, and a CNAME lets Cloudflare renew the HTTPS certificate on its own.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "shiftpress.ai",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.shiftpress.ai",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "_acme-challenge",
+      "pointsTo": "%fqdn%.e72af50ec9973873.dcv.cloudflare.com",
+      "ttl": 3600
+    }
+  ]
+}
