@@ -1,0 +1,16 @@
+{
+  "providerId": "practicehero.ai",
+  "providerName": "Practice Hero",
+  "serviceId": "website",
+  "serviceName": "Band website",
+  "version": 1,
+  "logoUrl": "https://practicehero.ai/practice-hero-icon.png",
+  "description": "Connect a band's website to Practice Hero and verify domain ownership.",
+  "variableDescription": "address is the IPv4 address of the website server. proof is the unique ownership verification code for this band.",
+  "syncPubKeyDomain": "practicehero.ai",
+  "records": [
+    {"type": "A", "host": "@", "pointsTo": "%address%", "ttl": 600},
+    {"type": "CNAME", "host": "www", "pointsTo": "@", "ttl": 600},
+    {"type": "TXT", "host": "_practicehero", "data": "practicehero=%proof%", "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "practicehero=", "ttl": 600}
+  ]
+}
