@@ -1,0 +1,27 @@
+{
+    "providerId": "omniaseo.com",
+    "providerName": "Omniaseo",
+    "serviceId": "omniacheckout-staging-pages",
+    "serviceName": "OmniaCheckout Staging Pages",
+    "version": 1,
+    "description": "Connect a dedicated test checkout subdomain and verify its ownership.",
+    "variableDescription": "%omniaproof% is the store's 48-character hexadecimal DNS challenge.",
+    "syncPubKeyDomain": "domainconnect-pages-staging.omniaseo.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "oc-pages-staging.omniaseo.com",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_omniacheckout",
+            "ttl": 3600,
+            "data": "omnia-checkout=%omniaproof%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "omnia-checkout="
+        }
+    ]
+}
