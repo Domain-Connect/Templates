@@ -1,0 +1,29 @@
+{
+  "providerId": "twopeasants.com",
+  "providerName": "Two Peasants",
+  "serviceId": "website",
+  "serviceName": "Website ownership and links",
+  "version": 1,
+  "logoUrl": "https://app.twopeasants.com/live/logo.svg",
+  "description": "Shows that this website is yours and adds the go name used for links in your emails. Approve this only if you started it yourself in your own Two Peasants account.",
+  "variableDescription": "token: the code that Two Peasants gave this website",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc.twopeasants.com",
+  "syncRedirectDomain": "app.twopeasants.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_twopeasants",
+      "data": "two-peasants=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "two-peasants="
+    },
+    {
+      "type": "A",
+      "host": "go",
+      "pointsTo": "104.248.7.80",
+      "ttl": 3600
+    }
+  ]
+}

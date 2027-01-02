@@ -1,0 +1,35 @@
+{
+  "providerId": "twopeasants.com",
+  "providerName": "Two Peasants",
+  "serviceId": "sending",
+  "serviceName": "Email sending name",
+  "version": 1,
+  "logoUrl": "https://app.twopeasants.com/live/logo.svg",
+  "description": "Lets the emails for your subscribers be sent from a name under your domain. Your normal email is not changed. Approve this only if you started it yourself in your own Two Peasants account.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "dc.twopeasants.com",
+  "syncRedirectDomain": "app.twopeasants.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:_spf.emailcampaigns.net"
+    },
+    {
+      "type": "CNAME",
+      "host": "em._domainkey",
+      "pointsTo": "dkim.emailcampaigns.net",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
