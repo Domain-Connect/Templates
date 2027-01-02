@@ -1,0 +1,28 @@
+{
+  "providerId": "gopod.io",
+  "providerName": "GoPod",
+  "serviceId": "podsite",
+  "serviceName": "GoPod PodSite",
+  "version": 1,
+  "logoUrl": "https://gopod.io/assets/gopod_logo.png",
+  "description": "Points your domain and its www address to your GoPod podcast website (PodSite).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "gopod.io",
+  "syncRedirectDomain": "gopod.io",
+  "hostRequired": false,
+  "records": [
+    {
+      "type": "A",
+      "host": "@",
+      "pointsTo": "%ip%",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.gopod.io",
+      "ttl": 3600
+    }
+  ],
+  "variableDescription": "ip: the current IPv4 address of GoPod's site server (sites.gopod.io), filled in by GoPod when the customer starts the setup."
+}

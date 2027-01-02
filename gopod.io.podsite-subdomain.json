@@ -1,0 +1,21 @@
+{
+  "providerId": "gopod.io",
+  "providerName": "GoPod",
+  "serviceId": "podsite-subdomain",
+  "serviceName": "GoPod PodSite on a subdomain",
+  "version": 1,
+  "logoUrl": "https://gopod.io/assets/gopod_logo.png",
+  "description": "Points a subdomain, like podcast.example.com, to your GoPod podcast website (PodSite).",
+  "syncBlock": false,
+  "syncPubKeyDomain": "gopod.io",
+  "syncRedirectDomain": "gopod.io",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.gopod.io",
+      "ttl": 3600
+    }
+  ]
+}
