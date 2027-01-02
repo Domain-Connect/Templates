@@ -1,0 +1,33 @@
+{
+  "providerId": "perspect.com",
+  "providerName": "Perspect",
+  "serviceId": "custom-domain",
+  "serviceName": "Custom domain",
+  "version": 1,
+  "description": "Points this domain at your Perspect site and proves to Perspect that you own it. Approve this only if you added the domain to your own site in Perspect.",
+  "variableDescription": "ownership is the token that proves the domain belongs to the Perspect site; certificate is the token that lets its HTTPS certificate be issued",
+  "syncBlock": false,
+  "syncPubKeyDomain": "domainconnect.perspect.com",
+  "syncRedirectDomain": "perspect.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "perspect.co",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%certificate%",
+      "ttl": 300
+    }
+  ]
+}
