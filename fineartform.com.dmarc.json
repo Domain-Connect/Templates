@@ -1,0 +1,25 @@
+{
+  "providerId": "fineartform.com",
+  "providerName": "Fine Art Form",
+  "serviceId": "dmarc",
+  "serviceName": "DMARC record",
+  "version": 1,
+  "logoUrl": "https://www.fineartform.com/static/images/brand/icon-faf.png",
+  "description": "Adds a DMARC record that asks mailbox companies to change nothing. Only for a domain that has no DMARC record. Your website and your email stay as they are.",
+  "syncPubKeyDomain": "fineartform.com",
+  "syncRedirectDomain": "fineartform.com",
+  "syncBlock": false,
+  "hostRequired": false,
+  "sharedServiceName": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "essential": "OnApply"
+    }
+  ]
+}
