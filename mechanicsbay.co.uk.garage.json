@@ -1,0 +1,29 @@
+{
+    "providerId": "mechanicsbay.co.uk",
+    "providerName": "Mechanics Bay",
+    "serviceId": "garage",
+    "serviceName": "Garage website",
+    "version": 1,
+    "logoUrl": "https://www.mechanicsbay.co.uk/icons/garage-192.png",
+    "description": "Connect a subdomain to a garage website hosted by Mechanics Bay.",
+    "variableDescription": "challenge is the ownership verification UUID for this garage hostname.",
+    "syncPubKeyDomain": "mechanicsbay.co.uk",
+    "syncRedirectDomain": "mechanicsbay.co.uk",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "56f89f34d8a52a6f.vercel-dns-017.com",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_mechanicsbay",
+            "data": "mechanicsbay-verification=%challenge%",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "mechanicsbay-verification=",
+            "ttl": 3600
+        }
+    ]
+}
