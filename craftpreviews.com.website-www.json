@@ -1,0 +1,28 @@
+{
+  "providerId": "craftpreviews.com",
+  "providerName": "Craft Previews",
+  "serviceId": "website-www",
+  "serviceName": "Connect your Craft Previews website",
+  "version": 1,
+  "description": "Points the www website address at an approved Craft Previews website and adds a unique ownership verification record. The domain stays with its current provider. Existing mail and root domain records are not changed.",
+  "variableDescription": "%site% is the approved Cloudflare Pages project label. %ownership% is a random per-job verification value.",
+  "syncPubKeyDomain": "domainconnect.craftpreviews.com",
+  "syncRedirectDomain": "craftpreviews.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "%site%.pages.dev",
+      "ttl": 300
+    },
+    {
+      "type": "TXT",
+      "host": "_craftpreviews-verify",
+      "data": "craftpreviews=%ownership%",
+      "ttl": 300,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "craftpreviews="
+    }
+  ],
+  "logoUrl": "https://craftpreviews.com/demo-assets/craft-previews-logo.jpg"
+}
