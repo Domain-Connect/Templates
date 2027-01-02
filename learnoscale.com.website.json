@@ -1,0 +1,31 @@
+{
+    "providerId": "learnoscale.com",
+    "providerName": "LearnOscale",
+    "serviceId": "website",
+    "serviceName": "LearnOscale website",
+    "version": 1,
+    "logoUrl": "https://cdn.aiquizs.com/learnoscale.com/branding/logo/LearnOscale.jpeg",
+    "description": "Leads one host name (www or any other subdomain) to the customer's LearnOscale website and adds the record that proves the name is theirs. No other name of the domain is changed.",
+    "variableDescription": "proof: the random part of the ownership proof that LearnOscale made for this one host name.",
+    "syncBlock": false,
+    "syncPubKeyDomain": "domainconnect.learnoscale.com",
+    "syncRedirectDomain": "admin.learnoscale.com",
+    "hostRequired": true,
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "@",
+            "pointsTo": "sites.learnoscale.com",
+            "ttl": 3600
+        },
+        {
+            "type": "TXT",
+            "host": "_learnoscale",
+            "data": "learnoscale-site-verification=%proof%",
+            "ttl": 600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "learnoscale-site-verification="
+        }
+    ]
+}
