@@ -1,0 +1,24 @@
+{
+  "providerId": "pathdesk.ca",
+  "providerName": "Pathdesk",
+  "serviceId": "firm",
+  "serviceName": "Pathdesk workspace and client portal",
+  "version": 1,
+  "logoUrl": "https://www.pathdesk.ca/brand/pathdesk-icon.svg",
+  "syncPubKeyDomain": "pathdesk.ca",
+  "description": "Connects a firm's workspace, client portal and outgoing email to Pathdesk. The firm's own mailboxes are not touched.",
+  "variableDescription": "pw, pwto, pp, ppto: names from AWS Certificate Manager for workspace and portal, without the leading underscore. mail1 to mail3: DKIM tokens from Amazon SES. door: the name of our load balancer.",
+  "records": [
+    { "groupId": "permission", "type": "CAA", "host": "@", "data": "0 issue \"amazon.com\"", "ttl": 3600 },
+    { "groupId": "proof", "type": "CNAME", "host": "_%pw%.workspace", "pointsTo": "_%pwto%.acm-validations.aws", "ttl": 3600 },
+    { "groupId": "proof", "type": "CNAME", "host": "_%pp%.portal", "pointsTo": "_%ppto%.acm-validations.aws", "ttl": 3600 },
+    { "groupId": "email", "type": "CNAME", "host": "%mail1%._domainkey", "pointsTo": "%mail1%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "email", "type": "CNAME", "host": "%mail2%._domainkey", "pointsTo": "%mail2%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "email", "type": "CNAME", "host": "%mail3%._domainkey", "pointsTo": "%mail3%.dkim.amazonses.com", "ttl": 3600 },
+    { "groupId": "email", "type": "MX", "host": "bounce", "pointsTo": "feedback-smtp.ca-central-1.amazonses.com", "priority": 10, "ttl": 3600 },
+    { "groupId": "email", "type": "SPFM", "host": "bounce", "spfRules": "include:amazonses.com" },
+    { "groupId": "forged", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=none;", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" },
+    { "groupId": "address", "type": "CNAME", "host": "workspace", "pointsTo": "%door%.ca-central-1.elb.amazonaws.com", "ttl": 3600 },
+    { "groupId": "address", "type": "CNAME", "host": "portal", "pointsTo": "%door%.ca-central-1.elb.amazonaws.com", "ttl": 3600 }
+  ]
+}
