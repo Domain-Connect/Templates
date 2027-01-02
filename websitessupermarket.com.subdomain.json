@@ -1,0 +1,40 @@
+{
+  "providerId": "websitessupermarket.com",
+  "providerName": "Websites Supermarket",
+  "serviceId": "subdomain",
+  "serviceName": "Connect a subdomain",
+  "version": 1,
+  "logoUrl": "https://websitessupermarket.com/favicon.svg",
+  "description": "Point this subdomain to the website and verify hosting and HTTPS as needed.",
+  "variableDescription": "%siteToken% confirms the website address. %tlsToken% is the certificate validation UUID.",
+  "syncPubKeyDomain": "websitessupermarket.com",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "groupId": "subdomain",
+      "pointsTo": "custom-domains.chatgpt.site",
+      "ttl": "3600"
+    },
+    {
+      "type": "TXT",
+      "host": "_openai-site-verification",
+      "groupId": "site",
+      "ttl": "3600",
+      "data": "openai-site-verification=%siteToken%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "openai-site-verification=",
+      "essential": "OnApply"
+    },
+    {
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "groupId": "tls",
+      "ttl": "3600",
+      "data": "%tlsToken%",
+      "txtConflictMatchingMode": "None",
+      "essential": "OnApply"
+    }
+  ],
+  "hostRequired": true
+}
