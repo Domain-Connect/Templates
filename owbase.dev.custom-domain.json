@@ -1,0 +1,46 @@
+{
+    "providerId": "owbase.dev",
+    "providerName": "Owbase",
+    "serviceId": "custom-domain",
+    "serviceName": "Custom domain",
+    "version": 1,
+    "logoUrl": "https://owbase.dev/favicon.svg",
+    "description": "Points an apex domain and its www to a site, function or project API hosted on Owbase. Groups: 'raiz' (A at the apex), 'www' (CNAME for www), 'wwwown' (Cloudflare for SaaS ownership TXT for www) and 'wwwcert' (ACME DNS-01 TXT for www). TXT values are issued per hostname and are only needed until the hostname is active. Subdomains other than www use the custom-subdomain template.",
+    "variableDescription": "ip: IPv4 of the Owbase edge for apex domains; target: CNAME target of the Owbase edge; wwwown: Cloudflare for SaaS ownership token; wwwcert: ACME DNS-01 challenge value",
+    "syncBlock": false,
+    "syncPubKeyDomain": "owbase.dev",
+    "syncRedirectDomain": "cloud.owbase.dev",
+    "hostRequired": false,
+    "records": [
+        {
+            "groupId": "raiz",
+            "type": "A",
+            "host": "@",
+            "pointsTo": "%ip%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "www",
+            "type": "CNAME",
+            "host": "www",
+            "pointsTo": "%target%",
+            "ttl": 3600
+        },
+        {
+            "groupId": "wwwown",
+            "type": "TXT",
+            "host": "_cf-custom-hostname.www",
+            "data": "%wwwown%",
+            "ttl": 3600,
+            "essential": "OnApply"
+        },
+        {
+            "groupId": "wwwcert",
+            "type": "TXT",
+            "host": "_acme-challenge.www",
+            "data": "%wwwcert%",
+            "ttl": 3600,
+            "essential": "OnApply"
+        }
+    ]
+}
