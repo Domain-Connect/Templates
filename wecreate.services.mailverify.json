@@ -1,0 +1,20 @@
+{
+  "providerId": "wecreate.services",
+  "providerName": "WeCreate",
+  "serviceId": "mailverify",
+  "serviceName": "WeCreate Mail domain verification",
+  "version": 1,
+  "logoUrl": "https://wecreate.services/assets/wecreate/brand/mail-logo-v7.png",
+  "description": "Confirm domain control for WeCreate Mail without changing mail routing or website records.",
+  "variableDescription": "TOKEN is a 36-character hexadecimal ownership challenge.",
+  "syncPubKeyDomain": "wecreate.services",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_wecreate-mail",
+      "data": "wc-mail-%TOKEN%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "None"
+    }
+  ]
+}

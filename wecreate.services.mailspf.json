@@ -1,0 +1,18 @@
+{
+  "providerId": "wecreate.services",
+  "providerName": "WeCreate",
+  "serviceId": "mailspf",
+  "serviceName": "WeCreate Mail SPF",
+  "version": 1,
+  "logoUrl": "https://wecreate.services/assets/wecreate/brand/mail-logo-v7.png",
+  "description": "WeCreate Mail will authorize outgoing mail.",
+  "variableDescription": "No service variables.",
+  "syncPubKeyDomain": "wecreate.services",
+  "records": [
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "ip4:5.189.161.244"
+    }
+  ]
+}
