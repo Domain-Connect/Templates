@@ -1,0 +1,20 @@
+{
+  "providerId": "merchants.sira-mail.com",
+  "providerName": "Nawa",
+  "serviceId": "store-ownership",
+  "serviceName": "Verify Nawa store domain ownership",
+  "version": 1,
+  "description": "Proves ownership of a store domain with one TXT record.",
+  "variableDescription": "%verification% is the random store domain verification value.",
+  "syncPubKeyDomain": "dc-keys.merchants.sira-mail.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_nawa",
+      "data": "nawa-%verification%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "nawa-"
+    }
+  ]
+}

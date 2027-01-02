@@ -1,0 +1,29 @@
+{
+  "providerId": "sntid.com",
+  "providerName": "Sntid",
+  "serviceId": "branded-links",
+  "serviceName": "Set up Sntid unsubscribe links",
+  "version": 1,
+  "logoUrl": "https://sntid.com/icon.png",
+  "description": "Verifies and routes a dedicated subdomain for unsubscribe links.",
+  "variableDescription": "%ownership% is the verification token for this link subdomain.",
+  "syncPubKeyDomain": "dc-keys.sntid.com",
+  "syncRedirectDomain": "sntid.com",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_sntid-links",
+      "data": "sntid-links=%ownership%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sntid-links="
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "links.sntid.com",
+      "ttl": 600
+    }
+  ]
+}
