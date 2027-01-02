@@ -1,0 +1,29 @@
+{
+  "providerId": "yaks.app",
+  "providerName": "yaks.app",
+  "serviceId": "receiving",
+  "serviceName": "Receiving email",
+  "version": 1,
+  "syncPubKeyDomain": "yaks.app",
+  "logoUrl": "https://yaks.app/connector.svg",
+  "description": "Delivers email sent to the domain to yaks.app.",
+  "variableDescription": "domainkey: the DKIM public key.",
+  "records": [
+    {
+      "groupId": "inbox",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "receive.forge.rmta.net",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "key",
+      "type": "TXT",
+      "host": "resend._domainkey",
+      "data": "p=%domainkey%",
+      "txtConflictMatchingMode": "All",
+      "ttl": 3600
+    }
+  ]
+}

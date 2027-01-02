@@ -1,0 +1,64 @@
+{
+  "providerId": "yaks.app",
+  "providerName": "yaks.app",
+  "serviceId": "website-cname",
+  "serviceName": "Website",
+  "version": 1,
+  "syncPubKeyDomain": "yaks.app",
+  "logoUrl": "https://yaks.app/connector.svg",
+  "hostRequired": true,
+  "description": "Shows a yaks.app site at one hostname, by a CNAME at the name itself. Adds no email.",
+  "variableDescription": "ownership and wwwownership: the tokens that prove the names are the person's. certificate and wwwcertificate: the tokens their certificates are validated by.",
+  "records": [
+    {
+      "groupId": "name",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "origin.saas.yaks.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "ownership",
+      "type": "TXT",
+      "host": "_cf-custom-hostname",
+      "data": "%ownership%",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "certificate",
+      "type": "TXT",
+      "host": "_acme-challenge",
+      "data": "%certificate%",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "origin.saas.yaks.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www-ownership",
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www",
+      "data": "%wwwownership%",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www-certificate",
+      "type": "TXT",
+      "host": "_acme-challenge.www",
+      "data": "%wwwcertificate%",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "ttl": 3600
+    }
+  ]
+}

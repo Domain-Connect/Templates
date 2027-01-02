@@ -1,0 +1,60 @@
+{
+  "providerId": "yaks.app",
+  "providerName": "yaks.app",
+  "serviceId": "website",
+  "serviceName": "Website",
+  "version": 1,
+  "syncPubKeyDomain": "yaks.app",
+  "logoUrl": "https://yaks.app/connector.svg",
+  "multiInstance": true,
+  "description": "Shows the domain's yaks.app site at www and sends the bare domain there. Adds no email.",
+  "variableDescription": "wwwownership: the token that proves www is the person's. wwwcertificate: the token its certificate is validated by. certificate and target: the label and the Google Certificate Manager name of the bare domain's certificate record.",
+  "records": [
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "origin.saas.yaks.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www-ownership",
+      "type": "TXT",
+      "host": "_cf-custom-hostname.www",
+      "data": "%wwwownership%",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www-certificate",
+      "type": "TXT",
+      "host": "_acme-challenge.www",
+      "data": "%wwwcertificate%",
+      "txtConflictMatchingMode": "All",
+      "essential": "OnApply",
+      "ttl": 3600
+    },
+    {
+      "groupId": "bare",
+      "type": "A",
+      "host": "@",
+      "pointsTo": "35.186.207.126",
+      "ttl": 3600
+    },
+    {
+      "groupId": "bare",
+      "type": "AAAA",
+      "host": "@",
+      "pointsTo": "2600:1901:0:8276::",
+      "ttl": 3600
+    },
+    {
+      "groupId": "certificate",
+      "type": "CNAME",
+      "host": "_acme-challenge_%certificate%",
+      "pointsTo": "%target%.authorize.certificatemanager.goog",
+      "ttl": 3600
+    }
+  ]
+}
