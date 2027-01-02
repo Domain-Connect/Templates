@@ -1,0 +1,43 @@
+{
+  "providerId": "4ee.ac",
+  "providerName": "4Elements Events",
+  "serviceId": "community-www",
+  "serviceName": "Community website at www",
+  "version": 1,
+  "logoUrl": "https://4elements.events/lib/images/4elements-events-logo.png",
+  "description": "Points www on a community's own domain, and its admin address, at 4Elements Events.",
+  "syncPubKeyDomain": "4ee.ac",
+  "syncRedirectDomain": "4ee.ac",
+  "records": [
+    {
+      "groupId": "www",
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "connect.4ee.ac",
+      "ttl": 3600
+    },
+    {
+      "groupId": "www",
+      "type": "TXT",
+      "host": "asuid.www",
+      "data": "27EFC98D3BB57241769FA47F11C89AD961D2323E4DD2295EED2FA0EE1DA2A870",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "admin",
+      "type": "CNAME",
+      "host": "admin",
+      "pointsTo": "connect.4ee.ac",
+      "ttl": 3600
+    },
+    {
+      "groupId": "admin",
+      "type": "TXT",
+      "host": "asuid.admin",
+      "data": "27EFC98D3BB57241769FA47F11C89AD961D2323E4DD2295EED2FA0EE1DA2A870",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
