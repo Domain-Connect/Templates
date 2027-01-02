@@ -1,0 +1,21 @@
+{
+  "providerId": "quailmail.me",
+  "providerName": "Quailmail",
+  "serviceId": "email",
+  "serviceName": "Quailmail Email",
+  "version": 1,
+  "logoUrl": "https://quailmail.me/icon.svg",
+  "description": "Points a domain's mail at Quailmail and helps mail apps set themselves up. The website isn't touched.",
+  "variableDescription": "mx is the mail server for the domain's region, always a name under quailmail.me (mx today). dkim is the domain's public signing key and selector is its name. policy is the DMARC policy to start with: none when other services already send as the domain, quarantine when not.",
+  "syncPubKeyDomain": "quailmail.me",
+  "syncRedirectDomain": "quailmail.me",
+  "records": [
+    { "groupId": "mail", "type": "MX", "host": "@", "pointsTo": "%mx%.quailmail.me", "priority": 10, "ttl": 3600 },
+    { "groupId": "mail", "type": "SPFM", "host": "@", "spfRules": "include:_spf.quailmail.me" },
+    { "groupId": "mail", "type": "TXT", "host": "%selector%._domainkey", "data": "v=DKIM1; k=rsa; p=%dkim%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DKIM1" },
+    { "groupId": "dmarc", "type": "TXT", "host": "_dmarc", "data": "v=DMARC1; p=%policy%", "ttl": 3600, "txtConflictMatchingMode": "Prefix", "txtConflictMatchingPrefix": "v=DMARC1", "essential": "OnApply" },
+    { "groupId": "apps", "type": "SRV", "name": "@", "service": "_jmap", "protocol": "_tcp", "priority": 0, "weight": 0, "port": 443, "target": "%mx%.quailmail.me", "ttl": 3600 },
+    { "groupId": "apps", "type": "SRV", "name": "@", "service": "_imaps", "protocol": "_tcp", "priority": 0, "weight": 0, "port": 993, "target": "%mx%.quailmail.me", "ttl": 3600 },
+    { "groupId": "apps", "type": "SRV", "name": "@", "service": "_submissions", "protocol": "_tcp", "priority": 0, "weight": 0, "port": 465, "target": "%mx%.quailmail.me", "ttl": 3600 }
+  ]
+}
