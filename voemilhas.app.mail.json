@@ -5,7 +5,7 @@
   "serviceName": "Corporate Email",
   "version": 1,
   "description": "Configures MX, SPF, DMARC, DKIM, and Brevo verification DNS records for VoeMilhas corporate email.",
-  "variableDescription": "%brevoCode%: Brevo domain verification TXT value (e.g. brevo-code:xxxxxx); %dkimHost%: DKIM TXT host (e.g. mail._domainkey); %dkimValue%: DKIM TXT record value",
+  "variableDescription": "%brevoCode%: Brevo domain verification code token (value after 'brevo-code:'); %dkimSelector%: DKIM selector prefix (e.g. mail or brevo1); %dkimKey%: DKIM RSA public key value (value after 'p=')",
   "logoUrl": "https://voemilhas.app/favicon.png",
   "syncBlock": false,
   "syncPubKeyDomain": "voemilhas.app",
@@ -30,7 +30,7 @@
       "groupId": "dmarc",
       "type": "TXT",
       "host": "_dmarc",
-      "data": "v=DMARC1; p=none;",
+      "data": "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1;",
       "ttl": 3600
@@ -39,7 +39,7 @@
       "groupId": "brevo",
       "type": "TXT",
       "host": "@",
-      "data": "%brevoCode%",
+      "data": "brevo-code:%brevoCode%",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "brevo-code:",
       "ttl": 3600
@@ -47,8 +47,8 @@
     {
       "groupId": "dkim",
       "type": "TXT",
-      "host": "%dkimHost%",
-      "data": "%dkimValue%",
+      "host": "%dkimSelector%._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%dkimKey%",
       "txtConflictMatchingMode": "All",
       "ttl": 3600
     }
