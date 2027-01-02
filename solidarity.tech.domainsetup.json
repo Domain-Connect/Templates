@@ -9,7 +9,6 @@
   "variableDescription": "Apply at the apex without the host parameter so email records stay relative to the apex. dkim1, dkim2 and dkim3 are the Amazon SES selectors for this domain. Include dmarc only if no DMARC policy exists. For website, sub is the exact label the customer chose. The signer must validate it as one nonempty DNS label. The CNAME target is always sites.solidarity.tech.",
   "syncPubKeyDomain": "domainconnect.solidarity.tech",
   "syncRedirectDomain": "dashboard.solidarity.tech",
-  "multiInstance": true,
   "records": [
     {
       "groupId": "email",
