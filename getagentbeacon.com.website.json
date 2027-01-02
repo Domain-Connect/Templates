@@ -1,0 +1,30 @@
+{
+  "providerId": "getagentbeacon.com",
+  "providerName": "AgentBeacon",
+  "version": 1,
+  "logoUrl": "https://app.getagentbeacon.com/icons/icon-512.png",
+  "syncBlock": false,
+  "syncPubKeyDomain": "getagentbeacon.com",
+  "syncRedirectDomain": "app.getagentbeacon.com",
+  "serviceId": "website",
+  "serviceName": "AgentBeacon website",
+  "description": "Connects a web address to an AgentBeacon website and confirms control of the domain.",
+  "variableDescription": "token: the ownership code AgentBeacon made for this address",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "sites.getagentbeacon.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_agentbeacon",
+      "data": "agentbeacon-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "agentbeacon-verify="
+    }
+  ]
+}
