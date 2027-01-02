@@ -1,0 +1,55 @@
+{
+  "providerId": "inboxjot.com",
+  "providerName": "Inboxjot",
+  "serviceId": "mail",
+  "serviceName": "Email",
+  "version": 1,
+  "syncPubKeyDomain": "inboxjot.com",
+  "syncRedirectDomain": "app.inboxjot.com",
+  "description": "Adds the DNS records that let Inboxjot send and receive email for the domain.",
+  "logoUrl": "https://inboxjot.com/brand/logo.svg",
+  "variableDescription": "%publicKey%: DKIM public key; %returnPath%: return path label, send by default; %region%: AWS region of the domain; %trackingHost%: label for tracked links; %trackingTarget%: target label for tracked links",
+  "records": [
+    {
+      "groupId": "dkim",
+      "type": "TXT",
+      "host": "inboxjot._domainkey",
+      "data": "v=DKIM1; k=rsa; p=%publicKey%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1"
+    },
+    {
+      "groupId": "return-path",
+      "type": "CNAME",
+      "host": "%returnPath%",
+      "pointsTo": "send-%region%.inboxjot-dns.com",
+      "ttl": 3600
+    },
+    {
+      "groupId": "dmarc",
+      "type": "TXT",
+      "host": "_dmarc.%domain%.",
+      "data": "v=DMARC1; p=none;",
+      "ttl": 3600,
+      "essential": "OnApply",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1"
+    },
+    {
+      "groupId": "receiving",
+      "type": "MX",
+      "host": "@",
+      "pointsTo": "inbound-smtp.%region%.amazonaws.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "groupId": "tracking",
+      "type": "CNAME",
+      "host": "%trackingHost%",
+      "pointsTo": "%trackingTarget%.inboxjot-dns.com",
+      "ttl": 3600
+    }
+  ]
+}
