@@ -1,0 +1,51 @@
+{
+	"providerId": "sendlib.com",
+	"providerName": "Sendlib",
+	"serviceId": "sending",
+	"serviceName": "Email sending",
+	"version": 1,
+	"syncPubKeyDomain": "sendlib.com",
+	"syncRedirectDomain": "sendlib.com",
+	"description": "Shows that a domain belongs to a Sendlib customer, signs the email they send from it, and brings bounces and link clicks back.",
+	"variableDescription": "token: shows who the domain belongs to. selector: s1 or s2, the DKIM key in use. bounce and tracking: the names below the domain for bounces and links, such as bounce and trk.",
+	"records": [
+		{
+			"groupId": "verify",
+			"type": "TXT",
+			"host": "_verify",
+			"data": "platform-verify=%token%",
+			"ttl": 3600,
+			"txtConflictMatchingMode": "Prefix",
+			"txtConflictMatchingPrefix": "platform-verify="
+		},
+		{
+			"groupId": "dkim",
+			"type": "CNAME",
+			"host": "%selector%._domainkey",
+			"pointsTo": "dkim.sendlib.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "bounce",
+			"type": "CNAME",
+			"host": "%bounce%",
+			"pointsTo": "rp.sendlib.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "tracking",
+			"type": "CNAME",
+			"host": "%tracking%",
+			"pointsTo": "trk.sendlib.com",
+			"ttl": 3600
+		},
+		{
+			"groupId": "dmarc",
+			"type": "CNAME",
+			"host": "_dmarc",
+			"pointsTo": "dmarc.sendlib.com",
+			"ttl": 3600,
+			"essential": "OnApply"
+		}
+	]
+}
