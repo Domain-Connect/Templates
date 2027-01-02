@@ -3,16 +3,17 @@
     "providerName": "Customdomain",
     "serviceId": "website",
     "serviceName": "Website",
-    "version": 1,
+    "version": 2,
     "logoUrl": "https://customdomain.ai/logo.svg",
     "description": "Connects a domain to a website served through the Customdomain edge",
     "syncPubKeyDomain": "customdomain.ai",
+    "variableDescription": "%edgeIp%: Customdomain edge IPv4 address to serve the apex domain",
     "syncRedirectDomain": "api.customdomain.ai,app.customdomain.ai,customdomain.ai",
     "records": [
         {
             "type": "A",
             "host": "@",
-            "pointsTo": "34.196.1.139",
+            "pointsTo": "%edgeIp%",
             "ttl": 3600
         },
         {

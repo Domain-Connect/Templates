@@ -1,0 +1,21 @@
+{
+  "providerId": "daidal.ai",
+  "providerName": "Daidal",
+  "serviceId": "sender-ownership",
+  "serviceName": "Daidal sender verification",
+  "version": 1,
+  "logoUrl": "https://daidal.ai/logo.svg",
+  "description": "Adds the TXT record that proves a Daidal workspace may set up email for the applied domain or host. Several workspaces can each keep a proof at this name, so the template is multi-instance and declares no TXT conflict. It never changes mail routing.",
+  "variableDescription": "%proof%: 40 hexadecimal characters derived by Daidal from the workspace and the sending domain, never typed by the user.",
+  "syncBlock": false,
+  "syncPubKeyDomain": "daidal.ai",
+  "multiInstance": true,
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_sender",
+      "data": "ses-owner=%proof%",
+      "ttl": 3600
+    }
+  ]
+}

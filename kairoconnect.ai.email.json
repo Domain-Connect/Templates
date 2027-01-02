@@ -1,0 +1,56 @@
+{
+    "providerId": "kairoconnect.ai",
+    "providerName": "Kairo Connect",
+    "serviceId": "email",
+    "serviceName": "Email",
+    "version": 1,
+    "logoUrl": "https://kairoconnect.ai/icon-512.png",
+    "description": "Email on the person's own domain: incoming mail, DKIM signing, the return path for undelivered mail, a DMARC policy when there is none yet, and a proof that the domain is theirs.",
+    "variableDescription": "mark: the one-time code made for this person and this domain, which proves that the domain is theirs",
+    "syncPubKeyDomain": "kairoconnect.ai",
+    "syncRedirectDomain": "kairoconnect.ai",
+    "records": [
+        {
+            "groupId": "mail",
+            "type": "TXT",
+            "host": "_kairo",
+            "data": "kairo=%mark%",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "kairo="
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "kairo._domainkey",
+            "pointsTo": "kairo.dkim.kairoconnect.ai",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "CNAME",
+            "host": "kairo",
+            "pointsTo": "bounce.kairoconnect.ai",
+            "ttl": 3600
+        },
+        {
+            "groupId": "mail",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "inbound-smtp.us-east-1.amazonaws.com",
+            "priority": 10,
+            "ttl": 3600
+        },
+        {
+            "groupId": "dmarc",
+            "type": "TXT",
+            "host": "_dmarc",
+            "data": "v=DMARC1; p=none;",
+            "ttl": 3600,
+            "essential": "OnApply",
+            "txtConflictMatchingMode": "Prefix",
+            "txtConflictMatchingPrefix": "v=DMARC1"
+        }
+    ]
+}
