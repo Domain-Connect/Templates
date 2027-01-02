@@ -1,0 +1,26 @@
+{
+    "providerId": "rustix.me",
+    "providerName": "Rustix",
+    "serviceId": "minecraft-node",
+    "serviceName": "Minecraft server by node and port",
+    "version": 1,
+    "logoUrl": "https://my.rustix.me/favicons/rustix.png",
+    "description": "Points a domain or subdomain at a Minecraft server on Rustix, so that players can join without typing a port. Website and email records are not touched.",
+    "variableDescription": "node: name of the Rustix node that runs the server; port: main port of the server",
+    "syncBlock": false,
+    "syncPubKeyDomain": "rustix.cloud",
+    "syncRedirectDomain": "my.rustix.me",
+    "records": [
+        {
+            "type": "SRV",
+            "name": "@",
+            "service": "_minecraft",
+            "protocol": "_tcp",
+            "priority": 0,
+            "weight": 5,
+            "port": "%port%",
+            "target": "%node%.rustix.me",
+            "ttl": 300
+        }
+    ]
+}

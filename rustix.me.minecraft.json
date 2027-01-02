@@ -1,0 +1,21 @@
+{
+    "providerId": "rustix.me",
+    "providerName": "Rustix",
+    "serviceId": "minecraft",
+    "serviceName": "Minecraft server",
+    "version": 1,
+    "logoUrl": "https://my.rustix.me/favicons/rustix.png",
+    "description": "Points a domain or subdomain at a Minecraft server on Rustix, so that players can join without typing a port. Website and email records are not touched.",
+    "variableDescription": "address: name of the permanent address of the server under rustix.cloud",
+    "syncBlock": false,
+    "syncPubKeyDomain": "rustix.cloud",
+    "syncRedirectDomain": "my.rustix.me",
+    "records": [
+        {
+            "type": "CNAME",
+            "host": "_minecraft._tcp",
+            "pointsTo": "_minecraft._tcp.%address%.rustix.cloud",
+            "ttl": 300
+        }
+    ]
+}
