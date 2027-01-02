@@ -1,0 +1,35 @@
+{
+  "providerId": "getagentbeacon.com",
+  "providerName": "AgentBeacon",
+  "version": 1,
+  "logoUrl": "https://app.getagentbeacon.com/icons/icon-512.png",
+  "syncBlock": false,
+  "syncPubKeyDomain": "getagentbeacon.com",
+  "syncRedirectDomain": "app.getagentbeacon.com,staging.getagentbeacon.com",
+  "serviceId": "website-forward",
+  "serviceName": "AgentBeacon website with forwarding",
+  "description": "Connects the www address to an AgentBeacon website, proves who owns it and forwards the address without www to it.",
+  "variableDescription": "token: the ownership code AgentBeacon made for this address",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "sites.getagentbeacon.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_agentbeacon.www",
+      "data": "agentbeacon-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "agentbeacon-verify="
+    },
+    {
+      "type": "REDIR301",
+      "host": "@",
+      "target": "https://www.%fqdn%",
+      "ttl": 3600
+    }
+  ]
+}
