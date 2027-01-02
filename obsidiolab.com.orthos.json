@@ -1,0 +1,15 @@
+{
+  "providerId": "obsidiolab.com",
+  "providerName": "ObsidioLab",
+  "serviceId": "orthos",
+  "serviceName": "OrthOS Booking",
+  "version": 1,
+  "description": "Connect the practice booking subdomain to OrthOS and verify ownership.",
+  "variableDescription": "proof is the temporary OrthOS ownership challenge for this practice.",
+  "syncPubKeyDomain": "obsidiolab.com",
+  "syncBlock": false,
+  "records": [
+    { "type": "CNAME", "host": "prenota", "pointsTo": "prenota.obsidiolab.com", "ttl": 300 },
+    { "type": "TXT", "host": "_orthos.prenota", "data": "%proof%", "ttl": 300 }
+  ]
+}
