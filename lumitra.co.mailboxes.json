@@ -5,11 +5,12 @@
     "serviceName": "Lumitra Mail hosted mailboxes",
     "version": 1,
     "logoUrl": "https://mail.lumitra.co/icon.svg",
-    "description": "Sets up a domain for mailboxes hosted on Lumitra Mail: the ownership proof, Amazon SES sending (SPF, three DKIM keys, the return path on 'bounce'), mail app discovery (SRV), a starting DMARC policy and the MX to mx1.lumitra.co. Lumitra Mail applies the groups one step at a time: 'ownership' first; 'sending' and 'discovery' once the domain is proven; 'dmarc' only when the domain has no DMARC record at all, so an existing policy is never replaced; 'mx' only when the customer confirms moving their incoming mail, since it replaces the domain's MX records.",
+    "description": "Sets up a domain for mailboxes hosted on Lumitra Mail: the ownership proof, Amazon SES sending (SPF, three DKIM keys, the return path on 'bounce'), mail app discovery (SRV), a starting DMARC policy and the MX to mx1.lumitra.co. Lumitra Mail applies the groups one step at a time, so the template is multiInstance (a later step never removes an earlier one): 'ownership' alone until the domain is proven; then 'sending', 'discovery' (only where the SRV records are missing) and 'dmarc' (only when neither the domain nor its parent has a DMARC record, so an existing policy is never replaced); 'mx' only when the customer confirms moving their incoming mail, since it replaces the domain's MX records.",
     "variableDescription": "%ownershiptoken%: the proof token Lumitra Mail issues when the domain is added (the part after 'lumitra-mail-verification='). %dkim1%, %dkim2%, %dkim3%: the three DKIM tokens Amazon SES issues for the domain (eu-central-1). They differ per domain and cannot be prefilled.",
     "syncBlock": false,
     "syncPubKeyDomain": "mail.lumitra.co",
     "syncRedirectDomain": "app.mail.lumitra.co",
+    "multiInstance": true,
     "records": [
         {
             "groupId": "ownership",
