@@ -1,0 +1,29 @@
+{
+  "providerId": "byteboost.co.mz",
+  "providerName": "Tiva Connect",
+  "serviceId": "dominio",
+  "serviceName": "Custom domain for Tiva Connect pages",
+  "version": 1,
+  "logoUrl": "https://app.byteboost.co.mz/tiva-connect-logo.svg",
+  "description": "Points a subdomain to Tiva Connect (hosted on Vercel) and adds the ownership verification TXT record.",
+  "variableDescription": "codigo: per-company ownership verification code",
+  "syncBlock": false,
+  "syncPubKeyDomain": "byteboost.co.mz",
+  "syncRedirectDomain": "app.byteboost.co.mz",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "cname.vercel-dns.com",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_tiva-verificacao",
+      "data": "tiva-verificacao=%codigo%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}
