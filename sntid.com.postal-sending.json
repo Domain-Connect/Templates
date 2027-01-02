@@ -1,0 +1,35 @@
+{
+  "providerId": "sntid.com",
+  "providerName": "Sntid",
+  "serviceId": "postal-sending",
+  "serviceName": "Set up Sntid Postal email sending",
+  "version": 1,
+  "logoUrl": "https://sntid.com/icon.png",
+  "description": "Verifies the domain and configures Postal email sending records.",
+  "variableDescription": "%ownership% is the Sntid verification value. %postalSelector% and %postalPublicKey% identify the Postal DKIM record.",
+  "syncPubKeyDomain": "dc-keys.sntid.com",
+  "syncRedirectDomain": "sntid.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_sntid-verification",
+      "data": "sntid-verification=%ownership%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "sntid-verification="
+    },
+    {
+      "type": "TXT",
+      "host": "sntid-mail-%postalSelector%._domainkey",
+      "data": "v=DKIM1; t=s; h=sha256; p=%postalPublicKey%;",
+      "ttl": 600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "type": "CNAME",
+      "host": "sntid-return",
+      "pointsTo": "returns.delivery.sntid.com",
+      "ttl": 600
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "providerId": "lobbydoc.com",
+  "providerName": "LobbyDoc",
+  "serviceId": "booking",
+  "serviceName": "Connect a clinic booking subdomain",
+  "version": 1,
+  "logoUrl": "https://lobbydoc.com/brand/lobbydoc-icon.png",
+  "description": "Verify a clinic booking subdomain and route it to LobbyDoc.",
+  "variableDescription": "%ownership% identifies the clinic claim. %target% is the LobbyDoc custom hostname target.",
+  "syncPubKeyDomain": "dc-keys.lobbydoc.com",
+  "syncRedirectDomain": "lobbydoc.com",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "_maw3id-verify",
+      "data": "maw3id-verify=%ownership%",
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "maw3id-verify=",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "%target%",
+      "ttl": 600
+    }
+  ],
+  "hostRequired": true
+}
