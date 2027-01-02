@@ -1,0 +1,44 @@
+{
+  "providerId": "4ee.app",
+  "providerName": "4Elements Events",
+  "serviceId": "community-site",
+  "serviceName": "Community website",
+  "version": 1,
+  "logoUrl": "https://4elements.events/lib/images/4elements-events-logo.png",
+  "description": "Points a community's own domain at its 4Elements Events website and admin pages.",
+  "syncPubKeyDomain": "4ee.app",
+  "syncRedirectDomain": "4ee.app",
+  "hostRequired": true,
+  "records": [
+    {
+      "groupId": "site",
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "connect.4ee.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "site",
+      "type": "TXT",
+      "host": "asuid",
+      "data": "27EFC98D3BB57241769FA47F11C89AD961D2323E4DD2295EED2FA0EE1DA2A870",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    },
+    {
+      "groupId": "admin",
+      "type": "CNAME",
+      "host": "admin",
+      "pointsTo": "connect.4ee.app",
+      "ttl": 3600
+    },
+    {
+      "groupId": "admin",
+      "type": "TXT",
+      "host": "asuid.admin",
+      "data": "27EFC98D3BB57241769FA47F11C89AD961D2323E4DD2295EED2FA0EE1DA2A870",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "All"
+    }
+  ]
+}

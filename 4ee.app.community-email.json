@@ -1,0 +1,44 @@
+{
+  "providerId": "4ee.app",
+  "providerName": "4Elements Events",
+  "serviceId": "community-email",
+  "serviceName": "Community email",
+  "version": 1,
+  "logoUrl": "https://4elements.events/lib/images/4elements-events-logo.png",
+  "description": "Lets a community's email be sent from its own domain.",
+  "variableDescription": "dkim1, dkim2, dkim3: the domain's three signing keys from Amazon SES",
+  "syncPubKeyDomain": "4ee.app",
+  "syncRedirectDomain": "4ee.app",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "%dkim1%._domainkey",
+      "pointsTo": "%dkim1%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim2%._domainkey",
+      "pointsTo": "%dkim2%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "%dkim3%._domainkey",
+      "pointsTo": "%dkim3%.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "type": "MX",
+      "host": "bounce",
+      "pointsTo": "feedback-smtp.us-east-2.amazonses.com",
+      "priority": 10,
+      "ttl": 3600
+    },
+    {
+      "type": "SPFM",
+      "host": "bounce",
+      "spfRules": "include:amazonses.com"
+    }
+  ]
+}
