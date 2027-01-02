@@ -3,27 +3,61 @@
   "providerName": "Futech Email Marketing",
   "serviceId": "sending-domain",
   "serviceName": "Sending domain",
-  "version": 1,
+  "version": 2,
   "syncPubKeyDomain": "marketing.futechnepal.com",
   "syncBlock": false,
   "records": [
+    {
+      "type": "TXT",
+      "host": "_emk-verify",
+      "data": "emk-verification=%verificationToken%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "emk-verification=",
+      "groupId": "ownership"
+    },
     {
       "type": "TXT",
       "host": "%dkimSelector%._domainkey",
       "data": "v=DKIM1; k=rsa; p=%dkimKey%",
       "ttl": 3600,
       "txtConflictMatchingMode": "Prefix",
-      "txtConflictMatchingPrefix": "v=DKIM1"
+      "txtConflictMatchingPrefix": "v=DKIM1",
+      "groupId": "dkim"
     },
     {
       "type": "CNAME",
       "host": "bounces",
       "pointsTo": "%bounceTarget%",
-      "ttl": 3600
+      "ttl": 3600,
+      "groupId": "return_path"
+    },
+    {
+      "type": "SPFM",
+      "host": "@",
+      "spfRules": "include:%spfInclude%",
+      "groupId": "spf"
+    },
+    {
+      "type": "TXT",
+      "host": "_dmarc",
+      "data": "v=DMARC1; p=%dmarcPolicy%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DMARC1",
+      "groupId": "dmarc",
+      "essential": "OnApply"
+    },
+    {
+      "type": "CNAME",
+      "host": "links",
+      "pointsTo": "%trackingTarget%",
+      "ttl": 3600,
+      "groupId": "tracking"
     }
   ],
-  "description": "Adds DKIM and a return-path alias for Futech Email Marketing.",
-  "variableDescription": "dkimSelector: DKIM key selector; dkimKey: base64 RSA public key; bounceTarget: public mail infrastructure hostname that receives bounces.",
+  "description": "Configures ownership, DKIM, return-path, SPF, DMARC and tracking for Futech Email Marketing.",
+  "variableDescription": "verificationToken: domain ownership proof; dkimSelector: signing selector; dkimKey: public RSA key; bounceTarget: bounce host; spfInclude: SPF policy host; dmarcPolicy: policy and optional reporting address; trackingTarget: tracking host.",
   "syncRedirectDomain": "marketing.futechnepal.com",
   "logoUrl": "https://marketing.futechnepal.com/favicon.ico"
 }
