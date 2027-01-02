@@ -1,0 +1,38 @@
+{
+  "providerId": "pabbly.com",
+  "providerName": "Pabbly",
+  "serviceId": "studio-root",
+  "serviceName": "Pabbly Studio Custom Domain (root domain)",
+  "version": 1,
+  "logoUrl": "https://studio.pabbly.com/assets/logo-mark.svg",
+  "description": "Connects a root domain, and its www address, to an app built in Pabbly Studio.",
+  "variableDescription": "%token%: domain ownership code issued by Pabbly Studio for this domain",
+  "syncBlock": false,
+  "syncPubKeyDomain": "studio.pabbly.com",
+  "syncRedirectDomain": "studio.pabbly.com",
+  "records": [
+    {
+      "type": "A",
+      "groupId": "root",
+      "host": "@",
+      "pointsTo": "195.201.163.251",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "groupId": "root",
+      "host": "_pabbly",
+      "data": "pabbly-verify=%token%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "pabbly-verify="
+    },
+    {
+      "type": "CNAME",
+      "groupId": "www",
+      "host": "www",
+      "pointsTo": "studio.pabbly.app",
+      "ttl": 3600
+    }
+  ]
+}
