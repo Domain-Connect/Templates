@@ -1,0 +1,21 @@
+{
+  "providerId": "wecreate.services",
+  "providerName": "WeCreate",
+  "serviceId": "maildkim",
+  "serviceName": "WeCreate Mail DKIM",
+  "version": 1,
+  "logoUrl": "https://wecreate.services/assets/wecreate/brand/mail-logo-v7.png",
+  "description": "WeCreate Mail will publish the domain signing key.",
+  "variableDescription": "PUBKEY is the base64 encoded public DKIM key.",
+  "syncPubKeyDomain": "wecreate.services",
+  "records": [
+    {
+      "type": "TXT",
+      "host": "dkim._domainkey",
+      "data": "v=DKIM1;k=rsa;t=s;s=email;p=%PUBKEY%",
+      "ttl": 600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "v=DKIM1"
+    }
+  ]
+}
