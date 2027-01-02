@@ -1,0 +1,35 @@
+{
+  "providerId": "oxom.de",
+  "providerName": "OXOM",
+  "serviceId": "domain",
+  "serviceName": "Custom Domain",
+  "version": 1,
+  "logoUrl": "https://app.oxom.de/oxom-wordmark-dark.svg",
+  "description": "Connects a root domain and www to short links or a link page on OXOM",
+  "variableDescription": "code: 32 hex characters identifying the OXOM workspace that owns the domain",
+  "syncPubKeyDomain": "domainconnect.oxom.de",
+  "syncRedirectDomain": "app.oxom.de",
+  "hostRequired": true,
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "domains.oxom.de",
+      "ttl": 3600
+    },
+    {
+      "type": "CNAME",
+      "host": "www",
+      "pointsTo": "domains.oxom.de",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "host": "_oxom",
+      "data": "oxom-verify=%code%",
+      "ttl": 3600,
+      "txtConflictMatchingMode": "Prefix",
+      "txtConflictMatchingPrefix": "oxom-verify="
+    }
+  ]
+}
