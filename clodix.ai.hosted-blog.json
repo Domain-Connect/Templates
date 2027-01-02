@@ -1,0 +1,20 @@
+{
+  "providerId": "clodix.ai",
+  "providerName": "Clodix",
+  "serviceId": "hosted-blog",
+  "serviceName": "Clodix Hosted Blog",
+  "version": 1,
+  "description": "Points a blog subdomain on your domain to Clodix so your AI SEO articles are hosted and served automatically.",
+  "hostRequired": true,
+  "syncBlock": false,
+  "syncPubKeyDomain": "clodix.ai",
+  "syncRedirectDomain": "clodix.ai",
+  "records": [
+    {
+      "type": "CNAME",
+      "host": "@",
+      "pointsTo": "blogs.clodix.ai",
+      "ttl": 300
+    }
+  ]
+}
